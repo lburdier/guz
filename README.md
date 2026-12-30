@@ -8,10 +8,12 @@ Un quiz de salon pour 1 à 8 joueurs. La télé affiche un plateau de jeu télé
 
 ## Télécharger
 
-| | |
+| À télécharger | Pour l'installer |
 |---|---|
-| **[Le jeu pour Windows](https://github.com/lburdier/guz/releases/latest/download/GUZ-Windows.zip)** (230 Mo) | Décompresse le fichier, ouvre le dossier `GUZ` et double-clique sur `Lancer-GUZ.bat`. Rien d'autre à installer. |
-| **[L'appli Android](https://github.com/lburdier/guz/releases/latest/download/GUZ.apk)** (3 Mo) | La manette, et la collection en 3D à montrer partout. Facultative : on peut jouer avec le navigateur du téléphone. |
+| **[L'appli Android](https://github.com/lburdier/guz/raw/main/public/appli/GUZ.apk)** (3 Mo) | Ouvre le fichier sur ton téléphone. C'est la manette, et la collection en 3D à montrer partout. Facultative : on peut jouer avec le navigateur du téléphone. |
+| **[Le jeu pour PC](https://github.com/lburdier/guz/archive/refs/heads/main.zip)** (230 Mo) | Installe d'abord [Node.js](https://nodejs.org/fr/download). Décompresse le fichier, ouvre le dossier `guz-main` et double-clique sur `Lancer-GUZ.bat`. |
+
+La version Windows qui contient tout, sans rien d'autre à installer, est en cours de fabrication. Elle apparaîtra dans les [versions publiées](https://github.com/lburdier/guz/releases).
 
 Au premier lancement :
 
