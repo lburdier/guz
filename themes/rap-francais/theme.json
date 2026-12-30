@@ -1,0 +1,10 @@
+{
+  "nom": "Rap français",
+  "emoji": "🎤",
+  "couleur": "#C9803A",
+  "ordre": 18,
+  "description": "De IAM à PNL, trente ans de punchlines.",
+  "ambiance": {"couleurs": ["#E09A12", "#8E1A26"], "motif": "fumee"},
+  "enLigne": true,
+  "leurres": ["IAM - Je danse le Mia", "IAM - Petit frère", "Suprême NTM - La Fièvre", "Suprême NTM - Laisse pas traîner ton fils", "MC Solaar - Caroline", "MC Solaar - Bouge de là", "Diam's - La Boulette", "Diam's - Jeune demoiselle", "Orelsan - Basique", "Orelsan - La Terre est ronde", "Nekfeu - On verra", "PNL - Au DD", "SCH - Champs-Élysées", "Sexion d'Assaut - Désolé", "Maître Gims - Bella", "Niska - Réseaux", "Damso - Macarena", "Bigflo & Oli - Dommage", "Soprano - À nos héros du quotidien", "Kaaris - Tchoin"]
+}

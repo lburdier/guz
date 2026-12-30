@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>GUZ — ma manette</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#55585B">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="GUZ"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="/appli/icone-180.png"><link rel="icon" type="image/png" href="/appli/icone-192.png"><link rel="manifest" href="/appli/guz.webmanifest">
+<link rel="stylesheet" href="/commun/base.css">
+<link rel="stylesheet" href="/m/m.css">
+<link rel="stylesheet" href="/m/atelier.css">
+<link rel="stylesheet" href="/m/coffre.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- création / modification du personnage -->
+  <section id="creation" hidden>
+    <div class="modes segment" role="radiogroup" aria-label="Choix du personnage"><button role="radio" data-a="mode" data-m="casting" aria-checked="true">Le casting</button><button role="radio" data-a="mode" data-m="atelier" aria-checked="false">Créer le mien</button></div>
+    <div class="intro-perso"><h1>Qui entre sur le plateau ?</h1><p>Choisis ton personnage et sa tenue.</p></div>
+    <div class="scene-perso">
+      <canvas id="apercu" aria-hidden="true"></canvas>
+      <button class="fleche gauche" data-a="perso-prec" aria-label="Personnage précédent"></button>
+      <button class="fleche droite" data-a="perso-suiv" aria-label="Personnage suivant"></button>
+      <div class="de-scene"><button data-a="hasard"></button></div>
+    </div>
+    <div id="portraits" class="portraits" role="radiogroup" aria-label="Personnage"></div>
+    <div id="atelier"></div>
+    <section class="section du-casting">
+      <h2>Caractère</h2>
+      <div class="trait-perso"><span id="atout-icone"></span><div><small id="perso-trait"></small><b id="perso-nom"></b><p><b id="atout-nom" style="display:inline;font-size:inherit;letter-spacing:0"></b> <span id="atout-desc"></span></p></div></div>
+    </section>
+    <section class="section profil-perso">
+      <h2>Profil</h2>
+      <label class="ligne"><span>Prénom</span><input id="nom" type="text" maxlength="12" autocomplete="off" autocapitalize="words" enterkeyhint="done" placeholder="Écris ton prénom"></label>
+    </section>
+    <section class="section">
+      <h2>Ton buzzer</h2>
+      <div id="mon-buzzer"></div>
+    </section>
+    <section class="section du-casting">
+      <h2>Tenue</h2>
+      <div id="couleurs" class="pastilles" role="radiogroup" aria-label="Couleur de la tenue"></div>
+      <div id="motifs" class="segment" role="radiogroup" aria-label="Style de tenue"></div>
+    </section>
+    <button id="entrer" class="bouton gros" data-a="entrer">Entrer sur le plateau</button>
+  </section>
+
+  <!-- partie -->
+  <section id="jeu" hidden>
+    <header id="tete"></header>
+    <main id="vue"></main>
+    <footer id="pied"></footer>
+  </section>
+</div>
+
+<div id="gel" hidden><div><span id="gel-icone"></span><b>Gelé !</b><span id="gel-texte"></span></div></div>
+<div id="feuille" hidden></div>
+<div id="hors-ligne" hidden>Connexion perdue. Je me reconnecte…</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="/m/m.js"></script>
+</body>
+</html>

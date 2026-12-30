@@ -1,0 +1,16 @@
+{
+  "nom": "GTA 6",
+  "emoji": "🌴",
+  "couleur": "#FF7AC6",
+  "ordre": 15,
+  "description": "Les sons des radios de Leonida.",
+  "enLigne": true,
+  "leurres": [
+    "Burna Boy - Bigger", "Asake - Joha", "Bad Bunny - EoO", "ROSALÍA - CANDY", "Don Omar - Intocable",
+    "OutKast - Player's Ball", "Gucci Mane - Lemonade", "Phil Collins - In the Air Tonight", "Roxette - Listen to Your Heart",
+    "George Michael - Father Figure", "Dua Lipa - Houdini", "Britney Spears - Gimme More", "Daft Punk - Around the World",
+    "Justice - DVNO", "Mariah Carey - Vision of Love", "TLC - Creep", "Metallica - Master of Puppets", "Slayer - Raining Blood",
+    "LCD Soundsystem - North American Scum", "Glen Campbell - Rhinestone Cowboy", "Celia Cruz - Bemba Colorá",
+    "Tom Petty - Love Is a Long Road", "The Pointer Sisters - Hot Together"
+  ]
+}

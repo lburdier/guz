@@ -1,0 +1,308 @@
+GUZ — le quiz qui fait du boucan
+================================
+
+La télé affiche le plateau. Chaque joueur scanne le QR code : son téléphone devient son buzzer.
+Rien d'obligatoire à installer ; l'appli GUZ garde le profil et la collection (voir plus bas).
+
+
+LANCER LE JEU
+-------------
+1. Double-clique sur « Lancer-GUZ.bat » (Windows). Si Windows affiche « Windows a protégé votre ordinateur » :
+   Informations complémentaires, puis Exécuter quand même.
+   La version téléchargée sur GitHub contient tout ce qu'il faut. Sinon, il faut Node.js 18 ou plus : https://nodejs.org
+2. Sur Mac ou Linux : ouvre un terminal dans ce dossier et tape   node server.js --ouvrir
+3. Le navigateur s'ouvre sur le plateau. Mets-le en plein écran (touche F) sur la télé.
+4. Au premier lancement, Windows demande s'il faut autoriser Node.js sur le réseau : réponds oui,
+   pour les réseaux privés. Sans ça, les téléphones ne peuvent pas rejoindre.
+5. Les téléphones doivent être sur le même wifi que le PC. Ils scannent le QR code affiché.
+
+Touches sur le PC :  Entrée = lancer / passer   F = plein écran   M = couper le son   V = couper les voix
+                     T = taille des textes à l'écran (petite, normale, grande)
+                     G = qualité des graphismes (haute, moyenne, basse)
+                     A = montrer l'adresse du PC pendant 15 secondes (elle reste cachée le reste du temps) ;
+                         encore A = essayer une autre adresse pour le QR code
+                     U = installer la nouvelle version, quand la télé en annonce une
+                     Échap deux fois = arrêter la partie
+
+Les graphismes : le studio est calculé d'avance, caméra par caméra, mais en couches de lumière séparées. Le jeu les
+rallume en direct : la salle s'assombrit, vire au rouge, s'allume en vert, et les mêmes projecteurs éclairent les
+personnages, qui font de vraies ombres sur le plateau. Les personnages, le public et les écrans sont en 3D temps réel.
+Si l'image saccade, le jeu la calcule un peu plus petite tout seul. Sinon, appuie sur G pour passer en moyenne ou basse.
+
+
+UNE PARTIE
+----------
+Chaque joueur choisit un personnage et la couleur de sa tenue, et tape son prénom.
+Le premier arrivé est le meneur : c'est lui qui lance la partie depuis son téléphone.
+
+  Partie express     2 manches, environ 8 minutes    une manche rapide, puis la Battle finale
+  Partie complète    5 manches, environ 25 minutes   le Chrono, une attaque, un mini-jeu, une manche de savoir, la Battle
+  Marathon           8 manches, environ 45 minutes   presque toutes les manches, puis la Battle finale
+Les manches surprises changent d'une partie à l'autre.
+
+Au début, Ève explique le jeu en une minute sur le grand mur : le téléphone, les points, les atouts, le programme.
+« Passer les explications » sur un téléphone, ou Entrée sur le PC, saute tout. Elle ne le fait qu'une fois : pour la
+partie suivante, rallume « Ève explique les règles » dans la salle d'attente. Avant chaque nouvelle manche, Guz
+l'annonce et Ève en montre la règle, une seule fois par soirée.
+
+Le Chrono         Tout le monde répond. Plus on est rapide, plus on marque (500 à 1000 points).
+La Roquette       Elle tourne autour d'un joueur. Bonne réponse : il la renvoie sur qui il veut.
+                  Quand elle explose, celui qui l'a perd 300 points. Deux roquettes par manche.
+Les Tomates       Le premier qui buzze répond. Bonne réponse : +200 et il lance une tomate (−150)
+                  sur qui il veut. Mauvaise réponse : −100, la tomate est pour lui.
+Vrai ou Faux      Huit affirmations à la suite, deux boutons. +200 à +400 selon la vitesse, −100 si on se trompe.
+L'Image mystère   Une image toute floue devient nette peu à peu. Plus on trouve tôt, plus on marque (300 à 1000).
+Le Juste Nombre   Chacun règle un nombre sur son téléphone. Les quatre plus proches marquent 800, 500, 300 et 150.
+                  Pile le bon nombre : 300 de plus. La télé montre où chacun est tombé.
+Ça va péter       On tapote l'écran du téléphone pour gonfler son ballon. 20 points par coup de pompe, 250 de plus pour
+                  le plus gros. Personne ne sait quand il éclate, et s'il éclate, c'est zéro. Si on s'arrête, il fuit.
+L'Écho            Quatre couleurs s'allument sur le grand mur, on refait la suite sur son téléphone. Elle s'allonge à
+                  chaque tour. 300 à 700 points sans faute, 40 par bonne touche sinon.
+Le Gribouillage   Un joueur dessine au doigt sur son téléphone, le dessin apparaît sur le grand mur, les autres devinent
+                  (300 à 700 points). L'artiste gagne 200 points par personne qui trouve. À partir de 2 joueurs.
+Qui de nous ?     Une question sur vous, un vote. Voter comme la majorité rapporte 300 points, être élu 150.
+                  À partir de 3 joueurs.
+Les Enchères      On mise avant de voir la question : 100, 250, 500 ou tapis. Bonne réponse, on gagne sa mise ;
+                  sinon on la perd. Un seul tapis par manche. À zéro point, la maison prête 100.
+La Battle         Les points deviennent de l'énergie (le premier part avec 100, les autres moins).
+                  Chaque erreur en coûte, être le plus lent aussi. Le dernier debout gagne la partie.
+
+À la fin, le gagnant ouvre son cadeau sur son téléphone : la boîte s'ouvre sur le plateau, l'objet monte,
+Guz l'attrape et le lui donne.
+
+Avant le Chrono, la Roquette, les Tomates et les Enchères, un joueur choisit le thème : le meneur d'abord, puis le
+dernier au classement. La télé en propose neuf, qui changent à chaque fois ; tous les autres sont sur son téléphone.
+
+
+LES PERSONNAGES ET LEURS ATOUTS (une fois par partie)
+-----------------------------------------------------
+  Régis Na        Carton à pizza           bloque la prochaine attaque
+  Kévin Dor       Disque de platine        ses prochains points gagnés comptent double
+  Steeve Vice     Emprunt de véhicule      pique jusqu'à 150 points à un adversaire
+  Jean-Mi Synthé  Rembobinage              sa prochaine erreur ne compte pas
+  Jean Bacon      Supplément bacon         prochaine réponse : +300 si elle est bonne, −150 sinon
+  Gloria Gloss    Démaquillant             efface deux mauvaises réponses sur son téléphone
+  Mangalie        Arrêt sur image          gèle le téléphone d'un adversaire pendant 8 secondes
+  Pauline Tique   Débat houleux            fait valser les boutons d'un adversaire
+  Luna Tique      Mercure rétrograde       gèle le téléphone d'un adversaire pendant 8 secondes
+  Théo Courant    Fuite de données         pique jusqu'à 150 points à un adversaire
+  Patrick Merguez Couvercle de barbecue    bloque la prochaine attaque
+  Mamie Wifi      Offre exceptionnelle     ses prochains points gagnés comptent double
+  Albert Rant     Superposition quantique  efface deux mauvaises réponses sur son téléphone
+  Cathy Mini      Pelote de laine          fait valser les boutons d'un adversaire
+  Ella Stique     Deuxième souffle         sa prochaine erreur ne compte pas
+  Alain Proviste  Transmission de pensée   voit sur son téléphone ce que répondent les autres, pendant une question
+  Anna Conda      Nœud de vipères          fait valser les boutons d'un adversaire
+  Bernard Lermite Vent contraire           la prochaine attaque repart chez celui qui l'a lancée
+  Lara Clette     Avalanche de reblochon   gèle le téléphone d'un adversaire pendant 8 secondes
+  Harry Covert    Engrais miracle          ses prochains points gagnés comptent double
+
+Noms, phrases, atouts et couleurs : public/commun/persos.json
+Modèles 3D : public/persos/<nom>.glb (squelette Unreal, une quarantaine d'animations, visage animé)
+Ils réfléchissent, guettent leur buzzer, tremblent quand le temps presse, s'applaudissent, râlent, et se regardent.
+Pour les voir de près et essayer chaque animation :  http://localhost:3000/dev/persos.html
+
+
+GUZ ET ÈVE
+----------
+Guz présente, Ève Idemment l'assiste. Leurs modèles : public/persos/guz.glb et eve.glb
+
+
+CHOISIR SON BUZZER
+------------------
+12 buzzers, chacun sa forme et son bruit : classique, klaxon, coin-coin, laser, corne de stade, cloche, sirène,
+coussin péteur, grosse basse, borne d'arcade, gong, signal extraterrestre.
+On le choisit en créant son profil, dans la salle d'attente, ou juste sous le gros bouton pendant une question à buzzer.
+La télé montre et joue le buzzer de celui qui a buzzé.
+
+
+FAIRE DANSER SON PERSONNAGE
+---------------------------
+Seize touches de couleur sur le téléphone : déhanché, pompe, charleston, vague, petit pas, moonwalk, dab, étoile,
+les canards, le twist, le robot, l'essuie-glace, la nage, la guitare, la salsa et Bollywood.
+Elles marchent dès qu'on n'a rien à répondre : à l'accueil, entre deux questions, au classement, sur l'écran final,
+et aussi pendant une question quand on a déjà répondu. Le personnage danse à sa place, derrière son pupitre.
+
+
+LES SCORES SUR LES PUPITRES
+---------------------------
+L'écran de chaque pupitre affiche en direct le score du joueur. Il défile, vert quand il monte, rouge quand il baisse.
+Une pastille dit s'il a répondu, s'il a bon ou s'il a faux. Au Juste Nombre, on y lit le nombre qu'il a donné.
+Pendant la Battle finale, il montre l'énergie. Dans Unreal, c'est la variable Score de la classe GuzEcran.
+
+
+LE CLASSEMENT ET LES ÉTOILES
+----------------------------
+Au classement, le grand mur montre chacun : portrait, prénom, score, et jusqu'à cinq étoiles. Une étoile de plus à chaque bonne réponse d'affilée ; une erreur les remet à zéro.
+Pendant la Roquette et les Tomates, c'est le grand mur qui montre les portraits, et le viseur se fige sur la victime.
+
+
+L'AMBIANCE DE LA SALLE
+----------------------
+Les lumières, le grand mur, les écrans du fond et les reflets au sol prennent les couleurs du thème de la manche :
+coucher de soleil pour GTA 6, espace pour Jul, boule à facettes pour Tubes de soirée, forêt sous la neige pour Noël…
+Le grand mur bouge avec la musique pendant les extraits. La Battle passe en rouge et or.
+Les écrans du plateau montrent le jeu : la question et le numéro, l'image mystère, la pochette de la chanson, le chrono
+qui se vide, les portraits, la bonne réponse, le classement. Du coup, le bas de la télé reste léger.
+Le public est animé : 577 vraies silhouettes humaines, habillées et coiffées, qui applaudissent, se lèvent, crient, se
+prennent la tête, retiennent leur souffle, font la ola et des photos. Elles brandissent des pancartes à vos prénoms.
+Tes propres thèmes prennent leur « couleur » tout seuls. Pour choisir toi-même, ajoute dans le theme.json :
+  "ambiance": { "couleurs": ["#ff4fa3", "#ff9a3d"], "motif": "coucher" }
+Motifs : rayons, egaliseur, coucher, espace, disco, neige, bulles, globe, route, fumee, cuisine, vitesse, horloge.
+
+
+LES VOIX
+--------
+Tout le monde parle : Guz lit les questions, Ève commente, et les 20 personnages ont chacun leur voix.
+1 631 phrases ont été dites par ElevenLabs, sur ton compte : toutes les questions, les règles, et les répliques de Guz,
+d'Ève et des personnages. Elles sont dans public/voix-elevenlabs et suivent le jeu partout : rien à télécharger.
+Une question a souvent plusieurs formulations : Guz choisit une de celles qu'il a enregistrées.
+Pour ajouter toi-même d'autres phrases avec ta clé : « Voix-ElevenLabs.bat ». Elle ne s'affiche pas et n'est pas
+enregistrée, et le script annonce le nombre de crédits avant de dépenser quoi que ce soit.
+Pour changer la voix d'un personnage : outils/distribution-voix.json. Un cri de guerre inventé par un joueur est lu
+par la voix française de Windows.
+
+
+LES MUSIQUES DU JEU
+-------------------
+Accueil, suspense, Battle, générique, annonce, danse, cadeau, victoire : composées pour GUZ et jouées avec de vrais
+instruments échantillonnés. Le dossier : public/musique. « Voix-ElevenLabs.bat » peut aussi en générer d'autres avec
+ton compte, si ton abonnement donne accès à la musique. Le public, la tomate, la fusée et l'explosion viennent d'ElevenLabs.
+
+
+LA RÉALISATION
+--------------
+La question est en bas de l'écran, comme à la télé, pour laisser voir les visages. Pendant qu'on joue, la caméra coupe :
+Guz qui lit, un joueur de près, un petit groupe, le plateau entier, les tribunes. Celui qui buzze est seul sous un
+projecteur, la salle s'éteint. Pour les tomates, la caméra suit le lanceur, puis la victime : elle la voit arriver, la prend en pleine figure,
+s'essuie de la main et cherche des yeux qui a fait ça. Un volet passe entre deux manches. Halo des lumières, reflets d'objectif et léger grain :
+la touche G les retire en qualité basse.
+
+
+LES CADEAUX ET LA COLLECTION
+----------------------------
+62 objets en 3D : communs, rares, épiques et légendaires. Le hasard évite les objets que le gagnant a déjà.
+Chaque cadeau est gardé avec la date et les adversaires, sur le téléphone et sur le PC (donnees/profils.json).
+« Ma collection » les montre ; on touche un objet pour le voir tourner.
+Chaque profil a un code de 8 caractères : tape-le sur un autre téléphone pour y retrouver ta collection.
+
+
+L'APPLI GUZ SUR LE TÉLÉPHONE
+----------------------------
+La manette pour jouer, et la collection en 3D à montrer partout, même quand le PC est éteint. Le dernier objet gagné
+tourne sur son socle ; on passe de l'un à l'autre, et le bouton en haut à droite envoie l'image à un ami. Les objets
+pas encore gagnés apparaissent en silhouette.
+Pour l'installer : touche « Installer l'appli GUZ » sur le téléphone, ou ouvre  http://<adresse de la télé>/appli
+  Android   télécharge GUZ.apk et ouvre-le. Android demande d'autoriser l'installation depuis le navigateur :
+            c'est normal, l'appli n'est pas sur le Play Store. Touche ensuite « C'est installé, j'ouvre l'appli » :
+            la collection et la partie en cours passent dedans. Elle trouve les parties toute seule sur le wifi.
+  iPhone    dans Safari : Partager, puis « Sur l'écran d'accueil ». Tape ton code de profil dans « Ma collection » pour
+            la retrouver. Apple ne permet pas d'installer un fichier d'appli directement.
+
+
+LES NOUVELLES VERSIONS
+----------------------
+Au lancement, si le PC a Internet, GUZ regarde s'il existe une version plus récente sur github.com/lburdier/guz.
+Si oui, la télé l'annonce en haut de l'écran : touche U pour l'installer. Le jeu se télécharge, se remplace et redémarre
+tout seul. Rien ne s'installe sans cette touche, et les profils, les collections et les parties (dossier donnees)
+restent en place. Tes thèmes et tes musiques aussi : la mise à jour ajoute et remplace des fichiers, elle n'en efface pas.
+Pour ne jamais regarder :  node server.js --ouvrir --sans-maj
+
+
+CRÉER SON PERSONNAGE
+--------------------
+Sur le téléphone, touche « Créer le mien » en haut de l'écran. On règle le corps, le visage, les cheveux, le maquillage,
+la tenue, les accessoires et le caractère. On peut aussi écrire ou dessiner au doigt sur le t-shirt.
+Le dé « Au hasard » fabrique un personnage complet d'un coup.
+  Il se comporte comme…   reprend les gestes et les objets d'un des 20 persos du casting
+  Son cri de guerre       s'affiche à la télé quand il buzze ou quand il gagne
+  Son atout               au choix parmi les dix
+Les 6 derniers personnages créés restent sur le téléphone, au début de la rangée de portraits.
+
+
+AJOUTER TES MUSIQUES (blind test)
+---------------------------------
+Un thème = un dossier dans « themes ». Pour un thème musical :
+  1. Dépose tes fichiers audio dans le dossier (mp3, m4a, wav, ogg, flac).
+  2. Nomme-les  « Artiste - Titre.mp3 »   exemple :  Jul - Tchikita.mp3
+  3. Relance une partie. Chaque fichier devient une question « Quel est ce titre ? ».
+
+Les thèmes  gta-6, jul, tubes-de-soiree, rap-francais, annees-80  et  annees-2000-en-sons  marchent sans rien déposer si le PC a Internet : la télé lit en direct
+l'extrait officiel de 30 secondes proposé par Deezer. Rien n'est téléchargé ni gardé sur le PC. C'est pour une écoute
+privée, sans but commercial. Si Deezer ne répond pas ou n'a pas le titre, la chanson est simplement sautée.
+Tes propres fichiers passent toujours avant. Pour se passer de Deezer :  node server.js --ouvrir --sans-deezer
+Des idées de titres : themes/IDEES-DE-MUSIQUES.txt
+Le jeu ne passe jamais un morceau entier : il en découpe 20 secondes (mp3 et wav) et n'envoie que ça à la télé.
+L'extrait est pris à un endroit au hasard, différent d'une partie à l'autre. Pour démarrer au début, ajoute
+"depart": "debut"  dans le theme.json du dossier.
+Les m4a, ogg et flac ne savent pas être découpés : la télé les arrête au bout de 20 secondes.
+Pour un même morceau, la question change : le titre, l'artiste, ou « Qui chante ? ».
+137 chansons connues ont déjà une image à elles (dessinée pour GUZ, ce ne sont pas les vraies pochettes).
+
+Les deux thèmes « Noël en musique » et « Airs connus » marchent sans Internet : quatorze airs du domaine public,
+réorchestrés avec de vrais instruments. Tu peux supprimer ces dossiers.
+
+Les musiques du commerce restent protégées, même en extrait court : ce jeu est fait pour jouer chez toi,
+entre proches, avec tes propres fichiers. Pour une version publiée, il faudra des licences ou d'autres sons.
+
+
+AJOUTER TES QUESTIONS
+---------------------
+Dans le dossier du thème, un fichier theme.json :
+
+  {
+    "nom": "Mon thème",
+    "emoji": "🎲",
+    "couleur": "#FF7AC6",
+    "description": "Une phrase pour dire de quoi ça parle.",
+    "questions": [
+      { "q": "La question ?",
+        "variantes": ["La même question, dite autrement ?"],
+        "bonne": "La bonne réponse",
+        "fausses": ["Fausse 1", "Fausse 2", "Fausse 3", "Fausse 4", "Fausse 5", "Fausse 6"],
+        "image": "/visuels/q/culture-generale-01.webp",
+        "info": "Une précision affichée après la réponse.",
+        "visuel": true }
+    ]
+  }
+
+« variantes », « image », « info » et « visuel » sont facultatifs. « visuel » agrandit l'image : pour un drapeau, un rébus… Mets autant de fausses réponses que tu veux (jusqu'à 24) :
+le jeu en tire 3 au hasard, donc la question ne ressemble pas deux fois à la même.
+Un même dossier peut mélanger des questions écrites et des fichiers audio.
+
+
+Les manches spéciales ont leurs propres questions, dans le dossier « manches » : vrai-faux.json, images.json,
+nombres.json, dessins.json (les mots à dessiner) et qui-de-nous.json. Ajoute des lignes sur le même modèle.
+
+
+LA SAISON
+---------
+Du 1er décembre au 6 janvier : sapins, guirlandes sur les pupitres, boules suspendues, neige, grelots dans la musique,
+bonnets pour tout le monde, et les thèmes de Noël passent devant.
+Du 15 octobre au 2 novembre : chapeaux de sorcière et lumières orange.
+Le 31 décembre, laisse GUZ ouvert : à partir de 23 h 50, un compte à rebours se pose au-dessus du jeu, qui continue.
+À minuit : feu d'artifice, confettis, et tous les téléphones vibrent.  Pour voir avant :  http://localhost:3000/?minuit=20
+Pour forcer une saison :  node server.js --ouvrir --saison=halloween   (ou noel, ou aucune)
+
+
+LES ANCIENNES PARTIES
+---------------------
+Chaque partie terminée est enregistrée dans  donnees/parties.json.
+Les profils et les collections sont dans  donnees/profils.json.
+L'accueil et l'écran final affichent les dernières parties et le classement général (victoires, points).
+Pour repartir de zéro, supprime ces fichiers.
+
+
+VÉRIFIER QUE TOUT MARCHE
+------------------------
+  node tests/partie-auto.js
+Des robots jouent neuf parties complètes en accéléré et le script signale la moindre anomalie.
+
+
+Polices : Bagel Fat One et Inter (licence SIL Open Font). Personnages : corps MakeHuman et animations Mesh2Motion (CC0).
+Gestes captés sur de vraies personnes : mocap.cs.cmu.edu (base créée avec le financement NSF EIA-0196217).
+Voix : ElevenLabs (Eleven v4), générées sur le compte de Lucas.
+Drapeaux : flag-icons (licence MIT). Émojis des rébus : Noto Emoji (licence Apache 2.0).
+Instruments des musiques : banque FluidR3 GM (licence MIT).
+Décor, objets, images des questions et des chansons : créés pour GUZ. 3D : three.js (licence MIT).
+QR code : qrcode-generator (licence MIT). Tout est dans le dossier : le jeu marche sans Internet, sauf les extraits Deezer.

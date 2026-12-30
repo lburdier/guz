@@ -1,0 +1,16 @@
+{
+  "nom": "Tubes de soirée",
+  "emoji": "🪩",
+  "couleur": "#FFD23F",
+  "ordre": 17,
+  "description": "Les tubes de l'année et les classiques qui mettent tout le monde d'accord.",
+  "enLigne": true,
+  "leurres": [
+    "Disiz & Theodora - melodrama", "Nono La Grinta - LOVE YOU", "PLK - Pocahontas", "RnBoi - MON BÉBÉ", "Mauvais Djo - Pilé",
+    "Rambo Goyard - B.M.S (by my side)", "Aya Nakamura & La Rvfleuze - Sexy Nana", "Leto - Pineapple", "Bad Bunny - NUEVAYoL",
+    "HUGEL - Jamaican (Bam Bam)", "Queen - Don't Stop Me Now", "ABBA - Dancing Queen", "Michael Jackson - Billie Jean",
+    "Indochine - L'Aventurier", "Céline Dion - Pour que tu m'aimes encore", "Stromae - Alors on danse", "Daft Punk - One More Time",
+    "Claude François - Alexandrie Alexandra", "Gala - Freed from Desire", "Earth, Wind & Fire - September", "Magic System - Magic in the Air",
+    "Aya Nakamura - Djadja", "Gims - Sapés comme jamais"
+  ]
+}

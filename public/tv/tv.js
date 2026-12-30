@@ -1,0 +1,762 @@
+// GUZ — écran télé : affiche la partie, pilote le plateau 3D, le son et les cinématiques.
+import { dessinBuzzer, unBuzzer } from '/commun/buzzers.js';
+import { creerPlateau } from '/tv/plateau.js';
+import { creerSon } from '/tv/son.js';
+import { creerVoix } from '/commun/voix.js';
+import { creerCartes } from '/tv/cartes.js';
+import { ic, nu } from '/commun/icones.js';
+import { html } from '/commun/dom.js';
+import { MANCHES, img, pochette, platine, precharger, secourirImages, nombreFr } from '/commun/visuels.js';
+import { TOUCHES } from '/tv/tableaux.js';
+import { creerMinuit } from '/tv/minuit.js';
+
+secourirImages();
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const choisir = (t) => t[Math.floor(Math.random() * t.length)];
+// une réplique ne revient que lorsque toutes les autres du même moment sont passées
+const sacs = new Map();
+let voeuxDits = false;                                                         // « Bonne année ! » : une fois par soirée, jusqu'au 6 janvier
+function tirer(L, va = null) {
+  if (etat && etat.phase !== 'accueil' && etat.joueurs.filter((j) => j.connecte).length < 2) { const S = L.filter((x) => !(A_PLUSIEURS || []).includes(x)); if (S.length && S.length < L.length) { if (!L.solo) L.solo = S; L = L.solo; } }        // seul sur le plateau : pas de blague sur « les autres »
+  let s = sacs.get(L); if (!s || !s.length) { const d = s && s.dite; s = L.slice(); for (let i = s.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [s[i], s[j]] = [s[j], s[i]]; } if (s.length > 1 && s[s.length - 1] === d) s.unshift(s.pop()); sacs.set(L, s); }
+  let i = s.length - 1; if (va) while (i >= 0 && !va(s[i])) i--; const x = i >= 0 ? s.splice(i, 1)[0] : choisir(L.filter(va)); if (x) s.dite = x; return x; }
+const D = await (await fetch('/commun/persos.json')).json();
+const info = await (await fetch('/api/info')).json();
+const prm = new URLSearchParams(location.search);
+const saison = prm.get('saison') || info.saison;
+
+const LETTRES = 'ABCD';
+const NOMS = { chrono: 'Le Chrono', roquette: 'La Roquette', tomates: 'Les Tomates', battle: 'La Battle finale', vraifaux: 'Vrai ou Faux', image: 'L\'Image mystère', nombre: 'Le Juste Nombre', mise: 'Les Enchères', ballon: 'Ça va péter', echo: 'L\'Écho', dessin: 'Le Gribouillage', quidenous: 'Qui de nous ?' };
+const COLLECTIF = new Set(['chrono', 'battle', 'vraifaux', 'image', 'nombre', 'mise', 'dessin']);       // tout le monde répond en même temps
+const ICONES = { chrono: 'chrono', roquette: 'roquette', tomates: 'tomate', battle: 'battle', vraifaux: 'vraifaux', image: 'image', nombre: 'nombre', mise: 'mise', ballon: 'baudruche', echo: 'echo', dessin: 'gribouille', quidenous: 'doigt' };
+const { regles: REGLES, repliques: REPLIQUES, aide: AIDE, reglesEve: REGLES_EVE, aPlusieurs: A_PLUSIEURS } = await fetch('/commun/repliques.json').then((r) => r.json());
+
+const TAILLES = { petite: 0.62, normale: 0.74, grande: 0.96 };
+let taille = prm.get('taille'); if (!taille) { try { taille = localStorage.getItem('guz-taille'); } catch { taille = null; } } if (!TAILLES[taille]) taille = 'normale';
+const reglerTaille = () => document.documentElement.style.setProperty('--ui', TAILLES[taille]); reglerTaille();
+let qualite = prm.get('qualite');
+if (!qualite) { try { qualite = localStorage.getItem('guz-qualite'); } catch { qualite = null; } }
+if (!['haute', 'moyenne', 'basse'].includes(qualite)) qualite = 'haute';
+// superposé à Unreal : pas de plateau 3D ici, seulement l'interface et le son
+const superpose = !!prm.get('superpose');
+if (superpose) { document.documentElement.classList.add('superpose'); $('#plateau').remove(); }
+const lien = { lire: null };                            // le plateau lit l'état de la partie quand il en a besoin
+const plateau = superpose
+  ? new Proxy({}, { get: (o, k) => (k in o ? o[k] : k === 'ecran' ? () => null : k === 'compterImages' ? () => 999
+    : k === 'sequence' ? (l) => l.forEach(([d, f]) => setTimeout(f, d)) : () => {}) })
+  : creerPlateau($('#plateau'), D, saison, { qualite, persoDe: (id) => persoDe(id), NOMS, ICONES, etat: () => (lien.lire ? lien.lire() : null) });
+const son = creerSon(saison);
+const cartes = creerCartes({ D, persoDe: (id) => persoDe(id), son });
+const voix = await creerVoix({ son, bouche: (qui, v) => plateau.bouche(qui, v) });
+plateau.spectre = () => son.spectre();
+if (document.fonts) {
+  document.fonts.load('96px "Bagel Fat One"').then(() => plateau.redessinerPlaques()).catch(() => {});
+  document.fonts.ready.then(() => plateau.redessinerPlaques());
+}
+
+let adresseVue = false, minuterieAdresse = null;       // l'adresse du PC reste cachée ; la touche A la montre quinze secondes
+let etat = null, decalage = 0, ouvert = false, iAdresse = 0, minuterieExtrait = null, dernierTic = 0, dernierEchap = 0;
+const maintenant = () => Date.now() + decalage;
+let regleVue = false;                                   // Ève montre la règle de la manche
+lien.lire = () => ({ e: etat, ouvert, regle: regleVue, now: maintenant() });
+const nomDe = (id) => { const j = etat && etat.joueurs.find((x) => x.id === id); return j ? esc(j.nom) : 'Quelqu\'un'; };
+
+async function act(a, extra) {
+  try {
+    const r = await fetch('/api/action', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ pid: 'tv', a }, extra)) });
+    const j = await r.json();
+    if (!j.ok && j.e) annoncer(j.e);
+    return j;
+  } catch { return { ok: false }; }
+}
+
+// ---------------------------------------------------------------- petits éléments d'affichage
+let minuterieAnnonce = null;
+function annoncer(texte, ms = 2600) {
+  const a = $('#annonce');
+  a.textContent = texte;
+  a.classList.add('vu');
+  clearTimeout(minuterieAnnonce);
+  minuterieAnnonce = setTimeout(() => a.classList.remove('vu'), ms);
+}
+let minuterieBulle = null;
+function dire(texte, ms = 5200, qui = 'Guz') {
+  const b = $('#bulle');
+  clearTimeout(minuterieBulle);
+  if (!texte) { b.hidden = true; voix.taire('plateau'); return Promise.resolve(0); }
+  const parle = Promise.resolve(voix.dire(qui === 'Guz' ? 'guz' : 'eve', texte));
+  b.querySelector('span').innerHTML = insecable(texte); b.querySelector('b').textContent = qui === 'Guz' ? 'Guz' : 'Ève'; b.querySelector('img').src = `/visuels/persos/${qui === 'Guz' ? 'guz' : 'eve'}_tete.webp`; b.classList.toggle('eve', qui !== 'Guz');
+  parle.then((s) => { if (plateau.parler) plateau.parler(qui === 'Guz' ? 'guz' : 'eve', s || Math.min(6, 1.2 + texte.length * 0.06)); });
+  b.hidden = true; void b.offsetWidth; b.hidden = false;
+  if (ms) minuterieBulle = setTimeout(() => { b.hidden = true; }, ms);
+  return parle;
+}
+// un commentaire attend que les joueurs aient fini de parler ; s'il arrive trop tard, on s'en passe
+function commenter(L, { delai = 250, limite = 1500, ms = 3000, qui = 'Guz', duree = 0 } = {}) {
+  const cle = () => etat.phase + '|' + (etat.question ? etat.question.uid : ''), c = cle(), t0 = performance.now();
+  const f = () => { if (cle() !== c) return; if (voix.occupe('joueurs')) { if (performance.now() - t0 < limite) setTimeout(f, 90); return; }
+    const reste = duree ? (duree - (performance.now() - t0)) / 1000 + 0.1 : 0, x = tirer(L, reste ? (y) => voix.estimer(qui === 'Guz' ? 'guz' : 'eve', y) < reste : null); if (x) dire(x, ms, qui); };      // une phrase qui n'aurait pas le temps de finir, on ne la commence pas
+  setTimeout(f, delai);
+}
+function pop(id, texte, classe = '') {
+  const p = plateau.ecran(id);
+  if (!p) return;
+  const d = document.createElement('div');
+  d.className = 'pop ' + classe;
+  if (classe === 'emoji') d.innerHTML = ic(texte); else d.innerHTML = esc(texte).replace(/⚡/, nu('battle')).replace(/🍅/, nu('tomate')).replace(/^✓$/, nu('bon')).replace(/^✗$/, nu('faux'));
+  d.style.left = p.x + 'px';
+  d.style.top = p.y + 'px'; suivreJoueur(d, id);
+  $('#pops').appendChild(d);
+  setTimeout(() => d.remove(), 1950);
+}
+// une étiquette reste au-dessus de son joueur même quand la caméra coupe ; hors champ, elle se cache
+const suivis = new Map();
+function suivreJoueur(d, id, dx = 0, dy = 0) { suivis.set(d, { id, dx, dy }); }
+function replacer() {
+  for (const [d, s] of suivis) {
+    if (!d.isConnected) { suivis.delete(d); continue; } const p = plateau.ecran(s.id); d.style.visibility = p ? '' : 'hidden'; if (!p) continue;
+    const dx = s.dx || (p.y < innerHeight * 0.17 ? 0.11 : 0), l = d.offsetWidth / 2 + 14;                    // en gros plan la tête touche le haut de l'image : l'étiquette passe à côté du visage
+    d.style.left = Math.max(l, Math.min(innerWidth - l, p.x + dx * innerWidth)) + 'px'; d.style.top = Math.max(60, p.y + s.dy * innerHeight) + 'px';
+  }
+}
+// une phrase du personnage, avec sa photo, près de sa tête (ou en bas à gauche par-dessus Unreal)
+const persoDe = (id) => {
+  const j = etat && etat.joueurs.find((x) => x.id === id), p = j && D.persos.find((x) => x.id === j.perso), c = j && j.creation;
+  if (!c) return p && Object.assign({}, p, { tete: `/visuels/persos/${p.id}_tete.webp`, carte: `/visuels/persos/${p.id}_carte.webp` });
+  const l = Object.assign({}, p.lignes); if (c.cri) { l.entre = [c.cri]; l.buzz = [c.cri]; l.bon = [c.cri, ...l.bon]; l.gagne = [c.cri]; }
+  const im = (k) => (j.images.includes(k) ? `/creation/${j.id}/${k}?v=${j.cv}` : `/visuels/persos/${p.id}_${k}.webp`);
+  return Object.assign({}, p, { nom: c.nom || j.nom, lignes: l, atoutNom: D.atouts[c.atout].nom, tete: im('tete'), carte: im('carte') });
+};
+const dernieres = new Map();
+function replique(id, quand, delai = 0, temps = 0) {
+  const p = persoDe(id);
+  if (!p || !p.lignes[quand]) return;
+  const autres = p.lignes[quand].filter((x) => x !== dernieres.get(id)), libres = autres.length ? autres : p.lignes[quand], tient = temps ? libres.filter((x) => voix.estimer(p.id, x) < temps) : libres, phrase = tient.length ? choisir(tient) : libres.slice().sort((a, b) => a.length - b.length)[0];
+  dernieres.set(id, phrase);
+  setTimeout(() => {
+    if (delai && ['choixTheme', 'annonceManche', 'scores'].includes(document.body.dataset.phase)) return;
+    document.querySelectorAll('.replique').forEach((x) => { if (x.dataset.id === id || $('.haut')) x.remove(); });
+    voix.dire(p.id, phrase, { de: id });
+    const d = document.createElement('div'), pos = plateau.ecran(id, 0.75);
+    d.className = 'replique'; d.dataset.id = id;
+    d.innerHTML = `<img src="${p.tete}" alt=""><div><b>${esc(p.nom)}</b><span>${insecable(phrase)}</span></div>`;
+    $('#pops').appendChild(d);
+    const haut = $('.haut');
+    if (haut) {                                                    // pendant une question : en haut à droite
+      d.classList.add('pose'); d.style.right = '2.8rem'; d.style.top = $('.haut .energie') ? haut.getBoundingClientRect().bottom + 10 + 'px' : '1.7rem';
+    } else if (pos) {
+      const w = d.offsetWidth, h = d.offsetHeight;
+      d.style.left = Math.max(16, Math.min(innerWidth - w - 16, pos.x - w / 2)) + 'px';
+      d.style.top = Math.max(16, Math.min(innerHeight - h - 16, pos.y - h - 14)) + 'px';
+    } else {
+      const n = document.querySelectorAll('.replique.pose').length;
+      d.classList.add('pose'); d.style.left = '3.4rem'; d.style.bottom = 2.4 + n * 5.6 + 'rem';
+    }
+    setTimeout(() => d.remove(), 2600 + phrase.length * 28);
+  }, delai);
+}
+// le buzzer du joueur surgit à l'écran quand il buzze
+function popBuzzer(id, buzzer) {
+  const p = plateau.ecran(id) || { x: innerWidth / 2, y: innerHeight * 0.5 }, d = document.createElement('div');
+  d.className = 'pop-buzzer'; d.innerHTML = dessinBuzzer(unBuzzer(D, buzzer)); d.style.left = p.x + 'px'; d.style.top = p.y + 'px'; suivreJoueur(d, id, 0.15, 0.16); $('#pops').appendChild(d); setTimeout(() => d.remove(), 1300);
+}
+// ---------------------------------------------------------------- la remise du cadeau
+function lancerRemise(f) {
+  const r = D.recompenses.find((x) => x.id === f.objet), c = D.raretes[r.rarete].c, v = etat.vitesse; clearTimeout(minuterieExtrait); dire(null);
+  plateau.remettreCadeau(f.id, f.objet, { vitesse: v, couleur: c, son: (n) => son.fx[n] && son.fx[n]() });
+  plateau.sequence([[3300 / v, () => dire(tirer(REPLIQUES.remise), 4600 / v)], [9600 / v, () => { dire(null); replique(f.id, 'gagne', 500); }]]);
+}
+const vignetteTresor = (id) => `/visuels/r/${id}.webp`;
+function carteTresor(id, classe = '', bas = '') {
+  const r = D.recompenses.find((x) => x.id === id), n = r && D.raretes[r.rarete]; if (!r) return '';
+  return `<div class="pancarte carte-tresor ${classe}" style="--r:${n.c}"><div class="affiche">${img(vignetteTresor(id))}</div><div><span class="rarete">${n.nom}</span><h2>${esc(r.nom)}</h2><p>${esc(r.texte)}</p>${bas}</div></div>`;
+}
+function vueCadeau(e) {
+  const c = e.cadeau, t = c.ouvert ? (maintenant() - c.ouvertA) * e.vitesse : -1;
+  if (!c.ouvert) return `<div class="haut"><div class="pancarte titre-phase">Un cadeau pour ${nomDe(c.id)}</div><div class="barre" style="width:26rem;justify-self:center"><i data-fin="${c.finA}" data-duree="${14000 / e.vitesse}"></i></div></div><p class="suite-final bas">${nomDe(c.id)} l'ouvre depuis son téléphone</p>`;
+  return t > 2300 ? carteTresor(c.objet, t > 9300 ? 'posee' : '', t > 9300 ? `<p class="garde">${nu('bon')} Rangé dans la collection de ${nomDe(c.id)}</p>` : '') : '';
+}
+/** le volet qui passe devant l'image entre deux moments ; rend le temps à attendre avant de changer de plan */
+function volet(image, V_ = 1) {
+  if (superpose || matchMedia('(prefers-reduced-motion: reduce)').matches || document.hidden) return 0;
+  document.querySelectorAll('.volet').forEach((x) => x.remove()); const v = document.createElement('div'); v.className = 'volet'; v.setAttribute('aria-hidden', 'true');
+  v.innerHTML = `<i></i><i></i><i></i><div>${image ? `<img src="${esc(image)}" alt="">` : '<span class="logo">GUZ</span>'}</div>`; document.body.appendChild(v); setTimeout(() => v.remove(), 1250); son.fx.volet && son.fx.volet(); return 420 / V_;
+}
+function eclair() { const f = $('#flash'); f.classList.remove('actif'); void f.offsetWidth; f.classList.add('actif'); }
+
+function adresseJeu() {
+  const local = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  if (!local) return location.origin + '/m';
+  if (!info.adresses.length) return null;
+  return info.adresses[iAdresse % info.adresses.length].url;
+}
+function qrSvg(url) {
+  const q = window.qrcode(0, 'M');
+  q.addData(url);
+  q.make();
+  return q.createSvgTag({ cellSize: 8, margin: 1, scalable: true });
+}
+const dateCourte = (iso) => { try { return new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }); } catch { return ''; } };
+function compte(t) {
+  if (t.nbAudio && t.nbTexte) return `${t.nbTexte} questions et ${t.nbAudio} extraits`;
+  if (t.nbAudio) return `${t.nbAudio} extraits à reconnaître`;
+  return `${t.nbTexte} questions`;
+}
+
+// ---------------------------------------------------------------- vues
+function vueTitre() {
+  return `<div class="titre" data-a="ouvrir">
+    <div class="logo" data-t="GUZ">GUZ</div>
+    <p class="devise">Le quiz qui fait du boucan</p>
+    <p class="invite">Appuie sur Entrée pour ouvrir le plateau</p>
+    <p class="touches">F : plein écran &nbsp; M : couper le son &nbsp; V : couper les voix &nbsp; T : taille des textes &nbsp; G : qualité des graphismes</p>
+  </div>`;
+}
+
+function blocHistorique(h, classe, max) {
+  if (!h || !h.total) return '';
+  const recentes = h.recentes.slice(0, max).map((p) => `<li><span>${dateCourte(p.date)}</span><b>${esc(p.joueurs[0] ? p.joueurs[0].nom : '')}</b><span>${p.joueurs[0] ? p.joueurs[0].score + ' pts' : ''}</span></li>`).join('');
+  const general = h.general.slice(0, max).map((g) => `<li><b>${esc(g.nom)}</b><span>${g.victoires} victoire${g.victoires > 1 ? 's' : ''}, ${g.points} pts</span></li>`).join('');
+  return `<div class="pancarte ${classe}"><h3>Anciennes parties</h3><ol>${recentes}</ol><h3>Classement général</h3><ol>${general}</ol></div>`;
+}
+
+// neuf thèmes en vitrine, qui changent toutes les douze secondes
+const vitrine = (L) => { const n = Math.ceil(L.length / 9), k = L.length > 9 ? Math.floor(maintenant() / 12000) % n * 9 : 0; return L.length > 9 ? Array.from({ length: 9 }, (_, i) => L[(k + i) % L.length]) : L; };
+/** une nouvelle version du jeu est publiée : la télé la propose, et suit son installation */
+const puceMaj = (m) => { const v = esc(m.version); return `<p class="puce maj">${{ dispo: `<b>GUZ ${v} est sorti.</b> Touche U pour l'installer.`, ailleurs: `<b>GUZ ${v} est sorti.</b> Il t'attend sur GitHub.`, telecharge: `<b>GUZ ${v} arrive :</b> ${m.part || 0} %`, prepare: `<b>GUZ ${v}</b> se déballe.`, relance: `<b>GUZ ${v}</b> est installé. Le jeu redémarre.`, rate: '<b>La mise à jour n\'est pas passée.</b> Touche U pour réessayer.' }[m.etape] || ''}</p>`; };
+function vueAccueil(e) {
+  const url = adresseJeu();
+  const n = e.joueurs.length;
+  const meneur = e.joueurs.find((j) => j.id === e.meneurId);
+  const format = { express: 'Partie express', marathon: 'Marathon' }[e.reglages.format] || 'Partie complète';
+  return `<div class="pancarte rejoindre">
+      <h2>Scanne pour jouer</h2>
+      ${url ? `<div class="qr">${qrSvg(url)}</div>${adresseVue ? `<p class="url">${esc(url.replace('http://', ''))}</p>` : ''}<p class="aide">Téléphone sur le même wifi que ce PC.</p>${info.adresses.length > 1 ? '<p class="aide">Le code ne s\'ouvre pas ? Touche A.</p>' : ''}`
+    : '<p class="url">Aucun réseau détecté</p><p class="aide">Connecte ce PC au wifi, puis recharge la page.</p>'}
+    </div>
+    <div class="pied-accueil">
+      <p>${n ? `<b>${n} joueur${n > 1 ? 's' : ''}</b> sur le plateau. ${meneur ? esc(meneur.nom) + ' lance la partie depuis son téléphone.' : ''}` : 'Le plateau attend ses premiers joueurs.'}</p>
+    </div>
+    <p class="touches-accueil">${format}. Entrée : lancer. F : plein écran. M : son. V : voix. T : taille des textes. G : graphismes (qualité ${qualite}).${e.themes.some((t) => t.deezer) ? '<br>Extraits musicaux : Deezer, pour une écoute privée en famille.' : ''}${e.installation ? `<br>Installation des voix : ${e.installation.fait} sur ${e.installation.total}` : ''}</p>
+    ${e.themes.length && !n ? `<div class="pancarte programme"><h3>${e.themes.length > 9 ? `Au programme : ${e.themes.length} thèmes` : 'Au programme'}</h3><div>${vitrine(e.themes).map((t) => `<figure>${img(t.image)}<figcaption>${esc(t.nom)}</figcaption></figure>`).join('')}</div></div>` : ''}
+    ${blocHistorique(e.historique, 'anciennes', 3)}${e.maj ? puceMaj(e.maj) : ''}`;
+}
+
+function meta(e, plus = '') {
+  const m = e.manche, q = e.question;
+  let h = e.phase === 'annonceManche' ? `<span class="puce">Manche ${e.mancheIndex + 1} sur ${e.manches.length}</span>` : '';
+  h += `<span class="puce">${nu(ICONES[m.type])} ${NOMS[m.type]}</span>`;
+  if (q && q.total && m.type !== 'battle') h += `<span class="puce">Question ${q.n} sur ${q.total}</span>`;
+  if (m.type === 'roquette' && m.fusees) h += `<span class="puce">${m.fusees > 1 ? 'Encore ' + m.fusees + ' roquettes' : 'Dernière roquette'}</span>`;
+  if (m.theme) h += `<span class="puce theme">${img(m.theme.image, 'vignette')} ${esc(m.theme.nom)}</span>`;
+  return `<div class="meta">${h}${superpose ? '' : plus}</div>`;
+}
+
+// les épreuves (ballon, écho, gribouillage, qui de nous) : ce qu'on dit en haut de l'écran
+function statutEpreuve(e) {
+  const q = e.question, E = q.epreuve, r = e.phase === 'resultat' ? e.resultat : null, C = e.joueurs.filter((j) => j.connecte), n = Object.keys(e.repondu).length, noms = (L) => L.map((id) => `<b>${nomDe(id)}</b>`).join(' et '), prets = maintenant() >= q.ouvreA, s = (k) => (k > 1 ? 's' : '');
+  if (E.type === 'ballon') {
+    if (r) { const G = Object.entries(r.resultats).filter(([, x]) => x.gros); return G.length ? `${noms(G.map(([id]) => id))} : ${G[0][1].taille} coups de pompe, sans éclater` : 'Tous les ballons ont éclaté'; }
+    const c = Object.values(E.ballons).filter((b) => b.creve).length; return !prets ? 'Pouces prêts ?' : c ? `<b>${c}</b> ballon${s(c)} éclaté${s(c)}, encore ${C.length - c} en l'air` : 'Tapotez ! Si vous arrêtez, ça fuit';
+  }
+  if (E.type === 'echo') { if (r) { const G = Object.entries(r.resultats).filter(([, x]) => x.ok).map(([id]) => id); return G.length ? `Sans faute : ${noms(G)}` : 'Personne n\'a tout retenu'; } return !prets ? 'Regardez bien l\'ordre' : `<b>${n}</b> sur ${C.length} ${n > 1 ? 'ont' : 'a'} fini`; }
+  if (E.type === 'dessin') { if (r) { const t = Object.values(r.resultats).filter((x) => x.ok && !x.artiste).length; return t ? `<b>${t}</b> bonne${s(t)} réponse${s(t)}. ${nomDe(E.artiste)} marque aussi` : 'Personne n\'a trouvé'; } return prets ? `<b>${n}</b> réponse${s(n)} sur ${Math.max(1, C.length - 1)}` : `<b>${nomDe(E.artiste)}</b> dessine`; }
+  if (r) { const L = E.elus || [], v = L.length ? ((E.votes || {})[L[0]] || []).length : 0; return L.length ? `${noms(L)}, avec ${v} vote${s(v)}${L.length > 1 ? ' chacun' : ''}` : 'Pas de majorité cette fois'; } return `<b>${n}</b> vote${s(n)} sur ${C.length}`;
+}
+function statut(e) {
+  const m = e.manche, q = e.question, r = e.resultat;
+  if (q && q.epreuve && ['question', 'resultat'].includes(e.phase)) return `<div class="statut">${statutEpreuve(e)}</div>`;
+  const sec = 7000 / e.vitesse;
+  switch (e.phase) {
+    case 'question':
+      if (m.type === 'roquette') return `<div class="statut alerte">${nu('roquette')} La roquette est sur <b>${nomDe(e.porteurId)}</b></div>`;
+      if (m.type === 'tomates') {
+        const hors = e.joueurs.filter((j) => j.verrou).map((j) => esc(j.nom));
+        return `<div class="statut">${nu('tomate')} Buzzez dès que vous savez${hors.length ? '. Hors jeu : ' + hors.join(', ') : ''}</div>`;
+      }
+      if (maintenant() < q.ouvreA) return '<div class="statut">Prêts ?</div>';
+      { const attendus = e.joueurs.filter((j) => j.connecte && !(m.type === 'battle' && j.elimine)).length;
+        return `<div class="statut"><b>${Object.keys(e.repondu).length}</b> réponse${Object.keys(e.repondu).length > 1 ? 's' : ''} sur ${attendus}</div>`; }
+    case 'reponseBuzz': return `<div class="statut alerte"><b>${nomDe(e.buzzeurId)}</b> a buzzé. À lui de répondre.</div><div class="barre" style="width:24rem"><i data-fin="${e.finReponseA}" data-duree="${sec}"></i></div>`;
+    case 'cible': return `<div class="statut alerte"><b>${nomDe(e.cible && e.cible.id)}</b> ${e.cible && e.cible.raison === 'roquette' ? 'choisit sur qui renvoyer la roquette' : 'choisit qui arroser'}</div>`;
+    case 'transfert': return `<div class="statut alerte">${nu('roquette')} La roquette file vers <b>${nomDe(e.transfert && e.transfert.a)}</b></div>`;
+    case 'resultat': {
+      if (r.nombre) { const t = Object.entries(r.resultats).filter(([, x]) => x.rang).sort((a, b) => a[1].rang - b[1].rang)[0]; const seul = Object.keys(r.resultats).length === 1; return `<div class="statut ${r.info ? 'info' : ''}">${t ? (t[1].pile ? `<b>${nomDe(t[0])}</b> tombe pile dessus !` : seul ? `<b>${nomDe(t[0])}</b>, à ${esc(nombreFr(Math.abs(t[1].valeur - r.valeur), { ...q.nombre, min: 0, unite: '' }))} près.` : `Le plus proche : <b>${nomDe(t[0])}</b>.`) : 'Personne n\'a répondu.'} ${esc(r.info || '')}</div>`; }
+      if (r.court) return `<div class="statut alerte">Raté. La roquette reste sur <b>${nomDe(e.porteurId)}</b></div>`;
+      if (m.type === 'tomates') {
+        if (!r.gagnantId) return '<div class="statut">Personne n\'a trouvé.</div>';
+        return `<div class="statut"><b>${nomDe(r.gagnantId)}</b> a trouvé${r.cibleId ? ` et arrose <b>${nomDe(r.cibleId)}</b>` : ''}.</div>`;
+      }
+      if (r.info) return `<div class="statut info">${esc(r.info)}</div>`;
+      { const bons = Object.values(r.resultats).filter((x) => x.ok).length;
+        return `<div class="statut">${bons ? `<b>${bons}</b> bonne${bons > 1 ? 's' : ''} réponse${bons > 1 ? 's' : ''}` : 'Personne n\'a trouvé.'}</div>`; }
+    }
+    default: return '';
+  }
+}
+
+// « y a-t-il », « peut-on », « ? » : jamais coupés en bout de ligne
+const insecable = (t) => esc(t).replace(/(\S+-(?:t-)?(?:il|elle|on|ce|tu|vous|ils|elles|je|nous|là|être))(?![\wà-ÿ])/gi, '<span class="uni">$1</span>').replace(/ ([?!:;»])/g, '&nbsp;$1').replace(/« /g, '«&nbsp;');
+function vueEpreuve(e) {
+  const q = e.question, E = q.epreuve, r = e.phase === 'resultat' ? e.resultat : null, prets = maintenant() >= q.ouvreA, forme = { rond: '●', triangle: '▲', carre: '■', etoile: '★' };
+  const [grand, petit] = E.type === 'ballon' ? (r ? [`Ils éclataient à ${E.limite} coups de pompe`, 'Chaque coup rapporte 20 points, et le plus gros 250 de plus.'] : [q.texte, prets ? 'Tapotez votre téléphone. Quand vous arrêtez, le ballon fuit.' : 'Le téléphone devient une pompe.'])
+    : E.type === 'echo' ? (r ? ['Il fallait faire', `<span class="suite-echo">${E.suite.map((i) => `<i style="--c:${TOUCHES[i][0]}">${forme[TOUCHES[i][1]]}</i>`).join('')}</span>`] : prets ? ['À vous !', `${E.suite.length} touches, dans le même ordre.`] : [q.texte, `${E.suite.length} touches à retenir.`])
+      : [q.texte, r ? ((E.elus || []).length ? 'La majorité gagne 300 points, et les élus 150.' : 'Personne n\'est d\'accord : personne ne marque.') : 'Votez sur votre téléphone. On a le droit de voter pour soi.'];
+  return `<div class="haut">${meta(e, statut(e))}</div><div class="bas"><div class="rang-statut"><div>${superpose ? statut(e) : ''}</div></div><div class="tiers mise epreuve" data-cle="q${q.uid}${r ? 'r' : ''}"><div class="colonne"><div class="pancarte question ${grand.length > 70 ? 'longue' : ''}"><p>${insecable(grand)}<small>${petit}</small></p></div>${r ? '' : `<div class="barre"><i data-fin="${q.finA}" data-duree="${q.duree}"></i></div>`}</div></div></div>`;
+}
+function vueQuestion(e) {
+  const q = e.question, r = e.phase === 'resultat' ? e.resultat : null; if (q.epreuve && q.epreuve.type !== 'dessin') return vueEpreuve(e);
+  const now = maintenant();
+  const visibles = now >= q.ouvreA || e.phase !== 'question';
+  const bonne = r ? r.bonne : e.phase === 'boom' && e.boom ? e.boom.bonne : -1;
+  const long = q.texte.length > 70;
+  const reps = q.choix.map((c, i) => `<div class="rep rep-${LETTRES[i]} ${bonne >= 0 ? (i === bonne ? 'bonne' : 'terne') : ''} ${c.i ? 'avec-image' : ''}">${c.i ? img(c.i, 'mini') : ''}<b>${LETTRES[i]}</b><div><span>${esc(c.t)}</span>${c.s ? `<small>${esc(c.s)}</small>` : ''}</div></div>`).join('');
+  const mystere = e.manche.type === 'image' && e.phase === 'question';
+  const barre = e.phase === 'question' ? `<div class="barre"><i data-fin="${q.finA}" data-duree="${q.duree}"></i></div>` : '';
+  const tir = ['cible', 'transfert'].includes(e.phase), enonce = q.type === 'audio' && bonne >= 0 ? `<p><small>C'était</small>${esc(q.morceau ? q.morceau.titre : q.choix[bonne].t)}${(q.morceau ? q.morceau.artiste : q.choix[bonne].s) ? `<em>${esc(q.morceau ? q.morceau.artiste : q.choix[bonne].s)}</em>` : ''}</p>` : `<p>${insecable(q.texte)}</p>`;
+  return `<div class="haut">${meta(e, statut(e))}${e.manche.type === 'battle' ? vueEnergie(e) : ''}</div>
+    ${mystere ? `<div class="mystere-cadre"><img src="${esc(q.image)}" alt="" data-net="${q.ouvreA}" data-duree="${q.duree}" style="filter:blur(3rem)"></div>` : ''}
+    <div class="bas ${tir ? 'tir' : ''}"><div class="rang-statut"><div>${superpose ? statut(e) : ''}</div></div>
+      ${tir ? '' : `<div class="tiers ${q.choix.some((c) => c.t.length > (c.i ? 26 : 34)) ? 'longs' : ''} ${q.type === 'audio' ? 'sonore' : ''} ${visibles ? '' : 'lecture'} ${mystere ? 'mystere' : ''} ${q.choix.length === 2 ? 'duo' : ''}" data-cle="q${q.uid}">${mystere ? '' : `<div class="illu">${illustration(q, bonne)}</div>`}<div class="colonne">
+        <div class="pancarte question ${long ? 'longue' : ''}">${enonce}${q.type === 'audio' && bonne < 0 ? '<div class="egaliseur">' + '<i></i>'.repeat(17) + '</div>' : ''}</div>${barre}
+        ${q.nombre ? regleNombre(e, q, r) : `<div class="reponses">${visibles ? reps : ''}</div>`}</div></div>`}</div>`;
+}
+
+// la règle du Juste Nombre : une fois les réponses closes, chacun est posé là où il a visé
+const EN_TOUTES = { m: 'mètres', km: 'kilomètres', cm: 'centimètres', kg: 'kilos', g: 'grammes', 'km/h': 'kilomètres par heure', '°C': 'degrés' };
+function regleNombre(e, q, r) {
+  const n = q.nombre, ou = (v) => ((v - n.min) / (n.max - n.min)) * 100, court = (v) => esc(nombreFr(v, { ...n, unite: '' }));
+  const traits = (r ? [0, 1] : [0, 0.25, 0.5, 0.75, 1]).map((f) => `<i style="left:${f * 100}%"><small>${court(Number((Math.round((n.min + (n.max - n.min) * f) / n.pas) * n.pas).toFixed(2)))}</small></i>`).join('');
+  if (!r) return `<div class="pancarte regle-nb"><div class="piste">${traits}</div><p>${maintenant() < q.ouvreA ? 'Préparez votre pouce.' : `Réglez votre nombre sur le téléphone${n.unite ? ', en ' + esc(EN_TOUTES[n.unite] || n.unite) : ''}.`}</p></div>`;
+  // les têtes s'écartent quand plusieurs joueurs ont visé au même endroit ; un fil montre où chacun est tombé
+  const L = Object.entries(r.resultats).filter(([, x]) => x.valeur != null).map(([id, x]) => ({ id, x, p: ou(x.valeur) })).sort((u, v) => u.p - v.p), ecart = Math.min(9, 100 / Math.max(1, L.length - 1)); let fin = -99;
+  for (const t of L) { t.q = Math.max(t.p, fin + ecart); fin = t.q; } fin = 100 + ecart; for (const t of L.slice().reverse()) { t.q = Math.min(t.q, fin - ecart); fin = t.q; }
+  for (let k = 0; k < 40; k++) for (let i = 0; i < L.length; i++) { const v = L[i].q + (L[i].p - L[i].q) * 0.3; L[i].q = Math.max(i ? L[i - 1].q + ecart : 0, Math.min(i < L.length - 1 ? L[i + 1].q - ecart : 100, v)); }
+  const fils = `<svg viewBox="0 0 100 10" preserveAspectRatio="none">${L.map((t) => `<path d="M${t.q.toFixed(2)} 0L${t.p.toFixed(2)} 10" stroke="${t.x.rang === 1 ? '#FFC93C' : 'rgba(255,255,255,.6)'}"/>`).join('')}</svg>`;
+  const tetes = L.map((t) => { const f = persoDe(t.id), j = e.joueurs.find((y) => y.id === t.id); return `<span class="tete ${t.x.rang === 1 ? 'premier' : ''}" style="left:${t.q.toFixed(2)}%;--c:${D.couleurs[j ? j.couleur : 0]}"><img src="${f ? f.tete : ''}" alt=""><b>${court(t.x.valeur)}</b></span>`; }).join(''), v = ou(r.valeur);
+  return `<div class="pancarte regle-nb close"><div class="piste">${traits}${fils}${tetes}<strong style="left:${v}%"><span class="${v > 84 ? 'a-droite' : v < 16 ? 'a-gauche' : ''}">${esc(nombreFr(r.valeur, n))}</span></strong></div></div>`;
+}
+function vueMise(e) {
+  const m = e.manche, n = Object.keys(e.mises || {}).length, t = e.joueurs.filter((j) => j.connecte).length;
+  if (!superpose) return `<div class="haut">${meta({ ...e, question: null }, `<span class="puce">Question ${(m.n || 0) + 1} sur ${m.total}</span>`)}</div><div class="bas"><div class="tiers mise" data-cle="mise${m.n || 0}"><div class="colonne"><div class="pancarte question"><p>Vous misez combien ?<small>Sans voir la question. ${n} mise${n > 1 ? 's' : ''} sur ${t}</small></p></div><div class="barre"><i data-fin="${e.finMiseA}" data-duree="${10000 / e.vitesse}"></i></div></div></div></div>`;
+  return `<div class="haut"><div class="meta"><span class="puce">${nu('mise')} ${NOMS.mise}</span><span class="puce">Question ${(m.n || 0) + 1} sur ${m.total}</span></div></div>
+    <div class="pancarte pari"><div class="affiche">${img((m.theme && m.theme.image) || MANCHES.mise)}</div><div><p class="petit">${m.theme ? esc(m.theme.nom) : ''}</p><h1>Vous misez combien ?</h1><p class="regle">Sans voir la question. Bonne réponse : la mise est à vous. Sinon, elle s'envole.</p><div class="barre"><i data-fin="${e.finMiseA}" data-duree="${10000 / e.vitesse}"></i></div><p class="compte"><b>${n}</b> mise${n > 1 ? 's' : ''} sur ${t}</p></div></div>`;
+}
+
+function illustration(q, bonne) {
+  if (q.type === 'audio') return bonne >= 0 ? pochette(q, q.choix[bonne]) : platine(q);
+  const u = q.image || (q.theme && q.theme.image);
+  return u ? img(u) : '';
+}
+
+function vueEnergie(e) {
+  const tri = e.joueurs.filter((j) => j.energie != null).sort((a, b) => (a.elimine - b.elimine) || b.energie - a.energie);
+  return `<div class="energie">${tri.map((j) =>
+    `<div class="${j.elimine ? 'ko' : ''}"><span>${esc(j.nom)}</span><b>${j.elimine ? 'K.-O.' : j.energie}</b><span class="jauge"><i style="width:${j.energie}%;background:${D.couleurs[j.couleur]}"></i></span></div>`).join('')}</div>`;
+}
+
+function listeClassement(lignes, max) {
+  return `<ol>${lignes.map((j, i) => `<li><span class="rang">${j.rang || i + 1}</span><span class="pastille" style="background:${D.couleurs[j.couleur]}"></span><span class="nom">${esc(j.nom)}</span>${max != null ? `<span class="jauge"><i style="width:${Math.round((j.score / Math.max(1, max)) * 100)}%"></i></span>` : ''}<span class="pts">${j.score}</span></li>`).join('')}</ol>`;
+}
+
+const auChoix = (e) => { const L = e.themes.filter((t) => (e.proposes || []).includes(t.id)); return L.length ? L : e.themes; };
+const colonnes = (n) => (n <= 3 ? Math.max(1, n) : n <= 6 ? 3 : n <= 8 ? 4 : n === 9 ? 3 : n <= 10 ? 5 : n <= 12 ? 6 : Math.ceil(n / 3));
+function vue(e) {
+  if (!ouvert) return vueTitre();
+  const m = e.manche;
+  switch (e.phase) {
+    case 'accueil': return vueAccueil(e);
+    case 'intro': return '<div class="centre intro"><div class="logo" data-t="GUZ">GUZ</div><p>Le quiz qui fait du boucan</p></div>';
+    case 'aide': return `<div class="pas-a-pas" aria-label="Les règles, ${e.aide.n} sur ${e.aide.total}">${Array.from({ length: e.aide.total }, (_, i) => `<i class="${i < e.aide.n ? 'fait' : ''}"></i>`).join('')}<span>Entrée pour passer</span></div>`;
+    case 'choixTheme':
+      if (!superpose) return `<div class="bas"><div class="sous-titre"><b>${nomDe(e.choisisseurId)}</b> choisit sur son téléphone</div><div class="barre courte"><i data-fin="${e.finChoixA}" data-duree="${30000 / e.vitesse}"></i></div></div>`;
+      return `<div class="haut"><div class="pancarte titre-phase">${nomDe(e.choisisseurId)} choisit le thème de la manche ${e.mancheIndex + 1}${auChoix(e).length < e.themes.length ? `<small>Et ${e.themes.length - auChoix(e).length} autres sur son téléphone</small>` : ''}</div>
+          <div class="barre"><i data-fin="${e.finChoixA}" data-duree="${30000 / e.vitesse}"></i></div></div>
+        <div class="grille-themes" style="--col:${colonnes(auChoix(e).length)}">${auChoix(e).map((t) => `<button class="carte-theme ${t.joue ? 'jouee' : ''}" data-a="theme" data-id="${esc(t.id)}" style="--c:${t.couleur}">${img(t.image)}${ic(t.emoji)}<span class="legende"><b>${esc(t.nom)}</b><small>${compte(t)}${t.joue ? ', déjà joué' : ''}</small></span></button>`).join('')}</div>`;
+    case 'annonceManche':
+      if (!superpose) return `<div class="haut">${meta(e)}</div>`;
+      return `<div class="centre cote"><div class="pancarte annonce-manche"><div class="affiche">${img(MANCHES[m.type])}</div><div class="contenu"><p class="petit">Manche ${e.mancheIndex + 1} sur ${e.manches.length}</p><h1>${NOMS[m.type]}</h1><p class="regle">${REGLES[m.type]}</p>${m.theme ? `<span class="puce theme">${img(m.theme.image, 'vignette')} ${esc(m.theme.nom)}</span>` : m.type === 'battle' ? '<span class="puce">Tous les thèmes mélangés</span>' : ''}</div></div></div>`;
+    case 'mise': return vueMise(e);
+    case 'question': case 'reponseBuzz': case 'cible': case 'transfert': case 'resultat':
+      return e.question ? vueQuestion(e) : '';
+    case 'boom': {
+      const b = e.boom || {};
+      if (!superpose) return `<div class="bas"><div class="sous-titre">${b.protege ? `La carapace de <b>${nomDe(b.victimeId)}</b> a tenu` : `<b>${nomDe(b.victimeId)}</b> perd ${b.malus} points`}</div></div>`;
+      return `<div class="centre"><div class="boum">BOUM !</div><p>${b.protege ? `La carapace de <b>${nomDe(b.victimeId)}</b> a tenu` : `<b>${nomDe(b.victimeId)}</b> perd ${b.malus} points`}</p></div>`;
+    }
+    case 'scores': {
+      const suivante = e.manches[e.mancheIndex + 1];
+      return `<div class="scores">${superpose ? '<h1>Classement</h1>' : ''}${suivante ? `<div class="pancarte suite">${img(MANCHES[suivante.type], 'vignette')}<p><small>À suivre</small>${NOMS[suivante.type]}</p></div>` : ''}</div>`;
+    }
+    case 'cadeau': return e.cadeau ? vueCadeau(e) : '';
+    case 'final': {
+      const c = e.final.classement;
+      return `<div class="final">
+        <div class="pancarte gagnant"><div class="affiche heros">${c[0] ? `<img src="${(persoDe(c[0].id) || { carte: `/visuels/persos/${c[0].perso}_carte.webp` }).carte}" alt="">` : img(MANCHES.battle)}</div><p>${e.final.battle ? 'Dernier debout de la Battle finale' : 'Meilleur score'}</p><h1>${c[0] ? esc(c[0].nom) + ' remporte la partie' : 'Partie terminée'}</h1>${c[0] ? `<p class="mot">«&nbsp;${esc(((persoDe(c[0].id) || D.persos.find((p) => p.id === c[0].perso) || D.persos[0]).lignes.gagne)[0])}&nbsp;»</p>` : ''}${e.final.record ? `<p class="record">Record battu${c[0] && e.final.record.id !== c[0].id ? ' par ' + esc(e.final.record.nom) : ''} : ${e.final.record.score.toLocaleString('fr-FR')} points</p>` : ''}${e.cadeau && e.cadeau.objet ? carteTresor(e.cadeau.objet) : ''}</div>
+        <div class="pancarte classement"><h2>Classement de la partie</h2>${e.final.battle ? '<p class="note">Dans l\'ordre de la Battle finale. À droite, les points marqués avant.</p>' : ''}${listeClassement(c, null)}</div>
+        ${blocHistorique(e.historique, 'historique', 4)}
+        <p class="suite-final">Entrée, ou le téléphone du meneur, pour revenir à l'accueil</p></div>`;
+    }
+    default: return '';
+  }
+}
+
+let prechargees = 0;
+function rendre() {
+  if (!etat) return;
+  if (prechargees !== etat.themes.length) { prechargees = etat.themes.length; precharger([...D.recompenses.map((r) => `/visuels/r/${r.id}.webp`), ...Object.values(MANCHES), ...etat.themes.map((t) => t.image)]); }
+  const ui = $('#ui'), phase = ouvert ? etat.phase : 'titre', famille = ['question', 'reponseBuzz', 'cible', 'transfert', 'resultat'].includes(phase) ? 'jeu' : phase;
+  if (ui.dataset.famille && ui.dataset.famille !== famille && ui.childNodes.length && !superpose) { const f = ui.cloneNode(true); f.removeAttribute('id'); f.className = 'sortie'; f.setAttribute('aria-hidden', 'true'); ui.after(f); setTimeout(() => f.remove(), 280); ui.replaceChildren(); ui._h = null; }
+  ui.dataset.famille = famille; html(ui, vue(etat)); cartes.maj(ouvert ? etat : null);
+  document.body.dataset.phase = phase;
+}
+
+// ---------------------------------------------------------------- la présentation d'Ève et les règles de chaque manche
+const attendre = (ms) => new Promise((r) => setTimeout(r, ms));
+const lecture = (t) => 1.6 + t.length * 0.062;                                     // le temps de lire, quand il n'y a pas de voix
+const variante = (L, cle) => L[Math.abs([...cle].reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 7)) % L.length];
+const graineSoiree = String(Math.floor(Math.random() * 1e6));
+async function presenterPage(e) {
+  const a = e.aide, V_ = e.vitesse || 1, ici = () => etat && etat.phase === 'aide' && etat.aide && etat.aide.n === a.n, t = variante(AIDE[a.page], graineSoiree + a.page);
+  await attendre((a.n === 1 ? 500 : 250) / V_); if (!ici()) return;
+  const s = await dire(t, 0, 'Ève Idemment'); await attendre(Math.max(a.page === 'fin' ? 2400 : 4600, (s || lecture(t)) * 1000 + 650) / V_); if (ici()) act('suite', { n: a.n });
+}
+const reglesVues = new Set();
+async function presenterManche(e) {
+  const i = e.mancheIndex, m = e.manche, V_ = e.vitesse || 1, ici = () => etat && etat.phase === 'annonceManche' && etat.mancheIndex === i;
+  const mot = tirer(REPLIQUES[m.type]), s = await dire(mot, 0); await attendre(Math.max(2600, (s || lecture(mot)) * 1000 + 350) / V_); if (!ici()) return;
+  if (!reglesVues.has(m.type)) {                                                // la règle, montrée par Ève sur le grand mur ; une seule fois par soirée
+    reglesVues.add(m.type); regleVue = true; plateau.plan('aide', { direct: true }); plateau.eclairage('aide', 4); plateau.reposHote('eve', 'montre'); son.fx.page && son.fx.page();
+    const t = REGLES_EVE[m.type], r = await dire(t, 0, 'Ève Idemment'); await attendre(Math.max(6200, (r || lecture(t)) * 1000 + 800) / V_); if (!ici()) return;
+  } else await attendre(900 / V_);
+  if (m.type === 'roquette') { dire(null); plateau.plan('large'); plateau.roquetteSur(e.porteurId); son.fx.sifflement(); await attendre(1700 / V_); }
+  if (ici()) act('suite', { n: i });
+}
+
+// ---------------------------------------------------------------- mise en scène
+let echos = [];                                                                 // les notes de l'écho, programmées à l'avance
+function resultatEpreuve(e, V_) {
+  const q = e.question, r = e.resultat, E = q.epreuve, L = Object.entries(r.resultats), bons = L.filter(([, x]) => x.ok).map(([id]) => id), ici = () => etat.phase === 'resultat' && etat.question && etat.question.uid === q.uid, apres = (ms, fn) => setTimeout(() => { if (ici()) fn(); }, ms / V_);
+  const gains = (ms) => L.forEach(([id, x], i) => { if (x.gain) apres(ms + 90 * i, () => pop(id, (x.gain > 0 ? '+' : '') + x.gain, x.gain > 0 ? 'bon' : 'moins')); }), dit = (R, delai, limite = 2200) => commenter(R, { duree: r.duree, delai: delai / V_, limite: limite / V_, ms: 3200 / V_ });
+  son.suspense(false); son.reprendreExtrait(); plateau.photos(bons.length ? 1.1 : 0.1); const lumiere = () => { plateau.eclairage(bons.length ? 'bon' : 'faux', 6); apres(2300, () => plateau.eclairage('jeu', 1.6)); };
+  if (r.epreuve === 'ballon') {
+    lumiere(); plateau.plan(plateau.general(), { direct: true }); gains(500); plateau.public(bons.length ? 'debout' : 'decu', 1, 3 / V_); (bons.length ? son.fx.bon : son.fx.faux)(); son.public(bons.length ? 'bravo' : 'deception', 0.7); for (const id of bons) { plateau.sauter(id); plateau.allumer(id, '#FFD23F'); }
+    dit(bons.length ? REPLIQUES.gros : REPLIQUES.crevesTous, 700); plateau.sequence([...(bons.length ? [[1700 / V_, () => plateau.planJoueur(bons[0], { distance: 8, bas: true })]] : []), [3900 / V_, () => plateau.plan(plateau.general(), { direct: true })], [4500 / V_, () => { if (plateau.lacherBallons()) { son.fx.pfrout(); son.public('rire', 0.7); } }]]);
+  } else if (r.epreuve === 'echo') {
+    lumiere(); plateau.plan('mur', { direct: true }); E.suite.forEach((i, k) => apres(150 + 340 * k, () => son.fx.echo(i, 0.7))); const t = 340 * E.suite.length + 300; gains(t); apres(t, () => { (bons.length ? son.fx.bon : son.fx.faux)(); for (const [id, x] of L) if (x.ok) { plateau.sauter(id); plateau.allumer(id, '#2EE6C5'); } else plateau.geste(id, 'doute'); });
+    plateau.public(bons.length ? 'joie' : 'decu', 1, 3 / V_); dit(bons.length ? REPLIQUES.echoBon : REPLIQUES.echoFaux, t + 200, 1600); plateau.sequence([[(t + 500) / V_, () => plateau.coupeGroupe(bons[0] || null)]]);
+  } else if (r.epreuve === 'dessin') {
+    lumiere(); plateau.plan('mur', { direct: true }); gains(900); const n = L.filter(([, x]) => x.ok && !x.artiste).length; (n ? son.fx.bon : son.fx.faux)(); son.public(n ? 'bravo' : 'rire', 0.7); plateau.public(n ? 'debout' : 'joie', 1, 3 / V_); for (const [id, x] of L) if (!x.artiste) { if (x.ok) { plateau.sauter(id); plateau.allumer(id, '#2EE6C5'); } else if (x.choix >= 0) plateau.secouer(id); else plateau.geste(id, 'doute'); }
+    dit(n ? REPLIQUES.dessinBon : REPLIQUES.dessinRate, 900); plateau.sequence([[3300 / V_, () => { plateau.planJoueur(E.artiste, { distance: 8, bas: true }); plateau.geste(E.artiste, n ? 'bon' : 'faux'); }], [5700 / V_, () => plateau.plan('mur', { direct: true })]]);
+  } else {
+    // les votes tombent un par un, puis tout le monde montre l'élu du doigt
+    const elus = E.elus || [], max = Math.max(0, ...Object.values(E.votes || {}).map((v) => v.length)), t = 500 + 420 * Math.max(1, max); plateau.eclairage('viser', 9); plateau.plan('mur', { direct: true }); son.fx.annonce && son.fx.annonce(); for (let k = 0; k < max; k++) apres(400 + 420 * k, () => son.fx.vote(k)); gains(t + 900);
+    apres(t, () => { plateau.eclairage(elus.length ? 'bon' : 'faux', 6); plateau.public(elus.length ? 'debout' : 'decu', 1, 3 / V_); if (elus.length) { son.fx.bon(); son.public('rire', 0.9); plateau.accuser(elus); for (const id of elus) plateau.allumer(id, '#FFD23F'); } else son.fx.faux(); }); dit(elus.length ? REPLIQUES.elu : REPLIQUES.pasElu, t + 1100);
+    plateau.sequence([[(t + 250) / V_, () => (elus.length ? plateau.coupeGroupe(elus[0]) : plateau.plan('mur', { direct: true }))], [(t + 2500) / V_, () => (elus.length ? plateau.planJoueur(elus[0], { bas: true }) : plateau.coupeGroupe(null))]]);
+  }
+}
+const seriesDites = new Map();                                                    // trois bonnes réponses d'affilée, puis cinq : on le dit une fois, pas à chaque question
+let tension = false;                                                             // les cinq dernières secondes : la salle s'assombrit et retient son souffle
+function entrerPhase(e, nouvelleQ, avant = null) {
+  clearTimeout(minuterieExtrait); tension = false; if (e.phase !== 'annonceManche') regleVue = false;
+  if (['choixTheme', 'annonceManche', 'scores', 'final'].includes(e.phase)) document.querySelectorAll('.replique').forEach((x) => x.remove());
+  if (!['reponseBuzz', 'cible', 'transfert', 'cadeau', 'final'].includes(e.phase)) plateau.poursuivre(null);
+  if (!['aide', 'annonceManche'].includes(e.phase)) plateau.reposHote && plateau.reposHote('eve', 'idle');
+  const m = e.manche, q = e.question, V_ = e.vitesse || 1;
+  switch (e.phase) {
+    case 'accueil':
+      plateau.eclairage('accueil'); plateau.plan('accueil'); plateau.confettis(false); plateau.podium(null); plateau.nettoyer(); plateau.roquetteSur(null); plateau.public('calme', 0, 0); plateau.photos(0.15);
+      son.arreterExtrait(); son.ambiance(true); plateau.ambiance = 0.3;
+      { const d = new Date(maintenant()), voeux = d.getMonth() === 0 && d.getDate() <= 6 && !voeuxDits && REPLIQUES.janvier; if (voeux) voeuxDits = true; dire(tirer(voeux || REPLIQUES.accueil), 0); }
+      break;
+    case 'intro':                                                               // noir, le plateau s'allume, la foule se lève, puis Guz et Ève
+      son.ambiance(false); son.fx.generique(); plateau.ambiance = 0.95; plateau.nettoyer(); dire(null); plateau.eclairage('noir', 60); plateau.photos(2.5);
+      plateau.sequence([
+        [0, () => plateau.plan('ciel', { direct: true })],
+        [350 / V_, () => plateau.eclairage('theme', 1.6)],
+        [1500 / V_, () => { plateau.plan('large', { raideur: 0.85 }); plateau.eclairage('fete', 2.2); plateau.public('delire', 1, 6 / V_); plateau.ola(); }],
+        [3700 / V_, () => plateau.plan('salle', { direct: true })],
+        [5600 / V_, () => { plateau.plan('duo', { direct: true }); plateau.eclairage('plein', 2); plateau.public('applaudit', 0.8, 3 / V_); dire(tirer(REPLIQUES.intro), 5600 / V_); }],
+      ]);
+      break;
+    case 'aide': {
+      plateau.sequence([]); const a = e.aide; if (a.n === 1) { son.ambiance(true); son.public('applaudir', 0.6); plateau.ambiance = 0.25; plateau.photos(0.1); plateau.plan('aide', { direct: true }); plateau.eclairage('aide'); plateau.public('applaudit', 0.7, 2.2); }
+      if (a.page === 'danse') { const L = e.joueurs.filter((j) => j.connecte).slice(0, 4); plateau.sequence([[1400 / V_, () => plateau.plan('mur', { direct: true })], ...L.map((j, i) => [(1500 + 260 * i) / V_, () => plateau.danser(j.id, D.danses[(i * 3 + 1) % D.danses.length].id, D.couleurs[j.couleur])])]); }
+      else if (a.n > 1) { plateau.plan('aide', { direct: true }); plateau.reflet(); } if (a.n > 1) son.fx.page();
+      plateau.reposHote('eve', a.page === 'bonjour' || a.page === 'fin' ? 'idle' : 'montre'); if (a.page === 'bonjour') plateau.geste('eve', 'salut') || 0; presenterPage(e);
+      break;
+    }
+    case 'choixTheme':
+      plateau.sequence([]); son.arreterExtrait(); son.ambiance(true); plateau.plan('mur', { direct: true }); plateau.eclairage('theme'); plateau.ambiance = 0.35; plateau.roquetteSur(null); plateau.public('calme', 0, 0); plateau.photos(0.2); dire(null);
+      break;
+    case 'annonceManche':
+      son.ambiance(false); son.suspense(false); son.arreterExtrait(); son.fx.annonce(); son.public('applaudir', 0.7); plateau.nettoyer(); plateau.ambiance = 0.7; plateau.eclairage('annonce', 5); plateau.public('applaudit', 0.9, 2.6 / V_); plateau.photos(0.8);
+      { const d = volet(MANCHES[m.type], V_); plateau.sequence([[d, () => plateau.plan('large', { direct: true, raideur: 2 })], [d + 1500 / V_, () => plateau.plan('annonce', { direct: true })]]); }
+      presenterManche(e);
+      break;
+    case 'mise': {
+      const i = (m.n || 0);
+      plateau.sequence([[0, () => plateau.plan(plateau.general(), { direct: true })], [3200 / V_, () => plateau.coupeGroupe(null)]]); plateau.eclairage('mise'); plateau.public('suspense', 1, 0); plateau.ambiance = 0.42; plateau.eteindreDomes(); son.arreterExtrait(); son.suspense(true, 'suspense'); if (i) son.fx.carte(); dire(null);
+      break;
+    }
+    case 'question': {
+      const ep = q.epreuve; plateau.sequence([]); echos.forEach(clearTimeout); echos = []; plateau.ambiance = q.type === 'audio' ? 0.4 : 0.16; dire(null); plateau.public('calme', 0, 0); plateau.photos(0.1); plateau.eclairage(m.type === 'battle' ? 'battle' : q.type === 'audio' ? 'ecoute' : 'jeu', 3);
+      { const rate = !nouvelleQ && avant && avant.phase === 'reponseBuzz' && avant.buzzeurId, plans = { v: e.vitesse, vise: m.type === 'roquette' ? e.porteurId : null, genre: ep ? ep.type : m.type === 'image' || q.nombre || q.visuel ? 'image' : q.type === 'audio' ? 'ecoute' : null, artiste: ep && ep.artiste, mur: nouvelleQ && q.visuel ? 3.4 / e.vitesse : !nouvelleQ || !ep ? 0 : ep.type === 'echo' ? (q.ouvreA - maintenant()) / 1000 : ep.type === 'quidenous' ? 4.4 / e.vitesse : 0, hote: nouvelleQ && !ep && !q.visuel && q.type !== 'audio' && m.type !== 'image' && (m.type !== 'roquette' || m.n <= 1) && !(m.type === 'battle' && Math.random() < 0.6) ? 2.7 / e.vitesse : 0 };
+        if (rate) plateau.sequence([[3500 / V_, () => plateau.realiser(plans)]]); else plateau.realiser(plans); }      // il s'est trompé : on reste sur lui et sa tomate
+      if (nouvelleQ) {
+        document.querySelectorAll('.pop').forEach((x) => x.remove()); plateau.eteindreDomes(); son.arreterExtrait(); son.fx.carte();
+        if (ep && ep.type === 'dessin' && plateau.feuille) plateau.feuille.effacer();
+        if (ep && ep.type === 'echo') { echos = ep.suite.map((i, k) => setTimeout(() => son.fx.echo(i), Math.max(0, ep.montreA + k * ep.pas - maintenant()))); echos.push(setTimeout(() => { if (etat.phase === 'question') { son.suspense(true); son.fx.bon(); } }, Math.max(0, q.ouvreA - maintenant()))); }      // les notes sonnent en même temps que les lumières
+        if (q.type !== 'audio') Promise.resolve(voix.dire('guz', q.dite || q.texte, { delai: 0.25 })).then((s) => plateau.parler('guz', s || 3));
+        else if (q.ouvreA - maintenant() > 1800) voix.dire('guz', tirer(REPLIQUES.titre), { delai: 0.1 });
+        if (q.type === 'audio') minuterieExtrait = setTimeout(() => son.jouerExtrait(q.audio, { depart: q.depart, duree: q.extrait }), Math.max(0, q.ouvreA - maintenant()));
+      } else son.reprendreExtrait();
+      son.suspense(q.type !== 'audio' && !(ep && ep.type === 'echo' && maintenant() < q.ouvreA), m.type === 'battle' ? 'battle' : 'suspense');
+      if (m.type === 'roquette') plateau.roquetteSur(e.porteurId);
+      break;
+    }
+    case 'reponseBuzz':                                                         // tout s'éteint, un seul projecteur sur celui qui a buzzé
+      plateau.sequence([]); son.pauseExtrait(); plateau.eclairage('buzz', 9); plateau.poursuivre(e.buzzeurId); plateau.public('suspense', 1, 0); plateau.planJoueur(e.buzzeurId, { bas: true }); plateau.regarder(e.buzzeurId, 6);
+      break;
+    case 'cible':
+      son.suspense(false); plateau.eclairage('viser', 4); if (e.cible) { plateau.poursuivre(e.cible.id, 0.7); plateau.planJoueur(e.cible.id, { distance: 8, bas: true }); plateau.regarder(e.cible.id, 5); plateau.sequence([[2600 / V_, () => plateau.plan(plateau.general(), { direct: true })]]); }
+      break;
+    case 'transfert':
+      if (e.transfert) { plateau.sequence([]); plateau.poursuivre(e.transfert.a, 0.6); plateau.coupeGroupe(e.transfert.a); plateau.regarder(e.transfert.a, 4); }
+      break;
+    case 'resultat': {
+      echos.forEach(clearTimeout); echos = []; if (e.resultat.epreuve) { resultatEpreuve(e, V_); break; }
+      plateau.sequence([]); const r = e.resultat, rate = m.type === 'tomates' && avant && avant.phase === 'reponseBuzz' && avant.buzzeurId, victime = m.type === 'tomates' ? r.cibleId || rate : null, monter = (L) => { if (!victime) plateau.sequence(L); };
+      if (m.type === 'image' && e.joueurs.length > 4) plateau.plan('mur', { direct: true }); else if (!victime) plateau.coupeGroupe(m.type === 'roquette' ? e.porteurId : null); son.reprendreExtrait(); son.suspense(false);
+      // les tomates font leurs plans elles-mêmes (plateau.tomate) : le tireur, la victime, puis tout le monde
+      for (const x of e.joueurs) if (x.etoiles < 3) seriesDites.delete(x.id);
+      let unBon = false, delai = 0;
+      for (const [id, x] of Object.entries(r.resultats)) {
+        if (x.ok) unBon = true;
+        if (m.type === 'tomates' && (x.rate || x.tomate)) continue;                  // sa perte s'affiche au moment du choc
+        setTimeout(() => {
+          if (r.battle) {
+            if (x.gain) pop(id, (x.gain > 0 ? '+' : '') + x.gain + ' ⚡', x.gain > 0 ? 'bon' : 'moins');
+            else if (x.ok) pop(id, '✓', 'bon');
+          } else if (x.gain > 0) pop(id, '+' + x.gain, 'bon');
+          else if (x.gain < 0) pop(id, (x.tomate ? '🍅 ' : '') + x.gain, 'moins');
+          else if (!x.ok && x.choix >= 0 && !r.nombre) pop(id, '✗', 'moins');
+          if (x.ok) { if (!r.cibleId) plateau.sauter(id); plateau.allumer(id, '#2EE6C5'); }
+          else if (x.choix >= 0 && COLLECTIF.has(m.type)) plateau.secouer(id);
+          else if (x.choix < 0 && COLLECTIF.has(m.type)) plateau.geste(id, 'doute');
+        }, delai);
+        delai += 90;
+      }
+      if (victime) break;                                                          // lumière, public et commentaires suivent la tomate, pas l'horloge
+      const collectif = COLLECTIF.has(m.type), pile = Object.entries(r.resultats).find(([, x]) => x.pile), bons = Object.entries(r.resultats).filter(([, x]) => x.ok);
+      plateau.eclairage(unBon ? 'bon' : 'faux', 6); setTimeout(() => { if (etat.phase === 'resultat') plateau.eclairage('jeu', 1.6); }, 2100 / V_); plateau.public(unBon ? (pile || bons.length === 1 ? 'debout' : 'joie') : 'decu', 1, (unBon ? 3.2 : 2.4) / V_); plateau.photos(unBon ? 1.2 : 0.1);
+      if (bons.length === 1 && e.joueurs.length > 1) plateau.applaudir(bons[0][0], 2.6 / V_);
+      if (collectif) { (unBon ? son.fx.bon : son.fx.faux)(); son.public(unBon ? 'bravo' : 'deception', 0.7); }
+      // une seule voix à la fois : Guz, ou un joueur puis Ève
+      const attente = m.type === 'tomates' ? { delai: 1750 / V_, limite: 3000 / V_ } : { delai: 250 / V_, limite: 1500 / V_ }, personne = !Object.values(r.resultats).some((x) => x.ok || x.choix >= 0), enFeu = e.joueurs.find((x) => [3, 5].includes(x.etoiles) && r.resultats[x.id] && r.resultats[x.id].ok && seriesDites.get(x.id) !== x.etoiles), des = Math.random(), foule_ = [900 / V_, () => plateau.plan(Math.random() < 0.5 ? 'public1' : 'public2', { direct: true })];
+      if (personne && !r.battle) { if (m.type !== 'roquette') commenter(REPLIQUES.temps, { duree: r.duree, delai: 200 / V_, limite: 1500 / V_, ms: 3000 / V_ }); }      // à la roquette, c'est le joueur qui râle
+      else if (pile) { setTimeout(() => { if (etat.phase === 'resultat') dire(tirer(REPLIQUES.pile), 3600 / V_); }, 300); monter([foule_, [2500 / V_, () => plateau.planJoueur(pile[0], { bas: true })]]); }
+      else if (enFeu && des < 0.8) { seriesDites.set(enFeu.id, enFeu.etoiles); commenter(REPLIQUES.serie, { duree: r.duree, ...attente, ms: 3200 / V_ }); monter([[1500 / V_, () => plateau.planJoueur(enFeu.id, { bas: true })]]); }
+      else if (!r.court && des < 0.38) { commenter(unBon ? REPLIQUES.bon : REPLIQUES.faux, { duree: r.duree, ...attente, ms: 3000 / V_ }); if (unBon) monter([[1500 / V_, foule_[1]], [3300 / V_, () => plateau.plan(plateau.general(), { direct: true })]]); }
+      else if (collectif) {
+        const bavards = Object.entries(r.resultats).filter(([, x]) => x.ok || x.choix >= 0);        // un seul perso commente, sinon c'est la cohue
+        if (bavards.length) { const [id, x] = choisir(bavards); plateau.regarder(id, 4); replique(id, x.ok ? 'bon' : 'faux', delai + 450); monter([[1300 / V_, () => plateau.planJoueur(id, { bas: true })]]); }
+        if (!r.court && Math.random() < 0.5) commenter(unBon ? REPLIQUES.eve : REPLIQUES.eveFaux, { duree: r.duree, delai: 2700 / V_, limite: (m.type === 'vraifaux' ? 2900 : 3500) / V_, ms: 2600 / V_, qui: 'Ève Idemment' });
+      }
+      break;
+    }
+    case 'boom': {
+      const v = e.boom && e.boom.victimeId; son.arreterExtrait(); son.suspense(false); son.public('deception', 1); plateau.eclairage('boum', 14); plateau.public('decu', 1, 3 / V_); plateau.photos(1.5); if (v) plateau.coupeGroupe(v); else plateau.plan('large', { direct: true, raideur: 3 }); dire(tirer(REPLIQUES.boom), 4500 / e.vitesse);
+      plateau.sequence([[1500 / V_, () => plateau.plan('large', { direct: true, raideur: 3 })], [2600 / V_, () => { plateau.eclairage('jeu', 1.4); if (v) plateau.planJoueur(v, { bas: true }); }], [4800 / V_, () => { for (const j of e.joueurs) if (j.id !== v && Math.random() < 0.6) plateau.geste(j.id, 'rit'); plateau.coupeGroupe(null); }]]);
+      break;
+    }
+    case 'cadeau':
+      plateau.sequence([]); son.arreterExtrait(); plateau.roquetteSur(null); son.ambiance(true); plateau.ambiance = 0.6; plateau.confettis(false); plateau.eteindreDomes(); plateau.preparerCadeau(e.cadeau.id); plateau.eclairage('cadeau', 3); plateau.poursuivre(e.cadeau.id, 0.55); plateau.public('suspense', 1, 0);
+      if (!e.cadeau.ouvert) dire(tirer(REPLIQUES.cadeau), 7000 / e.vitesse);
+      break;
+    case 'scores':
+      { const d = volet(null, V_); plateau.sequence([[d, () => plateau.plan('large', { direct: true })], [d + 2500 / V_, () => plateau.plan('mur', { direct: true })]]); } son.arreterExtrait(); plateau.roquetteSur(null); son.ambiance(true); son.public('applaudir', 0.85); plateau.eclairage('theme', 3); plateau.public('applaudit', 0.9, 4 / V_); plateau.ola(); plateau.ambiance = 0.45;
+      { const t = e.joueurs.slice().sort((a, b) => b.score - a.score); if (t[0]) plateau.geste(t[0].id, 'bon'); if (t.length > 1) plateau.geste(t[t.length - 1].id, 'doute'); }
+      dire(null); setTimeout(() => { if (etat.phase === 'scores') voix.dire('guz', tirer(REPLIQUES.scores)); }, 700);
+      break;
+    case 'final':
+      plateau.sequence([]); son.arreterExtrait(); plateau.roquetteSur(null); son.suspense(false); son.fx.victoire(); setTimeout(() => { if (etat.phase === 'final') son.ambiance(true); }, 5200); plateau.ambiance = 0.95; plateau.eclairage('fete', 3); plateau.public('delire', 1, 9 / V_); plateau.ola(); plateau.photos(3);
+      plateau.confettis(true); plateau.podium(e.final.classement); if (e.final.classement[0]) plateau.poursuivre(e.final.classement[0].id, 0.5); dire(null); setTimeout(() => { if (etat.phase === 'final') Promise.resolve(voix.dire('guz', tirer(REPLIQUES.final))).then((s) => plateau.parler('guz', s || 4)); }, 2300);
+      break;
+    default: break;
+  }
+}
+
+function surEtat(p, e) {
+  plateau.majJoueurs(e.joueurs); plateau.ambiancer(e.ambiance);      // lumières et grand mur : ceux du thème de la manche
+  if (!ouvert) return;
+  const q = e.question, qp = p && p.question;
+  const nouvelleQ = !!q && (!qp || qp.uid !== q.uid);
+  if (!p || p.phase !== e.phase || nouvelleQ || (e.aide && (!p.aide || p.aide.n !== e.aide.n))) entrerPhase(e, nouvelleQ, p);
+  if (e.phase === 'question') for (const id of Object.keys(e.repondu)) { plateau.allumer(id, '#ffffff'); if (!(p && p.phase === 'question' && p.repondu[id])) plateau.geste(id, 'tape'); }
+}
+
+function surFx(f) {
+  if (!ouvert || !etat) return;
+  const a = f.atout && D.atouts[f.atout]; cartes.fx(f);
+  switch (f.type) {
+    case 'rejoint': son.fx.pop(); if (etat.phase === 'accueil') { plateau.plan('accueil', { raideur: 2 }); plateau.public('applaudit', 0.8, 2.5); son.public('applaudir', 0.5); } setTimeout(() => plateau.geste(f.id, 'salut'), 900); replique(f.id, 'entre', 1500); break;
+    case 'buzzer': if (etat.phase === 'accueil') son.fx.buzzer(f.buzzer); break;
+    case 'danse': { const c = D.couleurs[(etat.joueurs.find((j) => j.id === f.id) || {}).couleur || 0]; plateau.danser(f.id, f.danse, c); if (etat.phase !== 'question') son.fx.danse(); if (etat.phase === 'accueil' && Math.random() < 0.3) dire(tirer(REPLIQUES.danse), 3200); break; }
+    case 'mise': son.fx.pop(); pop(f.id, f.tapis ? 'Tapis !' : 'Misé', f.tapis ? 'buzz' : 'bon'); plateau.sauter(f.id); if (f.tapis) { plateau.public('joie', 0.7, 2); if (Math.random() < 0.7) setTimeout(() => { if (etat.phase === 'mise') dire(tirer(REPLIQUES.tapis), 3400); }, 200); } break;
+    case 'cadeau': lancerRemise(f); break;
+    case 'buzz': voix.taire('plateau'); son.fx.buzzer(f.buzzer); popBuzzer(f.id, f.buzzer); if (plateau.hote) plateau.hote('guz', 'buzz'); plateau.onde(); plateau.allumer(f.id, '#FFD23F'); plateau.jouer(f.id, 'buzz'); replique(f.id, 'buzz', 450); break;
+    case 'bon': son.fx.bon(); plateau.sauter(f.id); plateau.eclairage('bon', 6); plateau.public('debout', 1, 2.6); plateau.applaudir(f.id, 2.2); replique(f.id, 'bon', 200); break;
+    case 'faux': son.fx.faux(); plateau.secouer(f.id); plateau.public('decu', 1, 2); replique(f.id, 'faux', 250, etat.manche && etat.manche.type === 'roquette' ? 2.9 : 0); break;
+    case 'autoTomate': son.fx.faux(); plateau.tomate(f.id, f.id, false, { arrive() { son.fx.splash(); if (f.perte) pop(f.id, '🍅 -' + f.perte, 'moins'); replique(f.id, 'tomate', 1500 / (etat.vitesse || 1)); }, fin() { if (etat.phase === 'resultat') plateau.plan(plateau.general(), { direct: true }); } }); break;
+    case 'tomate': {
+      const v = etat.vitesse || 1; plateau.sequence([]); plateau.eclairage('viser', 9); plateau.poursuivre(f.de, 0.7); plateau.public('suspense', 1, 1.2 / v);
+      const V = f.miroir ? f.de : f.a;                                            // avec un miroir, c'est le lanceur qui la prend
+      plateau.tomate(f.de, f.a, f.protege, {
+        miroir: f.miroir, rebond() { son.fx.miroir(); pop(f.a, '🪞', 'emoji'); plateau.poursuivre(f.de, 0.8); setTimeout(() => son.fx.sifflement(), 120 / v); },
+        part() { son.fx.sifflement(); plateau.poursuivre(f.a, 0.8); },
+        arrive() { son.fx.splash(); plateau.public('joie', 1, 3 / v); plateau.regarder(V, 3); if (f.protege) pop(f.a, '🛡️', 'emoji'); else { if (f.perte) pop(V, '🍅 -' + f.perte, 'moins'); if (Math.random() < 0.45) setTimeout(() => { if (etat.phase === 'resultat') dire(tirer(REPLIQUES.tomate), 3200 / v); }, 700 / v); else replique(V, 'tomate', 2300 / v); } if (!f.miroir) setTimeout(() => plateau.geste(f.de, 'rit'), 500 / v); },
+        fin() { if (etat.phase !== 'resultat') return; plateau.plan(plateau.general(), { direct: true }); plateau.eclairage('bon', 5); setTimeout(() => { if (etat.phase === 'resultat') plateau.eclairage('jeu', 1.6); }, 1600 / v); plateau.sauter(f.miroir ? f.a : f.de); plateau.applaudir(f.miroir ? f.a : f.de, 2); },
+      });
+      break;
+    }
+    case 'roquetteVers': son.fx.sifflement(); plateau.roquetteVers(f.de, f.par || f.a); if (f.par) setTimeout(() => { son.fx.miroir(); plateau.geste(f.par, 'rit'); son.fx.sifflement(); plateau.roquetteVers(f.par, f.a); plateau.coupeGroupe(f.a); }, 1350 / (etat.vitesse || 1)); break;
+    case 'boom': son.fx.boum(); plateau.boum(f.id, f.protege); break;
+    case 'pompe': { const E = etat.question && etat.question.epreuve; son.fx.pompe(E ? Math.min(1, f.n / E.max) : 0); plateau.pompe(f.id, f.n, maintenant()); break; }
+    case 'creve': son.fx.paf(); plateau.creve(f.id); pop(f.id, 'PAF !', 'moins'); plateau.public('joie', 0.8, 1.6); if (Math.random() < 0.5) commenter(REPLIQUES.creve, { delai: 700, limite: 900, ms: 2600 }); else replique(f.id, 'faux', 900); break;
+    case 'note': plateau.note(f.id, TOUCHES[f.i][0], f.juste); if (f.juste) son.fx.echo(f.i, 0.16); else son.fx.tac(); if (etat.question && etat.question.epreuve && etat.question.epreuve.faits) { const E = etat.question.epreuve; E.faits[f.id] = f.n; if (!f.juste) E.rates[f.id] = true; } if (f.fini) pop(f.id, f.juste ? '✓' : '✗', f.juste ? 'bon' : 'moins'); break;
+    case 'trait': { const F = plateau.feuille; if (!F) break; if (f.efface) F.effacer(); else if (f.refait) fetch('/api/dessin').then((x) => x.json()).then((l) => F.poser(l)).catch(() => {}); else F.ajouter(f); break; }
+    case 'miroir': son.fx.miroir(); pop(f.id, '🪞', 'emoji'); annoncer(`${(persoDe(f.id) || {}).atoutNom || 'Le miroir'} : ${nomDe(f.id).replace(/&amp;/g, '&')} renvoie tout à ${nomDe(f.de).replace(/&amp;/g, '&')}`); plateau.geste(f.id, 'rit'); break;
+    case 'atout':
+      (f.atout === 'gel' ? son.fx.gel : son.fx.atout)();
+      pop(f.de, a.emoji, 'emoji');
+      if (f.a) setTimeout(() => pop(f.a, a.emoji, 'emoji'), 380);
+      annoncer(`${nomDe(f.de).replace(/&amp;/g, '&')} : ${(persoDe(f.de) || a).atoutNom || a.nom}${f.a ? ' sur ' + nomDe(f.a).replace(/&amp;/g, '&') : ''}`);
+      break;
+    case 'bouclier': son.fx.bouclier(); pop(f.id, '🛡️', 'emoji'); annoncer(`${(persoDe(f.id) || {}).atoutNom || 'Le bouclier'} : ${nomDe(f.id)} bloque l'attaque`); break;
+    case 'chance': son.fx.atout(); pop(f.id, '♻️', 'emoji'); break;
+    case 'elimine': setTimeout(() => { son.fx.faux(); pop(f.id, 'K.-O.', 'ko'); }, 400); break;
+    default: break;
+  }
+}
+
+function ouvrir() {
+  if (ouvert) return;
+  ouvert = true;
+  son.debloquer();
+  if (etat) { entrerPhase(etat, !!etat.question); rendre(); }
+}
+
+// ---------------------------------------------------------------- boucles légères
+function animerBarres() {
+  const now = maintenant();
+  for (const i of document.querySelectorAll('.barre i')) {
+    const f = Math.max(0, Math.min(1, (Number(i.dataset.fin) - now) / Number(i.dataset.duree)));
+    i.style.transform = 'scaleX(' + f.toFixed(3) + ')';
+    i.style.background = f < 0.25 ? 'var(--klaxon)' : 'var(--citron)';
+  }
+  if (!superpose) replacer();
+  // l'image mystère devient nette pendant le temps de réponse
+  for (const i of document.querySelectorAll('[data-net]')) { const f = Math.max(0, Math.min(1, (now - Number(i.dataset.net)) / (Number(i.dataset.duree) * 0.9))); i.style.filter = `blur(${(3 * (1 - f) ** 1.7).toFixed(2)}rem) saturate(${(0.5 + f * 0.5).toFixed(2)})`; i.style.transform = `scale(${(1.22 - f * 0.2).toFixed(3)})`; }
+  requestAnimationFrame(animerBarres);
+}
+setInterval(() => {
+  rendre();
+  const e = etat;
+  if (!ouvert || !e || e.phase !== 'question' || !e.question) return;
+  const now = maintenant(), q = e.question;
+  if (now < q.ouvreA) return;
+  const reste = (q.finA - now) * e.vitesse;
+  if (reste < 5200 && !tension && e.manche.type !== 'roquette') { tension = true; if (q.type !== 'audio') plateau.eclairage(e.manche.type === 'battle' ? 'battle' : 'suspense', 1.8); plateau.public('suspense', 1, 0); }
+  if (q.epreuve && q.epreuve.type === 'ballon' && plateau.tension) for (const j of e.joueurs) if (plateau.tension(j.id) > 0.15 && Math.random() < 0.10 + 0.4 * plateau.tension(j.id)) { son.fx.couine(); break; }
+  if (e.manche.type === 'roquette') { if (now - dernierTic > 430) { dernierTic = now; (Math.floor(now / 430) % 2 ? son.fx.tic : son.fx.tac)(); } }
+  else if (reste < 5200 && now - dernierTic > 950) { dernierTic = now; son.fx.tic(); }
+}, 150);
+requestAnimationFrame(animerBarres);
+
+// ---------------------------------------------------------------- liaison et commandes
+const flux = new EventSource('/flux?pid=tv');
+flux.addEventListener('etat', (ev) => {
+  const p = etat;
+  etat = JSON.parse(ev.data);
+  decalage = etat.maintenant - Date.now();
+  if (p && p.version && etat.version && p.version !== etat.version) { location.reload(); return; }          // le jeu vient d'être mis à jour
+  if (p && p.voix !== etat.voix) { voix.recharger(); if (!etat.installation) son.recharger(); }          // les voix ElevenLabs viennent d'arriver
+  surEtat(p, etat);
+  rendre();
+});
+flux.addEventListener('fx', (ev) => surFx(JSON.parse(ev.data)));
+if (!superpose) creerMinuit({
+  heure: maintenant, essai: Number(prm.get('minuit')) || 0, phrases: REPLIQUES, dire: (qui, t) => dire(t, 0, qui === 'eve' ? 'Ève' : 'Guz'), tic: () => son.fx.tic(), petard: (x) => son.fx.petard(x),
+  libre: () => !!etat && ['accueil', 'choixTheme', 'scores', 'final'].includes(etat.phase) && !voix.occupe('plateau'),
+  fete() { plateau.confettis(true); plateau.public('delire', 1, 13); plateau.ola(); plateau.photos(3); son.fx.fanfare(); son.public('bravo', 1); if (['accueil', 'scores', 'final', 'choixTheme'].includes(etat.phase)) { plateau.eclairage('fete', 3); for (const j of etat.joueurs) plateau.geste(j.id, 'gagne'); setTimeout(() => { if (['accueil', 'choixTheme', 'scores'].includes(etat.phase)) plateau.eclairage(etat.phase === 'accueil' ? 'accueil' : 'jeu', 1.2); }, 14000); } },
+  finFete() { if (etat.phase !== 'final') plateau.confettis(false); },
+});
+// une télé rechargée en plein gribouillage retrouve le dessin
+if (plateau.feuille) fetch('/api/dessin').then((r) => r.json()).then((l) => { if (l.length && plateau.feuille.vide) plateau.feuille.poser(l); }).catch(() => {});
+
+document.addEventListener('click', (ev) => {
+  const el = ev.target.closest('[data-a]');
+  if (!el) return;
+  if (el.dataset.a === 'ouvrir') ouvrir();
+  if (el.dataset.a === 'theme') act('theme', { themeId: el.dataset.id });
+});
+document.addEventListener('keydown', (ev) => {
+  if (ev.repeat) return;
+  const k = ev.key.toLowerCase();
+  if (k === 'f') { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => {}); return; }
+  if (!ouvert) { if (k === 'enter' || k === ' ') { ev.preventDefault(); ouvrir(); } return; }
+  if (!etat) return;
+  if (k === 'v') { voix.couper(!voix.estCoupee()); annoncer(voix.estCoupee() ? 'Voix coupées' : 'Voix rétablies'); }
+  if (k === 'm') { son.couper(!son.estMuet()); annoncer(son.estMuet() ? 'Son coupé' : 'Son rétabli'); }
+  if (k === 'g') {
+    const suivante = { haute: 'moyenne', moyenne: 'basse', basse: 'haute' }[qualite];
+    try { localStorage.setItem('guz-qualite', suivante); } catch { /* stockage indisponible */ }
+    location.reload();
+  }
+  if (k === 't') { const L = Object.keys(TAILLES); taille = L[(L.indexOf(taille) + 1) % L.length]; try { localStorage.setItem('guz-taille', taille); } catch { /* stockage indisponible */ } reglerTaille(); annoncer({ petite: 'Petits textes', normale: 'Textes normaux', grande: 'Grands textes' }[taille], 1500); }
+  if (k === 'u' && etat.phase === 'accueil' && etat.maj && ['dispo', 'rate'].includes(etat.maj.etape)) act('maj');
+  if (k === 'a' && etat.phase === 'accueil') { if (adresseVue) iAdresse++; adresseVue = true; clearTimeout(minuterieAdresse); minuterieAdresse = setTimeout(() => { adresseVue = false; rendre(); }, 15000); rendre(); }
+  if (k === 'enter' || k === ' ') {
+    ev.preventDefault();
+    if (etat.phase === 'accueil') act('lancer');
+    else if (etat.phase === 'final') act('rejouer');
+    else if (['intro', 'aide', 'annonceManche', 'resultat', 'scores', 'boom', 'transfert'].includes(etat.phase)) act('passer');
+  }
+  if (k === 'escape' && etat.phase !== 'accueil') {
+    if (Date.now() - dernierEchap < 1800) act('arreter');
+    else { dernierEchap = Date.now(); annoncer('Appuie encore sur Échap pour arrêter la partie'); }
+  }
+});
+// si l'image saccade en qualité haute ou moyenne, on le dit une fois
+let mesures = 0, lentes = 0;
+const veille = setInterval(() => {
+  const ips = plateau.compterImages() / 3;
+  if (!ouvert || document.hidden) return;
+  mesures++;
+  if (ips < 24) lentes++;
+  if (mesures >= 4) {
+    clearInterval(veille);
+    if (lentes >= 3 && qualite !== 'basse') annoncer('Image saccadée ? Appuie sur G pour alléger les graphismes', 7000);
+  }
+}, 3000);
+if (prm.get('auto')) ouvrir();
+window.guz = { plateau, son, voix, ouvrir, etat: () => etat, poser: (e) => { const p = etat; flux.close(); etat = e; decalage = 0; surEtat(p, e); rendre(); } };
+window.guzPret = true;
+
+// ---------------------------------------------------------------- vitres : Unreal floute la 3D sous chaque panneau.
+// La page lui donne la place de ses vitres dans son titre : V|gauche,haut,droite,bas,arrondi;…  (en 1/10000 de l'écran)
+if (superpose) {
+  const VITRES = '.carte-joueur,.pancarte:not(.regle-nb),.replique,#bulle,.carte-theme,.energie > div,.puce,.statut:not(.alerte),.pied-accueil,.suite-final,.boum + p,.rep:not(.bonne),#annonce.vu,.titre';
+  setInterval(() => {
+    const L = innerWidth, H = innerHeight, r = [];
+    for (const v of document.querySelectorAll(VITRES)) {
+      if (v.parentElement.closest('.pancarte,.cachees')) continue;
+      const b = v.getBoundingClientRect(); if (!b.width) continue;
+      r.push([b.left / L, b.top / H, b.right / L, b.bottom / H, Math.min(parseFloat(getComputedStyle(v).borderTopLeftRadius) || 0, b.height / 2) / H].map((x) => Math.round(x * 1e4)).join(','));
+    }
+    const t = 'V|' + r.join(';');
+    if (document.title !== t) document.title = t;
+  }, 60);
+}

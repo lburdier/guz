@@ -1,0 +1,46 @@
+IDÉES DE MORCEAUX POUR TES THÈMES MUSICAUX
+==========================================
+Ce sont des titres à aller chercher toi-même : le jeu ne contient aucune musique du commerce.
+Nomme chaque fichier « Artiste - Titre.mp3 » et dépose-le dans le dossier du thème.
+
+
+Dossier  gta-6   (radios du jeu, d'après les listes publiées à sa sortie en novembre 2026)
+-------------------------------------------------------------------------------------------
+Flash FM               Dua Lipa - Houdini · Britney Spears - Gimme More · Daft Punk - Around the World · Justice - DVNO
+Emotion 98.3           Phil Collins - In the Air Tonight · Roxette - Listen to Your Heart · Heart - Alone · George Michael - Father Figure
+Honey FM               Mariah Carey - Vision of Love · TLC - Creep · Toni Braxton - You're Makin' Me High
+Cocoteo FM             Bad Bunny - EoO · ROSALÍA - CANDY · Don Omar - Intocable
+Dirty South Classics   OutKast - Player's Ball · Gucci Mane - Lemonade · Three 6 Mafia - Side 2 Side
+AfroBank FM            Burna Boy - Bigger · Asake - Joha · William Onyeabor - Fantastic Man
+The Chamber 106.6      Metallica - Master of Puppets · Slayer - Raining Blood
+Stockyard FM           LCD Soundsystem - North American Scum
+Back Country Radio     Glen Campbell - Rhinestone Cowboy
+Radio La Ola           Celia Cruz - Bemba Colorá
+Bandes-annonces        Tom Petty - Love Is a Long Road · The Pointer Sisters - Hot Together
+Source : guide des radios de GTA 6 publié par jvfrance.com (une partie seulement des 800 morceaux du jeu).
+
+
+Dossier  jul
+------------
+Ses titres les plus écoutés : La Bandite · JCVD · Avant la douane · Tchikita · J'oublie tout · Toto et Ninetta · J'ai tout su
+Avec d'autres artistes : Bande organisée (13 Organisé) · La street (avec Morad)
+Les classiques : On m'appelle l'ovni · Wesh alors · Sort le cross volé · Alors la zone
+Source pour les plus écoutés : purebreak.com.
+
+
+Dossier  tubes-de-soiree
+------------------------
+Les plus écoutés en France en 2026 (classements Spotify et Deezer) :
+  Disiz & Theodora - melodrama · Nono La Grinta - LOVE YOU · PLK - Pocahontas · RnBoi - MON BÉBÉ · Mauvais Djo - Pilé
+  Rambo Goyard - B.M.S (by my side) · Aya Nakamura & La Rvfleuze - Sexy Nana · Leto - Pineapple · Mauvais Djo - Maladie
+  Gambi - RENÉ CAOVILLA · Bad Bunny - NUEVAYoL · HUGEL - Jamaican (Bam Bam)
+Pour les parents et les grands-parents :
+  Queen - Don't Stop Me Now · ABBA - Dancing Queen · Michael Jackson - Billie Jean · Earth, Wind & Fire - September
+  Indochine - L'Aventurier · Claude François - Alexandrie Alexandra · Céline Dion - Pour que tu m'aimes encore
+  Gala - Freed from Desire · Daft Punk - One More Time · Stromae - Alors on danse · Magic System - Magic in the Air
+  Aya Nakamura - Djadja · Gims - Sapés comme jamais
+Source pour 2026 : jds.fr (top Spotify et Deezer France).
+
+
+Astuce : la liste « leurres » du fichier theme.json de chaque dossier contient déjà ces titres.
+Le jeu s'en sert pour fabriquer des mauvaises réponses crédibles, même si tu n'as mis que quelques fichiers.

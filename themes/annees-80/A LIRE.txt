@@ -1,0 +1,12 @@
+Ce thème n'apparaît dans le jeu que lorsqu'il contient au moins deux morceaux.
+
+1. Dépose ici tes fichiers audio (mp3, m4a, wav, ogg ou flac).
+2. Nomme-les  « Artiste - Titre.mp3 »   exemple :  Années 80 - Tchikita.mp3
+3. Relance une partie : chaque fichier devient une question de blind test.
+
+Les mauvaises réponses sont piochées dans les autres morceaux du dossier,
+puis dans la liste « leurres » du fichier theme.json (des titres plausibles, sans fichier audio).
+Des idées de morceaux : voir IDEES-DE-MUSIQUES.txt dans le dossier « themes ».
+
+Le jeu ne passe que 20 secondes de chaque morceau, jamais le morceau entier.
+Une image à côté (même nom, .jpg ou .png) remplace l'image dessinée par GUZ.

@@ -1,0 +1,190 @@
+'use strict';
+// Test automatique : lance le serveur en accéléré et fait jouer des robots jusqu'au podium.
+//   node tests/partie-auto.js            -> série complète
+//   node tests/partie-auto.js 4 complete -> une seule partie à 4 joueurs
+const { spawn } = require('child_process');
+const path = require('path');
+
+const PORT = 3900 + Math.floor(Math.random() * 80);
+const BASE = 'http://127.0.0.1:' + PORT;
+const VITESSE = Number(process.env.VITESSE_TEST || 25);
+const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+const alea = (t) => t[Math.floor(Math.random() * t.length)];
+
+async function action(corps) {
+  const r = await fetch(BASE + '/api/action', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corps) });
+  return r.json();
+}
+
+async function ecouter(pid, surEvenement, signal) {
+  const r = await fetch(BASE + '/flux?pid=' + pid, { signal });
+  const lecteur = r.body.getReader();
+  const dec = new TextDecoder();
+  let tampon = '';
+  for (;;) {
+    const { value, done } = await lecteur.read();
+    if (done) return;
+    tampon += dec.decode(value, { stream: true });
+    let i;
+    while ((i = tampon.indexOf('\n\n')) >= 0) {
+      const bloc = tampon.slice(0, i); tampon = tampon.slice(i + 2);
+      const ev = /^event: (.+)$/m.exec(bloc), da = /^data: (.+)$/m.exec(bloc);
+      if (ev && da) surEvenement(ev[1], JSON.parse(da[1]));
+    }
+  }
+}
+
+async function partie(nb, format, bilan) {
+  const ctrl = new AbortController();
+  const stats = { phases: new Set(), fx: {}, refus: {}, themes: new Set(), types: new Set(), questions: 0, anomalies: [] };
+  const persos = ['cathy', 'ella', 'albert', 'regis', 'kevin', 'steeve', 'jeanmi', 'bacon', 'gloria', 'mangalie', 'pauline', 'luna', 'theo', 'patrick', 'mamie'];
+  const noms = ['Lucas', 'Maman', 'Papa', 'Léo', 'Inès', 'Mamie', 'Tonton', 'Zoé'];
+  const bots = [];
+  let etatTv = null, fini = null;
+  const termine = new Promise((r) => { fini = r; });
+
+  ecouter('tv', (ev, d) => {
+    if (ev === 'fx') { stats.fx[d.type] = (stats.fx[d.type] || 0) + 1; return; }
+    etatTv = d;
+    stats.phases.add(d.phase);
+    if (d.manche) { stats.types.add(d.manche.type); if (d.manche.theme) stats.themes.add(d.manche.theme.id); }
+    for (const j of d.joueurs) {
+      if (j.score < 0) stats.anomalies.push('score négatif ' + j.nom);
+      if (j.energie != null && (j.energie < 0 || j.energie > 100)) stats.anomalies.push('énergie hors bornes ' + j.nom);
+    }
+    if (d.question) {
+      const T = d.manche && d.manche.type, c = d.question.choix.length, juste = T === 'nombre' ? !!d.question.nombre && !c : T === 'ballon' || T === 'echo' ? !c : T === 'quidenous' ? c >= 2 && c <= 8 : c >= 2 && c <= 4; if (!juste) stats.anomalies.push('nombre de choix ' + c + ' en ' + T);
+      if (d.question.type === 'audio' && !d.question.audio) stats.anomalies.push('question audio sans fichier');
+      if (new Set(d.question.choix.map((c) => c.t)).size !== d.question.choix.length) stats.anomalies.push('choix en double');
+      if (d.question.morceau && ['question', 'reponseBuzz', 'cible'].includes(d.phase)) stats.anomalies.push('le titre du morceau fuit avant la réponse');
+      const im = d.question.choix.filter((c) => c.i).length; if (im && im !== d.question.choix.length) stats.anomalies.push('images de choix incomplètes : elles trahiraient la réponse');
+      stats.formes = stats.formes || new Set(); stats.formes.add(d.question.texte);
+    }
+    if (d.phase === 'question' && d.manche.type === 'nombre' && 'valeur' in d.question) stats.anomalies.push('le nombre à trouver fuit avant la réponse');
+    if (d.phase === 'mise' && Object.values(d.mises || {}).some((x) => x !== true)) stats.anomalies.push('les mises des autres sont visibles');
+    if (d.phase === 'aide' && d.aide) {                                              // la présentation d'Ève : les pages défilent dans l'ordre, une seule fois chacune
+      stats.pages = stats.pages || []; const p = stats.pages[stats.pages.length - 1];
+      if (!p || p.n !== d.aide.n) { if (d.aide.n !== (p ? p.n + 1 : 1)) stats.anomalies.push('page des règles sautée'); stats.pages.push({ n: d.aide.n, page: d.aide.page }); if (nb % 2) { action({ pid: 'tv', a: 'suite', n: d.aide.n }); action({ pid: 'tv', a: 'suite', n: d.aide.n }); } }      // deux fois de suite : la seconde ne doit rien faire
+      if (nb < 2 && d.aide.page === 'atouts') stats.anomalies.push('les atouts expliqués à un joueur seul');
+    }
+    if (d.phase === 'annonceManche' && nb === 5) action({ pid: 'tv', a: 'suite', n: d.mancheIndex });
+    if (d.phase === 'cadeau' && !d.cadeau.ouvert && (d.cadeau.objet || JSON.stringify(d.cadeau).includes('_objet'))) stats.anomalies.push('le cadeau est connu avant d\'être ouvert');
+    if (d.phase === 'cadeau' && d.cadeau.ouvert) stats.cadeau = d.cadeau;
+    if (d.phase === 'final') { if (!d.cadeau || !d.cadeau.tresor || d.cadeau.id !== d.final.classement[0].id) stats.anomalies.push('pas de cadeau pour le gagnant'); fini(d); }
+  }, ctrl.signal).catch(() => {});
+
+  for (let i = 0; i < nb; i++) {
+    const r = await action({ a: 'rejoindre', nom: noms[i], perso: persos[i % persos.length], couleur: i, motif: 0 });
+    if (!r.ok) throw new Error('rejoindre : ' + r.e);
+    if (!r.profil || !/^[A-HJ-NP-Z2-9]{8}$/.test(r.profil.code)) throw new Error('profil absent');
+    const bot = { pid: r.pid, code: r.profil.code, etat: null, vu: {} };
+    bots.push(bot);
+    ecouter(bot.pid, (ev, d) => { if (ev === 'etat') bot.etat = d; }, ctrl.signal).catch(() => {});
+  }
+  await pause(150);
+  const noter = (r) => { if (r && !r.ok) stats.refus[r.e] = (stats.refus[r.e] || 0) + 1; };
+  noter(await action({ pid: bots[0].pid, a: 'reglage', format, aide: nb !== 6 }));
+  noter(await action({ pid: bots[0].pid, a: 'lancer' }));
+
+  let tourTheme = bilan.tourTheme || 0;
+  const boucle = setInterval(async () => {
+    for (const bot of bots) {
+      const e = bot.etat; if (!e || bot.occupe) continue;
+      const moi = e.joueurs.find((j) => j.id === bot.pid); if (!moi) continue;
+      const autres = e.joueurs.filter((j) => j.id !== bot.pid && j.connecte && !j.elimine);
+      const q = e.question, now = Date.now();
+      const envoyer = async (corps) => { bot.occupe = true; try { noter(await action(Object.assign({ pid: bot.pid }, corps))); } finally { bot.occupe = false; } };
+      // les quatre épreuves : gonfler, refaire la suite, dessiner et deviner, voter
+      if (e.phase === 'question' && q && q.epreuve && now >= q.ouvreA && !(moi.gel > now)) {
+        if (bot.uid !== q.uid) { bot.uid = q.uid; bot.but = (q._limite || 0) * (0.45 + Math.random() * 0.62); bot.n = 0; bot.fini = false; bot.trait = 0; }
+        const T = q.epreuve.type; if (bot.fini) continue;
+        if (T === 'ballon') { if (Math.random() < 0.5) { const k = bot.n + 1 < bot.but; if (!k) { bot.fini = true; continue; } bot.occupe = true; try { const x = await action({ pid: bot.pid, a: 'pompe', n: 1 }); if (x.creve || !x.ok) bot.fini = true; else bot.n = x.n; stats.fx.gonfle = (stats.fx.gonfle || 0) + 1; } finally { bot.occupe = false; } } continue; }
+        if (T === 'echo') { if (Math.random() < 0.3) { bot.occupe = true; try { const v = q._suite[bot.n], x = await action({ pid: bot.pid, a: 'note', i: Math.random() < 0.94 ? v : (v + 1) % 4 }); bot.n++; if (!x.ok || x.fini) bot.fini = true; stats.fx.notes = (stats.fx.notes || 0) + 1; } finally { bot.occupe = false; } } continue; }
+        if (T === 'dessin' && q.epreuve.artiste === bot.pid) { if (bot.trait < 6 && now >= (q.epreuve.debutA || 0)) { bot.trait++; bot.occupe = true; try { if (bot.trait === 1) { const x = await action({ pid: bot.pid, a: 'mot' }); if (!x.mot) stats.anomalies.push('le dessinateur ne reçoit pas son mot'); } const x = await action({ pid: bot.pid, a: 'trait', s: bot.trait, c: 0, e: 1, p: [100 * bot.trait, 200, 100 * bot.trait + 60, 500] }); if (x.ok) stats.fx.traits = (stats.fx.traits || 0) + 1; } finally { bot.occupe = false; } } continue; }
+        if (Math.random() < 0.12) { bot.fini = true; await envoyer({ a: 'repondre', choix: T === 'dessin' && Math.random() < 0.6 ? q._bonne : alea(q.choix.map((_, i) => i)) }); } continue;
+      }
+      const reponse = () => {
+        const bonne = q._bonne;
+        if (Math.random() < 0.62) return bonne;
+        const f = q.choix.map((_, i) => i).filter((i) => i !== bonne && !moi.caches.includes(i));
+        return f.length ? alea(f) : bonne;
+      };
+      if (e.phase === 'cadeau' && !e.cadeau.ouvert && Math.random() < 0.3) { await envoyer({ a: 'ouvrirCadeau' }); continue; }
+      if (Math.random() < 0.01) { await envoyer({ a: 'danse', danse: alea(['dab', 'moonwalk', 'vague', 'etoile', 'canard', 'twist']) }); continue; }
+      if (Math.random() < 0.004) { await envoyer({ a: 'buzzer', buzzer: alea(['klaxon', 'canard', 'prout', 'gong']) }); continue; }
+      // atout, de temps en temps
+      if (moi.atout && autres.length && ['question', 'resultat', 'annonceManche', 'scores'].includes(e.phase) && Math.random() < 0.03) { await envoyer({ a: 'atout', cibleId: alea(autres).id }); continue; }
+      if (e.phase === 'choixTheme' && e.choisisseurId === bot.pid && Math.random() < 0.3) {
+        const t = e.themes[tourTheme++ % e.themes.length];
+        await envoyer({ a: 'theme', themeId: t.id }); continue;
+      }
+      if (e.phase === 'question' && q && now >= q.ouvreA && !(moi.gel > now)) {
+        const type = e.manche.type;
+        if (type === 'nombre' && !e.repondu[bot.pid] && Math.random() < 0.18) { const n = q.nombre, x = Math.random() < 0.1 ? q._valeur : n.min + Math.random() * (n.max - n.min); await envoyer({ a: 'estimer', valeur: Math.round(x / n.pas) * n.pas < n.min ? n.min : Math.min(n.max, Math.round(x / n.pas) * n.pas) }); continue; }
+        if (['chrono', 'battle', 'vraifaux', 'image', 'mise'].includes(type) && !e.repondu[bot.pid] && !moi.elimine && Math.random() < 0.18) { await envoyer({ a: 'repondre', choix: reponse() }); continue; }
+        if (type === 'roquette' && e.porteurId === bot.pid && Math.random() < 0.2) { await envoyer({ a: 'repondre', choix: reponse() }); continue; }
+        if (type === 'tomates' && !moi.verrou && Math.random() < 0.08) { await envoyer({ a: 'buzz' }); continue; }
+      }
+      if (e.phase === 'mise' && !(e.mises || {})[bot.pid] && Math.random() < 0.15) { const p = Math.max(100, moi.score); await envoyer({ a: 'miser', mise: Math.random() < 0.15 ? 'tapis' : alea([100, 250, 500].filter((v) => v <= p)) }); continue; }
+      if (e.phase === 'reponseBuzz' && e.buzzeurId === bot.pid && Math.random() < 0.3) { await envoyer({ a: 'repondre', choix: reponse() }); continue; }
+      if (e.phase === 'cible' && e.cible && e.cible.id === bot.pid && autres.length && Math.random() < 0.3) { await envoyer({ a: 'cibler', cibleId: alea(e.joueurs.filter((j) => j.id !== bot.pid && j.connecte)).id }); continue; }
+    }
+  }, 12);
+
+  const delai = setTimeout(() => fini(null), 240000);
+  const fin = await termine;
+  clearTimeout(delai); clearInterval(boucle);
+  bilan.tourTheme = tourTheme;
+  let verdict = 'OK';
+  const vues = (stats.pages || []).length, prevues = nb === 6 ? 0 : 7 - (format === 'express' ? 1 : 0) - (nb < 2 ? 1 : 0); if (vues !== prevues) stats.anomalies.push(`règles d'Ève : ${vues} pages au lieu de ${prevues}`);
+  if (!fin) { verdict = 'BLOQUÉ en phase ' + (etatTv && etatTv.phase); }
+  else {
+    const c = fin.final.classement;
+    const rangs = c.map((x) => x.rang).sort((a, b) => a - b).join(',');
+    if (c.length !== nb) stats.anomalies.push('classement incomplet ' + c.length + '/' + nb);
+    if (rangs !== Array.from({ length: nb }, (_, i) => i + 1).join(',')) stats.anomalies.push('rangs incohérents ' + rangs);
+    const g = bots.find((b) => b.pid === c[0].id), p = g && await action({ a: 'profilJoueur', code: g.code, restaurer: true });
+    if (!p || !p.ok || !p.profil.tresors.some((t) => t.id === fin.cadeau.objet)) stats.anomalies.push('le cadeau n\'est pas dans le profil du gagnant');
+    if (stats.anomalies.length) verdict = 'ANOMALIES';
+  }
+  const attendus = process.env.GUZ_MANCHES ? process.env.GUZ_MANCHES.split(',') : nb < 2 ? ['chrono'] : format === 'express' ? ['battle'] : ['chrono', 'battle'];
+  if (format === 'marathon' && nb > 2 && stats.types.size < 8) { stats.anomalies.push('marathon : ' + stats.types.size + ' manches différentes au lieu de 8'); verdict = 'ANOMALIES'; }
+  for (const t of attendus) if (!stats.types.has(t)) { stats.anomalies.push('manche jamais jouée : ' + t); verdict = 'ANOMALIES'; }
+  console.log(`\n[${verdict}] ${nb} joueur(s), format ${format}`);
+  console.log('  manches :', [...stats.types].join(', '), '| thèmes :', [...stats.themes].join(', '));
+  console.log('  effets  :', Object.entries(stats.fx).map(([k, v]) => k + '×' + v).join(' '));
+  if (fin && fin.cadeau) console.log('  cadeau  :', fin.cadeau.objet, '| formulations vues :', stats.formes ? stats.formes.size : 0);
+  if (fin) console.log('  podium  :', fin.final.classement.map((x) => x.rang + '. ' + x.nom + ' (' + x.score + ')').join('  '));
+  const refus = Object.entries(stats.refus);
+  if (refus.length) console.log('  refus   :', refus.map(([k, v]) => `« ${k} » ×${v}`).join('  '));
+  if (stats.anomalies.length) console.log('  ANOMALIES :', [...new Set(stats.anomalies)].join(' ; '));
+  for (const t of stats.types) bilan.types.add(t);
+  for (const [k, v] of Object.entries(stats.fx)) bilan.fx[k] = (bilan.fx[k] || 0) + v;
+  bilan.resultats.push(verdict);
+  // retour à l'accueil pour la partie suivante
+  if (fin) await action({ pid: 'tv', a: 'arreter' }); else await action({ pid: 'tv', a: 'arreter' });
+  ctrl.abort();
+  await pause(1600);
+}
+
+(async () => {
+  const serveur = spawn(process.execPath, [path.join(__dirname, '..', 'server.js'), '--port=' + PORT, '--sans-voix'], {
+    env: Object.assign({}, process.env, { GUZ_VITESSE: String(VITESSE), GUZ_TEST: '1' }), stdio: ['ignore', 'pipe', 'pipe'],
+  });
+  let sortie = '';
+  serveur.stdout.on('data', (d) => { sortie += d; });
+  serveur.stderr.on('data', (d) => { sortie += d; process.stderr.write(d); });
+  for (let i = 0; i < 80 && !sortie.includes('GUZ est lancé'); i++) await pause(100);
+  const bilan = { fx: {}, resultats: [], types: new Set() };
+  try {
+    const [nb, format] = process.argv.slice(2);
+    const serie = nb ? [[Number(nb), format || 'complete']] : [[4, 'complete'], [8, 'complete'], [2, 'complete'], [3, 'express'], [1, 'complete'], [5, 'marathon'], [6, 'complete'], [7, 'marathon'], [1, 'marathon']];
+    for (const [n, f] of serie) await partie(n, f, bilan);
+  } catch (e) { console.error('ERREUR', e); bilan.resultats.push('ERREUR'); }
+  serveur.kill();
+  const ok = bilan.resultats.filter((r) => r === 'OK').length;
+  console.log(`\nBILAN : ${ok}/${bilan.resultats.length} parties menées jusqu'au podium sans anomalie.`);
+  console.log('Manches jouées :', [...bilan.types].join(', '));
+  console.log('Effets vus sur la série :', Object.entries(bilan.fx).map(([k, v]) => k + '×' + v).join(' '));
+  process.exit(ok === bilan.resultats.length ? 0 : 1);
+})();

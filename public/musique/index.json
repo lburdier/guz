@@ -1,0 +1,96 @@
+{
+ "accueil": {
+  "boucle": true,
+  "duree": 34.2857,
+  "tempo": 112
+ },
+ "accueil-noel": {
+  "boucle": true,
+  "duree": 34.2857,
+  "tempo": 112
+ },
+ "suspense": {
+  "boucle": true,
+  "duree": 18.4615,
+  "tempo": 104
+ },
+ "battle": {
+  "boucle": true,
+  "duree": 29.0909,
+  "tempo": 132
+ },
+ "generique": {
+  "duree": 11.6
+ },
+ "victoire": {
+  "duree": 6.6
+ },
+ "annonce": {
+  "duree": 4.0
+ },
+ "bon": {
+  "duree": 1.5
+ },
+ "faux": {
+  "duree": 1.9
+ },
+ "cadeau": {
+  "duree": 4.6
+ },
+ "danse": {
+  "duree": 4.7
+ },
+ "applaudir": {
+  "duree": 4.0
+ },
+ "bravo": {
+  "duree": 5.6
+ },
+ "deception": {
+  "duree": 2.8
+ },
+ "surprise": {
+  "duree": 2.2
+ },
+ "brouhaha": {
+  "boucle": true,
+  "duree": 16,
+  "fondu": 1.2
+ },
+ "pompe1": {
+  "duree": 0.24
+ },
+ "pompe2": {
+  "duree": 0.24
+ },
+ "pompe3": {
+  "duree": 0.24
+ },
+ "ballon-couine": {
+  "duree": 0.42
+ },
+ "ballon-paf": {
+  "duree": 0.9
+ },
+ "ballon-pfrout": {
+  "duree": 1.75
+ },
+ "echo1": {
+  "duree": 1.5
+ },
+ "echo2": {
+  "duree": 1.5
+ },
+ "echo3": {
+  "duree": 1.5
+ },
+ "echo4": {
+  "duree": 1.5
+ },
+ "miroir": {
+  "duree": 1.3
+ },
+ "vote": {
+  "duree": 0.16
+ }
+}

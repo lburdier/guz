@@ -1,0 +1,22 @@
+# données des joueurs : profils, collections, parties jouées, prises des voix
+donnees/
+
+# l'appli Android : fichiers fabriqués et clé de signature
+appli-android/assets/
+appli-android/gen/
+appli-android/obj/
+appli-android/*.dex
+appli-android/*.apk
+appli-android/*.idsig
+appli-android/guz.keystore
+appli-android/signature.txt
+
+# les fichiers d'une version, et les liens privés des voix
+sortie/
+notes.md
+lib/voix-elevenlabs.json
+
+node_modules/
+*.log
+.DS_Store
+Thumbs.db

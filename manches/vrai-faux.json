@@ -1,0 +1,518 @@
+[
+ {
+  "q": "La tomate est un fruit.",
+  "vrai": true,
+  "info": "En botanique, oui : elle contient des graines.",
+  "image": "/visuels/q/vf-01.webp"
+ },
+ {
+  "q": "Les poissons rouges oublient tout au bout de trois secondes.",
+  "vrai": false,
+  "info": "Ils se souviennent de choses pendant des mois.",
+  "image": "/visuels/q/vf-02.webp"
+ },
+ {
+  "q": "Un cheval peut dormir debout.",
+  "vrai": true,
+  "info": "Ses pattes se bloquent toutes seules.",
+  "image": "/visuels/q/vf-03.webp"
+ },
+ {
+  "q": "On voit la Grande Muraille de Chine à l'œil nu depuis la Lune.",
+  "vrai": false,
+  "info": "Trop fine, trop loin.",
+  "image": "/visuels/q/vf-04.webp"
+ },
+ {
+  "q": "Le miel bien fermé ne périme presque jamais.",
+  "vrai": true,
+  "info": "On en a retrouvé dans des tombes égyptiennes.",
+  "image": "/visuels/q/vf-05.webp"
+ },
+ {
+  "q": "Le sang est bleu dans les veines.",
+  "vrai": false,
+  "info": "Il est toujours rouge, c'est la peau qui trompe.",
+  "image": "/visuels/q/vf-06.webp"
+ },
+ {
+  "q": "Les autruches mettent la tête dans le sable quand elles ont peur.",
+  "vrai": false,
+  "info": "Elles se couchent ou elles courent.",
+  "image": "/visuels/q/vf-07.webp"
+ },
+ {
+  "q": "Une pieuvre a trois cœurs.",
+  "vrai": true,
+  "info": "Deux pour les branchies, un pour le reste.",
+  "image": "/visuels/q/vf-08.webp"
+ },
+ {
+  "q": "Le café est la graine d'un fruit.",
+  "vrai": true,
+  "info": "Le fruit s'appelle une cerise de café.",
+  "image": "/visuels/q/vf-09.webp"
+ },
+ {
+  "q": "Le koala est un ours.",
+  "vrai": false,
+  "info": "C'est un marsupial, comme le kangourou.",
+  "image": "/visuels/q/vf-10.webp"
+ },
+ {
+  "q": "La Terre est parfaitement ronde.",
+  "vrai": false,
+  "info": "Elle est un peu aplatie aux pôles.",
+  "image": "/visuels/q/vf-11.webp"
+ },
+ {
+  "q": "Une journée sur Vénus dure plus longtemps qu'une année sur Vénus.",
+  "vrai": true,
+  "info": "Elle tourne sur elle-même très lentement.",
+  "image": "/visuels/q/vf-12.webp"
+ },
+ {
+  "q": "Se raser fait repousser les poils plus épais.",
+  "vrai": false,
+  "info": "Ils ont juste le bout coupé net.",
+  "image": "/visuels/q/vf-13.webp"
+ },
+ {
+  "q": "Les bananes sont un peu radioactives.",
+  "vrai": true,
+  "info": "Elles contiennent du potassium. Aucun danger.",
+  "image": "/visuels/q/vf-14.webp"
+ },
+ {
+  "q": "Il faut attendre 24 heures avant de signaler une disparition.",
+  "vrai": false,
+  "info": "On peut prévenir la police tout de suite.",
+  "image": "/visuels/q/vf-15.webp"
+ },
+ {
+  "q": "Les chats retombent toujours sur leurs pattes.",
+  "vrai": false,
+  "info": "Souvent, mais pas toujours.",
+  "image": "/visuels/q/vf-16.webp"
+ },
+ {
+  "q": "L'eau chaude peut parfois geler plus vite que l'eau froide.",
+  "vrai": true,
+  "info": "C'est l'effet Mpemba, encore discuté par les savants.",
+  "image": "/visuels/q/vf-17.webp"
+ },
+ {
+  "q": "On n'utilise que 10 % de son cerveau.",
+  "vrai": false,
+  "info": "On l'utilise en entier, même en dormant.",
+  "image": "/visuels/q/vf-18.webp"
+ },
+ {
+  "q": "Le croissant vient d'Autriche.",
+  "vrai": true,
+  "info": "Son ancêtre, le kipferl, est viennois.",
+  "image": "/visuels/q/vf-19.webp"
+ },
+ {
+  "q": "Les chauves-souris sont aveugles.",
+  "vrai": false,
+  "info": "Elles voient, et en plus elles entendent très bien.",
+  "image": "/visuels/q/vf-20.webp"
+ },
+ {
+  "q": "La tour Eiffel est plus grande en été.",
+  "vrai": true,
+  "info": "Le métal gonfle avec la chaleur : quelques centimètres.",
+  "image": "/visuels/q/vf-21.webp"
+ },
+ {
+  "q": "Les fourmis dorment.",
+  "vrai": true,
+  "info": "Elles font des centaines de microsiestes.",
+  "image": "/visuels/q/vf-22.webp"
+ },
+ {
+  "q": "Il y a plus d'étoiles dans l'univers que de grains de sable sur Terre.",
+  "vrai": true,
+  "info": "C'est ce que disent les estimations.",
+  "image": "/visuels/q/vf-23.webp"
+ },
+ {
+  "q": "Le homard est immortel.",
+  "vrai": false,
+  "info": "Il vit longtemps, mais il meurt quand même.",
+  "image": "/visuels/q/vf-24.webp"
+ },
+ {
+  "q": "La Joconde n'a pas de sourcils.",
+  "vrai": true,
+  "info": "Peut-être effacés par les nettoyages.",
+  "image": "/visuels/q/vf-25.webp"
+ },
+ {
+  "q": "Napoléon était tout petit.",
+  "vrai": false,
+  "info": "Environ 1,69 m, dans la moyenne de son époque.",
+  "image": "/visuels/q/vf-26.webp"
+ },
+ {
+  "q": "Une girafe et toi avez le même nombre de vertèbres dans le cou.",
+  "vrai": true,
+  "info": "Sept chacun, mais pas la même taille.",
+  "image": "/visuels/q/vf-27.webp"
+ },
+ {
+  "q": "Les Vikings portaient des casques à cornes.",
+  "vrai": false,
+  "info": "Une invention d'opéra du XIXe siècle.",
+  "image": "/visuels/q/vf-28.webp"
+ },
+ {
+  "q": "Le Pacifique est plus grand que toutes les terres réunies.",
+  "vrai": true,
+  "info": "Presque un tiers de la planète à lui seul.",
+  "image": "/visuels/q/vf-29.webp"
+ },
+ {
+  "q": "Manger des carottes fait voir dans le noir.",
+  "vrai": false,
+  "info": "La vitamine A aide les yeux, sans superpouvoir.",
+  "image": "/visuels/q/vf-30.webp"
+ },
+ {
+  "q": "Le chewing-gum avalé reste sept ans dans le ventre.",
+  "vrai": false,
+  "info": "Il ressort au bout de quelques jours.",
+  "image": "/visuels/q/vf-31.webp"
+ },
+ {
+  "q": "Un éclair est plus chaud que la surface du Soleil.",
+  "vrai": true,
+  "info": "Environ cinq fois plus chaud.",
+  "image": "/visuels/q/vf-32.webp"
+ },
+ {
+  "q": "Les taureaux détestent la couleur rouge.",
+  "vrai": false,
+  "info": "Ils la voient à peine : c'est le mouvement qui les énerve.",
+  "image": "/visuels/q/vf-33.webp"
+ },
+ {
+  "q": "Il existe une commune de France qui s'appelle Y.",
+  "vrai": true,
+  "info": "Elle est dans la Somme.",
+  "image": "/visuels/q/vf-34.webp"
+ },
+ {
+  "q": "La Suisse a deux capitales.",
+  "vrai": false,
+  "info": "Une seule ville fédérale : Berne.",
+  "image": "/visuels/q/vf-35.webp"
+ },
+ {
+  "q": "Le cœur d'une crevette est dans sa tête.",
+  "vrai": true,
+  "info": "Enfin, juste derrière : tête et thorax ne font qu'un.",
+  "image": "/visuels/q/vf-36.webp"
+ },
+ {
+  "q": "Un avion laisse toujours une trace blanche dans le ciel.",
+  "vrai": false,
+  "info": "Ça dépend de l'air, de l'humidité et du froid.",
+  "image": "/visuels/q/vf-37.webp"
+ },
+ {
+  "q": "Les plantes du salon te volent ton oxygène la nuit.",
+  "vrai": false,
+  "info": "La quantité est minuscule, dors tranquille.",
+  "image": "/visuels/q/vf-38.webp"
+ },
+ {
+  "q": "En France, passer à l'orange peut coûter une amende.",
+  "vrai": true,
+  "info": "L'orange veut dire : arrête-toi si tu peux.",
+  "image": "/visuels/q/vf-39.webp"
+ },
+ {
+  "q": "On a le droit de téléphoner en conduisant avec des écouteurs.",
+  "vrai": false,
+  "info": "Écouteurs, casque et oreillettes sont interdits au volant.",
+  "image": "/visuels/q/vf-40.webp"
+ },
+ {
+  "q": "Les empreintes digitales des koalas ressemblent aux nôtres.",
+  "vrai": true,
+  "info": "Même au microscope, on hésite.",
+  "image": "/visuels/q/vf-41.webp"
+ },
+ {
+  "q": "Les requins existaient avant les arbres.",
+  "vrai": true,
+  "info": "Les premiers requins ont plus de 400 millions d'années.",
+  "image": "/visuels/q/vf-42.webp"
+ },
+ {
+  "q": "L'alcool réchauffe.",
+  "vrai": false,
+  "info": "On a l'impression d'avoir chaud, mais le corps se refroidit.",
+  "image": "/visuels/q/vf-43.webp"
+ },
+ {
+  "q": "Une vraie carbonara se fait sans crème.",
+  "vrai": true,
+  "info": "Œufs, guanciale, pecorino, poivre. C'est tout.",
+  "image": "/visuels/q/vf-44.webp"
+ },
+ {
+  "q": "Le record du monde du saut en hauteur dépasse 2,40 mètres.",
+  "vrai": true,
+  "info": "2,45 m, par Javier Sotomayor en 1993.",
+  "image": "/visuels/q/vf-45.webp"
+ },
+ {
+  "q": "Le Nutella se conserve mieux au frigo.",
+  "vrai": false,
+  "info": "Il durcit, et ta tartine se casse.",
+  "image": "/visuels/q/vf-46.webp"
+ },
+ {
+  "q": "Un nuage peut peser plusieurs centaines de tonnes.",
+  "vrai": true,
+  "info": "Mais il est très étalé, alors il flotte.",
+  "image": "/visuels/q/vf-47.webp"
+ },
+ {
+  "q": "Les puffs jetables sont interdites à la vente en France.",
+  "vrai": true,
+  "info": "Depuis février 2025.",
+  "image": "/visuels/q/vf-48.webp"
+ },
+ {
+  "q": "On peut éteindre un feu d'huile avec de l'eau.",
+  "vrai": false,
+  "info": "Surtout pas : ça explose. Couvercle et on coupe le feu.",
+  "image": "/visuels/q/vf-49.webp"
+ },
+ {
+  "q": "La Lune s'éloigne doucement de la Terre.",
+  "vrai": true,
+  "info": "Presque quatre centimètres par an.",
+  "image": "/visuels/q/vf-50.webp"
+ },
+ {
+  "q": "Les pingouins et les manchots, c'est la même chose.",
+  "vrai": false,
+  "info": "Le pingouin vole, le manchot non.",
+  "image": "/visuels/q/vf-51.webp"
+ },
+ {
+  "q": "Le premier message texto disait « Joyeux Noël ».",
+  "vrai": true,
+  "info": "Envoyé le 3 décembre 1992, en anglais.",
+  "image": "/visuels/q/vf-52.webp"
+ },
+ {
+  "q": "Blender est un logiciel gratuit.",
+  "vrai": true,
+  "info": "Et libre, en plus.",
+  "image": "/visuels/q/vf-53.webp"
+ },
+ {
+  "q": "Les dinosaures et les humains ont vécu en même temps.",
+  "vrai": false,
+  "info": "Il manque 60 millions d'années entre les deux.",
+  "image": "/visuels/q/vf-54.webp"
+ },
+ {
+  "q": "Un ananas pousse sur un arbre.",
+  "vrai": false,
+  "info": "Il pousse par terre, au milieu d'une plante.",
+  "image": "/visuels/q/vf-55.webp"
+ },
+ {
+  "q": "La Statue de la Liberté était couleur cuivre au début.",
+  "vrai": true,
+  "info": "Le cuivre a verdi avec le temps.",
+  "image": "/visuels/q/vf-56.webp"
+ },
+ {
+  "q": "Les flamants roses naissent gris.",
+  "vrai": true,
+  "info": "C'est leur nourriture qui les rend roses.",
+  "image": "/visuels/q/vf-57.webp"
+ },
+ {
+  "q": "L'ours polaire a la peau noire.",
+  "vrai": true,
+  "info": "Sous une fourrure qui a l'air blanche.",
+  "image": "/visuels/q/vf-58.webp"
+ },
+ {
+  "q": "Les dauphins dorment avec un œil ouvert.",
+  "vrai": true,
+  "info": "Une moitié du cerveau se repose, l'autre surveille.",
+  "image": "/visuels/q/vf-59.webp"
+ },
+ {
+  "q": "Le Sahara est le plus grand désert du monde.",
+  "vrai": false,
+  "info": "C'est l'Antarctique. Un désert, ça peut être gelé.",
+  "image": "/visuels/q/vf-60.webp"
+ },
+ {
+  "q": "On peut boire l'eau de mer si on la fait bouillir.",
+  "vrai": false,
+  "info": "Le sel reste dans la casserole.",
+  "image": "/visuels/q/vf-61.webp"
+ },
+ {
+  "q": "Les crocodiles savent grimper aux arbres.",
+  "vrai": true,
+  "info": "Les petits surtout, pour prendre le soleil.",
+  "image": "/visuels/q/vf-62.webp"
+ },
+ {
+  "q": "Toute la Chine vit à la même heure.",
+  "vrai": true,
+  "info": "Un seul fuseau, alors qu'il en faudrait cinq.",
+  "image": "/visuels/q/vf-63.webp"
+ },
+ {
+  "q": "Les ongles continuent de pousser après la mort.",
+  "vrai": false,
+  "info": "C'est la peau qui se rétracte. Bon appétit.",
+  "image": "/visuels/q/vf-64.webp"
+ },
+ {
+  "q": "Le drapeau du Népal n'est pas un rectangle.",
+  "vrai": true,
+  "info": "Le seul pays du monde dans ce cas.",
+  "image": "/visuels/q/vf-65.webp"
+ },
+ {
+  "q": "La France est le pays qui a le plus de fuseaux horaires.",
+  "vrai": true,
+  "info": "Douze, grâce à l'outre-mer.",
+  "image": "/visuels/q/vf-66.webp"
+ },
+ {
+  "q": "Le diamant et la mine de crayon sont faits du même atome.",
+  "vrai": true,
+  "info": "Du carbone. Mais pas au même prix.",
+  "image": "/visuels/q/vf-67.webp"
+ },
+ {
+  "q": "Une canette de soda contient l'équivalent de six morceaux de sucre.",
+  "vrai": true,
+  "info": "Environ trente-cinq grammes.",
+  "image": "/visuels/q/vf-68.webp"
+ },
+ {
+  "q": "Le QR code a été inventé au Japon.",
+  "vrai": true,
+  "info": "En 1994, pour suivre des pièces de voiture.",
+  "image": "/visuels/q/vf-69.webp"
+ },
+ {
+  "q": "Mario est le tout premier héros de jeu vidéo.",
+  "vrai": false,
+  "info": "Il n'arrive qu'en 1981.",
+  "image": "/visuels/q/vf-70.webp"
+ },
+ {
+  "q": "Aux Jeux olympiques de l'Antiquité, les athlètes étaient tout nus.",
+  "vrai": true,
+  "info": "Pas de poche pour le téléphone.",
+  "image": "/visuels/q/vf-71.webp"
+ },
+ {
+  "q": "Le nombre pi vaut exactement 3,14.",
+  "vrai": false,
+  "info": "Il ne s'arrête jamais.",
+  "image": "/visuels/q/vf-72.webp"
+ },
+ {
+  "q": "Le ketchup a été vendu comme médicament.",
+  "vrai": true,
+  "info": "Aux États-Unis, dans les années 1830.",
+  "image": "/visuels/q/vf-73.webp"
+ },
+ {
+  "q": "Le mont Blanc change de hauteur.",
+  "vrai": true,
+  "info": "Sa couche de neige gagne ou perd quelques mètres.",
+  "image": "/visuels/q/vf-74.webp"
+ },
+ {
+  "q": "Le guépard rugit comme un lion.",
+  "vrai": false,
+  "info": "Il miaule, et il ronronne.",
+  "image": "/visuels/q/vf-75.webp"
+ },
+ {
+  "q": "Les Américains appellent le pain perdu « French toast ».",
+  "vrai": true,
+  "info": "Le pain français grillé. On prend.",
+  "image": "/visuels/q/vf-76.webp"
+ },
+ {
+  "q": "Beethoven était sourd quand il a écrit sa Neuvième Symphonie.",
+  "vrai": true,
+  "info": "Il n'a pas entendu les applaudissements.",
+  "image": "/visuels/q/vf-77.webp"
+ },
+ {
+  "q": "C'est Mozart qui a composé « Ah ! vous dirai-je, maman ».",
+  "vrai": false,
+  "info": "La chanson existait déjà. Il en a fait des variations.",
+  "image": "/visuels/q/vf-78.webp"
+ },
+ {
+  "q": "Le billet de 500 euros est toujours valable.",
+  "vrai": true,
+  "info": "On n'en imprime plus, mais il garde sa valeur.",
+  "image": "/visuels/q/vf-79.webp"
+ },
+ {
+  "q": "La foudre ne tombe jamais deux fois au même endroit.",
+  "vrai": false,
+  "info": "La tour Eiffel en prend plusieurs par an.",
+  "image": "/visuels/q/vf-80.webp"
+ },
+ {
+  "q": "Les vers luisants sont des vers.",
+  "vrai": false,
+  "info": "Ce sont des insectes, de la famille des scarabées.",
+  "image": "/visuels/q/vf-81.webp"
+ },
+ {
+  "q": "Dans le vide de l'espace, on n'entend rien.",
+  "vrai": true,
+  "info": "Pas d'air, pas de son. Même pas Guz.",
+  "image": "/visuels/q/vf-82.webp"
+ },
+ {
+  "q": "Un litre d'huile est plus lourd qu'un litre d'eau.",
+  "vrai": false,
+  "info": "C'est pour ça qu'elle flotte.",
+  "image": "/visuels/q/vf-83.webp"
+ },
+ {
+  "q": "Le Monopoly est un jeu français.",
+  "vrai": false,
+  "info": "Il vient des États-Unis. La rue de la Paix, c'est nous.",
+  "image": "/visuels/q/vf-84.webp"
+ },
+ {
+  "q": "Le Père Noël a une vraie adresse en France.",
+  "vrai": true,
+  "info": "À Libourne, et La Poste répond.",
+  "image": "/visuels/q/vf-85.webp"
+ },
+ {
+  "q": "Il est minuit en même temps partout dans le monde.",
+  "vrai": false,
+  "info": "Le Nouvel An met 26 heures à faire le tour de la Terre.",
+  "image": "/visuels/q/vf-86.webp"
+ }
+]

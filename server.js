@@ -1,0 +1,1386 @@
+'use strict';
+// GUZ — serveur de jeu. Aucune dépendance : `node server.js` suffit.
+// La télé ouvre  http://<adresse>:3000/     (plateau 3D)
+// Les téléphones http://<adresse>:3000/m    (manette)
+const zlib = require('zlib');
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const os = require('os');
+const crypto = require('crypto');
+const { exec } = require('child_process');
+const { chargerThemes, decoderPiste } = require('./lib/themes');
+const { pochette, IMAGES } = require('./lib/pochettes');
+const { extrait, DUREE } = require('./lib/extraits');
+const deezer = require('./lib/deezer');
+const { creerProfils } = require('./lib/profils');
+const { ambianceDe } = require('./lib/ambiances');
+const voixEleven = require('./lib/voix-elevenlabs-poser');
+const { chargerManches } = require('./lib/manches');
+const { creerMaj } = require('./lib/mise-a-jour');
+const DONNEES = require('./public/commun/persos.json');
+const PAQUET = require('./package.json'), APPLI = PAQUET.appli || '1.0', SITE = process.env.GUZ_SITE || PAQUET.homepage || '';
+let POCHETTES = {}; try { POCHETTES = require('./public/visuels/musiques.json'); } catch { /* pas d'images de morceaux */ }
+
+const RACINE = __dirname;
+const DOSSIER_THEMES = path.join(RACINE, 'themes');
+const DOSSIER_PUBLIC = path.join(RACINE, 'public');
+const DOSSIER_DONNEES = path.join(RACINE, 'donnees');
+const FICHIER_PARTIES = path.join(DOSSIER_DONNEES, 'parties.json');
+
+const ARGS = process.argv.slice(2);
+const arg = (nom) => {
+  const a = ARGS.find((x) => x.startsWith('--' + nom + '='));
+  return a ? a.split('=').slice(1).join('=') : null;
+};
+let VITESSE = Number(process.env.GUZ_VITESSE || arg('vitesse') || 1); // > 1 : accéléré, pour les tests
+const MODE_TEST = !!process.env.GUZ_TEST;
+const profils = creerProfils(path.join(DOSSIER_DONNEES, 'profils.json'), DONNEES.recompenses, !MODE_TEST || process.env.GUZ_TEST === 'ecrire');
+const ms = (s) => Math.max(15, Math.round((s * 1000) / VITESSE));
+
+// ---------------------------------------------------------------- règles
+const R = {
+  maxJoueurs: 8,
+  intro: 11, choixTheme: 30,
+  // la présentation d'Ève : durée maximale de chaque page (la télé passe à la suivante dès qu'Ève a fini de parler)
+  aide: { bonjour: 11, telephone: 13, vitesse: 13, atouts: 14, programme: 12, danse: 11, fin: 8 },
+  annonce: { chrono: 17, roquette: 19, tomates: 19, battle: 20, vraifaux: 17, image: 17, nombre: 18, mise: 18, ballon: 17, echo: 17, dessin: 19, quidenous: 17 }, scores: 8, lectureAudio: 1.5,
+  lecture: (t) => Math.max(2.5, Math.min(5.6, 0.7 + t.length * 0.056)),          // Guz finit de lire la question, puis les réponses s'ouvrent
+  chrono: { n: 5, texte: 15, audio: 22, resultat: 6 },
+  roquette: { fusees: 2, meche: [24, 38], mecheAudio: [44, 64], texte: 12, audio: 20, bonus: 50, malus: 300, cible: 7, rate: 2.8, boom: 6.5, transfert: 2 },
+  tomates: { n: 5, texte: 15, audio: 25, reponse: 7, gain: 200, vol: 150, malus: 100, cible: 7, resultat: 7.4 },
+  battle: { max: 14, texte: 10, audio: 16, resultat: 5, base: 40, bonus: 60 },
+  // les manches spéciales
+  vraifaux: { n: 8, texte: 7, resultat: 4.6, gain: 200, vitesse: 200, malus: 100 },
+  image: { n: 5, texte: 18, resultat: 5 },
+  nombre: { n: 4, texte: 18, resultat: 7.5, places: [800, 500, 300, 150], pile: 300 },
+  mise: { n: 4, pari: 10, texte: 13, audio: 22, resultat: 6, mises: [100, 250, 500], pret: 100 },
+  // les épreuves : pas de bonne réponse à savoir, il faut faire quelque chose
+  ballon: { n: 3, texte: 13, resultat: 6.6, limite: [15, 44], cadence: 9, fuite: 1.5, repos: 0.7, point: 20, gros: 250, seul: 300 },
+  echo: { n: 4, texte: 15, resultat: 5.4, longueurs: [4, 5, 6, 7], note: 0.62, juste: 40, complet: 300, rapide: 200 },
+  dessin: { n: 4, texte: 46, resultat: 8, avance: 9, gain: 300, vitesse: 400, artiste: 200 },
+  quidenous: { n: 5, texte: 14, resultat: 7.5, gain: 300, elu: 150 },
+  cadeau: { attente: 14, remise: 17 },
+  gel: 8, volAtout: 150, bancoGain: 300, bancoPerte: 150,
+};
+// les manches où tout le monde répond en même temps
+const COLLECTIVES = new Set(['chrono', 'battle', 'vraifaux', 'image', 'nombre', 'mise', 'ballon', 'echo', 'dessin', 'quidenous']);
+const SANS_THEME = new Set(['battle', 'vraifaux', 'image', 'nombre', 'ballon', 'echo', 'dessin', 'quidenous']);
+// les épreuves, et le nombre de joueurs qu'il faut pour que ça ait un intérêt
+const EPREUVES = { ballon: 1, echo: 1, dessin: 2, quidenous: 3 };
+const PASSABLES = new Set(['cadeau', 'intro', 'aide', 'annonceManche', 'resultat', 'scores', 'boom', 'transfert']);
+const PHASES_ATOUT = new Set(['choixTheme', 'annonceManche', 'mise', 'question', 'reponseBuzz', 'cible', 'transfert', 'resultat', 'boom', 'scores']);
+
+// ---------------------------------------------------------------- utilitaires
+const hasard = (a, b) => a + Math.random() * (b - a);
+const choisir = (t) => t[Math.floor(Math.random() * t.length)];
+function melanger(t) {
+  const a = t.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+const cle = (s) => String(s).toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '');
+
+function saisonDuJour(d = new Date()) {
+  const m = d.getMonth() + 1, j = d.getDate();
+  if (m === 12 || (m === 1 && j <= 6)) return 'noel';
+  if ((m === 10 && j >= 15) || (m === 11 && j <= 2)) return 'halloween';
+  return 'aucune';
+}
+const SAISON = arg('saison') || process.env.GUZ_SAISON || saisonDuJour();
+
+// ---------------------------------------------------------------- thèmes
+let themes = [];
+let SPECIALES = { vraifaux: [], image: [], nombre: [], dessin: [], quidenous: [] };
+function rechargerThemes() {
+  SPECIALES = chargerManches(RACINE);
+  themes = chargerThemes(DOSSIER_THEMES);
+  themes.sort((a, b) => (b.saison === SAISON) - (a.saison === SAISON));
+  for (const t of themes) for (const p of t.enLigne) { const r = deezer.dejaTrouve(p.artiste, p.titre); if (r) ajouterEnLigne(t, p, r); }
+  chercherEnLigne();
+}
+// les titres des thèmes « enLigne » : on demande à Deezer s'il a l'extrait, le thème s'ouvre dès que deux titres répondent
+function ajouterEnLigne(t, p, r) { if (!t.pistes.some((x) => cle(x.titre) === cle(p.titre))) t.pistes.push({ id: t.id + '/deezer/' + r.id, type: 'audio', deezer: r.id, titre: p.titre, artiste: p.artiste }); }
+let rechercheEnCours = false, prochaineRecherche = 0;
+function chercherEnLigne() {
+  if (rechercheEnCours || Date.now() < prochaineRecherche || (MODE_TEST && !process.env.GUZ_DEEZER) || process.argv.includes('--sans-deezer')) return;
+  const L = themes.flatMap((t) => t.enLigne.map((p) => ({ ...p, theme: t.id }))); if (!L.length) return; rechercheEnCours = true;
+  deezer.preparer(L, (p, r) => { const t = themes.find((x) => x.id === p.theme); if (t) { const avant = jouable(t); ajouterEnLigne(t, p, r); if (!avant && jouable(t) && etat.phase === 'accueil') diffuser(); } }).then((b) => {
+    rechercheEnCours = false; prochaineRecherche = Date.now() + (b.erreur ? 60000 : 6 * 3600000); console.log(b.erreur ? `  Extraits Deezer : pas joignable (${b.erreur}). Nouvel essai plus tard.` : `  Extraits Deezer : ${b.trouves} titres trouvés sur ${L.length}.`); if (etat.phase === 'accueil') diffuser();
+  });
+}
+const enMemoire = new Map();                         // les trois derniers extraits, le temps de la question
+function extraitEnLigne(id) {
+  if (!enMemoire.has(id)) { const p = deezer.extraitDeezer(id); p.catch(() => { enMemoire.delete(id); for (const t of themes) t.pistes = t.pistes.filter((x) => x.deezer !== id); }); enMemoire.set(id, p); while (enMemoire.size > 3) enMemoire.delete(enMemoire.keys().next().value); }
+  return enMemoire.get(id);
+}
+function jouable(t) {
+  if (t.questions.length) return true;
+  if (t.pistes.length >= 2) return true;
+  return t.pistes.length === 1 && (t.leurres.length > 0 || themes.some((x) => x !== t && x.pistes.length));
+}
+const themesJouables = () => themes.filter(jouable);
+function imageTheme(t) {
+  if (t.couverture) return '/theme-image/' + encodeURIComponent(t.id) + '/' + encodeURIComponent(t.couverture);
+  const nom = fs.existsSync(path.join(DOSSIER_PUBLIC, 'visuels', t.id + '.jpg')) ? t.id : t.pistes.length && !t.questions.length ? 'musique' : 'question';
+  return '/visuels/' + encodeURIComponent(nom) + '.jpg';
+}
+const themePublic = (t) => t && {
+  image: imageTheme(t),
+  id: t.id, nom: t.nom, emoji: t.emoji, couleur: t.couleur, description: t.description,
+  ambiance: t.ambiance || undefined,
+  nbTexte: t.questions.length, nbAudio: t.pistes.length, saison: t.saison, deezer: t.pistes.some((p) => p.deezer),
+};
+
+// ---------------------------------------------------------------- historique
+function lireParties() {
+  try { return JSON.parse(fs.readFileSync(FICHIER_PARTIES, 'utf8')); } catch { return []; }
+}
+function ecrireParties(p) {
+  try {
+    fs.mkdirSync(DOSSIER_DONNEES, { recursive: true });
+    fs.writeFileSync(FICHIER_PARTIES, JSON.stringify(p.slice(-300), null, 1));
+  } catch (e) { console.error('Impossible d\'enregistrer la partie :', e.message); }
+}
+let parties = lireParties();
+// le record de la maison, pour chaque longueur de partie
+function recordDe(format) { let r = null; for (const p of parties) if (p.format === format) for (const j of p.joueurs || []) if (!r || j.score > r.score) r = { nom: j.nom, score: j.score }; return r; }
+function historiquePublic() {
+  const recentes = parties.slice(-6).reverse().map((p) => ({
+    date: p.date, joueurs: p.joueurs.slice().sort((a, b) => a.rang - b.rang).map((j) => ({ nom: j.nom, score: j.score, rang: j.rang, perso: j.perso })),
+  }));
+  const cumul = new Map();
+  for (const p of parties) {
+    for (const j of p.joueurs) {
+      const k = cle(j.nom);
+      const c = cumul.get(k) || { nom: j.nom, parties: 0, victoires: 0, points: 0 };
+      c.nom = j.nom; c.parties++; c.points += j.score; if (j.rang === 1) c.victoires++;
+      cumul.set(k, c);
+    }
+  }
+  const general = [...cumul.values()].sort((a, b) => b.victoires - a.victoires || b.points - a.points).slice(0, 8);
+  return { recentes, general, total: parties.length, record: recordDe(etat.reglages.format) };
+}
+
+// ---------------------------------------------------------------- état de la partie
+const etat = {
+  phase: 'accueil',
+  joueurs: [],
+  reglages: { format: 'complete', aide: true },
+  manches: [], mancheIndex: -1,
+  utilisees: new Set(),
+  q: null, reponses: {}, verrouilles: new Set(), pertes: {},
+  choisisseurId: null, finChoixA: 0,
+  porteurId: null, buzzeurId: null, finReponseA: 0,
+  cible: null, transfert: null, resultat: null, boom: null, final: null, cadeau: null,
+  mises: {}, finMiseA: 0, proposes: [], aide: null, dessin: [],
+};
+let compteurQ = 0;
+const joueur = (id) => etat.joueurs.find((j) => j.id === id);
+const connectes = () => etat.joueurs.filter((j) => j.connecte);
+const meneur = () => connectes()[0] || etat.joueurs[0] || null;
+const manche = () => etat.manches[etat.mancheIndex] || null;
+const persoDe = (j) => DONNEES.persos.find((p) => p.id === j.perso) || DONNEES.persos[0];
+
+const atoutDe = (j) => (j.creation && DONNEES.atouts[j.creation.atout] ? j.creation.atout : persoDe(j).atout);
+
+function etatPublic() {
+  const now = Date.now();
+  const m = manche();
+  const q = etat.q;
+  const montrerQ = q && ['question', 'reponseBuzz', 'cible', 'transfert', 'resultat', 'boom'].includes(etat.phase);
+  const me = meneur();
+  return {
+    maintenant: now, phase: etat.phase, saison: SAISON, voix: Object.keys(VOIX).length, installation: installation || undefined, version: PAQUET.version, maj: MAJ.etat || undefined, vitesse: VITESSE,
+    joueurs: etat.joueurs.map((j) => ({
+      id: j.id, nom: j.nom, perso: j.perso, couleur: j.couleur, motif: j.motif, score: j.score, connecte: j.connecte,
+      creation: j.creation || null, cv: j.cv || 0, images: Object.keys(j.images || {}),
+      atout: j.atout, gel: j.gelJusqua > now ? j.gelJusqua : 0, bazar: !!j.bazar, caches: j.caches || [],
+      double: !!j.double, banco: !!j.banco, bouclier: !!j.bouclier, chance: !!j.chance, miroir: !!j.miroir, espion: !!j.espion,
+      energie: j.energie, elimine: !!j.elimine, etoiles: Math.min(5, j.serie || 0), verrou: etat.verrouilles.has(j.id), buzzer: j.buzzer || 'classique',
+    })),
+    meneurId: me ? me.id : null,
+    reglages: etat.reglages,
+    themes: themesJouables().map((t) => Object.assign(themePublic(t), { joue: etat.manches.some((x) => x.themeId === t.id) })),
+    manches: etat.manches.map((x) => ({ type: x.type, themeId: x.themeId })),
+    mancheIndex: etat.mancheIndex,
+    manche: m && { type: m.type, n: m.n, total: m.total || 0, theme: themePublic(themes.find((t) => t.id === m.themeId)), fusees: m.fusees || 0 },
+    ambiance: ambianceDe(etat.phase, m, m && themePublic(themes.find((t) => t.id === (montrerQ && q.themeId || m.themeId))), SAISON),
+    choisisseurId: etat.choisisseurId, finChoixA: etat.finChoixA, proposes: etat.phase === 'choixTheme' ? etat.proposes : undefined,
+    mises: m && m.type === 'mise' ? (['resultat'].includes(etat.phase) ? etat.mises : Object.fromEntries(Object.keys(etat.mises).map((k) => [k, true]))) : undefined, finMiseA: etat.phase === 'mise' ? etat.finMiseA : undefined, choixMises: R.mise.mises, tapisFaits: m && m.type === 'mise' ? m.tapis || [] : undefined,
+    question: montrerQ ? Object.assign({
+      uid: q.uid, n: q.n, total: q.total, type: q.type, texte: q.texte, choix: q.choix,
+      image: q.image || null, visuel: q.visuel || undefined, theme: themePublic(themes.find((t) => t.id === q.themeId)),
+      audio: q.audio || null, extrait: DUREE, morceau: ['resultat', 'boom'].includes(etat.phase) ? q.morceau || null : null,
+      ouvreA: q.ouvreA, finA: q.finA, duree: q.duree, nombre: q.nombre || undefined, dite: q.dite || undefined, epreuve: q.epreuve ? epreuvePublique(q) : undefined,
+    }, MODE_TEST ? { _bonne: q.bonne, _valeur: q.valeur, _suite: q.suite, _limite: q.limite } : {}) : null,
+    repondu: Object.fromEntries(Object.keys(etat.reponses).map((k) => [k, true])),
+    vus: montrerQ && etat.joueurs.some((j) => j.espion) ? Object.fromEntries(Object.entries(etat.reponses).map(([k, r]) => [k, r.valeur != null ? r.valeur : r.choix])) : undefined,
+    porteurId: etat.porteurId, buzzeurId: etat.buzzeurId, finReponseA: etat.finReponseA,
+    aide: etat.phase === 'aide' ? etat.aide : null,
+    cible: etat.cible, transfert: etat.transfert, resultat: etat.resultat, boom: etat.boom, final: etat.final, cadeau: etat.cadeau && Object.fromEntries(Object.entries(etat.cadeau).filter(([k]) => k[0] !== '_')),
+    historique: historiquePublic(),
+  };
+}
+
+// ---------------------------------------------------------------- diffusion (SSE)
+const flux = new Set();
+function envoyer(evenement, objet) {
+  const data = 'event: ' + evenement + '\ndata: ' + JSON.stringify(objet) + '\n\n';
+  for (const f of flux) { try { f.res.write(data); } catch { /* flux fermé */ } }
+}
+const diffuser = () => envoyer('etat', etatPublic());
+// les derniers effets sont numérotés pour Unreal, qui les lit par /api/etat?depuis=N
+const journalFx = [], BAVARDS = new Set(['pompe', 'note', 'trait']); let numeroFx = 0;
+const fx = (type, d = {}) => {
+  if (!BAVARDS.has(type)) { journalFx.push(Object.assign({ n: ++numeroFx, type }, d)); if (journalFx.length > 60) journalFx.shift(); }
+  envoyer('fx', Object.assign({ type }, d));
+};
+
+// à minuit, le 31 décembre, les téléphones souhaitent la bonne année (la télé, elle, compte à rebours toute seule)
+function reveillon() {
+  const d = new Date(); if (d.getMonth() !== 11 && !process.env.GUZ_MINUIT) return;
+  const ms = process.env.GUZ_MINUIT ? Number(process.env.GUZ_MINUIT) * 1000 : new Date(d.getFullYear() + 1, 0, 1) - d; if (ms > 2e9) return;
+  setTimeout(() => fx('nouvelAn', { an: d.getFullYear() + 1 }), ms).unref();
+}
+
+// ---------------------------------------------------------------- minuterie de phase
+let minuterie = null, minuterieFn = null;
+function annuler() { if (minuterie) clearTimeout(minuterie); minuterie = null; minuterieFn = null; }
+function planifierMs(delai, fn) {
+  annuler();
+  minuterieFn = fn;
+  minuterie = setTimeout(() => { const f = minuterieFn; minuterie = null; minuterieFn = null; if (f) f(); }, Math.max(0, delai));
+}
+const planifier = (sec, fn) => planifierMs(ms(sec), fn);
+function passer() {
+  if (!minuterieFn || !PASSABLES.has(etat.phase)) return false;
+  if (etat.phase === 'aide') { annuler(); etat.aide = null; etat.reglages.aide = false; mancheSuivante(); return true; }          // on passe toute la présentation, pas une page
+  const f = minuterieFn; annuler(); f(); return true;
+}
+
+// ---------------------------------------------------------------- questions
+// chaque question a plusieurs formulations et une réserve de mauvaises réponses : elle ne revient jamais tout à fait pareille
+const dernieresFormes = new Map();
+// voix ElevenLabs : tant que Guz n'a enregistré que certaines tournures d'une question, on garde celles-là, pour qu'il ait toujours la même voix
+let VOIX = {}, installation = null;
+function relireVoix() { try { VOIX = JSON.parse(fs.readFileSync(path.join(DOSSIER_PUBLIC, 'voix-elevenlabs', 'index.json'), 'utf8')).fichiers || {}; } catch { VOIX = {}; } }
+function formulation(id, toutes) {
+  const dites = toutes.filter((x) => VOIX['guz|' + x]), liste = dites.length ? dites : toutes;
+  const l = liste.length > 1 ? liste.filter((x) => x !== dernieresFormes.get(id)) : liste, x = choisir(l);
+  dernieresFormes.set(id, x); return x;
+}
+const imageMorceau = (titre) => POCHETTES[cle(titre)] || null;
+function fabriquer(t, b) {
+  if (b.type === 'texte') {
+    const choix = melanger([b.bonne, ...melanger(b.fausses).slice(0, 3)]);
+    return { uid: ++compteurQ, id: b.id, themeId: t.id, type: 'texte', texte: formulation(b.id, [b.q, ...b.variantes]), choix: choix.map((x) => ({ t: x })), bonne: choix.indexOf(b.bonne), info: b.info, visuel: b.visuel,
+      image: !b.image ? null : b.image.startsWith('/') ? b.image : '/theme-image/' + encodeURIComponent(t.id) + '/' + encodeURIComponent(b.image) };
+  }
+  if (b.deezer) extraitEnLigne(b.deezer).catch(() => {});
+  const morceau = { titre: b.titre, artiste: b.artiste, image: imageMorceau(b.titre), source: b.deezer ? 'Deezer' : '' }, graine = Math.round(Math.random() * 1e4) / 1e4;
+  const base = { uid: ++compteurQ, id: b.id, themeId: t.id, type: 'audio', info: '', morceau, audio: (b.deezer ? '/extrait-deezer/' + b.deezer : '/extrait/' + encodeURIComponent(t.id) + '/' + encodeURIComponent(b.fichier)) + '?g=' + graine };
+  const tous = [...melanger(t.pistes.filter((p) => p !== b)), ...melanger(t.leurres).map((l) => decoderPiste(l + '.x'))];
+  const reserve = () => melanger(themes.filter((x) => x !== t).flatMap((x) => x.pistes));
+  // une fois sur trois, on demande qui chante plutôt que le titre
+  if (b.artiste && cle(b.artiste) !== 'traditionnel' && Math.random() < 0.34) {
+    const vus = new Set([cle(b.artiste)]), noms = [];
+    for (const p of [...tous, ...reserve()]) { const k = cle(p.artiste || ''); if (!k || k === 'traditionnel' || vus.has(k) || [...vus].some((v) => v.includes(k) || k.includes(v)) || noms.length >= 3) continue; vus.add(k); noms.push(p.artiste); }
+    if (noms.length === 3) {
+      const choix = melanger([b.artiste, ...noms]);
+      return Object.assign(base, { texte: formulation('artiste', ['Qui est derrière ce morceau ?', 'C\'est de qui, ça ?', 'Quel artiste entends-tu ?']), choix: choix.map((x) => ({ t: x })), bonne: choix.indexOf(b.artiste) });
+    }
+  }
+  const vus = new Set([cle(b.titre)]), leurres = [];
+  const ajouter = (titre, artiste) => {
+    const k = cle(titre);
+    if (!titre || vus.has(k) || leurres.length >= 3) return;
+    vus.add(k); leurres.push({ t: titre, s: artiste || '', i: imageMorceau(titre) });
+  };
+  for (const p of tous) ajouter(p.titre, p.artiste);
+  if (leurres.length < 3) for (const p of reserve()) ajouter(p.titre, p.artiste);
+  if (!leurres.length) return null;
+  const bonne = { t: b.titre, s: b.artiste, i: morceau.image }, choix = melanger([bonne, ...leurres]);
+  if (!choix.every((c) => c.i)) for (const c of choix) delete c.i;                 // toutes les pochettes, ou aucune : sinon l'image trahirait la réponse
+  return Object.assign(base, { texte: formulation('titre', ['Quel est ce titre ?', 'Comment s\'appelle ce morceau ?', 'Tu reconnais ? Donne le titre.', 'Ça s\'appelle comment ?']), choix, bonne: choix.indexOf(bonne) });
+}
+
+// ce que la télé et les téléphones ont le droit de savoir d'une épreuve en cours
+function epreuvePublique(q) {
+  const fini = etat.phase === 'resultat';
+  if (q.epreuve === 'ballon') return { type: 'ballon', ballons: Object.fromEntries(Object.entries(q.ballons).map(([k, b]) => [k, { n: b.n, t: b.t, creve: b.creve }])), fuite: R.ballon.fuite * VITESSE, repos: ms(R.ballon.repos), max: R.ballon.limite[1], tendu: q.limite * 0.8, limite: fini ? q.limite : undefined };
+  if (q.epreuve === 'echo') return { type: 'echo', suite: q.suite, montreA: q.montreA, pas: q.pas, faits: q.faits, rates: q.rates };
+  if (q.epreuve === 'dessin') return { type: 'dessin', artiste: q.artiste, debutA: q.debutA, mot: fini ? q.mot : undefined };
+  return { type: q.epreuve, qui: q.qui, votes: fini ? q.votes : undefined, elus: fini ? q.elus : undefined };
+}
+function questionEpreuve(m) {
+  const base = { uid: ++compteurQ, id: m.type + '#' + compteurQ, themeId: null, type: 'texte', info: '', image: null, epreuve: m.type, choix: [], bonne: -1 }, C = connectes();
+  if (m.type === 'ballon') return { ...base, ballons: {}, limite: Math.round(hasard(...R.ballon.limite)), texte: formulation('ballon', ['Gonflez ! Mais pas trop.', 'Le plus gros ballon gagne. Sauf s\'il éclate.', 'Pompez, pompez… et sentez le moment où ça va péter.']) };
+  if (m.type === 'echo') {                                                             // quatre notes, jamais trois fois de suite la même
+    const l = R.echo.longueurs[Math.min(m.n, R.echo.longueurs.length - 1)], suite = []; while (suite.length < l) { const x = Math.floor(Math.random() * 4); if (suite.length < 2 || x !== suite[suite.length - 1] || x !== suite[suite.length - 2]) suite.push(x); }
+    return { ...base, suite, faits: {}, rates: {}, texte: formulation('echo', ['Regardez, écoutez, et refaites pareil.', 'Ouvrez les oreilles, et retenez l\'ordre.', 'Attention, ça va s\'allumer. Retenez tout.']) };
+  }
+  if (m.type === 'dessin') {
+    if (!m.ordre) m.ordre = []; const libres = C.filter((j) => !m.ordre.includes(j.id)), j = choisir(libres.length ? libres : C.filter((x) => x.id !== m.ordre[m.ordre.length - 1])); if (!j || C.length < 2) return null; if (!libres.length) m.ordre = []; m.ordre.push(j.id);
+    const q = { ...base, artiste: j.id, texte: `Qu'est-ce que ${j.nom} dessine ?`, dite: formulation('dessin', ['Alors, c\'est quoi, ce chef-d\'œuvre ?', 'Qu\'est-ce que ça peut bien être ?', 'Vous voyez quoi, vous ?']) }; poserMot(q); etat.dessin = []; return q;
+  }
+  const tous = SPECIALES.quidenous, libres = tous.filter((x) => !etat.utilisees.has(x.id)), b = choisir(libres.length ? libres : tous); if (!b || C.length < 2) return null; etat.utilisees.add(b.id);
+  return { ...base, id: b.id, texte: b.q, qui: C.map((j) => j.id), choix: C.map((j) => ({ t: j.nom })) };
+}
+// le mot à dessiner, et trois mots qu'on pourrait confondre avec les premiers traits
+function poserMot(q) {
+  const tous = SPECIALES.dessin, libres = tous.filter((x) => !etat.utilisees.has(x.id)), b = choisir(libres.length ? libres : tous); etat.utilisees.add(b.id);
+  const choix = melanger([b.mot, ...melanger(b.proches).slice(0, 3)]); Object.assign(q, { mot: b.mot, choix: choix.map((t) => ({ t })), bonne: choix.indexOf(b.mot) });
+}
+function questionSpeciale(m) {
+  const tous = SPECIALES[m.type] || [], libres = tous.filter((x) => !etat.utilisees.has(x.id)), b = choisir(libres.length ? libres : tous); if (!b) return null;
+  etat.utilisees.add(b.id); const base = { uid: ++compteurQ, id: b.id, themeId: null, type: 'texte', info: b.info || '', image: b.image };
+  if (m.type === 'vraifaux') return { ...base, texte: b.q, choix: [{ t: 'Vrai' }, { t: 'Faux' }], bonne: b.vrai ? 0 : 1 };
+  if (m.type === 'nombre') return { ...base, texte: b.q, choix: [], bonne: -1, valeur: b.valeur, nombre: { min: b.min, max: b.max, pas: b.pas, unite: b.unite } };
+  // image mystère : les mauvaises réponses sont du même genre, sinon la silhouette suffit
+  const proches = melanger(tous.filter((x) => x !== b && x.genre === b.genre)), autres = melanger(tous.filter((x) => x !== b && x.genre !== b.genre)), choix = melanger([b.nom, ...[...proches, ...autres].slice(0, 3).map((x) => x.nom)]);
+  return { ...base, texte: formulation('mystere', ['Qu\'est-ce que c\'est ?', 'Qu\'est-ce qui se cache là-dessous ?', 'Tu vois quoi, toi ?']), choix: choix.map((t) => ({ t })), bonne: choix.indexOf(b.nom) };
+}
+function tirerQuestion(m) {
+  if (EPREUVES[m.type]) return questionEpreuve(m);
+  if (SPECIALES[m.type]) return questionSpeciale(m);
+  let candidats;
+  if (m.type === 'battle') {
+    const tous = themesJouables();
+    const ecrites = tous.flatMap((t) => t.questions.map((b) => ({ t, b })));
+    const sons = tous.flatMap((t) => t.pistes.map((b) => ({ t, b })));
+    candidats = ecrites.filter((c) => !etat.utilisees.has(c.b.id));
+    if (!candidats.length) candidats = sons.filter((c) => !etat.utilisees.has(c.b.id));
+    if (!candidats.length) candidats = ecrites.length ? ecrites : sons;
+  } else {
+    const t = themes.find((x) => x.id === m.themeId);
+    if (!t) return null;
+    const tous = [...t.questions, ...t.pistes].map((b) => ({ t, b }));
+    const libres = tous.filter((c) => !etat.utilisees.has(c.b.id));
+    candidats = libres.length ? libres : tous;
+    if (candidats.length > 1) candidats = candidats.filter((c) => c.b.id !== m.derniere);
+  }
+  for (const c of melanger(candidats)) {
+    const q = fabriquer(c.t, c.b);
+    if (q) { etat.utilisees.add(c.b.id); m.derniere = c.b.id; return q; }
+  }
+  return null;
+}
+
+function effetSurQuestion(j, effet) {
+  const q = etat.q;
+  const enCours = q && (etat.phase === 'question' || etat.phase === 'reponseBuzz');
+  if (!enCours) { j.attente[effet] = true; return; }
+  if (effet === 'gel') j.gelJusqua = Math.max(Date.now(), q.ouvreA) + ms(R.gel);
+  if (effet === 'bazar') j.bazar = true;
+  if (effet === 'moitie') {
+    const fausses = q.choix.map((_, i) => i).filter((i) => i !== q.bonne);
+    j.caches = melanger(fausses).slice(0, Math.max(0, q.choix.length - 2));
+  }
+  if (effet === 'copie') j.espion = true;
+}
+
+function ouvrirQuestion() {
+  const m = manche();
+  if (!m) return finPartie();
+  if (m.total && m.n >= m.total) return finManche();
+  if (m.type === 'roquette') {
+    const p = joueur(etat.porteurId);
+    if (!p || !p.connecte) { const c = connectes(); if (!c.length) return finManche(); etat.porteurId = choisir(c).id; }
+  }
+  if (m.type === 'mise' && !m.misee) return ouvrirMises(m);
+  m.misee = false;
+  const q = tirerQuestion(m);
+  if (!q) return finManche();
+  m.n++;
+  const now = Date.now();
+  q.n = m.n; q.total = m.total || 0;
+  q.ouvreA = now + ms(q.type === 'audio' ? R.lectureAudio : R.lecture(q.texte || ''));
+  if (q.epreuve === 'echo') { q.pas = ms(R.echo.note); q.montreA = q.ouvreA; q.ouvreA = q.montreA + q.pas * q.suite.length + ms(0.35); }      // d'abord la suite s'allume, ensuite on la refait
+  if (q.epreuve === 'dessin') { q.debutA = now + ms(2.6); q.ouvreA = now + ms(R.dessin.avance); }                                   // le dessinateur a de l'avance, les propositions arrivent après
+  q.duree = ms(R[m.type][q.type]);
+  q.finA = q.ouvreA + q.duree;
+  q.finReelle = m.type === 'roquette' ? q.ouvreA + Math.min(q.duree, Math.max(ms(1.5), m.meche)) : q.finA;
+  etat.q = q; etat.reponses = {}; etat.verrouilles = new Set(); etat.pertes = {};
+  etat.buzzeurId = null; etat.cible = null; etat.transfert = null; etat.resultat = null; etat.boom = null;
+  for (const j of etat.joueurs) { j.bazar = false; j.espion = false; j.caches = []; }
+  etat.phase = 'question';
+  for (const j of etat.joueurs) {
+    const a = j.attente; j.attente = {};
+    for (const e of Object.keys(a)) effetSurQuestion(j, e);
+  }
+  planifierMs(q.finReelle - Date.now(), tempsEcoule);
+  diffuser();
+}
+
+function tempsEcoule() {
+  const m = manche();
+  if (!m || !etat.q) return;
+  if (m.type === 'chrono') return cloreChrono();
+  if (m.type === 'battle') return cloreBattle();
+  if (COLLECTIVES.has(m.type)) return cloreSpeciale();
+  if (m.type === 'tomates') return revelerTomates(null, null, 0);
+  if (m.type === 'roquette') { bruler(); return m.meche <= 0 ? boom() : rateRoquette(-1); }
+}
+
+// points : atouts « double » et « banco »
+// les étoiles des cartes : une par bonne réponse d'affilée, cinq au plus ; une erreur les éteint
+function serie(j, ok) { if (j) j.serie = ok ? (j.serie || 0) + 1 : 0; }
+function gagner(j, pts) {
+  if (pts <= 0) return 0;
+  if (j.double) { pts *= 2; j.double = false; }
+  if (j.banco) { pts += R.bancoGain; j.banco = false; }
+  j.score += pts;
+  return pts;
+}
+function perdre(j, pts) {
+  const x = Math.min(j.score, Math.max(0, pts));
+  j.score -= x;
+  return x;
+}
+function erreurBanco(j) {
+  if (!j.banco) return 0;
+  j.banco = false;
+  return perdre(j, R.bancoPerte);
+}
+
+function reveler(resultats, sec, suite, extra) {
+  if (manche() && COLLECTIVES.has(manche().type) && !EPREUVES[manche().type]) for (const [id, x] of Object.entries(resultats)) serie(joueur(id), x.ok);      // les épreuves ne font pas perdre ses étoiles
+  etat.resultat = Object.assign({ bonne: etat.q.bonne, resultats, info: etat.q.info || '', duree: ms(sec) }, extra || {});
+  etat.phase = 'resultat';
+  planifier(sec, suite || ouvrirQuestion);
+  diffuser();
+}
+
+// ---- manche « Chrono » : tout le monde répond, la vitesse paie
+function cloreChrono() {
+  annuler();
+  const q = etat.q, res = {};
+  for (const j of etat.joueurs) {
+    const r = etat.reponses[j.id];
+    if (!r) { if (j.connecte) res[j.id] = { choix: -1, ok: false, gain: 0 }; continue; }
+    const ok = r.choix === q.bonne;
+    let gain = 0;
+    if (ok) gain = gagner(j, Math.round((500 + (500 * Math.max(0, q.finA - r.t)) / q.duree) / 10) * 10);
+    else gain = -erreurBanco(j);
+    res[j.id] = { choix: r.choix, ok, gain };
+  }
+  reveler(res, R.chrono.resultat);
+}
+
+// ---- les manches spéciales : vrai ou faux, image mystère, juste nombre, enchères
+function ouvrirMises(m) {
+  etat.q = null; etat.resultat = null; etat.reponses = {}; etat.mises = {}; etat.phase = 'mise'; etat.finMiseA = Date.now() + ms(R.mise.pari);
+  planifier(R.mise.pari, fermerMises); diffuser();
+}
+// ce qu'un joueur peut miser : ses points, et la maison en prête 100 à ceux qui n'ont plus rien
+const plafond = (j) => Math.max(R.mise.pret, j.score);
+function fermerMises() {
+  annuler(); const m = manche(); if (!m || etat.phase !== 'mise') return;
+  for (const j of connectes()) if (etat.mises[j.id] == null) etat.mises[j.id] = R.mise.pret;      // qui n'a rien dit mise le minimum
+  m.misee = true; ouvrirQuestion();
+}
+function miser(j, v) {
+  if (etat.phase !== 'mise') return non('Les mises sont fermées.');
+  const m = manche(), tapis = v === 'tapis'; if (!m.tapis) m.tapis = [];
+  if (tapis && m.tapis.includes(j.id)) return non('Un seul tapis par manche !');      // sinon les scores doublent à chaque question
+  const x = tapis ? plafond(j) : Number(v); if (!Number.isFinite(x) || x < R.mise.pret || x > plafond(j)) return non('Tu n\'as pas assez de points pour miser ça.');
+  etat.mises[j.id] = Math.round(x); if (tapis) { m.tapis.push(j.id); m.tapisA = Date.now(); } fx('mise', { id: j.id, tapis });
+  if (connectes().every((k) => etat.mises[k.id] != null)) planifier(Math.max(0.9, m.tapisA ? 2.7 - (Date.now() - m.tapisA) / 1000 * VITESSE : 0), fermerMises); diffuser();      // tout le monde a misé : le temps de voir la dernière mise, et d'entendre Guz si quelqu'un vient de tout miser
+  return oui();
+}
+function cloreSpeciale() {
+  annuler(); const q = etat.q, m = manche(), res = {}, L = etat.joueurs.filter((j) => j.connecte || etat.reponses[j.id]);
+  if (q.epreuve) return cloreEpreuve(q, m, res, L);
+  if (m.type === 'nombre') {                                                         // à plusieurs, on compare ; seul, on est jugé sur la distance au bon nombre
+    const D = L.filter((j) => etat.reponses[j.id]).map((j) => ({ j, r: etat.reponses[j.id], e: Math.abs(etat.reponses[j.id].valeur - q.valeur) })).sort((a, b) => a.e - b.e || a.r.t - b.r.t), places = R.nombre.places, seul = L.length === 1;
+    for (const j of L) res[j.id] = { choix: -1, ok: false, gain: 0, valeur: null };
+    D.forEach((x, i) => { const pile = x.e < q.nombre.pas / 2 + 1e-9, pts = (seul ? Math.round(80 * Math.max(0, 1 - x.e / (q.nombre.max - q.nombre.min) / 0.25)) * 10 : places[i] || 0) + (pile ? R.nombre.pile : 0); res[x.j.id] = { choix: 0, ok: seul ? pts >= 400 : pts > 0 && (i === 0 || pile), gain: pts ? gagner(x.j, pts) : 0, valeur: x.r.valeur, rang: i + 1, pile }; });
+    return reveler(res, R.nombre.resultat, ouvrirQuestion, { valeur: q.valeur, nombre: true });
+  }
+  for (const j of L) {
+    const r = etat.reponses[j.id], ok = !!r && r.choix === q.bonne, reste = r ? Math.max(0, q.finA - r.t) / q.duree : 0; let gain = 0;
+    if (m.type === 'vraifaux') gain = ok ? gagner(j, Math.round((R.vraifaux.gain + R.vraifaux.vitesse * reste) / 10) * 10) : r ? -(perdre(j, R.vraifaux.malus) + erreurBanco(j)) : 0;
+    else if (m.type === 'image') gain = ok ? gagner(j, Math.round((300 + 700 * reste) / 10) * 10) : r ? -erreurBanco(j) : 0;
+    else { const x = etat.mises[j.id] || 0; gain = ok ? gagner(j, x) : -(perdre(j, x) + (r ? erreurBanco(j) : 0)); }
+    res[j.id] = { choix: r ? r.choix : -1, ok, gain, ...(m.type === 'mise' ? { mise: etat.mises[j.id] || 0 } : {}) };
+  }
+  reveler(res, R[m.type].resultat, ouvrirQuestion, m.type === 'mise' ? { mise: true } : {});
+}
+// ---- les épreuves : ballon, écho, gribouillage, qui de nous
+// un ballon qu'on ne pompe plus fuit doucement : on calcule sa taille au moment où on la demande
+const taille = (b, t) => (b ? Math.max(0, b.n - Math.max(0, t - b.t - ms(R.ballon.repos)) / 1000 * R.ballon.fuite * VITESSE) : 0);
+function pomper(j, n) {
+  const q = etat.q, now = Date.now(); if (!q || q.epreuve !== 'ballon' || etat.phase !== 'question') return non('Pas maintenant.');
+  if (now < q.ouvreA) return non('Trop tôt.'); if (now > q.finA) return non('Trop tard.'); if (j.gelJusqua > now) return non('Tu es gelé.');
+  const b = q.ballons[j.id] || (q.ballons[j.id] = { n: 0, t: now, creve: false, reserve: 3, r: now }); if (b.creve) return non('Il a éclaté !');
+  b.reserve = Math.min(4, b.reserve + (now - b.r) / 1000 * R.ballon.cadence * VITESSE); b.r = now; const k = Math.min(Math.max(1, Math.min(4, Math.round(Number(n) || 1))), Math.floor(b.reserve)); if (k < 1) return oui({ n: b.n });      // plus vite que ça, c'est un robot
+  b.reserve -= k; b.n = taille(b, now) + k; b.t = now;
+  if (b.n < q.limite) { fx('pompe', { id: j.id, n: Math.round(b.n * 10) / 10 }); return oui({ n: b.n }); }
+  b.n = q.limite; b.creve = true; etat.reponses[j.id] = { choix: 0, t: now }; fx('creve', { id: j.id });
+  if (connectes().every((x) => q.ballons[x.id] && q.ballons[x.id].creve)) planifier(1.5, cloreSpeciale); diffuser(); return oui({ n: b.n, creve: true });
+}
+function jouerNote(j, i) {
+  const q = etat.q, now = Date.now(); if (!q || q.epreuve !== 'echo' || etat.phase !== 'question') return non('Pas maintenant.');
+  if (now < q.ouvreA) return non('Attends la fin.'); if (j.gelJusqua > now) return non('Tu es gelé.'); if (etat.reponses[j.id]) return non('Tu as déjà fini.');
+  if (!Number.isInteger(i) || i < 0 || i > 3) return non('Note inconnue.');
+  const n = q.faits[j.id] || 0, juste = q.suite[n] === i; if (!juste && j.chance) { j.chance = false; fx('chance', { id: j.id }); diffuser(); return oui({ rejoue: true, n }); }
+  if (juste) q.faits[j.id] = n + 1; else q.rates[j.id] = true; const fini = !juste || n + 1 >= q.suite.length; if (fini) etat.reponses[j.id] = { choix: 0, t: now, juste };
+  fx('note', { id: j.id, i, juste, n: q.faits[j.id] || 0, fini }); if (fini) { if (connectes().every((x) => etat.reponses[x.id])) planifier(1.0, cloreSpeciale); diffuser(); }
+  return oui({ juste, n: q.faits[j.id] || 0, fini });
+}
+// le dessin : des traits en coordonnées 0-1000, gardés pour ceux qui arrivent en cours de route
+function tracer(j, m) {
+  const q = etat.q; if (!q || q.epreuve !== 'dessin' || etat.phase !== 'question' || q.artiste !== j.id) return non('Ce n\'est pas à toi de dessiner.');
+  if (m.efface) { etat.dessin = []; fx('trait', { efface: true }); return oui(); }
+  if (m.annule) { const d = etat.dessin.length && etat.dessin[etat.dessin.length - 1].s; etat.dessin = etat.dessin.filter((x) => x.s !== d); fx('trait', { refait: true }); return oui(); }
+  const p = Array.isArray(m.p) ? m.p.slice(0, 240).map((v) => Math.max(-20, Math.min(1020, Math.round(Number(v) || 0)))) : []; if (p.length < 2 || p.length % 2 || etat.dessin.length > 4000) return non();
+  const x = { s: Math.max(0, Math.min(9999, Number(m.s) | 0)), c: Math.max(0, Math.min(7, Number(m.c) | 0)), e: Math.max(0, Math.min(3, Number(m.e) | 0)), p }; etat.dessin.push(x); fx('trait', x); return oui();
+}
+function motADessiner(j, change) {
+  const q = etat.q; if (!q || q.epreuve !== 'dessin' || etat.phase !== 'question' || q.artiste !== j.id) return non('Pas maintenant.');
+  if (change && !q.change && Date.now() < q.ouvreA) { q.change = true; poserMot(q); etat.dessin = []; fx('trait', { efface: true }); for (const x of etat.joueurs) if (x.caches.length) effetSurQuestion(x, 'moitie'); diffuser(); }
+  return oui({ mot: q.mot, change: !q.change });
+}
+function cloreEpreuve(q, m, res, L) {
+  const now = Math.min(Date.now(), q.finA), seul = L.length === 1, X = R[m.type];
+  if (m.type === 'ballon') {
+    const T = L.map((j) => ({ j, b: q.ballons[j.id], n: q.ballons[j.id] && !q.ballons[j.id].creve ? Math.round(taille(q.ballons[j.id], now)) : 0 })), max = Math.max(...T.map((x) => x.n), 0);
+    for (const { j, b, n } of T) { const gros = n > 0 && n === max && (!seul || n >= q.limite * 0.82), pts = n * X.point + (gros ? (seul ? X.seul : X.gros) : 0); if (b) { b.n = b.creve ? q.limite : n; b.t = now + 1e7; } res[j.id] = { choix: b ? 0 : -1, ok: gros, gain: pts ? gagner(j, pts) : 0, taille: n, creve: !!(b && b.creve), gros }; }
+    return reveler(res, X.resultat, ouvrirQuestion, { epreuve: 'ballon' });
+  }
+  if (m.type === 'echo') {
+    for (const j of L) { const r = etat.reponses[j.id], n = q.faits[j.id] || 0, ok = !!r && r.juste, pts = n * X.juste + (ok ? X.complet + Math.round(X.rapide * Math.max(0, q.finA - r.t) / q.duree / 10) * 10 : 0); res[j.id] = { choix: r || n ? 0 : -1, ok, gain: pts ? gagner(j, pts) : 0, notes: n }; }
+    return reveler(res, X.resultat, ouvrirQuestion, { epreuve: 'echo' });
+  }
+  if (m.type === 'dessin') {
+    let n = 0; for (const j of L) { if (j.id === q.artiste) continue; const r = etat.reponses[j.id], ok = !!r && r.choix === q.bonne; if (ok) n++; res[j.id] = { choix: r ? r.choix : -1, ok, gain: ok ? gagner(j, Math.round((X.gain + X.vitesse * Math.max(0, q.finA - r.t) / q.duree) / 10) * 10) : r ? -erreurBanco(j) : 0 }; }
+    const a = joueur(q.artiste); if (a) res[a.id] = { choix: 0, ok: n > 0, gain: n ? gagner(a, n * X.artiste) : 0, artiste: true, trouve: n }; return reveler(res, X.resultat, ouvrirQuestion, { epreuve: 'dessin' });
+  }
+  // qui de nous : la majorité a toujours raison
+  const V = Object.fromEntries(q.qui.map((id) => [id, []])); for (const j of L) { const r = etat.reponses[j.id]; if (r && q.qui[r.choix]) V[q.qui[r.choix]].push(j.id); }
+  const max = Math.max(0, ...Object.values(V).map((x) => x.length)), elus = max >= 2 || L.length <= 2 && max ? q.qui.filter((id) => V[id].length === max) : []; q.votes = V; q.elus = elus;
+  for (const j of L) { const r = etat.reponses[j.id], vise = r && q.qui[r.choix], ok = !!r && elus.includes(vise), elu = elus.includes(j.id), pts = (ok ? X.gain : 0) + (elu ? X.elu : 0); res[j.id] = { choix: r ? r.choix : -1, ok, elu, gain: pts ? gagner(j, pts) : 0, voix: (V[j.id] || []).length }; }
+  reveler(res, X.resultat, ouvrirQuestion, { epreuve: 'quidenous' });
+}
+function estimer(j, valeur) {
+  const q = etat.q, m = manche(), now = Date.now(); if (!q || !m || m.type !== 'nombre' || etat.phase !== 'question') return non('Pas maintenant.');
+  if (now < q.ouvreA) return non('Trop tôt.'); if (j.gelJusqua > now) return non('Tu es gelé.'); if (etat.reponses[j.id]) return non('Tu as déjà répondu.');
+  const v = Number(valeur); if (!Number.isFinite(v) || v < q.nombre.min || v > q.nombre.max) return non('Nombre hors limites.');
+  etat.reponses[j.id] = { choix: 0, valeur: v, t: now };
+  if (connectes().every((x) => etat.reponses[x.id])) cloreSpeciale(); else diffuser();
+  return oui();
+}
+
+// ---- manche « Roquette » : celui qui la porte doit répondre juste pour la renvoyer
+function nouvelleMeche(m) {
+  const t = themes.find((x) => x.id === m.themeId);
+  const audio = t && !t.questions.length;
+  const [a, b] = audio ? R.roquette.mecheAudio : R.roquette.meche;
+  m.meche = ms(hasard(a, b));
+}
+function bruler() {
+  const q = etat.q, m = manche();
+  if (!q || q.brulee) return;
+  q.brulee = true;
+  m.meche -= Math.max(0, Math.min(Date.now(), q.finReelle) - q.ouvreA);
+}
+function rateRoquette(choix) {
+  const p = joueur(etat.porteurId);
+  const perte = p && choix >= 0 ? erreurBanco(p) : 0;
+  serie(p, false); fx('faux', { id: etat.porteurId });
+  reveler({ [etat.porteurId]: { choix, ok: false, gain: -perte } }, R.roquette.rate, ouvrirQuestion, { court: true });
+}
+function boom() {
+  annuler();
+  const m = manche(), j = joueur(etat.porteurId);
+  let perte = 0, protege = false;
+  if (j) {
+    if (j.bouclier) { j.bouclier = false; protege = true; } else perte = perdre(j, R.roquette.malus);
+  }
+  etat.boom = { victimeId: j ? j.id : null, malus: perte, protege, bonne: etat.q ? etat.q.bonne : -1 };
+  etat.phase = 'boom';
+  fx('boom', { id: j ? j.id : null, protege });
+  m.fusees--;
+  planifier(R.roquette.boom, () => {
+    if (m.fusees <= 0) return finManche();
+    const autres = connectes().filter((x) => !j || x.id !== j.id);
+    const suivant = autres.length ? choisir(autres) : j;
+    if (!suivant) return finManche();
+    etat.porteurId = suivant.id;
+    nouvelleMeche(m);
+    ouvrirQuestion();
+  });
+  diffuser();
+}
+
+// ---- manche « Tomates » : le premier qui buzze répond ; s'il a bon, il arrose qui il veut
+function buzz(j) {
+  const q = etat.q, m = manche(), now = Date.now();
+  if (etat.phase !== 'question' || !m || m.type !== 'tomates') return non('Pas maintenant.');
+  if (now < q.ouvreA) return non('Trop tôt.');
+  if (j.gelJusqua > now) return non('Tu es gelé.');
+  if (etat.verrouilles.has(j.id)) return non('Tu as déjà tenté ta chance.');
+  annuler();
+  q.restant = q.finA - now;
+  etat.buzzeurId = j.id;
+  etat.finReponseA = now + ms(R.tomates.reponse);
+  etat.phase = 'reponseBuzz';
+  fx('buzz', { id: j.id, buzzer: j.buzzer || 'classique' });
+  planifier(R.tomates.reponse, () => rateBuzz(j, -1));
+  diffuser();
+  return oui();
+}
+function rateBuzz(j, choix) {
+  annuler();
+  const q = etat.q;
+  const perte = perdre(j, R.tomates.malus) + (choix >= 0 ? erreurBanco(j) : 0);
+  etat.pertes[j.id] = { choix, ok: false, gain: -perte, rate: true };
+  etat.verrouilles.add(j.id);
+  etat.buzzeurId = null;
+  serie(j, false); fx('autoTomate', { id: j.id, perte });
+  const restants = connectes().filter((x) => !etat.verrouilles.has(x.id));
+  if (!restants.length) return revelerTomates(null, null, 0);
+  q.finA = Date.now() + Math.max(q.restant || 0, ms(5));
+  q.finReelle = q.finA;
+  etat.phase = 'question';
+  planifierMs(q.finA - Date.now(), tempsEcoule);
+  diffuser();
+}
+function revelerTomates(gagnant, cible, perte, gain, miroir) {
+  const res = Object.assign({}, etat.pertes);
+  if (gagnant) res[gagnant.id] = { choix: etat.q.bonne, ok: true, gain: gain || 0 };
+  if (cible) res[cible.id] = Object.assign(res[cible.id] || { choix: -1, ok: false }, { gain: ((res[cible.id] && res[cible.id].gain) || 0) - perte, tomate: true });
+  etat.buzzeurId = null; etat.cible = null;
+  reveler(res, R.tomates.resultat, ouvrirQuestion, { gagnantId: gagnant ? gagnant.id : null, cibleId: miroir ? miroir.id : cible ? cible.id : null, miroir: !!miroir || undefined });
+}
+
+// ---- choix d'une cible (roquette à renvoyer, tomate à lancer)
+function demanderCible(j, raison, gain) {
+  const autres = connectes().filter((x) => x.id !== j.id);
+  if (!autres.length) return raison === 'roquette' ? ouvrirQuestion() : revelerTomates(j, null, 0, gain);
+  const sec = raison === 'roquette' ? R.roquette.cible : R.tomates.cible;
+  etat.cible = { id: j.id, raison, finA: Date.now() + ms(sec), gain: gain || 0 };
+  etat.phase = 'cible';
+  planifier(sec, () => appliquerCible(j, choisir(connectes().filter((x) => x.id !== j.id).concat(autres))));
+  diffuser();
+}
+function appliquerCible(j, c) {
+  annuler();
+  const raison = etat.cible ? etat.cible.raison : null;
+  const gain = etat.cible ? etat.cible.gain : 0;
+  if (raison === 'roquette') {
+    const retour = !!c.miroir; if (retour) { c.miroir = false; fx('miroir', { id: c.id, de: j.id, atout: 'roquette' }); }
+    etat.porteurId = retour ? j.id : c.id;
+    etat.cible = null;
+    etat.transfert = { de: j.id, a: etat.porteurId, par: retour ? c.id : undefined };
+    etat.phase = 'transfert';
+    fx('roquetteVers', { de: j.id, a: etat.porteurId, par: retour ? c.id : undefined });
+    planifier(R.roquette.transfert * (retour ? 1.7 : 1), ouvrirQuestion);
+    return diffuser();
+  }
+  let perte = 0, protege = false;
+  if (c.miroir) {                                                                      // la tomate rebondit et revient chez son lanceur
+    c.miroir = false; perte = perdre(j, R.tomates.vol); fx('tomate', { de: j.id, a: c.id, miroir: true, perte });
+    return revelerTomates(j, j, perte, gain, c);
+  }
+  if (c.bouclier) { c.bouclier = false; protege = true; } else perte = perdre(c, R.tomates.vol);
+  fx('tomate', { de: j.id, a: c.id, protege, perte });
+  revelerTomates(j, c, perte, gain);
+}
+
+// ---- « Battle » finale : les points deviennent de l'énergie, le dernier debout gagne
+function preparerBattle(m) {
+  const max = Math.max(1, ...connectes().map((j) => j.score));
+  for (const j of etat.joueurs) {
+    if (j.connecte) { j.energie = R.battle.base + Math.round((R.battle.bonus * j.score) / max); j.elimine = false; }
+    else { j.energie = 0; j.elimine = true; }
+  }
+  m.total = R.battle.max;
+  m.ordre = [];
+  m.jouee = true;
+}
+function cloreBattle() {
+  annuler();
+  const q = etat.q, m = manche(), n = m.n;
+  const vivants = etat.joueurs.filter((j) => !j.elimine);
+  const res = {}, bons = [];
+  for (const j of vivants) {
+    const r = etat.reponses[j.id];
+    const ok = !!r && r.choix === q.bonne;
+    res[j.id] = { choix: r ? r.choix : -1, ok, gain: ok ? 0 : -(16 + 4 * n), avant: j.energie };
+    if (ok) bons.push({ j, t: r.t });
+  }
+  bons.sort((a, b) => a.t - b.t);
+  if (bons.length) { res[bons[0].j.id].gain = 5; res[bons[0].j.id].rapide = true; }
+  if (bons.length >= 2) { const l = bons[bons.length - 1].j; res[l.id].gain = -(4 + 2 * n); res[l.id].lent = true; }
+  for (const j of vivants) j.energie = Math.max(0, Math.min(100, j.energie + res[j.id].gain));
+  let sortis = vivants.filter((j) => j.energie <= 0);
+  if (sortis.length && sortis.length === vivants.length) {
+    const survivant = sortis.slice().sort((a, b) => res[b.id].avant - res[a.id].avant || b.score - a.score)[0];
+    survivant.energie = 1;
+    sortis = sortis.filter((j) => j !== survivant);
+  }
+  sortis.sort((a, b) => res[a.id].avant - res[b.id].avant || a.score - b.score);
+  for (const j of sortis) { j.elimine = true; m.ordre.push(j.id); res[j.id].elimine = true; fx('elimine', { id: j.id }); }
+  const restants = etat.joueurs.filter((j) => !j.elimine);
+  const fini = restants.length <= 1 || m.n >= m.total;
+  reveler(res, R.battle.resultat, fini ? finManche : ouvrirQuestion, { battle: true });
+}
+
+// ---------------------------------------------------------------- déroulé
+function lancer() {
+  rechargerThemes();
+  if (!themesJouables().length) return non('Aucun thème jouable dans le dossier « themes ».');
+  if (!connectes().length) return non('Il faut au moins un joueur.');
+  etat.utilisees = new Set();
+  for (const j of etat.joueurs) reinitJoueur(j);
+  const types = composer(connectes().length, etat.reglages.format);
+  etat.manches = types.map((type) => ({ type, themeId: null, n: 0, total: 0 }));
+  etat.mancheIndex = -1;
+  etat.q = null; etat.resultat = null; etat.final = null; etat.cadeau = null; etat.boom = null; etat.cible = null;
+  etat.phase = 'intro'; etat.aide = null;
+  planifier(R.intro, () => (etat.reglages.aide ? pageAide(0) : mancheSuivante()));
+  diffuser();
+  return oui();
+}
+// ---- la présentation : Ève montre comment on joue sur le grand mur, une page après l'autre
+function pageAide(i) {
+  const express = etat.reglages.format === 'express', seul = connectes().length < 2, pages = ['bonjour', 'telephone', 'vitesse', 'atouts', 'programme', ...(express ? [] : ['danse']), 'fin'].filter((p) => !(seul && p === 'atouts'));
+  if (i >= pages.length) { etat.aide = null; etat.reglages.aide = false; return mancheSuivante(); }      // vue une fois : la partie suivante démarre tout de suite, sauf si on la redemande
+  etat.phase = 'aide'; etat.aide = { page: pages[i], n: i + 1, total: pages.length };
+  planifier(R.aide[pages[i]], () => pageAide(i + 1));
+  diffuser();
+}
+// le menu de la partie : une manche où on s'attaque, une épreuve où on joue, une où il faut savoir ; et jamais les mêmes deux fois de suite
+let recentes = [];
+function composer(n, format) {
+  if (process.env.GUZ_MANCHES) return process.env.GUZ_MANCHES.split(',');
+  const pret = (t) => (!SPECIALES[t] || SPECIALES[t].length >= 6) && (!EPREUVES[t] || n >= EPREUVES[t]), ancien = (t) => recentes.lastIndexOf(t), ATTAQUE = ['roquette', 'tomates'], SAVOIR = ['vraifaux', 'image', 'nombre', 'mise'], JEUX = Object.keys(EPREUVES), pris = [];
+  const tirer = (L, k) => { const x = melanger(L.filter((t) => pret(t) && !pris.includes(t))).sort((a, b) => ancien(a) - ancien(b)).slice(0, k); pris.push(...x); return x; };
+  let menu;
+  if (n < 2) menu = format === 'express' ? ['chrono', ...tirer([...JEUX, 'vraifaux', 'image', 'nombre'], 1)] : ['chrono', ...melanger(format === 'marathon' ? [...tirer(JEUX, 2), ...tirer(SAVOIR, 2)] : [...tirer(JEUX, 1), ...tirer(SAVOIR, 1)])];
+  else if (format === 'express') menu = [...tirer([...JEUX, 'chrono', 'vraifaux', 'image'], 1), 'battle'];
+  else { const k = format === 'marathon' ? 2 : 1; menu = ['chrono', ...melanger([...tirer(ATTAQUE, k), ...tirer(JEUX, k), ...tirer(SAVOIR, k)]), 'battle']; }
+  recentes = [...recentes, ...pris].slice(-12); return menu;
+}
+function reinitJoueur(j) {
+  Object.assign(j, { score: 0, serie: 0, atout: true, gelJusqua: 0, bazar: false, caches: [], attente: {}, double: false, banco: false, bouclier: false, chance: false, miroir: false, espion: false, energie: null, elimine: false });
+}
+
+function mancheSuivante() {
+  etat.mancheIndex++;
+  etat.q = null; etat.resultat = null; etat.boom = null; etat.cible = null; etat.transfert = null;
+  etat.reponses = {}; etat.verrouilles = new Set();
+  const m = manche();
+  if (!m) return finPartie();
+  if (m.type === 'battle') {
+    if (connectes().length < 2) return finPartie();
+    preparerBattle(m);
+    return annoncer(m);
+  }
+  const c = connectes();
+  if (!c.length) return finPartie();
+  if (SANS_THEME.has(m.type)) return annoncer(m);                                   // ces manches ont leurs propres questions
+  if (etat.mancheIndex === 0) etat.choisisseurId = meneur().id;
+  else { const min = Math.min(...c.map((j) => j.score)); etat.choisisseurId = choisir(c.filter((j) => j.score === min)).id; }
+  etat.proposes = proposer(); etat.finChoixA = Date.now() + ms(R.choixTheme);
+  etat.phase = 'choixTheme';
+  planifier(R.choixTheme, () => {
+    const dispo = themesJouables();
+    const neufs = dispo.filter((t) => !etat.manches.some((x) => x.themeId === t.id));
+    choisirTheme(choisir(neufs.length ? neufs : dispo).id);
+  });
+  diffuser();
+}
+// neuf thèmes au choix sur la télé, jamais les mêmes d'une fois sur l'autre ; le téléphone montre aussi tous les autres
+let dejaProposes = new Set();
+function proposer() {
+  const L = melanger(themesJouables().filter((t) => !etat.manches.some((x) => x.themeId === t.id))).sort((a, b) => (dejaProposes.has(a.id) - dejaProposes.has(b.id)) || ((b.saison === SAISON) - (a.saison === SAISON)));
+  const sons = L.filter((t) => !t.questions.length).slice(0, 3), textes = L.filter((t) => t.questions.length).slice(0, 9 - sons.length), x = [...sons, ...textes]; for (const t of L) if (x.length < 9 && !x.includes(t)) x.push(t);
+  if (dejaProposes.size > themesJouables().length - 9) dejaProposes = new Set(); for (const t of x) dejaProposes.add(t.id);
+  return themes.filter((t) => x.includes(t)).map((t) => t.id);
+}
+function choisirTheme(id) {
+  if (MODE_TEST && process.env.GUZ_THEME) id = process.env.GUZ_THEME;
+  const m = manche();
+  const t = themesJouables().find((x) => x.id === id);
+  if (!m || !t || etat.phase !== 'choixTheme') return non('Thème indisponible.');
+  annuler();
+  m.themeId = t.id;
+  annoncer(m);
+  return oui();
+}
+function annoncer(m) {
+  const t = themes.find((x) => x.id === m.themeId);
+  const nb = t ? t.questions.length + t.pistes.length : 0;
+  if (m.type === 'chrono') m.total = Math.max(1, Math.min(R.chrono.n, nb));
+  if (m.type === 'tomates') m.total = Math.max(1, Math.min(R.tomates.n, nb));
+  if (m.type === 'mise') m.total = Math.max(1, Math.min(R.mise.n, nb));
+  if (EPREUVES[m.type]) m.total = m.type === 'dessin' ? Math.min(R.dessin.n, Math.max(2, connectes().length)) : R[m.type].n;
+  else if (SPECIALES[m.type]) m.total = Math.max(1, Math.min(R[m.type].n, SPECIALES[m.type].length));
+  if (m.type === 'roquette') {
+    m.fusees = R.roquette.fusees;
+    const c = connectes();
+    const max = Math.max(...c.map((j) => j.score));
+    etat.porteurId = choisir(c.filter((j) => j.score === max)).id;
+    nouvelleMeche(m);
+  }
+  etat.phase = 'annonceManche';
+  planifier(R.annonce[etat.manches[etat.mancheIndex].type] || 9, ouvrirQuestion);
+  diffuser();
+}
+function finManche() {
+  annuler();
+  const m = manche();
+  etat.q = null; etat.resultat = null; etat.cible = null; etat.transfert = null; etat.boom = null;
+  etat.porteurId = null; etat.buzzeurId = null;
+  if (!m || m.type === 'battle' || etat.mancheIndex >= etat.manches.length - 1) return finPartie();
+  etat.phase = 'scores';
+  planifier(R.scores, mancheSuivante);
+  diffuser();
+}
+function finPartie() {
+  annuler();
+  const b = etat.manches.find((m) => m.type === 'battle' && m.jouee);
+  let ordre;
+  if (b) {
+    const vivants = etat.joueurs.filter((j) => !j.elimine && j.energie != null).sort((x, y) => y.energie - x.energie || y.score - x.score);
+    const sortis = b.ordre.slice().reverse().map(joueur).filter(Boolean);
+    const reste = etat.joueurs.filter((j) => !vivants.includes(j) && !sortis.includes(j)).sort((x, y) => y.score - x.score);
+    ordre = [...vivants, ...sortis, ...reste];
+  } else ordre = etat.joueurs.slice().sort((x, y) => y.score - x.score);
+  etat.final = { battle: !!b, classement: ordre.map((j, i) => ({ id: j.id, nom: j.nom, perso: j.perso, couleur: j.couleur, motif: j.motif, score: j.score, rang: i + 1 })) };
+  if (ordre.length) {
+    const ancien = recordDe(etat.reglages.format), top = etat.final.classement.reduce((a, c) => (!a || c.score > a.score ? c : a), null);
+    if (ancien && top && top.score > ancien.score) etat.final.record = { id: top.id, nom: top.nom, score: top.score, avant: ancien.score };
+    parties.push({ date: new Date().toISOString(), format: etat.reglages.format, joueurs: etat.final.classement.map((c) => ({ nom: c.nom, perso: c.perso, score: c.score, rang: c.rang })) });
+    if (!MODE_TEST || process.env.GUZ_TEST === 'ecrire') ecrireParties(parties);
+  }
+  etat.q = null; etat.resultat = null;
+  for (const j of etat.joueurs) if (j.code) profils.partie(j.code, ordre[0] === j);
+  if (!ordre.length || !joueur(ordre[0].id)) return montrerFinal();
+  annoncerCadeau(ordre[0], ordre);
+}
+function montrerFinal() { annuler(); etat.phase = 'final'; diffuser(); }
+// ---- le cadeau du gagnant : il l'ouvre sur son téléphone, Guz le lui remet sur le plateau
+function annoncerCadeau(j, ordre) {
+  const r = profils.tirer(j.code, SAISON);
+  etat.cadeau = { id: j.id, finA: Date.now() + ms(R.cadeau.attente), ouvert: false, objet: null, _objet: r.id, _contre: ordre.slice(1).map((x) => x.nom) };
+  etat.phase = 'cadeau';
+  planifier(R.cadeau.attente, ouvrirCadeau);
+  diffuser();
+}
+function ouvrirCadeau() {
+  annuler();
+  const c = etat.cadeau, j = c && joueur(c.id);
+  if (!c || c.ouvert) return;
+  const t = { id: c._objet, date: new Date().toISOString(), contre: c._contre, score: j ? j.score : 0 };
+  Object.assign(c, { ouvert: true, objet: c._objet, ouvertA: Date.now(), duree: ms(R.cadeau.remise), tresor: t });
+  if (j && j.code) profils.donner(j.code, t);
+  fx('cadeau', { id: c.id, objet: c.objet });
+  planifier(R.cadeau.remise, montrerFinal);
+  diffuser();
+}
+function retourAccueil() {
+  annuler();
+  etat.joueurs = etat.joueurs.filter((j) => j.connecte);
+  for (const j of etat.joueurs) reinitJoueur(j);
+  Object.assign(etat, { phase: 'accueil', aide: null, mises: {}, manches: [], mancheIndex: -1, q: null, resultat: null, final: null, cadeau: null, boom: null, cible: null, transfert: null, porteurId: null, buzzeurId: null, choisisseurId: null });
+  rechargerThemes();
+  diffuser();
+}
+
+// ---------------------------------------------------------------- actions des joueurs
+const oui = (x) => Object.assign({ ok: true }, x || {});
+const non = (e) => ({ ok: false, e: e || 'Action impossible.' });
+
+// un personnage créé par un joueur : on ne garde que des valeurs connues et bornées
+const ATELIER = require('./public/atelier/catalogue.json');
+function nettoyerCreation(c) {
+  if (!c || typeof c !== 'object' || Array.isArray(c)) return null;
+  const parmi = (l, v, d) => (l.some((x) => x.id === v) ? v : d), couleur = (v, d) => (/^#[0-9a-fA-F]{6}$/.test(v) ? v : d), entier = (v, a, b, d) => (Number.isFinite(v) ? Math.max(a, Math.min(b, Math.round(v))) : d);
+  const texte = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, n);
+  const o = { v: 1, sexe: c.sexe === 'h' ? 'h' : 'f', nom: texte(c.nom, 22), cri: texte(c.cri, 60), texte: texte(c.texte, 18), c: {} };
+  for (const g of ATELIER.curseurs) for (const { id } of g.l) { const v = entier(c.c && c.c[id], id === 'age' ? 0 : -100, 100, 0); if (v) o.c[id] = v; }
+  o.visage = entier(c.visage, 0, ATELIER.visages.length - 1, 0); o.peau = entier(c.peau, 0, ATELIER.peaux.length - 1, 1);
+  for (const [k, l, d] of [['yeux', 'yeux', 'brown'], ['sourcils', 'sourcils', 'fins'], ['cils', 'cils', 'cils'], ['cheveux', 'cheveux', 'court'], ['barbe', 'barbes', 'aucune'], ['maq', 'maquillages', 'naturel'], ['tenue', 'tenues', 'manches'], ['chaussures', 'chaussures', 'baskets'], ['motif', 'motifs', 'uni'], ['chapeau', 'chapeaux', 'aucun'], ['lunettes', 'lunettes', 'aucune'], ['bijou', 'bijoux', 'aucun'], ['compagnon', 'compagnons', 'aucun']]) o[k] = parmi(ATELIER[l], c[k], d);
+  for (const [k, d] of [['cCheveux', '#4A2E1F'], ['c1', '#2C6BE8'], ['c2', '#3A4254'], ['c3', '#F4F2F6'], ['cMotif', '#FFFFFF'], ['cChapeau', '#E8483B'], ['cTexte', '#FFFFFF']]) o[k] = couleur(c[k], d);
+  o.comme = parmi(DONNEES.persos, c.comme, DONNEES.persos[0].id); o.atout = DONNEES.atouts[c.atout] ? c.atout : 'double'; o.objets = c.objets !== false; o.dessin = !!c.dessin;
+  return o;
+}
+// portraits et dessin envoyés par le téléphone (petites images), gardés en mémoire le temps de la partie
+function recevoirImages(m) {
+  const j = m.pid && joueur(m.pid); if (!j || !j.creation) return non('Joueur inconnu.');
+  j.images = {};
+  for (const k of ['tete', 'carte', 'dessin']) {
+    const x = /^data:image\/(webp|png|jpeg);base64,([A-Za-z0-9+/=]+)$/.exec(m[k] || ''); if (!x) continue;
+    const b = Buffer.from(x[2], 'base64'), sig = b.toString('latin1', 0, 12);
+    if (b.length > 400000 || !(sig.startsWith('\x89PNG') || sig.startsWith('\xff\xd8') || (sig.startsWith('RIFF') && sig.slice(8) === 'WEBP'))) continue;
+    j.images[k] = { type: 'image/' + x[1], b };
+  }
+  j.creation.dessin = !!j.images.dessin; j.cv = (j.cv || 0) + 1; diffuser();
+  return oui();
+}
+
+function nettoyerProfil(m, j) {
+  const p = {};
+  if (m.nom != null) {
+    let nom = String(m.nom).replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 12);
+    if (nom) {
+      let base = nom, i = 2;
+      while (etat.joueurs.some((x) => x !== j && cle(x.nom) === cle(nom))) nom = base.slice(0, 10) + ' ' + i++;
+      p.nom = nom;
+    }
+  }
+  if (DONNEES.persos.some((x) => x.id === m.perso)) p.perso = m.perso;
+  if (Number.isInteger(m.couleur) && m.couleur >= 0 && m.couleur < DONNEES.couleurs.length) p.couleur = m.couleur;
+  if (Number.isInteger(m.motif) && m.motif >= 0 && m.motif < DONNEES.motifs.length) p.motif = m.motif;
+  if (DONNEES.buzzers.some((x) => x.id === m.buzzer)) p.buzzer = m.buzzer;
+  if (m.creation !== undefined) { p.creation = nettoyerCreation(m.creation); if (p.creation) p.perso = p.creation.comme; }
+  return p;
+}
+
+function rejoindre(m) {
+  const deja = m.pid && joueur(m.pid);
+  if (deja) { if (m.code || !deja.code) deja.code = profils.accorder(m.code, deja.nom, m.tresors).code; return oui({ pid: deja.id, profil: profils.lire(deja.code) }); }
+  if (etat.joueurs.length >= R.maxJoueurs) return non('Le plateau est complet (8 joueurs).');
+  const p = nettoyerProfil(m, null);
+  if (!p.nom) return non('Choisis un prénom ou un pseudo.');
+  const libres = DONNEES.couleurs.map((_, i) => i).filter((i) => !etat.joueurs.some((x) => x.couleur === i));
+  const j = {
+    id: crypto.randomBytes(5).toString('hex'), nom: p.nom,
+    perso: p.perso || choisir(DONNEES.persos).id,
+    couleur: p.couleur != null ? p.couleur : (libres.length ? libres[0] : 0),
+    motif: p.motif || 0, connecte: false, creation: p.creation || null, cv: 0, images: {}, buzzer: p.buzzer || 'classique',
+    code: profils.accorder(m.code, p.nom, m.tresors).code,
+  };
+  reinitJoueur(j);
+  const m2 = manche();
+  if (m2 && m2.type === 'battle') { j.energie = 0; j.elimine = true; }
+  if (etat.phase === 'final') j.atout = false;
+  etat.joueurs.push(j);
+  fx('rejoint', { id: j.id });
+  diffuser();
+  return oui({ pid: j.id, profil: profils.lire(j.code) });
+}
+
+function repondre(j, choix) {
+  const q = etat.q, m = manche(), now = Date.now();
+  if (!q || !m) return non('Pas de question en cours.');
+  if (!Number.isInteger(choix) || choix < 0 || choix >= q.choix.length) return non('Réponse inconnue.');
+  const faux = choix !== q.bonne;
+  const rejoue = () => { j.chance = false; fx('chance', { id: j.id }); diffuser(); return oui({ rejoue: true }); };
+
+  if (etat.phase === 'question') {
+    if (now < q.ouvreA) return non('Trop tôt.');
+    if (j.gelJusqua > now) return non('Tu es gelé.');
+    if (m.type === 'nombre') return non('Choisis un nombre.');
+    if (COLLECTIVES.has(m.type)) {
+      if (m.type === 'battle' && j.elimine) return non('Tu es éliminé.');
+      if (etat.reponses[j.id]) return non('Tu as déjà répondu.');
+      if (q.artiste === j.id) return non('C\'est toi qui dessines !');
+      if (q.epreuve && q.epreuve !== 'dessin' && q.epreuve !== 'quidenous') return non('Pas de réponse à donner ici.');
+      if (faux && j.chance && q.bonne >= 0) return rejoue();
+      etat.reponses[j.id] = { choix, t: now };
+      const attendus = etat.joueurs.filter((x) => x.connecte && !(m.type === 'battle' && x.elimine) && x.id !== q.artiste);
+      if (attendus.every((x) => etat.reponses[x.id])) (m.type === 'chrono' ? cloreChrono : m.type === 'battle' ? cloreBattle : cloreSpeciale)();
+      else diffuser();
+      return oui();
+    }
+    if (m.type === 'roquette') {
+      if (j.id !== etat.porteurId) return non('La roquette n\'est pas sur toi.');
+      if (faux && j.chance) return rejoue();
+      annuler(); bruler();
+      if (!faux) { const g = gagner(j, R.roquette.bonus); serie(j, true); fx('bon', { id: j.id }); demanderCible(j, 'roquette', g); }
+      else if (m.meche <= 0) boom();
+      else rateRoquette(choix);
+      return oui();
+    }
+    return non('Il faut buzzer d\'abord.');
+  }
+  if (etat.phase === 'reponseBuzz') {
+    if (j.id !== etat.buzzeurId) return non('Ce n\'est pas à toi de répondre.');
+    if (faux && j.chance) return rejoue();
+    annuler();
+    if (!faux) { const g = gagner(j, R.tomates.gain); serie(j, true); fx('bon', { id: j.id }); demanderCible(j, 'tomate', g); }
+    else rateBuzz(j, choix);
+    return oui();
+  }
+  return non('Trop tard.');
+}
+
+function utiliserAtout(j, cibleId) {
+  const def = DONNEES.atouts[atoutDe(j)];
+  const idAtout = atoutDe(j);
+  const m = manche();
+  const enBattle = !!m && m.type === 'battle';
+  if (!j.atout) return non('Ton atout est déjà utilisé.');
+  if (!PHASES_ATOUT.has(etat.phase)) return non('Pas maintenant.');
+  if (enBattle && !def.battle) return non('Cet atout ne marche pas pendant la battle.');
+  if (enBattle && j.elimine) return non('Tu es éliminé.');
+  const INUTILES = { moitie: ['vraifaux', 'nombre', 'ballon', 'echo', 'quidenous'], bazar: ['vraifaux', 'nombre', 'ballon', 'quidenous'], copie: ['roquette', 'tomates', 'ballon', 'echo', 'mise'] };
+  if (m && (INUTILES[idAtout] || []).includes(m.type) && !(idAtout === 'copie' && m.type === 'mise' && etat.phase === 'question')) return non('Cet atout ne servirait à rien ici. Garde-le.');
+  let c = null;
+  if (def.cible) {
+    c = joueur(cibleId);
+    if (!c || c.id === j.id || !c.connecte || (enBattle && c.elimine)) return non('Choisis un adversaire.');
+  }
+  j.atout = false;
+  if (c && c.bouclier) {
+    c.bouclier = false;
+    fx('bouclier', { id: c.id, de: j.id, atout: idAtout });
+    diffuser();
+    return oui({ bloque: true });
+  }
+  // un miroir renvoie l'attaque à celui qui l'a lancée
+  let sur = c, de = j; if (c && c.miroir) { c.miroir = false; fx('miroir', { id: c.id, de: j.id, atout: idAtout }); sur = j; de = c; }
+  if (idAtout === 'gel') effetSurQuestion(sur, 'gel');
+  else if (idAtout === 'bazar') effetSurQuestion(sur, 'bazar');
+  else if (idAtout === 'moitie') effetSurQuestion(j, 'moitie');
+  else if (idAtout === 'vol') { const x = perdre(sur, R.volAtout); de.score += x; }
+  else if (idAtout === 'miroir') j.miroir = true;
+  else if (idAtout === 'copie') effetSurQuestion(j, 'copie');
+  else if (idAtout === 'double') j.double = true;
+  else if (idAtout === 'banco') j.banco = true;
+  else if (idAtout === 'bouclier') j.bouclier = true;
+  else if (idAtout === 'chance') j.chance = true;
+  fx('atout', { de: de.id, a: sur ? sur.id : null, atout: idAtout, retour: de !== j || undefined });
+  diffuser();
+  return oui(de !== j ? { retour: true } : {});
+}
+
+function agir(m) {
+  const tv = m.pid === 'tv';
+  if (m.a === 'rejoindre') return rejoindre(m);
+  if (m.a === 'profilJoueur') {                         // collection consultée depuis le téléphone ou l'appli
+    if (m.restaurer && !profils.lire(m.code)) return non('Aucun profil avec ce code sur ce PC.');
+    return oui({ profil: m.restaurer ? profils.lire(m.code) : profils.accorder(m.code, m.nom, m.tresors) });
+  }
+  const j = tv ? null : joueur(m.pid);
+  if (!tv && !j) return non('Joueur inconnu : rescanne le QR code.');
+  const chef = tv || (meneur() && j.id === meneur().id);
+  switch (m.a) {
+    case 'profil': {
+      if (!j) return non();
+      if (etat.phase !== 'accueil') return non('On ne change plus de tenue pendant la partie.');
+      Object.assign(j, nettoyerProfil(m, j));
+      diffuser();
+      return oui();
+    }
+    case 'danse': {                                       // les touches de danse : quand on n'a rien à répondre, son personnage danse sur la télé
+      if (!j || !DONNEES.danses.some((x) => x.id === m.danse)) return non('Danse inconnue.');
+      const occupe = (etat.phase === 'question' && !etat.reponses[j.id] && !etat.verrouilles.has(j.id) && !j.elimine) || (etat.phase === 'mise' && etat.mises[j.id] == null) || (etat.phase === 'reponseBuzz' && etat.buzzeurId === j.id) || (etat.phase === 'cadeau' && etat.cadeau && etat.cadeau.id === j.id);
+      if (occupe) return non('Réponds d\'abord, tu danseras après.');
+      if (Date.now() - (j.derniereDanse || 0) < 500) return oui();
+      j.derniereDanse = Date.now(); fx('danse', { id: j.id, danse: m.danse });
+      return oui();
+    }
+    case 'buzzer': {                                      // on peut changer de buzzer à tout moment
+      if (!j || !DONNEES.buzzers.some((x) => x.id === m.buzzer)) return non('Buzzer inconnu.');
+      if (j.buzzer !== m.buzzer) { j.buzzer = m.buzzer; fx('buzzer', { id: j.id, buzzer: j.buzzer }); diffuser(); }
+      return oui();
+    }
+    case 'ouvrirCadeau':
+      if (etat.phase !== 'cadeau' || !etat.cadeau || etat.cadeau.ouvert || !(tv || (j && j.id === etat.cadeau.id))) return non('Pas maintenant.');
+      ouvrirCadeau();
+      return oui();
+    case 'reglage':
+      if (!chef || etat.phase !== 'accueil') return non('Réservé au meneur, avant la partie.');
+      if (['complete', 'express', 'marathon'].includes(m.format)) etat.reglages.format = m.format;
+      if (typeof m.aide === 'boolean') etat.reglages.aide = m.aide;
+      diffuser();
+      return oui();
+    case 'vitesseEssai':                                  // seulement pour les tests automatiques
+      if (!MODE_TEST || !(m.v > 0)) return non('Non.');
+      VITESSE = m.v;
+      return oui();
+    case 'lancer':
+      if (!chef) return non('Seul le meneur lance la partie.');
+      if (etat.phase !== 'accueil') return non('La partie est déjà lancée.');
+      return lancer();
+    case 'theme':
+      if (!(tv || chef || j.id === etat.choisisseurId)) return non('Ce n\'est pas à toi de choisir.');
+      return choisirTheme(m.themeId);
+    case 'repondre': return j ? repondre(j, m.choix) : non();
+    case 'estimer': return j ? estimer(j, m.valeur) : non();
+    case 'miser': return j ? miser(j, m.mise) : non();
+    case 'pompe': return j ? pomper(j, m.n) : non();
+    case 'note': return j ? jouerNote(j, m.i) : non();
+    case 'trait': return j ? tracer(j, m) : non();
+    case 'mot': return j ? motADessiner(j, !!m.change) : non();
+    case 'buzz': return j ? buzz(j) : non();
+    case 'cibler': {
+      if (!j || etat.phase !== 'cible' || !etat.cible || etat.cible.id !== j.id) return non('Pas maintenant.');
+      const c = joueur(m.cibleId);
+      if (!c || c.id === j.id || !c.connecte) return non('Choisis un adversaire.');
+      appliquerCible(j, c);
+      return oui();
+    }
+    case 'atout': return j ? utiliserAtout(j, m.cibleId) : non();
+    // Ève a fini sa phrase : la télé demande la suite (n : le numéro de la page qu'elle vient de montrer, ou de la manche)
+    case 'suite':
+      if (!tv || !minuterieFn) return non('Pas maintenant.');
+      if (etat.phase === 'aide' && etat.aide && m.n === etat.aide.n) { const f = minuterieFn; annuler(); f(); return oui(); }
+      if (etat.phase === 'annonceManche' && m.n === etat.mancheIndex) { const f = minuterieFn; annuler(); f(); return oui(); }
+      return non('Pas maintenant.');
+    case 'passer': return chef && passer() ? oui() : non('Rien à passer.');
+    case 'rejouer':
+      if (!chef || etat.phase !== 'final') return non('Pas maintenant.');
+      retourAccueil();
+      return oui();
+    case 'maj':                                           // la nouvelle version proposée sur la télé
+      if (!tv || etat.phase !== 'accueil') return non('Seulement depuis la télé, avant une partie.');
+      MAJ.installer(); return oui();
+    case 'arreter':
+      if (!tv) return non('Réservé à la télé.');
+      retourAccueil();
+      return oui();
+    default: return non('Action inconnue.');
+  }
+}
+
+// ---------------------------------------------------------------- réseau
+function adresses() {
+  const liste = [];
+  for (const [nom, infos] of Object.entries(os.networkInterfaces())) {
+    for (const i of infos || []) {
+      if (i.family !== 'IPv4' || i.internal) continue;
+      let note = 0;
+      if (/wi-?fi|wlan|wireless|ethernet|^en\d|^eth\d|^wl/i.test(nom)) note += 3;
+      if (/vethernet|virtual|vmware|vbox|wsl|hyper-v|docker|tailscale|zerotier|loopback|bluetooth|tap|tun/i.test(nom)) note -= 6;
+      if (i.address.startsWith('192.168.')) note += 3; else if (i.address.startsWith('10.')) note += 2; else if (/^172\.(1[6-9]|2\d|3[01])\./.test(i.address)) note += 1;
+      if (i.address.startsWith('169.254.')) note -= 8;
+      liste.push({ nom, ip: i.address, note });
+    }
+  }
+  return liste.sort((a, b) => b.note - a.note);
+}
+
+const MIME = {
+  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.ico': 'image/x-icon',
+  '.gbin': 'application/octet-stream', '.apk': 'application/vnd.android.package-archive', '.webmanifest': 'application/manifest+json; charset=utf-8', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.glb': 'model/gltf-binary',
+  '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.ogg': 'audio/ogg', '.oga': 'audio/ogg', '.m4a': 'audio/mp4', '.aac': 'audio/aac', '.flac': 'audio/flac', '.opus': 'audio/ogg',
+};
+
+// les gros fichiers de données voyagent compressés (gardés en mémoire une fois calculés)
+const compresses = new Map();
+function servirCompresse(req, res, fichier, st, tete) {
+  const cleF = fichier + '|' + st.mtimeMs + '|' + st.size, envoi = (b) => {
+    tete['Content-Encoding'] = 'gzip'; tete['Content-Length'] = b.length; tete.Vary = 'Accept-Encoding'; delete tete['Accept-Ranges'];
+    res.writeHead(200, tete); res.end(req.method === 'HEAD' ? undefined : b);
+  };
+  if (compresses.has(cleF)) return envoi(compresses.get(cleF));
+  fs.readFile(fichier, (e, b) => {
+    if (e) { res.writeHead(404); return res.end(); }
+    zlib.gzip(b, { level: 6 }, (e2, z) => { if (e2) { res.writeHead(500); return res.end(); } compresses.set(cleF, z); envoi(z); });
+  });
+}
+
+function servirFichier(req, res, base, relatif, cache) {
+  const fichier = path.normalize(path.join(base, relatif));
+  if (fichier !== base && !fichier.startsWith(base + path.sep)) { res.writeHead(403); return res.end(); }
+  fs.stat(fichier, (err, st) => {
+    if (err || !st.isFile()) { res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }); return res.end('Introuvable'); }
+    const tete = { 'Content-Type': MIME[path.extname(fichier).toLowerCase()] || 'application/octet-stream', 'Accept-Ranges': 'bytes', 'Cache-Control': cache || 'no-cache' };
+    // le téléphone garde les fichiers déjà reçus : s'ils n'ont pas changé, on lui répond « rien de neuf » au lieu de tout renvoyer
+    if (!/^audio\//.test(tete['Content-Type'])) { tete.ETag = 'W/"' + st.size.toString(36) + '-' + Math.round(st.mtimeMs).toString(36) + '"'; if (!req.headers.range && req.headers['if-none-match'] === tete.ETag) { res.writeHead(304, { ETag: tete.ETag, 'Cache-Control': tete['Cache-Control'] }); return res.end(); } }
+    if (/\.(gbin|glb|js|json|css)$/.test(fichier) && !req.headers.range && /\bgzip\b/.test(req.headers['accept-encoding'] || '')) return servirCompresse(req, res, fichier, st, tete);
+    const plage = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+    if (plage && (plage[1] || plage[2])) {
+      let debut = plage[1] ? Number(plage[1]) : Math.max(0, st.size - Number(plage[2]));
+      let fin = plage[1] && plage[2] ? Math.min(Number(plage[2]), st.size - 1) : st.size - 1;
+      if (debut > fin || debut >= st.size) { res.writeHead(416, { 'Content-Range': 'bytes */' + st.size }); return res.end(); }
+      tete['Content-Range'] = 'bytes ' + debut + '-' + fin + '/' + st.size;
+      tete['Content-Length'] = fin - debut + 1;
+      res.writeHead(206, tete);
+      if (req.method === 'HEAD') return res.end();
+      return fs.createReadStream(fichier, { start: debut, end: fin }).pipe(res);
+    }
+    tete['Content-Length'] = st.size;
+    res.writeHead(200, tete);
+    if (req.method === 'HEAD') return res.end();
+    fs.createReadStream(fichier).pipe(res);
+  });
+}
+
+let port = Number(arg('port') || process.env.PORT || 3000);
+
+const serveur = http.createServer((req, res) => {
+  let url;
+  try { url = new URL(req.url, 'http://x'); } catch { res.writeHead(400); return res.end(); }
+  let chemin;
+  try { chemin = decodeURIComponent(url.pathname); } catch { res.writeHead(400); return res.end(); }
+
+  if (chemin === '/flux') {
+    const pid = url.searchParams.get('pid') || '';
+    res.writeHead(200, { 'Content-Type': 'text/event-stream; charset=utf-8', 'Cache-Control': 'no-cache, no-transform', Connection: 'keep-alive', 'X-Accel-Buffering': 'no' });
+    res.write('retry: 1500\n\n');
+    req.socket.setNoDelay(true);
+    const f = { res, pid };
+    flux.add(f);
+    const j = joueur(pid);
+    if (j) { j.connecte = true; clearTimeout(j.depart); }
+    if (pid === 'tv' && etat.phase === 'accueil') rechargerThemes();
+    diffuser();
+    req.on('close', () => {
+      flux.delete(f);
+      const jj = joueur(pid);
+      if (!jj || [...flux].some((x) => x.pid === pid)) return;
+      jj.connecte = false;
+      clearTimeout(jj.depart);
+      jj.depart = setTimeout(() => {
+        if (!jj.connecte && etat.phase === 'accueil') { etat.joueurs = etat.joueurs.filter((x) => x !== jj); diffuser(); }
+      }, ms(20));
+      diffuser();
+    });
+    return;
+  }
+
+  const im = /^\/creation\/([0-9a-f]{10})\/(tete|carte|dessin)$/.exec(chemin);
+  if (im) {
+    const j = joueur(im[1]), i = j && j.images && j.images[im[2]];
+    if (!i) { res.writeHead(404); return res.end(); }
+    res.writeHead(200, { 'Content-Type': i.type, 'Content-Length': i.b.length, 'Cache-Control': 'private, max-age=86400', 'X-Content-Type-Options': 'nosniff' });
+    return res.end(i.b);
+  }
+
+  if (chemin === '/api/images' && req.method === 'POST') {
+    const L = []; let n = 0;
+    req.on('data', (d) => { n += d.length; if (n > 1600000) req.destroy(); else L.push(d); });
+    req.on('end', () => {
+      let rep;
+      try { rep = recevoirImages(JSON.parse(Buffer.concat(L).toString('utf8'))); } catch { rep = non('Image illisible.'); }
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+      res.end(JSON.stringify(rep));
+    });
+    return;
+  }
+
+  if (chemin === '/api/action' && req.method === 'POST') {
+    let corps = '';
+    req.on('data', (d) => { corps += d; if (corps.length > 20000) req.destroy(); });
+    req.on('end', () => {
+      let r;
+      try { r = agir(JSON.parse(corps || '{}')); } catch (e) { console.error(e); r = non('Erreur du serveur.'); }
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+      res.end(JSON.stringify(r));
+    });
+    return;
+  }
+
+  if (chemin === '/api/etat') {
+    const depuis = Number(url.searchParams.get('depuis') || 0);
+    const e = etatPublic(); delete e.historique; delete e.themes;
+    e.fx = depuis < 0 ? [] : journalFx.filter((f) => f.n > depuis);
+    e.numeroFx = numeroFx;
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+    return res.end(JSON.stringify(e));
+  }
+
+  if (chemin === '/api/dessin') {                      // le dessin en cours, pour une télé qui vient de se recharger
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }); return res.end(JSON.stringify(etat.dessin || []));
+  }
+  if (chemin === '/api/info') {
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+    return res.end(JSON.stringify({ port, adresses: adresses().map((a) => ({ nom: a.nom, url: 'http://' + a.ip + ':' + port + '/m' })), saison: SAISON, appli: APPLI, site: SITE }));
+  }
+
+  if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405); return res.end(); }
+  if (chemin.startsWith('/extrait-deezer/')) {         // relayé sans être écrit sur le disque
+    const id = Number(chemin.slice(16)); if (!themes.some((t) => t.pistes.some((p) => p.deezer === id))) { res.writeHead(404); return res.end(); }
+    extraitEnLigne(id).then((d) => {
+      const n = d.length, p = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || ''); let a = 0, b = n - 1; if (p) { a = p[1] ? Number(p[1]) : Math.max(0, n - Number(p[2])); b = p[1] && p[2] ? Math.min(n - 1, Number(p[2])) : n - 1; if (a > b) { res.writeHead(416, { 'Content-Range': 'bytes */' + n }); return res.end(); } }
+      res.writeHead(p ? 206 : 200, Object.assign({ 'Content-Type': 'audio/mpeg', 'Content-Length': b - a + 1, 'Accept-Ranges': 'bytes', 'Cache-Control': 'no-store' }, p ? { 'Content-Range': `bytes ${a}-${b}/${n}` } : {})); res.end(req.method === 'HEAD' ? undefined : d.subarray(a, b + 1));
+    }).catch(() => { res.writeHead(502); res.end(); });
+    return;
+  }
+  if (chemin.startsWith('/extrait/')) {
+    const f = path.normalize(path.join(DOSSIER_THEMES, chemin.slice(9))), t = themes.find((x) => x.pistes.some((p) => path.join(DOSSIER_THEMES, x.id, p.fichier) === f));
+    if (!t) { res.writeHead(404); return res.end(); }
+    let x = null; try { x = extrait(f, t.depart, Math.max(0, Math.min(1, Number(url.searchParams.get('g')) || 0))); } catch (e) { console.error('Extrait illisible :', e.message); }
+    if (!x) return servirFichier(req, res, DOSSIER_THEMES, chemin.slice(9), 'no-store');
+    const n = x.donnees.length, p = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || ''); let a = 0, b = n - 1;
+    if (p) { a = p[1] ? Number(p[1]) : Math.max(0, n - Number(p[2])); b = p[1] && p[2] ? Math.min(n - 1, Number(p[2])) : n - 1; if (a > b) { res.writeHead(416, { 'Content-Range': 'bytes */' + n }); return res.end(); } }
+    res.writeHead(p ? 206 : 200, Object.assign({ 'Content-Type': x.type, 'Content-Length': b - a + 1, 'Accept-Ranges': 'bytes', 'Cache-Control': 'no-store', 'X-Guz-Extrait': '1' }, p ? { 'Content-Range': `bytes ${a}-${b}/${n}` } : {}));
+    return res.end(req.method === 'HEAD' ? undefined : x.donnees.subarray(a, b + 1));
+  }
+  if (chemin.startsWith('/theme-image/')) {
+    if (!IMAGES[path.extname(chemin).toLowerCase()]) { res.writeHead(404); return res.end(); }
+    return servirFichier(req, res, DOSSIER_THEMES, chemin.slice(13), 'no-cache');
+  }
+  if (chemin.startsWith('/pochette/')) {
+    const f = path.normalize(path.join(DOSSIER_THEMES, chemin.slice(10)));
+    const p = f.startsWith(DOSSIER_THEMES + path.sep) && fs.existsSync(f) ? pochette(f) : null;
+    if (!p) { res.writeHead(404, { 'Cache-Control': 'no-store' }); return res.end(); }
+    res.writeHead(200, { 'Content-Type': p.type, 'Content-Length': p.donnees.length, 'Cache-Control': 'no-cache' });
+    return res.end(req.method === 'HEAD' ? undefined : p.donnees);
+  }
+  if (chemin === '/') chemin = '/tv/index.html';
+  else if (chemin === '/m' || chemin === '/m/') chemin = '/m/index.html';
+  else if (chemin === '/appli' || chemin === '/appli/') chemin = '/appli/index.html';
+  else if (chemin === '/favicon.ico') { res.writeHead(204); return res.end(); }
+  const longCache = chemin.startsWith('/vendor/') || chemin.startsWith('/fonts/');
+  servirFichier(req, res, DOSSIER_PUBLIC, chemin, longCache ? 'public, max-age=86400' : 'no-cache');
+});
+
+// l'appli du téléphone crie « GUZ? » sur le wifi, le PC lui répond : pas d'adresse à taper
+function ecouterAppli() {
+  try {
+    const s = require('dgram').createSocket({ type: 'udp4', reuseAddr: true });
+    s.on('error', () => { try { s.close(); } catch { /* déjà fermé */ } });
+    s.on('message', (m, de) => { if (m.toString('latin1', 0, 4) === 'GUZ?') { const r = Buffer.from('GUZ!' + JSON.stringify({ port, nom: os.hostname().slice(0, 30) })); s.send(r, de.port, de.address); } });
+    s.bind(3999, '0.0.0.0'); s.unref();
+  } catch { /* pas de réseau */ }
+}
+setInterval(() => { for (const f of flux) { try { f.res.write(': ping\n\n'); } catch { /* fermé */ } } }, 15000).unref();
+
+const DEPOT = String(PAQUET.repository || '').replace(/^github:/, ''), PAGE = 'https://github.com/' + DEPOT + '/releases/latest';
+const MAJ = creerMaj({ donnees: DOSSIER_DONNEES, depot: DEPOT, version: PAQUET.version, lanceur: process.env.GUZ_LANCEUR === '1', serveur: (MODE_TEST && process.env.GUZ_MAJ) || undefined, essai: MODE_TEST, surChange: () => { if (etat.phase === 'accueil') diffuser(); } });
+
+// au premier lancement : télécharge et découpe les voix ElevenLabs, sans bloquer le jeu
+async function poserVoix() {
+  if (ARGS.includes('--sans-voix')) return;
+  try {
+    let dit = false; const avance = (b) => { if (!dit) { dit = true; console.log('  Voix ElevenLabs : installation en cours...'); } installation = { fait: b.total - b.reste, total: b.total }; relireVoix(); if (etat.phase === 'accueil') diffuser(); };
+    const b = await voixEleven.poser(DOSSIER_PUBLIC, DOSSIER_DONNEES, avance); installation = null; relireVoix(); if (!b) return;
+    if (b.posees) console.log('  Voix ElevenLabs : ' + Object.keys(VOIX).length + ' phrases installées.');
+    if (b.erreurs) console.log('  Voix ElevenLabs : ' + b.erreurs + ' prise(s) non téléchargée(s) (' + b.erreur + '). ' + (b.expire ? 'Les liens ont expiré : demande à Claude de les renouveler.' : 'Le jeu réessaiera au prochain lancement.') + ' En attendant, il garde ses voix habituelles.');
+    if (b.posees || b.erreurs) diffuser();
+  } catch (e) { installation = null; console.error('  Voix ElevenLabs :', e.message); }
+}
+function demarrer() {
+  relireVoix();
+  fs.mkdirSync(DOSSIER_THEMES, { recursive: true });
+  fs.mkdirSync(DOSSIER_DONNEES, { recursive: true });
+  rechargerThemes();
+  serveur.on('error', (e) => {
+    if (e.code === 'EADDRINUSE' && port < 3020) { port++; serveur.listen(port, '0.0.0.0'); }
+    else { console.error('Le serveur ne démarre pas :', e.message); process.exit(1); }
+  });
+  serveur.on('listening', () => {
+    ecouterAppli();
+    const ad = adresses();
+    console.log('\n  GUZ est lancé.\n');
+    console.log('  Sur ce PC (branché à la télé) : http://localhost:' + port + '/');
+    if (ad.length) console.log('  Sur les téléphones (même wifi) : http://' + ad[0].ip + ':' + port + '/m   (ou le QR code affiché à l\'écran)');
+    else console.log('  Aucun réseau détecté : connecte le PC au wifi pour que les téléphones puissent rejoindre.');
+    const j = themesJouables();
+    console.log('\n  ' + j.length + ' thèmes prêts : ' + j.map((t) => t.nom).join(', '));
+    const vides = themes.filter((t) => !jouable(t));
+    if (vides.length) console.log('  Dossiers en attente de musiques : ' + vides.map((t) => t.id).join(', '));
+    console.log('\n  Laisse cette fenêtre ouverte pendant la partie. Ctrl+C pour arrêter.\n');
+    poserVoix(); reveillon(); MAJ.ranger(); if (!ARGS.includes('--sans-maj') && (!MODE_TEST || process.env.GUZ_MAJ)) MAJ.chercher().then((oui_) => { if (oui_) console.log('  Une nouvelle version de GUZ est sortie : ' + MAJ.etat.version + '. ' + (MAJ.etat.etape === 'dispo' ? 'Touche U sur la télé pour l\'installer.' : 'Elle est sur ' + PAGE + '\n')); }).catch(() => { /* pas d'Internet : on joue quand même */ });
+    if (ARGS.includes('--ouvrir')) {
+      const u = 'http://localhost:' + port + '/';
+      const cmd = process.platform === 'win32' ? 'start "" "' + u + '"' : process.platform === 'darwin' ? 'open "' + u + '"' : 'xdg-open "' + u + '"';
+      exec(cmd, () => {});
+    }
+  });
+  serveur.listen(port, '0.0.0.0');
+}
+demarrer();

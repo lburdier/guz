@@ -1,0 +1,522 @@
+[
+ {
+  "q": "Combien de marches faut-il monter jusqu'au sommet de la tour Eiffel ?",
+  "valeur": 1665,
+  "min": 100,
+  "max": 3000,
+  "pas": 5,
+  "unite": "marches",
+  "info": "Mais le public s'arrête au deuxième étage : 674 marches.",
+  "image": "/visuels/q/nb-01.webp"
+ },
+ {
+  "q": "Combien d'années a duré la guerre de Cent Ans ?",
+  "valeur": 116,
+  "min": 50,
+  "max": 200,
+  "pas": 1,
+  "unite": "ans",
+  "info": "De 1337 à 1453.",
+  "image": "/visuels/q/nb-02.webp"
+ },
+ {
+  "q": "Combien de pays y a-t-il à l'ONU ?",
+  "valeur": 193,
+  "min": 50,
+  "max": 300,
+  "pas": 1,
+  "unite": "pays",
+  "info": "",
+  "image": "/visuels/q/nb-03.webp"
+ },
+ {
+  "q": "Combien pèse le cœur d'une baleine bleue, en kilos ?",
+  "valeur": 180,
+  "min": 5,
+  "max": 1000,
+  "pas": 5,
+  "unite": "kg",
+  "info": "À peu près le poids de deux personnes et demie.",
+  "image": "/visuels/q/nb-04.webp"
+ },
+ {
+  "q": "Quelle est la hauteur de l'Everest, en mètres ?",
+  "valeur": 8849,
+  "min": 4000,
+  "max": 12000,
+  "pas": 10,
+  "unite": "m",
+  "info": "",
+  "image": "/visuels/q/nb-05.webp"
+ },
+ {
+  "q": "Combien de kilomètres séparent Valence de Marseille par la route, à peu près ?",
+  "valeur": 215,
+  "min": 50,
+  "max": 500,
+  "pas": 5,
+  "unite": "km",
+  "info": "",
+  "image": "/visuels/q/nb-06.webp"
+ },
+ {
+  "q": "En quelle année est sorti le premier film « Star Wars » ?",
+  "valeur": 1977,
+  "min": 1950,
+  "max": 2000,
+  "pas": 1,
+  "unite": "",
+  "info": "À l'époque, presque personne n'y croyait.",
+  "image": "/visuels/q/nb-07.webp"
+ },
+ {
+  "q": "Combien de touches a un piano ?",
+  "valeur": 88,
+  "min": 30,
+  "max": 150,
+  "pas": 1,
+  "unite": "touches",
+  "info": "52 blanches et 36 noires.",
+  "image": "/visuels/q/nb-08.webp"
+ },
+ {
+  "q": "Combien de litres d'eau faut-il pour une chasse d'eau classique ?",
+  "valeur": 9,
+  "min": 1,
+  "max": 30,
+  "pas": 1,
+  "unite": "litres",
+  "info": "",
+  "image": "/visuels/q/nb-09.webp"
+ },
+ {
+  "q": "Quelle est la distance entre la Terre et la Lune, en kilomètres ?",
+  "valeur": 384400,
+  "min": 50000,
+  "max": 1000000,
+  "pas": 5000,
+  "unite": "km",
+  "info": "Trente Terres mises côte à côte.",
+  "image": "/visuels/q/nb-10.webp"
+ },
+ {
+  "q": "Combien de cases a un plateau d'échecs ?",
+  "valeur": 64,
+  "min": 20,
+  "max": 120,
+  "pas": 1,
+  "unite": "cases",
+  "info": "",
+  "image": "/visuels/q/nb-11.webp"
+ },
+ {
+  "q": "Combien de dents peut avoir un grand requin blanc, en tout ?",
+  "valeur": 300,
+  "min": 20,
+  "max": 1000,
+  "pas": 10,
+  "unite": "dents",
+  "info": "Rangées sur plusieurs lignes, en réserve.",
+  "image": "/visuels/q/nb-12.webp"
+ },
+ {
+  "q": "À quelle vitesse court Usain Bolt au plus vite, en km/h ?",
+  "valeur": 44,
+  "min": 15,
+  "max": 100,
+  "pas": 1,
+  "unite": "km/h",
+  "info": "",
+  "image": "/visuels/q/nb-13.webp"
+ },
+ {
+  "q": "Combien de grammes pèse un ballon de football officiel, au maximum ?",
+  "valeur": 450,
+  "min": 100,
+  "max": 1500,
+  "pas": 10,
+  "unite": "g",
+  "info": "",
+  "image": "/visuels/q/nb-14.webp"
+ },
+ {
+  "q": "Combien d'heures par jour dort un koala, environ ?",
+  "valeur": 20,
+  "min": 2,
+  "max": 24,
+  "pas": 1,
+  "unite": "heures",
+  "info": "",
+  "image": "/visuels/q/nb-15.webp"
+ },
+ {
+  "q": "Combien de temps dure « Titanic », en minutes ?",
+  "valeur": 194,
+  "min": 80,
+  "max": 300,
+  "pas": 1,
+  "unite": "minutes",
+  "info": "Oui, il y avait la place pour deux sur la porte.",
+  "image": "/visuels/q/nb-16.webp"
+ },
+ {
+  "q": "Combien de kilos de fromage un Français mange-t-il par an ?",
+  "valeur": 27,
+  "min": 2,
+  "max": 80,
+  "pas": 1,
+  "unite": "kg",
+  "info": "Environ. On est très forts.",
+  "image": "/visuels/q/nb-17.webp"
+ },
+ {
+  "q": "Combien de points a un permis après trois ans sans faute ?",
+  "valeur": 12,
+  "min": 0,
+  "max": 24,
+  "pas": 1,
+  "unite": "points",
+  "info": "",
+  "image": "/visuels/q/nb-18.webp"
+ },
+ {
+  "q": "Quelle amende forfaitaire pour un téléphone tenu en main au volant ?",
+  "valeur": 135,
+  "min": 20,
+  "max": 500,
+  "pas": 5,
+  "unite": "euros",
+  "info": "Et trois points en moins.",
+  "image": "/visuels/q/nb-19.webp"
+ },
+ {
+  "q": "Combien de jours met la Terre pour faire le tour du Soleil, sans les heures en plus ?",
+  "valeur": 365,
+  "min": 200,
+  "max": 600,
+  "pas": 1,
+  "unite": "jours",
+  "info": "",
+  "image": "/visuels/q/nb-20.webp"
+ },
+ {
+  "q": "Combien de muscles a le corps humain, environ ?",
+  "valeur": 640,
+  "min": 50,
+  "max": 1500,
+  "pas": 10,
+  "unite": "muscles",
+  "info": "",
+  "image": "/visuels/q/nb-21.webp"
+ },
+ {
+  "q": "Quelle température fait-il à la surface du Soleil, en degrés ?",
+  "valeur": 5500,
+  "min": 500,
+  "max": 20000,
+  "pas": 100,
+  "unite": "°C",
+  "info": "",
+  "image": "/visuels/q/nb-22.webp"
+ },
+ {
+  "q": "Combien de francs fallait-il pour faire 100 euros ?",
+  "valeur": 656,
+  "min": 100,
+  "max": 1500,
+  "pas": 1,
+  "unite": "francs",
+  "info": "",
+  "image": "/visuels/q/nb-23.webp"
+ },
+ {
+  "q": "Combien de kilomètres de long fait le Rhône ?",
+  "valeur": 812,
+  "min": 200,
+  "max": 2000,
+  "pas": 10,
+  "unite": "km",
+  "info": "Du glacier, en Suisse, jusqu'à la mer.",
+  "image": "/visuels/q/nb-24.webp"
+ },
+ {
+  "q": "Quel âge avait Louis XIV quand il est devenu roi ?",
+  "valeur": 4,
+  "min": 1,
+  "max": 40,
+  "pas": 1,
+  "unite": "ans",
+  "info": "Quatre ans et huit mois.",
+  "image": "/visuels/q/nb-25.webp"
+ },
+ {
+  "q": "Combien de temps cuit une dinde de 3 kilos au four, en minutes ?",
+  "valeur": 150,
+  "min": 20,
+  "max": 400,
+  "pas": 5,
+  "unite": "minutes",
+  "info": "Environ 25 minutes par livre.",
+  "image": "/visuels/q/nb-26.webp"
+ },
+ {
+  "q": "Combien de rennes tirent le traîneau, Rudolph compris ?",
+  "valeur": 9,
+  "min": 1,
+  "max": 30,
+  "pas": 1,
+  "unite": "rennes",
+  "info": "",
+  "image": "/visuels/q/nb-27.webp"
+ },
+ {
+  "q": "En quelle année est sorti le premier GTA ?",
+  "valeur": 1997,
+  "min": 1985,
+  "max": 2010,
+  "pas": 1,
+  "unite": "",
+  "info": "Vu de dessus, avec des petites voitures.",
+  "image": "/visuels/q/nb-28.webp"
+ },
+ {
+  "q": "Combien de cartes y a-t-il dans un jeu de Uno classique ?",
+  "valeur": 108,
+  "min": 30,
+  "max": 250,
+  "pas": 1,
+  "unite": "cartes",
+  "info": "",
+  "image": "/visuels/q/nb-29.webp"
+ },
+ {
+  "q": "Combien de centimètres mesure la plus grande girafe connue ?",
+  "valeur": 570,
+  "min": 200,
+  "max": 1200,
+  "pas": 1,
+  "unite": "cm",
+  "info": "Forest, en Australie : presque deux étages.",
+  "image": "/visuels/q/nb-30.webp"
+ },
+ {
+  "q": "Combien de battements par minute fait le cœur d'une souris ?",
+  "valeur": 600,
+  "min": 50,
+  "max": 1500,
+  "pas": 10,
+  "unite": "battements",
+  "info": "",
+  "image": "/visuels/q/nb-31.webp"
+ },
+ {
+  "q": "Combien d'éléments compte le tableau périodique ?",
+  "valeur": 118,
+  "min": 30,
+  "max": 300,
+  "pas": 1,
+  "unite": "éléments",
+  "info": "",
+  "image": "/visuels/q/nb-32.webp"
+ },
+ {
+  "q": "Combien de kilomètres fait le tour de la Terre à l'équateur ?",
+  "valeur": 40075,
+  "min": 5000,
+  "max": 100000,
+  "pas": 500,
+  "unite": "km",
+  "info": "",
+  "image": "/visuels/q/nb-33.webp"
+ },
+ {
+  "q": "Combien de satellites naturels, donc de lunes, a Mars ?",
+  "valeur": 2,
+  "min": 0,
+  "max": 40,
+  "pas": 1,
+  "unite": "lunes",
+  "info": "Phobos et Déimos.",
+  "image": "/visuels/q/nb-34.webp"
+ },
+ {
+  "q": "Combien de secondes y a-t-il dans une heure ?",
+  "valeur": 3600,
+  "min": 500,
+  "max": 10000,
+  "pas": 50,
+  "unite": "secondes",
+  "info": "",
+  "image": "/visuels/q/nb-35.webp"
+ },
+ {
+  "q": "Combien de mètres de haut fait la statue de la Liberté, avec son socle ?",
+  "valeur": 93,
+  "min": 10,
+  "max": 300,
+  "pas": 1,
+  "unite": "m",
+  "info": "",
+  "image": "/visuels/q/nb-36.webp"
+ },
+ {
+  "q": "Combien de touches de piano faut-il pour faire une octave, du do au si, noires comprises ?",
+  "valeur": 12,
+  "min": 4,
+  "max": 40,
+  "pas": 1,
+  "unite": "touches",
+  "info": "Sept blanches et cinq noires.",
+  "image": "/visuels/q/nb-37.webp"
+ },
+ {
+  "q": "Combien de communes y a-t-il en France, environ ?",
+  "valeur": 34900,
+  "min": 1000,
+  "max": 100000,
+  "pas": 100,
+  "unite": "communes",
+  "info": "Un record d'Europe.",
+  "image": "/visuels/q/nb-38.webp"
+ },
+ {
+  "q": "Combien de langues parle-t-on dans le monde, environ ?",
+  "valeur": 7000,
+  "min": 100,
+  "max": 20000,
+  "pas": 100,
+  "unite": "langues",
+  "info": "Et la moitié risque de disparaître.",
+  "image": "/visuels/q/nb-39.webp"
+ },
+ {
+  "q": "Combien de mètres de haut fait la tour Eiffel, antennes comprises ?",
+  "valeur": 330,
+  "min": 100,
+  "max": 600,
+  "pas": 5,
+  "unite": "m",
+  "info": "Six de plus qu'avant 2022, grâce à sa nouvelle antenne.",
+  "image": "/visuels/q/nb-40.webp"
+ },
+ {
+  "q": "Combien d'œufs pond une bonne poule en un an, environ ?",
+  "valeur": 300,
+  "min": 20,
+  "max": 700,
+  "pas": 10,
+  "unite": "œufs",
+  "info": "Presque un par jour. Respect.",
+  "image": "/visuels/q/nb-41.webp"
+ },
+ {
+  "q": "Combien de lettres a le mot « anticonstitutionnellement » ?",
+  "valeur": 25,
+  "min": 8,
+  "max": 45,
+  "pas": 1,
+  "unite": "lettres",
+  "info": "Vous pouvez recompter.",
+  "image": "/visuels/q/nb-42.webp"
+ },
+ {
+  "q": "En quelle année un homme a-t-il marché sur la Lune pour la première fois ?",
+  "valeur": 1969,
+  "min": 1900,
+  "max": 2020,
+  "pas": 1,
+  "unite": "",
+  "info": "Neil Armstrong, le 21 juillet, heure française.",
+  "image": "/visuels/q/nb-43.webp"
+ },
+ {
+  "q": "En quelle année est tombé le mur de Berlin ?",
+  "valeur": 1989,
+  "min": 1945,
+  "max": 2015,
+  "pas": 1,
+  "unite": "",
+  "info": "Le 9 novembre.",
+  "image": "/visuels/q/nb-44.webp"
+ },
+ {
+  "q": "Combien de minutes met la lumière du Soleil pour arriver jusqu'à nous ?",
+  "valeur": 8,
+  "min": 1,
+  "max": 60,
+  "pas": 1,
+  "unite": "minutes",
+  "info": "Huit minutes et vingt secondes.",
+  "image": "/visuels/q/nb-45.webp"
+ },
+ {
+  "q": "Combien de cartes y a-t-il dans un jeu de tarot ?",
+  "valeur": 78,
+  "min": 20,
+  "max": 200,
+  "pas": 1,
+  "unite": "cartes",
+  "info": "L'excuse est comprise.",
+  "image": "/visuels/q/nb-46.webp"
+ },
+ {
+  "q": "À quelle vitesse tombe un parachutiste avant d'ouvrir, en km/h ?",
+  "valeur": 200,
+  "min": 20,
+  "max": 600,
+  "pas": 10,
+  "unite": "km/h",
+  "info": "À plat ventre. Tête en bas, c'est encore plus.",
+  "image": "/visuels/q/nb-47.webp"
+ },
+ {
+  "q": "Jusqu'à quel âge a vécu Jeanne Calment, la doyenne de l'humanité ?",
+  "valeur": 122,
+  "min": 80,
+  "max": 160,
+  "pas": 1,
+  "unite": "ans",
+  "info": "À Arles, où elle disait avoir croisé Van Gogh.",
+  "image": "/visuels/q/nb-48.webp"
+ },
+ {
+  "q": "Combien d'heures par jour dort un chat, environ ?",
+  "valeur": 15,
+  "min": 2,
+  "max": 23,
+  "pas": 1,
+  "unite": "heures",
+  "info": "Et le reste du temps, il réclame.",
+  "image": "/visuels/q/nb-49.webp"
+ },
+ {
+  "q": "Combien de places y a-t-il au Stade de France, environ ?",
+  "valeur": 80000,
+  "min": 10000,
+  "max": 200000,
+  "pas": 1000,
+  "unite": "places",
+  "info": "",
+  "image": "/visuels/q/nb-50.webp"
+ },
+ {
+  "q": "Combien de personnages peut-on choisir dans GUZ ?",
+  "valeur": 20,
+  "min": 2,
+  "max": 60,
+  "pas": 1,
+  "unite": "persos",
+  "info": "Sans compter ceux que vous fabriquez.",
+  "image": "/visuels/q/nb-51.webp"
+ },
+ {
+  "q": "Combien d'heures séparent le premier et le dernier Nouvel An de la planète ?",
+  "valeur": 26,
+  "min": 6,
+  "max": 60,
+  "pas": 1,
+  "unite": "heures",
+  "info": "Des îles Kiribati aux îles tout à l'est du Pacifique.",
+  "image": "/visuels/q/nb-52.webp"
+ }
+]

@@ -1,0 +1,10 @@
+{
+  "nom": "Années 80",
+  "emoji": "📼",
+  "couleur": "#FF5AC8",
+  "ordre": 19,
+  "description": "Synthés, brushings et refrains qu'on connaît par cœur.",
+  "ambiance": {"couleurs": ["#FF3E8E", "#26D9E8"], "motif": "coucher"},
+  "enLigne": true,
+  "leurres": ["Michael Jackson - Billie Jean", "a-ha - Take on Me", "Eurythmics - Sweet Dreams (Are Made of This)", "Queen - I Want to Break Free", "Europe - The Final Countdown", "Toto - Africa", "Cyndi Lauper - Girls Just Want to Have Fun", "Madonna - Like a Virgin", "Indochine - L'aventurier", "Jean-Jacques Goldman - Envole-moi", "Téléphone - Un autre monde", "Images - Les Démons de minuit", "Desireless - Voyage, voyage", "Peter et Sloane - Besoin de rien, envie de toi", "Niagara - L'amour à la plage", "Kaoma - Lambada", "Bon Jovi - Livin' on a Prayer", "Survivor - Eye of the Tiger", "The Police - Every Breath You Take", "Gold - Capitaine abandonné"]
+}

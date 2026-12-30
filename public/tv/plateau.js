@@ -1,0 +1,543 @@
+// GUZ — le plateau télé. Le décor est calculé d'avance, vue par vue, en couches de lumière que la page rallume comme elle veut (decor.js) ;
+// les personnages, l'animateur, le public, les objets et les faisceaux sont en 3D temps réel, posés dedans avec les mêmes caméras et les mêmes projecteurs.
+import { THREE, reglages, creerPerso, animerPerso, eclairerPerso, majTenue, jouer, reposer, sait, noircir, mainDe, toon, piece, pose, tailleYeux, G } from '/commun/persos3d.js';
+import { creerObjet } from '/commun/tresor.js';
+
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const S = (p) => V(-p[1], p[2], -p[0]);            // repère du décor (fond = x, gauche = y, haut = z) vers three.js
+const SCENE = 0.2, HUMAIN = 1.04 / 1.3;            // hauteur de l'estrade ; taille des personnages
+const POSTES = [[0.867, -6.149, -0.942], [2.34, -4.74, -0.673], [3.39, -2.99, -0.404], [3.93, -1.02, -0.135], [3.93, 1.02, 0.135], [3.39, 2.99, 0.404], [2.34, 4.74, 0.673], [0.867, 6.149, 0.942]].map(([x, y, l]) => ({ p: S([x, y, SCENE]), l, pied: S([x + Math.cos(l) * 0.68, y + Math.sin(l) * 0.68, SCENE]), dome: S([x + Math.cos(l) * 0.12, y + Math.sin(l) * 0.12, SCENE + 1.10]) }));
+const CAMERAS = await fetch('/plateau2/cameras.json').then((r) => r.json());
+const doux = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+
+import { creerAmbiance } from '/tv/ambiance.js';
+import { creerEffets } from '/tv/effets.js';
+import { creerDecor } from '/tv/decor.js';
+import { creerProjecteurs, creerSondes, FACES } from '/tv/lumieres.js';
+import { creerFoule } from '/tv/foule.js';
+import { creerFaisceaux } from '/tv/faisceaux.js';
+import { creerEcrans } from '/tv/ecrans.js';
+import { creerContact } from '/tv/contact.js';
+import { creerPouvoirs } from '/tv/pouvoirs.js';
+import { creerTomates } from '/tv/tomate.js';
+import { creerBallons } from '/tv/ballons.js';
+export function creerPlateau(canvas, D, saison, options = {}) {
+  reglages.eclat = 0.92; reglages.instance = true;
+  const Q = options.qualite || 'haute', rendu = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', depth: false, stencil: false });
+  rendu.setPixelRatio(Math.min(Q === 'haute' ? 1.5 : 1, window.devicePixelRatio || 1)); rendu.autoClear = false; rendu.toneMapping = THREE.NoToneMapping;
+  if (Q !== 'basse') { rendu.shadowMap.enabled = true; rendu.shadowMap.type = THREE.PCFShadowMap; }
+  // deux scènes : derrière les pupitres, et devant
+  const arriere = new THREE.Scene(), avant = new THREE.Scene(), scenes = [arriere, avant];
+  const cam = new THREE.PerspectiveCamera(40, 16 / 9, 0.1, 80), basic = (c, o = {}) => new THREE.MeshBasicMaterial(Object.assign({ color: c, toneMapped: false }, o));
+  const ADD = { transparent: true, depthWrite: false, toneMapped: false, blending: THREE.CustomBlending, blendSrc: THREE.SrcAlphaFactor, blendDst: THREE.OneFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor };
+  const decor = creerDecor(rendu, { saison, qualite: Q, cameras: CAMERAS }), amb = creerAmbiance(rendu, { saison, qualite: Q, avant, sol: SCENE }), effets = creerEffets(rendu, { qualite: Q }), sondes = creerSondes(rendu, decor, { saison, qualite: Q });
+  const spots = [creerProjecteurs(arriere, Q), creerProjecteurs(avant, Q)], foule = creerFoule({ qualite: Q, decor, D }), faisceaux = creerFaisceaux(decor, Q);
+  const ecrans = creerEcrans({ D, persoDe: options.persoDe || (() => null), NOMS: options.NOMS || {}, ICONES: options.ICONES || {}, amb, qualite: Q });
+  decor.U.tMur.value = amb.mur; decor.U.tDal.value = ecrans.dalles; decor.U.tBan.value = ecrans.bandeau; decor.U.murMoy.value = amb.moyenne; decor.U.dalMoy.value = ecrans.moyDalles;
+  const quadFoule = decor.quad(null, -900); arriere.add(decor.quadFond, quadFoule, faisceaux.mesh, decor.quadDevant); const vue = decor.vue, tampon = new THREE.Vector2();
+  // l'image se compose en pleine lumière (HDR), puis passe par la courbe de couleurs
+  const MS = { haute: 4, moyenne: 4, basse: 0 }[Q], toileP = new THREE.WebGLRenderTarget(16, 9, { type: THREE.HalfFloatType, samples: MS, depthBuffer: true, generateMipmaps: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter }), cFoule = [0, 1].map(() => new THREE.WebGLRenderTarget(16, 9, { type: THREE.HalfFloatType, generateMipmaps: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter }));
+  const mFoule = decor.passe('precision highp float; uniform sampler2D x; uniform vec2 d; in vec2 u; out vec4 c; void main(){ c = texture(x, u) * .28; c += (texture(x, u + d) + texture(x, u - d)) * .22; c += (texture(x, u + d * 2.) + texture(x, u - d * 2.)) * .14; }', { x: { value: null }, d: { value: new THREE.Vector2() } }), mPose = decor.passe('precision highp float; uniform sampler2D x; in vec2 u; out vec4 c; void main(){ c = texture(x, u); }', { x: { value: null } }, { blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor }); quadFoule.material = mPose; quadFoule.visible = false;
+  const reflet = new THREE.WebGLRenderTarget(16, 9, { type: THREE.HalfFloatType, generateMipmaps: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
+  // l'ombre douce là où deux choses se touchent (menton et cou, bras et torse, bonnet et front), calculée sur les personnages
+  const contact = creerContact(rendu, decor, Q); reglages.contact = contact.U; const pouvoirs = creerPouvoirs({ avant, G });
+
+  // ------------------------------------------------------------ l'animateur et son assistante
+  const hotes = {};
+  for (const [id, clip] of [['guz', 'idle'], ['eve', 'idle']]) { const g = new THREE.Group(), p = creerPerso({ perso: id, couleur: id === 'guz' ? '#E8A41C' : '#0FA06E', saison }); p.scale.setScalar(HUMAIN); g.add(p); avant.add(g); hotes[id] = { g, p, but: V(0, SCENE, 0), angle: 0, butAngle: 0, clip }; p.userData.gag = 9e9; }
+  const placerHotes = (l, direct) => { for (const [id, x, y, a] of l) { const h = hotes[id]; h.but.copy(S([x, y, SCENE])); h.butAngle = a || 0; h.vu = true; if (direct) { h.g.position.copy(h.but); h.angle = h.butAngle; } } for (const id of Object.keys(hotes)) if (!l.some((x) => x[0] === id)) hotes[id].vu = false; };
+
+  // ------------------------------------------------------------ joueurs
+  const joueurs = new Map(), ordre = [], tmpC = new THREE.Color();
+  const halo = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, '#fff'); g.addColorStop(0.25, 'rgba(255,255,255,.55)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
+  const lueur = (c, t) => { const s = new THREE.Sprite(new THREE.SpriteMaterial(Object.assign({ map: halo, color: c }, ADD))); s.scale.setScalar(t); return s; };
+  // l'écran de chaque pupitre fait partie du décor : il affiche en direct la variable « score » du joueur (ou son énergie en battle)
+  const INC = Math.atan2(0.028, 0.86), LE = 832, HE = 448, FLOU = { hote: 2.2, cadeau: 3.4, gros: 6, joueur: 0 };
+  function coinsEcran(poste) {
+    const q = POSTES[poste], X = -q.p.z, Y = -q.p.x, c = Math.cos(q.l), n = Math.sin(q.l), x0 = -0.31 - 0.495 / 0.86 * 0.028 - 0.028;
+    return [[0.39, 0.21], [-0.39, 0.21], [0.39, -0.21], [-0.39, -0.21]].map(([y, z]) => { const lx = x0 + z * Math.sin(INC), lz = 0.60 + z * Math.cos(INC); return S([X + lx * c - y * n, Y + lx * n + y * c, SCENE + lz]); });
+  }
+  function creerEcran() {
+    const c = document.createElement('canvas'); c.width = LE; c.height = HE; const x = c.getContext('2d'), tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8; tex.generateMipmaps = true; tex.minFilter = THREE.LinearMipmapLinearFilter;
+    const geo = new THREE.PlaneGeometry(1, 1), m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, toneMapped: false, color: new THREE.Color().setScalar(1.7) })); m.visible = false; m.frustumCulled = false; avant.add(m);
+    const e = { m, score: 0, affiche: null, couleur: '#fff', nom: '', mode: 'score', eclat: 0, sens: 0, poste: null, dessin: '', marque: '', valeur: null,
+      regler(d) {
+        const mode = d.elimine ? 'ko' : d.energie != null ? 'energie' : 'score', v = mode === 'energie' ? d.energie : d.score || 0;
+        if (e.mode !== mode || e.affiche == null) { e.affiche = v; } else if (v !== e.score) { e.eclat = 1; e.sens = Math.sign(v - e.score); }
+        e.score = v; e.mode = mode; e.nom = d.nom; e.couleur = D.couleurs[d.couleur];
+      },
+      placer(poste) { if (e.poste === poste) return; e.poste = poste; const p = geo.attributes.position; coinsEcran(poste).forEach((q, i) => p.setXYZ(i, q.x, q.y, q.z)); p.needsUpdate = true; },
+      avancer(dt) {
+        const ecart = e.score - e.affiche; e.affiche = Math.abs(ecart) < 1 ? e.score : e.affiche + ecart * (1 - Math.exp(-dt * 6)); e.eclat = Math.max(0, e.eclat - dt * 0.9);
+        const flou = nomVue.startsWith('joueur') ? 0 : FLOU[nomVue] || 0, cle = [Math.round(e.affiche), e.nom, e.couleur, e.mode, Math.round(e.eclat * 12), flou, e.marque, e.valeur].join('|'); if (cle !== e.dessin) { e.dessin = cle; peindre(flou); }
+      },
+      retirer() { m.removeFromParent(); geo.dispose(); tex.dispose(); m.material.dispose(); } };
+    function peindre(flou) {
+      x.setTransform(1, 0, 0, 1, 0, 0); x.filter = 'none'; const g = x.createLinearGradient(0, 0, 0, HE); g.addColorStop(0, '#1c3f9c'); g.addColorStop(1, '#0b1a4a'); x.fillStyle = g; x.fillRect(0, 0, LE, HE); if (flou) x.filter = `blur(${flou}px)`;
+      const teinte = e.eclat > 0 ? (e.sens > 0 ? '#5CF29A' : '#FF5A4E') : e.couleur, bloc = (a, b, w, h, r) => { x.beginPath(); x.roundRect(a, b, w, h, r); };
+      bloc(14, 14, LE - 28, HE - 28, 30); x.lineWidth = 9; x.strokeStyle = teinte; x.stroke(); bloc(40, 40, LE - 80, 226, 24); x.fillStyle = e.eclat > 0 ? `rgba(${e.sens > 0 ? '40,190,110' : '210,50,44'},${0.25 + 0.6 * e.eclat})` : 'rgba(6,14,48,.72)'; x.fill();
+      bloc(40, 284, LE - 80, 124, 22); x.fillStyle = e.couleur; x.fill(); x.textAlign = 'center'; x.textBaseline = 'middle';
+      const t = e.valeur || (e.mode === 'ko' ? 'K.-O.' : String(Math.round(e.affiche))); let T = 218; x.font = `400 ${T}px "Bagel Fat One", sans-serif`; const l = x.measureText(t).width, max = LE - (e.mode === 'energie' ? 260 : 130); if (l > max) { T *= max / l; x.font = `400 ${T}px "Bagel Fat One", sans-serif`; }
+      const cx = e.mode === 'energie' ? LE / 2 + 52 : LE / 2; x.shadowColor = e.mode === 'ko' ? '#FF3A2E' : 'rgba(255,214,110,.75)'; x.shadowBlur = 26; x.fillStyle = e.mode === 'ko' ? '#FF7A70' : '#FFF3CF'; x.fillText(t, cx, 160); x.shadowBlur = 0;
+      if (e.mode === 'energie') { const w = x.measureText(t).width, a = cx - w / 2 - 92; x.fillStyle = '#FFD23F'; x.beginPath(); [[46, 0], [0, 84], [32, 84], [16, 150], [74, 56], [40, 56], [60, 0]].forEach(([u, v], i) => (i ? x.lineTo(a + u, 80 + v) : x.moveTo(a + u, 80 + v))); x.fill(); }
+      const [R, V_, B] = [1, 3, 5].map((k) => parseInt(e.couleur.slice(k, k + 2), 16)); x.fillStyle = R * 0.3 + V_ * 0.59 + B * 0.11 > 150 ? '#17131f' : '#fff'; let N = 100; x.font = `700 ${N}px Inter, sans-serif`; const ln = x.measureText(e.nom).width; if (ln > LE - 130) { N *= (LE - 130) / ln; x.font = `700 ${N}px Inter, sans-serif`; } x.fillText(e.nom, LE / 2, 351);
+      if (e.marque) {                                       // il a répondu, il a juste, il est hors jeu : une pastille dans le coin de son écran
+        const [f, d] = { envoye: ['#FFFFFF', [[-26, 2], [-8, 20], [28, -18]]], bon: ['#37E39B', [[-26, 2], [-8, 20], [28, -18]]], faux: ['#FF5A4E', [[-20, -20], [20, 20], null, [20, -20], [-20, 20]]] }[e.marque]; x.beginPath(); x.arc(LE - 92, 92, 52, 0, 7); x.fillStyle = f; x.shadowColor = f; x.shadowBlur = 30; x.fill(); x.shadowBlur = 0; x.lineWidth = 17; x.lineCap = x.lineJoin = 'round'; x.strokeStyle = '#101534'; x.beginPath(); let nouveau = true; for (const p of d) { if (!p) { nouveau = true; continue; } if (nouveau) x.moveTo(LE - 92 + p[0], 92 + p[1]); else x.lineTo(LE - 92 + p[0], 92 + p[1]); nouveau = false; } x.stroke(); }
+      tex.needsUpdate = true;
+    }
+    return e;
+  }
+  // un pupitre libre n'est pas éteint : il attend quelqu'un
+  const veille = [0, 3].map((flou) => { const c = document.createElement('canvas'); c.width = LE; c.height = HE; const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8; tex.minFilter = THREE.LinearMipmapLinearFilter; return { c, tex, flou, m: new THREE.MeshBasicMaterial({ map: tex, toneMapped: false, color: new THREE.Color().setScalar(1.15) }) }; });
+  function peindreVeille() {
+    for (const v of veille) {
+      const x = v.c.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.filter = 'none'; const g = x.createRadialGradient(LE / 2, HE * 0.42, 20, LE / 2, HE * 0.42, LE * 0.62); g.addColorStop(0, '#3b2c9e'); g.addColorStop(1, '#0c1138'); x.fillStyle = g; x.fillRect(0, 0, LE, HE); if (v.flou) x.filter = `blur(${v.flou}px)`;
+      x.lineWidth = 6; x.strokeStyle = 'rgba(160,150,255,.55)'; x.beginPath(); x.roundRect(14, 14, LE - 28, HE - 28, 30); x.stroke(); x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = 'rgba(255,255,255,.92)'; x.shadowColor = 'rgba(170,150,255,.9)'; x.shadowBlur = 34; x.font = '400 190px "Bagel Fat One", sans-serif'; x.fillText('GUZ', LE / 2, 186); x.shadowBlur = 0; x.fillStyle = 'rgba(214,210,255,.8)'; x.font = '600 58px Inter, sans-serif'; x.fillText('Place libre', LE / 2, 336); v.tex.needsUpdate = true;
+    }
+  }
+  peindreVeille(); const libres = POSTES.map((_, i) => { const geo = new THREE.PlaneGeometry(1, 1), p = geo.attributes.position; coinsEcran(i).forEach((q, k) => p.setXYZ(k, q.x, q.y, q.z)); const m = new THREE.Mesh(geo, veille[0].m); m.frustumCulled = false; avant.add(m); return m; });
+  const majVeille = () => { const pris = new Set([...joueurs.values()].filter((j) => j.poste != null && j.donnees.connecte).map((j) => j.poste)), m = veille[FLOU[nomAffiche] ? 1 : 0].m; libres.forEach((x, i) => { x.visible = !pris.has(i); x.material = m; }); };
+  function creerJoueur(d) {
+    const g = new THREE.Group(), glace = pouvoirs.glace(), bulle = pouvoirs.bulle(), dome = lueur('#ffffff', 0.62); dome.material.opacity = 0.55;
+    glace.visible = bulle.visible = dome.visible = false; g.add(glace, bulle); arriere.add(g); avant.add(dome);
+    const j = { id: d.id, g, glace, bulle, dome, ecran: creerEcran(), perso: null, donnees: { ...d }, saut: 0, secousse: 0, envol: 0, pos: null, but: V(0, 0, 0), angle: 0, butAngle: 0, devant: null };
+    reconstruire(j, d); return j;
+  }
+  function reconstruire(j, d) {
+    if (j.perso) { tomates.nettoyer(j); j.g.remove(j.perso); }
+    j.perso = creerPerso({ perso: d.perso, couleur: D.couleurs[d.couleur], saison, creation: d.creation && { ...d.creation, dessinV: d.cv }, dessin: () => new Promise((ok, non) => { const i = new Image(); i.onload = () => ok(i); i.onerror = non; i.src = `/creation/${d.id}/dessin?v=${j.donnees.cv}`; }) });
+    j.perso.scale.setScalar(HUMAIN); j.g.add(j.perso); const p = j.perso; p.userData.pret.then(() => { if (j.perso === p && p.userData.nom === 'idle') jouer(p, 'gag'); });
+  }
+  function majJoueurs(liste) {
+    const vus = new Set();
+    for (const d of liste) {
+      vus.add(d.id); let j = joueurs.get(d.id);
+      if (!j) { j = creerJoueur(d); j.id = d.id; joueurs.set(d.id, j); ordre.push(d.id); j.saut = 1; }
+      const a = j.donnees;
+      if (!a.creation !== !d.creation || (!d.creation && a.perso !== d.perso)) { j.donnees = { ...d }; reconstruire(j, d); }
+      else if (d.creation) { if (a.cv !== d.cv || JSON.stringify(a.creation) !== JSON.stringify(d.creation)) j.perso.userData.appliquer({ ...d.creation, dessinV: d.cv }); }
+      else if (a.couleur !== d.couleur) majTenue(j.perso, D.couleurs[d.couleur]);
+      if (!!a.elimine !== !!d.elimine) jouer(j.perso, d.elimine ? 'defaite' : 'idle');
+      if (a.bouclier && !d.bouclier) { j.touche = temps; }
+      j.donnees = { ...d }; j.perso.visible = d.connecte || !!j.devant;
+      j.ecran.regler(d);
+    }
+    for (const id of [...joueurs.keys()]) if (!vus.has(id)) { const j = joueurs.get(id); tomates.nettoyer(j); j.g.removeFromParent(); j.dome.removeFromParent(); j.ecran.retirer(); joueurs.delete(id); ordre.splice(ordre.indexOf(id), 1); }
+    placer();
+  }
+  const general = () => (ordre.length <= 4 ? 'mur' : 'question');                         // le plan large des questions : les joueurs devant le grand écran
+  function placer() {
+    const n = ordre.length, d0 = Math.max(0, Math.floor((8 - n) / 2));
+    ordre.forEach((id, i) => { const j = joueurs.get(id), q = POSTES[Math.min(7, d0 + i)]; j.poste = Math.min(7, d0 + i); if (j.devant) { j.but.copy(j.devant.p); j.butAngle = j.devant.a; } else { j.but.copy(q.pied); j.butAngle = q.l; } if (!j.pos) { j.pos = j.but.clone(); j.angle = j.butAngle; } });
+    if (['question', 'accueil', 'mur'].includes(planCourant)) viser(planCourant);
+  }
+  function mettreDevant(id, p, a, direct) { const j = joueurs.get(id); if (!j) return; j.devant = p ? { p: S(p), a } : null; (p ? avant : arriere).add(j.g); placer(); if (direct || !p) { j.pos.copy(j.but); j.angle = j.butAngle; } }
+  const lumiere = (vert, frag) => new THREE.ShaderMaterial(Object.assign({ side: THREE.DoubleSide }, ADD, { uniforms: { c: { value: new THREE.Color('#FFE7A0') }, k: { value: 0 }, t: { value: 0 } }, vertexShader: vert, fragmentShader: frag }));
+  // les touches de danse du téléphone : le personnage danse à sa place, sous un projecteur de sa couleur
+  const pistes = new Map(), coneDanse = new THREE.CylinderGeometry(0.34, 0.95, 4.6, 48, 1, true);
+  function danser(id, danse, couleur) {
+    const j = joueurs.get(id); if (!j || !j.perso.visible) return; const nom = 'danse_' + danse, u = j.perso.userData; if (!u.clips || !u.clips[nom]) return;
+    const clip = u.clips[nom], duree = clip.getClip().duration * clip.repetitions;
+    if (!pistes.has(id)) { const m = lumiere('varying vec2 u; varying float n; void main(){ u = uv; n = abs(normalize(normalMatrix * normal).z); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', 'uniform vec3 c; uniform float k; varying vec2 u; varying float n; void main(){ gl_FragColor = vec4(c, k * pow(max(u.y, 0.), 1.5) * n * n * .34); }'); m.uniforms.c.value.set(couleur).lerp(tmpC.set('#ffffff'), 0.25); const r = new THREE.Mesh(coneDanse, m); (j.devant ? avant : arriere).add(r); pistes.set(id, { r, fin: 0, j }); }
+    Object.assign(pistes.get(id), { fin: temps + duree, debut: temps, danse }); jouer(j.perso, nom, 0.22);
+  }
+  // derrière un pupitre on ne voit pas les pieds : tout le corps marque le tempo, sans quitter sa place
+  const ELAN = { dehanche: [0.11, 0.03, 0.10, 0], pompe: [0, 0.11, 0.03, 0], charleston: [0.24, 0.08, 0.12, 0.25], vague: [0.13, 0.03, 0.08, 0], pas: [0.32, 0.07, 0.07, 0.35], moonwalk: [0.42, 0.015, -0.10, 1.0], dab: [0.06, 0.05, 0.02, 0], etoile: [0.05, 0.17, 0, 0], canard: [0.07, 0.05, 0.05, 0], twist: [0.09, 0.04, 0.05, 0.45] };
+  function elan(id, o) {
+    const p = pistes.get(id); o.x = o.y = o.z = o.r = 0; if (!p || !p.danse) return o; const lisse = (v) => { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); }, k = lisse((temps - p.debut) / 0.35) * lisse((p.fin - temps) / 0.35), [a, h, i, r] = ELAN[p.danse] || ELAN.dehanche, b = (temps - p.debut) * 118 / 60 * Math.PI, l = p.danse === 'moonwalk' ? b / 3 : b / 2;
+    o.x = a * Math.sin(l) * k; o.y = h * Math.abs(Math.sin(b)) * k; o.z = -i * Math.sin(l) * k; o.r = r * Math.cos(l) * (p.danse === 'moonwalk' ? -1 : 1) * k; return o;
+  }
+  const oElan = { x: 0, y: 0, z: 0, r: 0 };
+  function quitterPiste(id) { const p = pistes.get(id); if (!p) return; p.r.removeFromParent(); p.r.material.dispose(); pistes.delete(id); }
+  function majPistes(t, dt) { for (const [id, p] of pistes) { const u = p.r.material.uniforms.k, fini = t > p.fin || !joueurs.has(id); u.value += ((fini ? 0 : 0.8 + 0.2 * Math.sin(t * 6.2)) - u.value) * Math.min(1, dt * 7); if (p.j.pos) p.r.position.copy(p.j.pos).add(V(0, 2.3, 0)); if (fini && u.value < 0.02) quitterPiste(id); } }
+  const tetePos = (j, dy = 0) => j.perso.userData.tete.getWorldPosition(V(0, 0, 0)).add(V(0, dy, 0));
+
+  // ------------------------------------------------------------ caméra : une vue, et un cadre dans cette vue
+  let planCourant = 'accueil', nomVue = 'question', debutPlan = 0, vitesseCadre = 1.6, secousseCam = 0, minuteries = [], joueurVise = null, vie = 0.03;
+  let nomAffiche = 'question'; const cadre = { x: 0.5, y: 0.5, w: 1 }, but = { x: 0.5, y: 0.5, w: 1 }, horloge = new THREE.Clock(); let temps = 0;
+  const MISES = {                                       // vue, cadre (centre x, y, largeur), place des hôtes : [qui, fond, gauche, angle]
+    ciel: ['large', [0.52, 0.40, 1], []], large: ['large', [0.53, 0.47, 0.62], [['guz', -0.4, 0.75, -0.3], ['eve', -0.4, -0.75, -0.3]]],
+    hote: ['hote', [0.54, 0.5, 0.92], [['guz', -0.75, 0.22, 0.05], ['eve', -0.55, -0.86, -0.1]]], hoteCote: ['hote', [0.37, 0.52, 0.74], [['guz', -0.75, 0.22, 0.05], ['eve', -0.55, -0.86, -0.1]]],
+    annonce: ['hote', [0.52, 0.44, 0.64], [['guz', -0.75, 1.0, 0.12]]],                    // Guz à gauche, le nom de la manche à côté de lui
+    aide: ['hote', [0.53, 0.44, 0.84], [['eve', -0.55, -2.0, -0.22]]], duo: ['hote', [0.53, 0.45, 0.88], [['guz', -0.6, 1.95, 0.25], ['eve', -0.55, -2.0, -0.22]]],
+    public1: ['public1', [0.5, 0.5, 0.94], []], public2: ['public2', [0.5, 0.5, 0.94], []], salle: ['salle', [0.5, 0.5, 0.96], [['guz', -1.2, 1.0, 0], ['eve', -1.0, -0.6, 0]]],
+    podium: ['hote', [0.5, 0.5, 0.96], [['guz', -0.3, -2.15, 0.2], ['eve', -0.2, 0.55, -0.05]]], cadeau: ['cadeau', [0.5, 0.5, 0.96], null], gros: ['gros', [0.5, 0.5, 0.98], null],
+  };
+  function viser(nom) {
+    const n = Math.max(1, ordre.length), i0 = Math.max(0, Math.floor((8 - n) / 2)), a = (window.innerWidth || 16) / (window.innerHeight || 9);
+    if (nom === 'question') { const W = Math.max(...ordre.map((id) => Math.abs(POSTES[joueurs.get(id).poste].p.x)), 1.1), demi = Math.min(0.5, (W + (W > 5 ? 1.35 : 2.05)) * 27 / 36 / (12.2 - (W > 5 ? 1.6 : 0))); but.w = Math.max(0.5, demi * 2); but.x = 0.5; nomVue = 'question'; if (n === 7) but.w = 1; if (n % 2) but.x = 0.5 - 0.075 * 0.72; but.y = Math.min(0.58, 1 - but.w / 2); void i0; void a; }
+    if (nom === 'mur') { const W = Math.max(...ordre.map((id) => Math.abs(POSTES[joueurs.get(id).poste].p.x)), 1.1); nomVue = 'mur'; but.w = Math.min(1, Math.max(0.74, (W + 1.05) / 5.4)); but.x = 0.5; but.y = Math.max(0.10 + but.w / 2, 0.50); }
+    if (nom === 'accueil') { nomVue = 'accueil'; but.w = n <= 4 ? 0.74 : 0.98; but.x = n <= 4 ? 0.56 : 0.5; but.y = n <= 4 ? 0.56 : 0.5; }
+  }
+  function plan(nom, o = {}) {
+    if (!enRegie) regie = null;
+    const avantVue = nomVue; planCourant = nom; joueurVise = null; vitesseCadre = o.raideur || 1.4; vie = 0.03;
+    const mise = MISES[nom];
+    if (nom === 'question' || nom === 'accueil' || nom === 'mur') { viser(nom); placerHotes(nom === 'mur' ? [] : nom === 'question' ? hotesQuestion() : [['guz', -1.5, -2.75, -0.35], ['eve', -1.3, -3.75, -0.45]], true); if (nom === 'accueil' && ordre.length > 4) placerHotes([], true); }
+    else { const m = mise || MISES.large; nomVue = m[0]; [but.x, but.y, but.w] = m[1]; if (m[2]) placerHotes(m[2], avantVue !== m[0] || o.direct); }
+    if (!['accueil', 'large'].includes(nom)) for (const id of [...pistes.keys()]) quitterPiste(id);
+    if (nom === 'question') for (const j of joueurs.values()) if ((j.perso.userData.nom || '').startsWith('danse_')) jouer(j.perso, 'idle');
+    if (!['cadeau', 'gros', 'podium'].includes(nom)) for (const j of joueurs.values()) if (j.devant) mettreDevant(j.id, null);
+    vue(nomVue);
+    if (o.direct || avantVue !== nomVue) { Object.assign(cadre, but); cadre.w = Math.min(1, but.w * 1.035); debutPlan = temps; }
+  }
+  const hotesQuestion = () => { const x = but.w * 6.8 * 0.83; return ordre.some((id) => Math.abs(POSTES[joueurs.get(id).poste].p.x) > 5) ? [] : [['guz', 0.6, x, 0.28], ['eve', 0.6, -x, -0.28]]; };
+  function planJoueur(id, o = {}) {
+    if (!enRegie) regie = null;
+    const j = joueurs.get(id); if (!j) return plan('large');
+    const v = 'joueur' + j.poste, V_ = vue(v);
+    if (!V_.T) {                                     // sa vue n'est pas chargée : gros plan dans la vue générale en attendant
+      const c = CAMERAS.question, k = new THREE.PerspectiveCamera(2 * Math.atan(20.25 / 2 / c.f) * 180 / Math.PI, 16 / 9, 0.1, 80), p = POSTES[j.poste].p.clone(); k.position.copy(S(c.p)); k.lookAt(S(c.v)); k.updateMatrixWorld(); p.y = SCENE + 1.25; p.project(k);
+      planCourant = 'joueur'; joueurVise = id; nomVue = 'question'; but.w = 0.36; but.x = (p.x + 1) / 2; but.y = (1 - p.y) / 2; Object.assign(cadre, but); placerHotes([], true); V_.pret.then(() => { if (V_.T && joueurVise === id && planCourant === 'joueur') planJoueur(id, o); }); return;
+    }
+    const change = nomVue !== v; planCourant = 'joueur'; joueurVise = id; nomVue = v; but.x = 0.5; but.y = 0.5; but.w = o.distance ? 1 : 0.86; if (o.bas) { but.w = o.distance ? 0.88 : 0.76; but.y = 0.205 - 0.05 * (but.w - 0.76) / 0.12 + but.w / 2; } vitesseCadre = 0.8; vie = 0.02; placerHotes([], true); vue(v);
+    if (o.serre) {                                   // gros plan sur le visage, où qu'il soit : le petit est sur sa marche, le grand dépasse
+      const c = CAMERAS[v], k = new THREE.PerspectiveCamera(2 * Math.atan(20.25 / 2 / c.f) * 180 / Math.PI, 16 / 9, 0.1, 80), p = j.g.position.clone(), w = o.serre; k.position.copy(S(c.p)); k.lookAt(S(c.v)); k.updateMatrixWorld(); p.y += tailleYeux(j.perso) * 1.3 * HUMAIN; p.project(k);
+      but.w = w; but.x = Math.max(w / 2, Math.min(1 - w / 2, (p.x + 1) / 2 + (o.cote || 0) * w)); but.y = Math.max(w / 2, Math.min(1 - w / 2, (1 - p.y) / 2 + w * (o.baisse ?? 0.10))); Object.assign(cadre, but); debutPlan = temps; vie = 0; vitesseCadre = 0.45; if (o.vers) { but.w = o.vers; but.y += (o.vers - w) * (o.baisse ?? 0.10); } return;
+    }
+    if (change) { Object.assign(cadre, but); cadre.w = Math.min(1, but.w * 1.12); }
+  }
+  // ------------------------------------------------------------ la réalisation : on coupe d'un plan à l'autre comme à la télé
+  // `bas` : le tiers bas de l'image est pris par la question, les visages se cadrent donc au-dessus
+  let regie = null, enRegie = false;
+  const GROUPES = { trio: [2, 5], trioD: [0, 3], trioG: [4, 7] };
+  const groupeDe = (id) => { const p = joueurs.get(id) ? joueurs.get(id).poste : 3; return ordre.length <= 4 ? 'trio' : p <= 3 ? 'trioD' : 'trioG'; };
+  function planGroupe(nom, vise) {
+    const V_ = vue(nom); if (!V_.T) { V_.pret.then(() => { if (regie && regie.plan === nom && V_.T) { enRegie = true; planGroupe(nom, vise); enRegie = false; } }); return plan('question', { direct: true }); }
+    const c = CAMERAS[nom], k = new THREE.PerspectiveCamera(2 * Math.atan(20.25 / 2 / c.f) * 180 / Math.PI, 16 / 9, 0.1, 80), [a, b] = GROUPES[nom]; k.position.copy(S(c.p)); k.lookAt(S(c.v)); k.updateMatrixWorld(); let g = 1, d = 0;
+    for (const id of ordre) { const p = joueurs.get(id).poste; if (p < a || p > b) continue; const x = (POSTES[p].p.clone().project(k).x + 1) / 2; g = Math.min(g, x); d = Math.max(d, x); }
+    planCourant = 'groupe'; joueurVise = null; nomVue = nom; vitesseCadre = 0.24; vie = 0.02; placerHotes([], true);
+    const large = Math.min(1, d - g + 0.24), w = Math.max(0.56, Math.min(0.70, large)), sens = Math.random() < 0.5, a0 = Math.min(1 - w / 2, Math.max(w / 2, g - 0.12 + w / 2)), a1 = Math.max(w / 2, Math.min(1 - w / 2, d + 0.12 - w / 2)), y = Math.max(0, 0.255 - 0.30 * w) + w / 2;
+    if (vise && joueurs.has(vise)) { const x = (POSTES[joueurs.get(vise).poste].p.clone().project(k).x + 1) / 2, l = Math.min(w, 0.60); but.w = l; but.x = Math.max(l / 2, Math.min(1 - l / 2, x)); Object.assign(cadre, but); cadre.w = Math.min(1, l * 1.08); }
+    else if (large <= w + 0.04) { but.w = w; but.x = (a0 + a1) / 2; Object.assign(cadre, but); cadre.w = Math.min(1, w * 1.06); } else { but.w = w; but.x = sens ? a1 : a0; cadre.x = sens ? a0 : a1; cadre.w = w; }
+    but.y = y; cadre.y = y; debutPlan = temps;
+  }
+  const COUPES = { normal: ['general', 'groupe', 'visage', 'general', 'visage', 'groupe', 'visage'], image: ['general', 'visage', 'general', 'groupe'], vise: ['groupe', 'visage', 'general', 'visage'], ecoute: ['general', 'groupe', 'public', 'visage', 'groupe', 'visage'],
+    ballon: ['general', 'groupe', 'general', 'visage'], echo: ['groupe', 'visage', 'general', 'visage'], dessin: ['artiste', 'general', 'general', 'artiste', 'general', 'groupe'], quidenous: ['general', 'groupe', 'visage', 'groupe'] }, DUREES = { general: 5.4, groupe: 4.4, visage: 3.4, public: 2.8, artiste: 3.0 };
+  function planSuivant() {
+    const R = regie; if (!R) return; const n = R.n++; let nom, duree, sorte;
+    if (n === 0 && R.hote) { nom = 'hote'; duree = R.hote; }
+    else {
+      const G = R.vise ? [groupeDe(R.vise)] : ordre.length <= 4 ? ['trio'] : ['trioD', 'trioG'], k = n - (R.hote ? 1 : 0), C = COUPES[R.genre] || (R.vise ? COUPES.vise : COUPES.normal); sorte = C[k % C.length]; duree = DUREES[sorte] * (R.genre === 'dessin' && sorte === 'general' ? 1.5 : 1);
+      if (sorte === 'general') nom = R.genre === 'image' || R.genre === 'dessin' ? 'mur' : general(); else if (sorte === 'artiste') nom = joueurs.has(R.artiste) ? R.artiste : 'mur'; else if (sorte === 'public') nom = Math.random() < 0.5 ? 'public1' : 'public2';
+      else if (sorte === 'groupe') nom = G[(R.g = (R.g ?? -1) + 1) % G.length];
+      else { const L = R.vise ? [R.vise] : ordre.filter((id) => joueurs.get(id).donnees.connecte && !joueurs.get(id).donnees.elimine && id !== R.dernier); nom = L.length ? L[Math.floor(Math.random() * L.length)] : G[0]; R.dernier = nom; }
+    }
+    R.plan = nom; R.fin = temps + duree / (R.v || 1); enRegie = true; if (GROUPES[nom]) planGroupe(nom, R.vise); else if (joueurs.has(nom)) planJoueur(nom, { bas: true }); else plan(nom === 'hote' ? 'hoteCote' : nom, { direct: true }); enRegie = false;
+  }
+  /** o : { mur: secondes sur le grand écran d'abord, hote: secondes sur Guz avant les joueurs, vise: joueur à suivre, v: vitesse du jeu } */
+  function realiser(o = {}) { if (!ordre.length) return plan('question'); regie = { n: 0, fin: 0, ...o }; if (o.mur > 0) { regie.plan = 'mur'; regie.fin = temps + o.mur; enRegie = true; plan('mur', { direct: true }); enRegie = false; } else planSuivant(); }
+  function coupeGroupe(id) { regie = null; if (ordre.length > 4 && !id) return plan('question', { direct: true }); enRegie = true; planGroupe(id ? groupeDe(id) : 'trio', id); enRegie = false; }
+  function sequence(etapes) { minuteries.forEach(clearTimeout); minuteries = etapes.map(([ms, fn]) => setTimeout(fn, ms)); }
+
+  // ------------------------------------------------------------ effets
+  const roquette = new THREE.Group(), eR = { porteur: null, t: 0, vol: null, angle: 0 };
+  { const B = toon('#F6F4EF', { roughness: 0.25 }), R = toon('#E2231A', { roughness: 0.2 }), o = new THREE.Group(); o.add(pose(new THREE.Mesh(G.capsule(0.16, 0.42), B), 0, 0, 0), pose(new THREE.Mesh(G.cone(0.155, 0.28, 28), R), 0, 0.47, 0), pose(new THREE.Mesh(G.sphere(0.075, 20, 14), toon('#1B57B8', { roughness: 0.1 })), 0, 0.1, 0.13)); for (let i = 0; i < 3; i++) { const a = i / 3 * Math.PI * 2; o.add(pose(new THREE.Mesh(G.boite(0.035, 0.26, 0.2), R), Math.sin(a) * 0.2, -0.28, Math.cos(a) * 0.2, 0, a, 0)); }
+    const f = new THREE.Mesh(new THREE.CylinderGeometry(0.0, 0.115, 0.62, 28, 8, true), pouvoirs.mFlamme); pose(f, 0, -0.62, 0, Math.PI); o.add(f); const l = lueur('#FF7A2E', 0.9); l.position.y = -0.55; o.add(l); roquette.userData.flamme = f; roquette.add(o); roquette.visible = false; avant.add(roquette); }
+  // de loin elle tourne autour de la tête ; en gros plan elle passe derrière, plus petite, jamais devant l'objectif
+  const orbite = (j, a) => { if (nomAffiche.startsWith('joueur')) { const c = tetePos(j, 0.16); return V(c.x + Math.cos(a) * 0.60, c.y + Math.sin(a * 2) * 0.07, c.z - 0.34 + Math.sin(a) * 0.16); } const c = tetePos(j, 0.28); return V(c.x + Math.cos(a) * 0.62, c.y + Math.sin(a * 2) * 0.09, c.z + Math.sin(a) * 0.62); };
+  const tirs = [], eclats = [], geoEclat = G.sphere(0.06, 8, 6);
+  const tomates = creerTomates({ avant, sol: SCENE }), ballons = creerBallons({ avant, sol: SCENE });
+  // chaque ballon est au bord du pupitre, à la gauche du joueur : on voit les deux
+  const placeBallon = (id) => { const j = joueurs.get(id); if (!j || j.poste == null || !j.donnees.connecte) return null; const q = POSTES[j.poste], s = sondes.pres(q.dome); return { p: q.dome.clone().add(V(Math.cos(q.l) * 0.50, -0.02, -Math.sin(q.l) * 0.50)), couleur: D.couleurs[j.donnees.couleur], env: s && s.env ? s.env.texture : null }; };
+  let epreuve = null;
+  function majEpreuve(E, dt, t) {
+    const e = E && E.e, q = e && e.question, x = q && q.epreuve && ['question', 'resultat'].includes(e.phase) ? q.epreuve : null; epreuve = x; const B = x && x.type === 'ballon' ? { ...x, uid: q.uid } : null;
+    if (B && e.phase === 'resultat') for (const [id, r] of Object.entries((e.resultat && e.resultat.resultats) || {})) ballons.gagne(id, !!r.gros);
+    ballons.avancer(B, B ? ordre : [], placeBallon, E ? E.now : 0, dt, t, e && e.phase === 'resultat');
+  }
+  function eclater(pos, couleurs, n, force, taille = 1) { for (let i = 0; i < n; i++) { const m = new THREE.Mesh(geoEclat, basic(couleurs[i % couleurs.length])); m.position.copy(pos); m.scale.setScalar(taille * (0.5 + Math.random())); avant.add(m); eclats.push({ m, v: V(Math.random() - 0.5, Math.random() * 0.9 + 0.1, Math.random() - 0.5).normalize().multiplyScalar(force * (0.5 + Math.random())), t: 0, vie: 0.8 + Math.random() * 0.6 }); } }
+  // ------------------------------------------------------------ la tomate : il la soupèse, il arme, on coupe en plein vol, l'autre la voit venir, et splatch
+  const os_ = (j, n) => j.perso.userData.modele && j.perso.userData.modele.getObjectByName(n), devantLui = (j) => V(Math.sin(j.angle), 0, Math.cos(j.angle));
+  function dansLaMain(L) {                                                       // posée au creux de la paume, quelle que soit la pose de la main
+    const c = L.cote, H = os_(L.jd, 'hand_' + c), M = os_(L.jd, 'middle_01_' + c), I = os_(L.jd, 'index_01_' + c), P = os_(L.jd, 'pinky_01_' + c), p = L.m.position; if (!H || !M || !I || !P) { p.copy(tetePos(L.jd, 0.1)); return; }
+    const a = H.getWorldPosition(V(0, 0, 0)), f = M.getWorldPosition(V(0, 0, 0)).sub(a), n = f.clone().cross(P.getWorldPosition(V(0, 0, 0)).sub(I.getWorldPosition(V(0, 0, 0)))).normalize(); if (!L.sens && L.t > 0.15) L.sens = n.y > 0 ? 1 : -1; const u = Math.max(0, Math.min(1, (L.t - 0.27) / 0.29));
+    p.copy(a).addScaledVector(f, 0.95).addScaledVector(n, (L.sens || (c === 'r' ? 1 : -1)) * L.rayon * 0.92); p.y += 0.62 * u * (1 - u); L.m.rotation.x = u * Math.PI * 2; L.m.rotation.z = 0.5;
+  }
+  function lancerTomate(de, a, protege, quand = {}) {
+    const ja = joueurs.get(a), jd = joueurs.get(de); if (!ja) return; const seul = !jd || jd === ja || !sait(jd.perso, 'vise'), m = tomates.entiere(), M = seul ? null : mainDe(jd.perso); avant.add(m); m.visible = !seul;
+    const L = { m, ja, jd: seul ? null : jd, protege, quand, miroir: !seul && !!quand.miroir, t: 0, rayon: 0.09, cote: M && M.cote, lache: seul ? 0.30 : 0.95, duree: seul ? 0.58 : 0.72 }; for (let i = tirs.length - 1; i >= 0; i--) if (tirs[i].ja === ja && !tirs[i].fait) { tirs[i].m.removeFromParent(); tirs.splice(i, 1); } tirs.push(L); regie = null;
+    if (!seul) { m.scale.setScalar(L.rayon); jd.suivi = () => tetePos(ja).lerp(cam.position, 0.55); planJoueur(de, { serre: 0.58, baisse: 0.14 }); jouer(jd.perso, 'vise', 0.12); }
+  }
+  function avancerTirs(dt, vite) {
+    for (let i = tirs.length - 1; i >= 0; i--) {
+      const L = tirs[i], ja = L.ja; L.t += dt * vite; if (!joueurs.has(ja.id)) { L.m.removeFromParent(); tirs.splice(i, 1); continue; }
+      if (L.fait) {                                                               // après le choc : il s'essuie, il secoue la main, il cherche le coupable
+        const t = L.t - L.fait, M = L.M; if (!L.essuye && t > 1.86) { L.essuye = true; tomates.essuyer(ja, M.cote === 'r' ? -1 : 1, M.libre); if (L.quand.essuie) L.quand.essuie(); }
+        if (!L.secoue && t > 2.64) { L.secoue = true; const o = M.libre && os_(ja, 'middle_01_' + M.cote); if (o) tomates.gicler(o.getWorldPosition(V(0, 0, 0)), devantLui(ja).multiplyScalar(0.5).add(V(M.cote === 'r' ? -0.8 : 0.8, -0.5, 0))); if (L.jd) { const d = L.jd; ja.suivi = () => tetePos(d).lerp(cam.position, 0.42); } }
+        if (t > (L.jd ? 3.75 : 2.6)) { ja.suivi = null; tirs.splice(i, 1); if (L.quand.fin) L.quand.fin(); } continue;
+      }
+      if (L.m.visible) { const s = sondes.pres(L.t > L.lache ? ja.g.position : L.jd.g.position); if (s && s.env) tomates.lumiere(s.env.texture); }
+      if (!L.vu && L.t > L.lache - 0.05) { L.vu = true; ja.suivi = () => { const k = L.t < L.lache ? 0 : Math.min(1, (L.t - L.lache) / L.duree); return L.m.position.clone().lerp(cam.position, 0.30 + 0.55 * k); }; jouer(ja.perso, sait(ja.perso, 'voit') ? 'voit' : 'idle', 0.10); }
+      if (L.t < L.lache) { if (L.jd) dansLaMain(L); continue; }
+      const tete = tetePos(ja, 0), f = devantLui(ja), c = V(f.z, 0, -f.x);
+      if (!L.de) { L.m.visible = true; L.sg = Math.random() < 0.5 ? -1 : 1; if (L.jd) { dansLaMain(L); L.de = L.m.position.clone(); } else L.de = tete.clone().addScaledVector(f, 2.5).addScaledVector(c, 0.75 * L.sg).add(V(0, 0.15, 0)); if (L.quand.part) L.quand.part(); }
+      if (!L.coupe && L.t > L.lache + (L.jd ? 0.13 : 0.02)) { L.coupe = true; if (L.jd) L.jd.suivi = null; planJoueur(ja.id, L.jd ? { serre: 0.39, vers: 0.32 } : { serre: 0.46, vers: 0.37 }); if (L.quand.coupe) L.quand.coupe(); }
+      const k = Math.min(1, (L.t - L.lache) / L.duree), b = tete.addScaledVector(f, 0.15), h = L.jd ? L.de.clone().lerp(b, 0.70).addScaledVector(f, 1.45).add(V(0, 0.42, 0)) : L.de.clone().lerp(b, 0.5).add(V(0, 0.42, 0)), q = 1 - k; L.m.position.set(0, 0, 0).addScaledVector(L.de, q * q).addScaledVector(h, 2 * q * k).addScaledVector(b, k * k); L.m.scale.setScalar(L.rayon + (0.115 - L.rayon) * k); L.m.rotation.x += dt * 13; L.m.rotation.y += dt * 4; if (L.protege && k > 0.3) ja.touche = temps;
+      if (k < 1) continue;
+      if (L.miroir) {                                                            // un miroir : elle rebondit, et c'est le lanceur qui la voit revenir
+        const c = L.ja, d = L.jd; L.miroir = false; eclater(b, ['#ffffff', '#CFEFFF', '#8FD3FF'], 16, 3, 0.35); effets.flash(0.35, 0.45, 0.6); c.suivi = null; jouer(c.perso, sait(c.perso, 'rit') ? 'rit' : 'bon', 0.15);
+        L.ja = d; L.jd = c; L.de = L.m.position.clone(); L.lache = L.t; L.duree = 0.85; L.coupe = false; d.suivi = () => { const u = Math.min(1, (L.t - L.lache) / L.duree); return L.m.position.clone().lerp(cam.position, 0.30 + 0.55 * u); }; jouer(d.perso, sait(d.perso, 'voit') ? 'voit' : 'idle', 0.10); if (L.quand.rebond) L.quand.rebond(); continue;
+      }
+      L.m.removeFromParent(); L.fait = L.t; ja.suivi = null; L.M = mainDe(ja.perso);
+      if (L.protege) { b.addScaledVector(f, 0.35); tomates.gicler(b, f.clone().multiplyScalar(1.1).add(V(0, 0.9, 0)), 34); ja.bulle.material.uniforms.choc.value = 1; ja.touche = temps + 0.7; secousseCam = Math.max(secousseCam, 0.5); setTimeout(() => jouer(ja.perso, 'bon', 0.3), 650 / vite); L.essuye = L.secoue = true; }
+      else { tomates.ecraser(ja, tetePos(ja, 0)); ja.secousse = 0.25; secousseCam = Math.max(secousseCam, 0.85); jouer(ja.perso, sait(ja.perso, 'tomate') ? 'tomate' : 'touche', 0.045); }
+      if (L.quand.arrive) L.quand.arrive();
+    }
+  }
+  const NB = 320, confettis = new THREE.InstancedMesh(new THREE.PlaneGeometry(0.075, 0.045), basic('#ffffff', { side: THREE.DoubleSide }), NB), conf = [], m4 = new THREE.Object3D();
+  for (let i = 0; i < NB; i++) { conf.push({ x: (Math.random() - 0.5) * 9, y: Math.random() * 5, z: -1 + Math.random() * 6, v: 0.7 + Math.random() * 0.9, r: Math.random() * 6, vr: 2 + Math.random() * 5 }); confettis.setColorAt(i, tmpC.set(['#FF4B3A', '#FFD23F', '#2EE6C5', '#FF7AC6', '#7C8CFF', '#ffffff'][i % 6])); }
+  confettis.visible = false; confettis.frustumCulled = false; avant.add(confettis);
+  let pouls = 0, coup = 0;
+
+  // ------------------------------------------------------------ où chacun regarde
+  const attention = { p: null, fin: 0 }, scenePoint = S([-2.2, 0, 1.75]);
+  function regarder(id, duree = 3.5) { const j = joueurs.get(id) || hotes[id]; if (!j) return; attention.id = id; attention.fin = temps + duree; }
+  function majRegards(t) {
+    const cible = t < attention.fin ? joueurs.get(attention.id) || hotes[attention.id] : null;
+    const tete = (x, v) => { const p = x.perso || x.p; return p.userData.tete ? p.userData.tete.getWorldPosition(v) : v.copy(x.g.position).add(V(0, 1.6, 0)); };
+    for (const [id, j] of joueurs) {
+      const u = j.perso.userData; j.oeil = j.oeil || V(0, 1.5, 4);
+      if (cible && cible !== j) { tete(cible, j.oeil); j.prochain = 0; }
+      else if (t > (j.prochain || 0)) {
+        j.prochain = t + 1.6 + Math.random() * 3.4; const d = Math.random(), i = ordre.indexOf(id), voisin = joueurs.get(ordre[i + (Math.random() < 0.5 ? 1 : -1)]);
+        if (d < 0.26 && voisin) tete(voisin, j.oeil); else if (d < 0.42) j.oeil.copy(cam.position); else if (d < 0.54 && j.poste != null) j.oeil.copy(POSTES[j.poste].dome); else j.oeil.copy(scenePoint).add(V((Math.random() - 0.5) * 1.4, (Math.random() - 0.5) * 0.3, 0));
+      }
+      if (j.suivi) j.oeil.copy(j.suivi()); u.cible = j.oeil;
+    }
+    hotes.guz.p.userData.cible = cible && cible !== hotes.guz ? tete(cible, hotes.guz.oeil = hotes.guz.oeil || V(0, 0, 0)) : cam.position; const e = hotes.eve; if (e) { e.oeil = e.oeil || V(0, 0, 0); e.p.userData.cible = (Math.sin(t * 0.37) > 0.25 && hotes.guz.vu) ? tete(hotes.guz, e.oeil) : cam.position; }
+  }
+
+  // ------------------------------------------------------------ ce que chacun fait selon le moment : réfléchir, guetter son buzzer, trembler, applaudir
+  let prochaineAttitude = 0;
+  function majAttitudes(E) {
+    const e = E && E.e; if (!e || temps < prochaineAttitude) return; prochaineAttitude = temps + 0.25; const m = e.manche, q = e.question; if (['final', 'cadeau'].includes(e.phase)) { for (const j of joueurs.values()) { j.ecran.marque = ''; j.ecran.valeur = null; } return; }
+    for (const j of joueurs.values()) {
+      const d = j.donnees, r = e.phase === 'resultat' && e.resultat && e.resultat.resultats ? e.resultat.resultats[d.id] : null; let a = 'idle'; j.ecran.marque = !E.ouvert ? '' : e.phase === 'question' && e.repondu && e.repondu[d.id] || e.phase === 'mise' && e.mises && e.mises[d.id] != null ? 'envoye' : e.phase === 'question' && d.verrou ? 'faux' : r ? (r.ok || r.rang === 1 && r.gain > 0 ? 'bon' : r.choix >= 0 && !e.resultat.nombre ? 'faux' : '') : ''; j.ecran.valeur = r && e.resultat.nombre && r.valeur != null ? r.valeur.toLocaleString('fr-FR') : null;
+      if (d.elimine) a = 'defaite';
+      else if (E.ouvert && e.phase === 'question' && q) {
+        const ouvre = E.now >= q.ouvreA, reste = (q.finA - E.now) * (e.vitesse || 1), h = (Number('0x' + String(d.id).slice(0, 4)) || 7) * (q.uid || 1) % 10;
+        if (q.epreuve) a = q.epreuve.type === 'dessin' && q.epreuve.artiste === d.id ? (E.now > q.epreuve.debutA ? 'dessine' : 'pense') : q.epreuve.type === 'ballon' ? (ouvre ? 'nerveux' : 'guette') : e.repondu && e.repondu[d.id] ? 'idle' : q.epreuve.type === 'echo' ? (ouvre ? 'guette' : 'pense') : 'pense'; else if (m.type === 'tomates') a = d.verrou ? 'idle' : ouvre ? 'guette' : 'pense'; else if (m.type === 'roquette') a = d.id === e.porteurId ? 'nerveux' : 'idle';
+        else a = e.repondu && e.repondu[d.id] ? 'idle' : ouvre && reste < 5200 ? 'nerveux' : h < 7 ? 'pense' : 'idle';
+      } else if (E.ouvert && e.phase === 'mise') a = e.mises && e.mises[d.id] != null ? 'idle' : 'pense';
+      else if (E.ouvert && e.phase === 'choixTheme') a = d.id === e.choisisseurId ? 'pense' : 'idle';
+      else if (E.ouvert && e.phase === 'cible') a = e.cible && d.id === e.cible.id ? 'pense' : 'nerveux';
+      else if (E.ouvert && e.phase === 'transfert') a = e.transfert && d.id === e.transfert.a ? 'nerveux' : 'idle';
+      else if (E.ouvert && e.phase === 'reponseBuzz') a = d.id === e.buzzeurId ? 'pense' : 'idle';
+      if (j.bravo && temps < j.bravo) a = 'applaudit'; reposer(j.perso, a);
+    }
+  }
+  // un hôte qui parle fait de vrais gestes, jamais deux fois le même de suite
+  function parler(qui, s) { const h = hotes[qui]; if (h) h.parle = temps + s; }
+  function majParole() { for (const h of Object.values(hotes)) { const u = h.p.userData; if (!h.vu || !(temps < (h.parle || 0) - 0.4) || !['idle', 'montre'].includes(u.nom) || u.fondu || temps < (h.pause || 0)) continue; const L = ['parle1', 'parle2', 'parle3'].filter((x) => sait(h.p, x) && x !== h.dernier); if (!L.length) continue; h.dernier = L[Math.floor(Math.random() * L.length)]; h.pause = temps + (u.repos === 'montre' ? 6.5 : 0.8); jouer(h.p, h.dernier, 0.4); } }
+
+  // ------------------------------------------------------------ la remise du cadeau
+  const boite = new THREE.Group(); let objet = null, remise = null;
+  { const R = toon('#C41F2B', { roughness: 0.35 }), O = toon('#FFC552', { roughness: 0.25, metalness: 0.8 }), bas = new THREE.Group(), haut = new THREE.Group(); bas.add(pose(new THREE.Mesh(G.rond(0.62, 0.46, 0.62, 0.02), R), 0, 0.23, 0), pose(new THREE.Mesh(G.boite(0.09, 0.462, 0.63), O), 0, 0.232, 0), pose(new THREE.Mesh(G.boite(0.63, 0.462, 0.09), O), 0, 0.232, 0)); haut.add(pose(new THREE.Mesh(G.rond(0.67, 0.11, 0.67, 0.02), R), 0, 0, 0), pose(new THREE.Mesh(G.boite(0.095, 0.115, 0.68), O), 0, 0, 0), pose(new THREE.Mesh(G.boite(0.68, 0.115, 0.095), O), 0, 0, 0)); for (const s of [-1, 1]) haut.add(pose(new THREE.Mesh(new THREE.TorusGeometry(0.10, 0.028, 12, 28), O), s * 0.10, 0.12, 0, 0, 0, s * 0.5, [1, 0.72, 1])); haut.add(pose(new THREE.Mesh(G.sphere(0.045), O), 0, 0.08, 0)); haut.position.y = 0.5; bas.traverse((o) => { o.castShadow = true; }); haut.traverse((o) => { o.castShadow = true; }); boite.add(bas, haut); boite.userData = { haut }; boite.visible = false; avant.add(boite); }
+  const faisceau = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.22, 3.4, 48, 1, true), lumiere('varying vec2 u; varying float n; void main(){ u = uv; n = abs(normalize(normalMatrix * normal).z); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', 'uniform vec3 c; uniform float k; varying vec2 u; varying float n; void main(){ gl_FragColor = vec4(c, k * pow(max(1. - u.y, 0.), 2.2) * n * n * .30); }')); faisceau.visible = false; avant.add(faisceau);
+  const rayons = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 2.3), lumiere('varying vec2 u; void main(){ u = uv * 2. - 1.; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', 'uniform vec3 c; uniform float k, t; varying vec2 u; void main(){ float r = length(u), a = atan(u.y, u.x), f = pow(.5 + .5 * sin(a * 9. + t), 2.) * .6 + pow(.5 + .5 * sin(a * 14. - t * 1.7), 3.) * .4; float d = max(0., 1. - r); gl_FragColor = vec4(c, k * (f * d * d * .55 + pow(d, 3.) * .45)); }')); rayons.visible = false; avant.add(rayons);
+  const PLACE_GUZ = [-0.75, -0.10], PLACE_GAGNANT = [-0.85, 1.02], PLACE_BOITE = [-1.55, 0.42];
+  function preparerCadeau(id) {                       // la boîte est fermée : on attend que le gagnant l'ouvre
+    sequence([]); plan('cadeau', { direct: true }); placerHotes([['guz', ...PLACE_GUZ, -0.25], ['eve', -0.25, -1.15, 0.15]], true); mettreDevant(id, [...PLACE_GAGNANT, SCENE], 0.12, true);
+    boite.position.copy(S([...PLACE_BOITE, SCENE])); boite.rotation.y = 0.35; boite.visible = true; boite.userData.haut.position.set(0, 0.5, 0); boite.userData.haut.rotation.set(0, 0, 0); boite.userData.haut.visible = true; if (objet) { objet.removeFromParent(); objet = null; } remise = { etape: 'attente', id, t: 0 }; faisceau.visible = rayons.visible = false; const j = joueurs.get(id); if (j) jouer(j.perso, 'idle'); jouer(hotes.guz.p, 'gag');
+  }
+  function remettreCadeau(id, objId, o = {}) {        // elle s'ouvre, l'objet monte, Guz l'attrape et le donne au gagnant
+    if (!remise || remise.id !== id) preparerCadeau(id);
+    const r = remise = { etape: 'ouverture', id, t: 0, v: o.vitesse || 1, legende: o.couleur || '#FFE7A0' }; faisceau.material.uniforms.c.value.set(r.legende); rayons.material.uniforms.c.value.set(r.legende); rayons.material.uniforms.k.value = 0.9;
+    creerObjet(objId, 0.52).then((x) => { if (remise !== r) return; objet = x; x.visible = r.etape === 'fini'; avant.add(x); r.objet = x; }).catch(() => {});
+    if (o.son) r.son = o.son;
+  }
+  const mainsDe = (p) => { const m = p.userData.modele; if (!m) return null; const a = m.getObjectByName('hand_l'), b = m.getObjectByName('hand_r'); if (!a || !b) return null; const x = a.getWorldPosition(V(0, 0, 0)), y = b.getWorldPosition(V(0, 0, 0)); return x.add(y).multiplyScalar(0.5); };
+  function jouerRemise(dt, t) {
+    const r = remise; if (!r) return; const h = boite.userData.haut;
+    if (r.etape === 'attente') { boite.rotation.z = Math.sin(t * 22) * 0.02 * Math.max(0, Math.sin(t * 1.9)); h.position.y = 0.5 + 0.02 * Math.max(0, Math.sin(t * 11)) * Math.max(0, Math.sin(t * 1.9)); return; }
+    if (r.etape === 'fini') { if (objet) flotter(dt, t, r); return; }
+    const p = r.t; r.t += dt * r.v; const a = r.t, fois = (x) => p < x && a >= x, G_ = hotes.guz, j = joueurs.get(r.id); boite.rotation.z = 0;
+    if (fois(0.02)) { if (r.son) r.son('roulement'); }
+    if (a < 0.9) { boite.position.x = S([...PLACE_BOITE, SCENE]).x + Math.sin(a * 60) * 0.012; h.position.y = 0.5 + 0.03 * Math.abs(Math.sin(a * 26)); }
+    if (fois(0.9)) { r.volCouvercle = V(1.5, 5.2, 0.8); if (r.son) r.son('ouverture'); eclater(boite.position.clone().add(V(0, 0.6, 0)), ['#FFD23F', '#ffffff', r.legende], 46, 4.2, 0.8); coup = 1; secousseCam = 0.35; faisceau.visible = true; faisceau.position.copy(boite.position).add(V(0, 0.45 + 1.7, 0)); if (j) jouer(j.perso, 'bon'); jouer(hotes.eve.p, 'gag'); }
+    if (r.volCouvercle && a < 3) { r.volCouvercle.y -= 12 * dt; h.position.addScaledVector(r.volCouvercle, dt); h.rotation.x += dt * 7; h.rotation.z += dt * 5; if (h.position.y < 0.05) { h.position.y = 0.05; r.volCouvercle.multiplyScalar(0); h.rotation.x = Math.PI; h.rotation.z = 0; r.volCouvercle = null; } }
+    faisceau.material.uniforms.k.value = doux((a - 0.9) / 0.4) * (1 - doux((a - 5.2) / 0.8)); if (a > 6) faisceau.visible = false;
+    if (objet) {
+      const depart = boite.position.clone().add(V(0, 0.35, 0)), sommet = boite.position.clone().add(V(0, 1.42, 0)); objet.visible = a > 1.0; rayons.visible = a > 1.0; let c;
+      const mg = mainsDe(G_.p);
+      if (a < 3.6) { const k = doux((a - 1.0) / 1.5); c = depart.clone().lerp(sommet, k); c.y += Math.sin(t * 2.2) * 0.02 * k; objet.scale.setScalar((objet.userData.e || 1) * (0.25 + 0.75 * doux((a - 1.0) / 0.9))); objet.rotation.y += dt * (7 - 4.6 * k); }
+      else {
+        const main = mg ? mg.clone().add(V(Math.sin(G_.angle) * 0.20, 0.10, Math.cos(G_.angle) * 0.20)) : sommet, prise = doux((a - 3.6) / 1.0), don = doux((a - 8.2) / 0.9), devant = j ? j.g.position.clone().add(V(Math.sin(j.angle) * 0.46, 1.12, Math.cos(j.angle) * 0.46)) : main;
+        c = sommet.clone().lerp(main, prise).lerp(devant, don); c.y += Math.sin(Math.PI * prise) * 0.14 * (1 - don) + Math.sin(Math.PI * don) * 0.10; objet.rotation.y += dt * (don > 0.98 ? 1.5 : 0.9);
+      }
+      objet.position.copy(c); rayons.position.copy(c).add(V(0, 0, -0.12)); rayons.lookAt(cam.position); rayons.material.uniforms.t.value = t * 0.8; rayons.scale.setScalar(0.75 + 0.25 * Math.sin(t * 3));
+    }
+    if (fois(3.1)) { jouer(G_.p, 'offre', 0.25); if (r.son) r.son('prise'); }
+    if (fois(6.6)) { G_.butAngle = -1.05; if (j) { j.devant.a = 1.0; j.butAngle = 1.0; } if (r.son) r.son('don'); }
+    if (fois(8.4)) { if (j) jouer(j.perso, 'bon', 0.2); }
+    if (fois(9.3)) { plan('gros'); if (j) { j.butAngle = j.devant.a = 0.12; } jouer(hotes.eve.p, 'bon'); jouer(G_.p, 'bon', 0.4); G_.butAngle = -0.5; placerHotes([['guz', -0.55, -0.35, -0.5], ['eve', -0.2, -1.5, -0.2]], true); confettis.visible = true; eclater(tetePos(j || { perso: G_.p }, 0.4), ['#FFD23F', '#ffffff', r.legende], 40, 3.2, 0.7); if (r.son) r.son('gagne'); r.etape = 'fini'; if (j) setTimeout(() => { if (remise === r) jouer(j.perso, 'victoire', 0.4); }, 1800); }
+  }
+  function flotter(dt, t, r) { const j = joueurs.get(r.id); if (!j) return; const c = j.g.position.clone().add(V(Math.sin(j.angle + 0.42) * 0.62, 1.10 + Math.sin(t * 2) * 0.025, Math.cos(j.angle + 0.42) * 0.62)); objet.position.lerp(c, 1 - Math.exp(-dt * 6)); objet.rotation.y += dt * 1.4; rayons.visible = true; rayons.position.copy(objet.position).add(V(0, 0, -0.1)); rayons.lookAt(cam.position); rayons.material.uniforms.t.value = t * 0.6; }
+  function rangerCadeau() { remise = null; boite.visible = faisceau.visible = rayons.visible = false; if (objet) { objet.removeFromParent(); objet = null; } }
+
+  const api = {
+    onde() { coup = 1; effets.coup(0.7); },
+    sauter(id) { const j = joueurs.get(id); if (j) { j.saut = 1; jouer(j.perso, 'bon'); } }, geste(id, nom) { const j = joueurs.get(id) || (hotes[id] && { perso: hotes[id].p }); if (j && sait(j.perso, nom)) jouer(j.perso, nom); return !!j; },
+    /** les autres applaudissent quelques secondes */
+    applaudir(sauf, s = 3) { for (const j of joueurs.values()) if (j.id !== sauf && Math.random() < 0.75) j.bravo = temps + s * (0.7 + 0.5 * Math.random()); }, parler, reposHote(id, nom) { reposer(hotes[id].p, nom); }, secouer(id) { const j = joueurs.get(id); if (j) { j.secousse = 0.6; jouer(j.perso, 'faux'); } }, jouer(id, nom) { const j = joueurs.get(id); if (j) jouer(j.perso, nom); }, hote(id, clip) { jouer(hotes[id].p, clip); },
+    allumer(id, c) { const j = joueurs.get(id); if (j) { j.dome.visible = true; j.allume = temps; j.dome.material.color.set(c || '#ffffff'); } }, eteindreDomes() { for (const j of joueurs.values()) j.dome.visible = false; },
+    tomate: lancerTomate, feuille: ecrans.feuille,
+    /** un coup de pompe : le ballon réagit tout de suite, le personnage tape sur sa pompe */
+    pompe(id, n, now) { const j = joueurs.get(id); ballons.pompe(id, n, now); if (j && temps - (j.pompeA || 0) > 0.42) { j.pompeA = temps; jouer(j.perso, 'tape'); } },
+    creve(id) { const j = joueurs.get(id), b = ballons.crever(id); if (b) { effets.flash(0.22, 0.22, 0.20); effets.coup(0.5); secousseCam = Math.max(secousseCam, 0.7); eclater(b.p, ['#ffffff', D.couleurs[j ? j.donnees.couleur : 0]], 12, 4.2, 0.35); } if (j) jouer(j.perso, sait(j.perso, 'sursaute') ? 'sursaute' : 'faux', 0.06); for (const k of joueurs.values()) if (k !== j && Math.random() < 0.5) setTimeout(() => jouer(k.perso, 'rit'), 350 + Math.random() * 400); },
+    lacherBallons() { let n = 0; for (const id of [...ballons.actifs.keys()]) if (ballons.lacher(id)) n++; return n; }, tension(id) { const o = ballons.actifs.get(id); return o && !o.creve ? o.tendu || 0 : 0; },
+    /** une note jouée par un joueur : son buzzer s'allume de la couleur de la touche */
+    note(id, c, juste) { const j = joueurs.get(id); if (!j) return; api.allumer(id, juste ? c : '#FF3B2F'); if (juste) { if (temps - (j.pompeA || 0) > 0.3) { j.pompeA = temps; jouer(j.perso, 'tape'); } } else jouer(j.perso, 'faux'); },
+    /** tout le monde montre du doigt les élus */
+    accuser(elus) { for (const j of joueurs.values()) { if (!j.donnees.connecte) continue; const vise = elus.includes(j.id); setTimeout(() => jouer(j.perso, vise ? 'sursaute' : sait(j.perso, 'accuse') ? 'accuse' : 'rit', 0.14), vise ? 260 : Math.random() * 260); } if (elus[0]) regarder(elus[0], 4); },
+    puree(id) { const j = joueurs.get(id); if (j) tomates.ecraser(j, tetePos(j)); },
+    roquetteSur(id) { if (eR.porteur !== id) eR.t = 0; eR.porteur = id; roquette.visible = !!id && joueurs.has(id); },
+    roquetteVers(de, a) { const jd = joueurs.get(de), ja = joueurs.get(a); if (!jd || !ja) return api.roquetteSur(a); eR.vol = { de: roquette.visible ? roquette.position.clone() : tetePos(jd, 0.6), a, t: 0 }; eR.porteur = a; eR.t = 0; roquette.visible = true; },
+    boum(id, protege) { const j = joueurs.get(id); roquette.visible = false; eR.porteur = null; eR.vol = null; secousseCam = 1; coup = 1; effets.coup(1); effets.flash(1.4, 0.7, 0.25); feu.k = 1; if (!j) return; feu.p.copy(tetePos(j, 0.2)); pouvoirs.boum(tetePos(j, 0.15)); eclater(tetePos(j, 0.2), ['#FFD23F', '#FF9F1C', '#FF4B3A', '#ffffff'], 46, 5.2, 0.55); if (protege) { j.bulle.material.uniforms.choc.value = 1; j.touche = temps; return; } j.envol = 1; j.fume = temps + 7; noircir(j.perso, true); jouer(j.perso, 'touche'); },
+    nettoyer() { ballons.ranger(); for (const j of joueurs.values()) { tomates.nettoyer(j); noircir(j.perso, false); j.fume = 0; if (!j.donnees.elimine) jouer(j.perso, 'idle'); if (j.devant) mettreDevant(j.id, null); } rangerCadeau(); api.eteindreDomes(); },
+    confettis(oui) { confettis.visible = !!oui; },
+    podium(classement) {
+      if (!classement) { for (const j of joueurs.values()) if (j.perso.userData.repos !== 'idle') jouer(j.perso, 'idle'); return; }
+      if (remise && remise.etape !== 'fini') { remise.etape = 'fini'; if (objet) { objet.visible = true; objet.scale.setScalar(objet.userData.e || 1); } }   // PC lent : la remise s'arrête net
+      const l = classement.slice(0, 3); plan('podium', { direct: true }); const P = [[-1.15, -0.78, 0.1], [-0.45, 0.12, -0.12], [-0.45, -1.66, 0.25]]; l.forEach((c, i) => mettreDevant(c.id, [P[i][0], P[i][1], SCENE], P[i][2], true)); placerHotes([['guz', 0.25, -2.42, 0.3], ['eve', 0.45, -3.2, 0.3]], true);
+      classement.forEach((c, i) => { const j = joueurs.get(c.id); if (j) setTimeout(() => jouer(j.perso, i === 0 ? 'victoire' : i < 3 ? 'bon' : 'defaite'), i * 180); }); jouer(hotes.guz.p, 'bon'); jouer(hotes.eve.p, 'bon'); boite.visible = faisceau.visible = false; if (objet && remise) remise.id = l[0] && l[0].id; else rayons.visible = false;
+    },
+    ecran(id, dy = 0.3) { const h = hotes[id], j = joueurs.get(id); if (!j && !h) return null; const p = (h ? tetePos({ perso: h.p }, dy) : tetePos(j, Math.min(dy, 0.42))).project(cam), r = canvas.getBoundingClientRect(); if (Math.abs(p.x) > 1.02 || p.z > 1) return null; return { x: (p.x + 1) / 2 * r.width, y: (1 - p.y) / 2 * r.height }; },
+    bouche(qui, v) { const p = hotes[qui] ? hotes[qui].p : joueurs.has(qui) ? joueurs.get(qui).perso : null; if (p) p.userData.bouche = v; },
+    danser, regarder, majJoueurs, plan, general, planJoueur, realiser, coupeGroupe, sequence, preparerCadeau, remettreCadeau, rangerCadeau, redessinerPlaques() { peindreVeille(); for (const j of joueurs.values()) j.ecran.dessin = ''; }, qualite: Q, compterImages() { const n = images; images = 0; return n; }, spectre: null, ambiance: 0.25, _: { cam, avant, arriere, hotes, joueurs, cadre, etape: () => remise },
+  };
+
+  // ------------------------------------------------------------ la conduite lumière : une ambiance par moment du jeu, et on glisse de l'une à l'autre
+  //            blancs, couleurs, néons, mur, écrans, scintillement, exposition, faisceaux
+  const LUMIERES = {
+    accueil: [0.95, 1.10, 1.00, 1.00, 1.0, 0.0, 1.00, 'calme'], plein: [1.00, 1.00, 1.00, 1.00, 1.0, 0.0, 1.00, 'calme'], jeu: [0.88, 1.00, 0.95, 1.05, 1.0, 0.0, 1.00, 'calme'],
+    ecoute: [0.55, 1.45, 1.10, 1.30, 1.1, 0.3, 1.00, 'fete'], suspense: [0.52, 0.80, 0.75, 1.10, 1.0, 0.0, 1.00, 'suspense'], buzz: [0.05, 0.16, 0.20, 0.09, 0.22, 0.0, 1.06, 'cible'],
+    viser: [0.34, 0.95, 0.80, 1.05, 1.0, 0.0, 1.00, 'suspense'], bon: [1.08, 1.20, 1.10, 1.15, 1.1, 0.5, 1.02, 'foule'], faux: [0.62, 0.70, 0.70, 0.85, 0.8, 0.0, 0.97, 'sommeil'], boum: [0.26, 0.90, 0.80, 0.90, 0.9, 0.0, 1.00, 'battle'],
+    theme: [0.66, 1.30, 1.05, 1.20, 1.1, 0.4, 1.00, 'eventail'], annonce: [0.74, 1.25, 1.10, 1.20, 1.1, 0.4, 1.00, 'eventail'], mise: [0.58, 1.10, 0.95, 1.15, 1.0, 0.2, 1.00, 'suspense'], battle: [0.60, 1.45, 1.10, 1.25, 1.2, 0.3, 1.00, 'battle'],
+    aide: [0.90, 1.00, 0.95, 1.10, 1.0, 0.1, 1.00, 'calme'], cadeau: [0.50, 0.70, 0.75, 0.90, 0.9, 0.6, 1.00, 'cible'], fete: [1.00, 1.50, 1.20, 1.25, 1.2, 1.0, 1.02, 'fete'], noir: [0.03, 0.10, 0.22, 0.12, 0.2, 0.0, 1.00, 'sommeil'],
+  };
+  const lum = { but: LUMIERES.accueil.slice(0, 7), v: LUMIERES.accueil.slice(0, 7), nom: 'accueil', faisceaux: 'calme', vitesse: 2.4 }, suivi = { id: null, k: 0, but: 0, p: V(0, 1.4, 0), c: new THREE.Color(1, 0.93, 0.82), de: S([-8.2, 0, 9.0]) }, dernierDome = { c: new THREE.Color(), k: 0, p: V(0, 0, 0) }, feu = { p: V(0, 0, 0), k: 0, c: new THREE.Color(1, 0.42, 0.10) }, rCible = V(0, 0.2, -3);
+  /** passe à une autre ambiance ; vitesse : 1 = lent, 10 = d'un coup */
+  function eclairage(nom, vitesse = 2.4) { const L = LUMIERES[nom] || LUMIERES.plein; lum.nom = nom; lum.but = L.slice(0, 7); lum.faisceaux = L[7]; lum.vitesse = vitesse; if (vitesse >= 50) lum.v = lum.but.slice(); }
+  function poursuivre(id, force = 1) { suivi.but = id ? force : 0; if (id) { if (suivi.id !== id && suivi.k < 0.05) { const j = joueurs.get(id) || hotes[id]; if (j) suivi.p.copy((j.g || j.p).position); } suivi.id = id; } }
+  const FF = decor.U; FACES.forEach((f, i) => { FF.fP.value[i].copy(f.p); FF.fD.value[i].copy(f.d); FF.fC.value[i].set(f.i, f.i, f.i); });
+  const GAIN = [1.55, 1.70], centre = V(0, 0, 0), milieu = [V(0, 1.2, -3.5), V(0, 1.2, 0.8)], etendue = [6, 2];
+  function majLumiere(dt, t) {
+    const k = 1 - Math.exp(-dt * lum.vitesse); for (let i = 0; i < 7; i++) lum.v[i] += (lum.but[i] - lum.v[i]) * k; const [b, c, n, m, e, sc, ex] = lum.v, bat = 1 + 0.30 * pouls + 1.3 * coup, U = decor.U;
+    U.G.value.set(b * (1 + 0.10 * coup), c * bat, n * (1 + 0.22 * pouls + 0.8 * coup), sc); U.GE.value.set(m * (1 + 0.25 * coup), e); effets.U.expo.value = ex; U.temps.value = t;
+    U.pc && decor.teinte.tA.value.copy(amb.As); decor.teinte.tB.value.copy(amb.Bs); decor.teinte.tK.value = amb.k;
+    // qui est éclairé par quoi : le centre et l'étendue de ce qu'on regarde
+    const vus = [...joueurs.values()].filter((j) => !j.devant && j.pos && j.donnees.connecte), dev = [...joueurs.values()].filter((j) => j.devant), H = Object.values(hotes).filter((h) => h.vu), cadrer = (L, i, dy) => { if (!L.length) return; centre.set(0, 0, 0); for (const p of L) centre.add(p); centre.multiplyScalar(1 / L.length); let r = 0; for (const p of L) r = Math.max(r, Math.hypot(p.x - centre.x, p.z - centre.z)); centre.y = SCENE + dy; milieu[i].copy(centre); etendue[i] = r + 0.75; };
+    const seul = planCourant === 'joueur' && joueurs.get(joueurVise); cadrer((seul && nomAffiche.startsWith('joueur') ? [seul] : vus).map((j) => j.pos), 0, 1.05); cadrer([...H.map((h) => h.g.position), ...dev.map((j) => j.pos)], 1, 1.0);
+    spots.forEach((s, i) => { s.regler(milieu[i], etendue[i], U.G.value.x * GAIN[i], U.G.value.y * 1.15, amb.A, amb.B, amb.k); });     // les visages passent avant tout : un peu plus de lumière de face sur les gens que sur les meubles
+    // un peu de lumière douce depuis la caméra, comme sur un vrai plateau : on voit les yeux sous les bonnets
+    spots.forEach((s, i) => { const f = s.doux; f.position.copy(cam.position); f.position.y += 0.6; f.target.position.copy(milieu[i]); f.target.updateMatrixWorld(); f.intensity = (i ? 1.05 : 0.85) * (0.18 + 0.82 * U.G.value.x) * (!i && seul && !suivi.but ? 1 + 1.1 * doux((0.86 - U.G.value.x) / 0.34) : 1); });
+    // la poursuite : un rond de lumière qui rejoint quelqu'un et ne le lâche plus
+    const j = suivi.id && (joueurs.get(suivi.id) || hotes[suivi.id]); { const auto = !suivi.but && seul ? Math.max(0, 0.95 - lum.v[0]) * 0.8 : 0; if (auto && suivi.id !== joueurVise) { suivi.id = joueurVise; suivi.p.copy(seul.pos).setY(SCENE + 1.12); } suivi.vise = suivi.but || auto; } suivi.k += (suivi.vise - suivi.k) * (1 - Math.exp(-dt * (suivi.vise ? 6 : 3))); if (j) { centre.copy(j.pos || j.g.position); centre.y = SCENE + 1.12; suivi.p.lerp(centre, 1 - Math.exp(-dt * 6)); suivi.de.x = suivi.p.x * 0.6; }
+    const d = suivi.de.distanceTo(suivi.p), I = suivi.k * 560, an = Math.atan(1.05 / d); for (const s of spots) { const q = s.poursuite; q.position.copy(suivi.de); q.target.position.copy(suivi.p); q.target.updateMatrixWorld(); q.angle = an; q.penumbra = 0.30; q.intensity = I; q.color.copy(suivi.c); }
+    const poser = (i, p, D_, cos, col, f) => { U.vP.value[i].set(p.x, p.y, p.z, 1); if (D_) U.vD.value[i].set(D_.x, D_.y, D_.z, cos); else U.vD.value[i].w = -1; U.vC.value[i].set(col.r * f, col.g * f, col.b * f); };
+    centre.copy(suivi.p).sub(suivi.de).normalize(); poser(0, suivi.de, centre, Math.cos(an), suivi.c, I);
+    // les buzzers allumés, la flamme de la roquette et les explosions éclairent vraiment autour d'eux
+    let dome = null; for (const q of joueurs.values()) if (q.dome.visible && !q.devant && (!dome || q.allume > dome.allume)) dome = q; dernierDome.k += ((dome ? 1 : 0) - dernierDome.k) * Math.min(1, dt * 9); if (dome) { dernierDome.c.copy(dome.dome.material.color); dernierDome.p.copy(dome.dome.position); dernierDome.p.y += 0.10; } poser(1, dernierDome.p, null, 0, dernierDome.c, dernierDome.k * 0.5);
+    feu.k *= Math.exp(-dt * 3.2); const fl = roquette.visible ? 0.9 + 0.5 * Math.random() : 0; if (fl) feu.p.copy(roquette.position); poser(2, feu.p, null, 0, feu.c, feu.k * 60 + fl); if (faisceau.visible) { centre.copy(boite.position); centre.y += 0.55; tmpC.set(remise && remise.legende || '#FFE7A0'); poser(3, centre, null, 0, tmpC, 3.2 * faisceau.material.uniforms.k.value); } else U.vC.value[3].set(0, 0, 0);
+    for (const [i, s] of spots.entries()) { const q = s.pres; if (feu.k > 0.03 || fl) { q.position.copy(feu.p); q.color.copy(feu.c); q.intensity = feu.k * 60 + fl; q.distance = 14; } else if (i && faisceau.visible) { q.position.copy(boite.position); q.position.y += 0.7; q.color.copy(tmpC); q.intensity = 3.2 * faisceau.material.uniforms.k.value; q.distance = 7; } else { q.position.copy(dernierDome.p); q.color.copy(dernierDome.c); q.intensity = i ? 0 : dernierDome.k * 0.22; q.distance = 4; } }
+    // les ombres que les personnages font sur le décor
+    const O = [[spots[0], 0], [spots[0], 1], [spots[1], 0], [spots[1], 1]], oui = [vus.length, vus.length, H.length + dev.length, H.length + dev.length], oI = [], oK = []; O.forEach(([s, q], i) => { const l = s.face[q], w = l && l.castShadow && l.shadow.map && l.shadow.map.depthTexture; U['o' + i].value = w || null; if (w) U.oM.value[i].copy(l.shadow.matrix); oI.push(s.ordreFace[q]); oK.push(w && oui[i] ? 1 : 0); }); U.oI.value.set(...oI); U.oK.value.set(...oK);
+    let q = 0; for (const x of [...H.map((h) => h.g.position), ...dev.map((x) => x.pos), ...vus.map((x) => x.pos)]) if (q < 8) U.pied.value[q++].set(x.x, x.z, 0.30, 0.50); if (boite.visible && q < 8) U.pied.value[q++].set(boite.position.x, boite.position.z, 0.46, 0.62); while (q < 8) U.pied.value[q++].w = 0;
+    // les faisceaux qui balaient la salle ; de près, on ne filme pas à travers la brume
+    if (lum.faisceaux === 'cible') { const x = suivi.id && (joueurs.get(suivi.id) || hotes[suivi.id]); if (x) rCible.copy(x.pos || x.g.position); else if (boite.visible) rCible.copy(boite.position); } faisceaux.regler(lum.faisceaux, rCible); { const pres = /^(joueur|trio|gros|cadeau)/.test(nomAffiche); faisceaux.U.k.value = (BRUME[nomAffiche] ?? (pres ? 0.40 : 1)) * (lum.faisceaux === 'cible' ? (pres ? 0.18 : 0.6) : 1); } faisceaux.avancer(dt, t, { A: V(amb.A.r, amb.A.g, amb.A.b), B: V(amb.B.r, amb.B.g, amb.B.b), pouls, ambiance: api.ambiance, coup });
+    foule.avancer(dt, t, { lueur: centre.copy(amb.moyenne).multiplyScalar(0.55 * U.GE.value.x), eclair: tmpV.set(1, 0.95, 0.85).multiplyScalar(0.05 * coup), A: amb.A3, B: amb.B3, tempo: 2.05, noel: saison === 'noel', kB: U.G.value.x, kC: U.G.value.y, kT: amb.k, pouls, noms: ordre.map((id) => joueurs.get(id).donnees.nom), fond: api.ambiance > 0.6 ? 0.5 : 0, hauteur: H_, gain: nomAffiche.startsWith('public') ? 2.3 : nomAffiche === 'salle' ? 3.2 : 1.35 });
+  }
+  const tmpV = V(0, 0, 0); amb.A3 = V(1, 1, 1); amb.B3 = V(1, 1, 1);
+  // chacun reçoit la lumière du lieu où il se tient
+  let tourEnv = 0;
+  function majMatieres() {
+    tourEnv++; const utiles = new Set(), un = (perso, p, i) => { const s = sondes.pres(p); if (!s) return; utiles.add(s); if (s.env && ((tourEnv + i) % 16 === 0 || perso.userData.sonde !== s || perso.userData.nbM !== perso.userData.modele)) { eclairerPerso(perso, s.env.texture, 1); perso.userData.sonde = s; perso.userData.nbM = perso.userData.modele; } };
+    let i = 0; for (const h of Object.values(hotes)) if (h.vu) un(h.p, h.g.position, i++); for (const j of joueurs.values()) if (j.pos) un(j.perso, j.pos, i++); if (boite.visible || roquette.visible) { const s = sondes.pres(boite.position); if (s && s.env) objets(s.env.texture); }
+    if (tourEnv % (Q === 'haute' ? 2 : 5) === 0) sondes.avancer(utiles);
+  }
+  const objets = (env) => { for (const o of [boite, objet, roquette]) if (o && o.visible) o.traverse((m) => { if (m.isMesh) for (const x of [].concat(m.material)) if (x.isMeshStandardMaterial && x.envMap !== env) x.envMap = env; }); };
+
+  // ------------------------------------------------------------ boucle
+  let largeur = 0, hauteur = 0, images = 0, L_ = 16, H_ = 9, echelle = 1, lent = 0, mesure = 0;
+  const de = decor.U.de.value, bougeCam = { x: 0, y: 0, z: 0, bx: 0, by: 0, bz: 0 };
+  function reglerCamera(w, h) {
+    const c = CAMERAS[nomAffiche] || CAMERAS.question, a = w / h, R = 16 / 9; cam.position.copy(S(c.p)); cam.up.set(0, 1, 0); cam.lookAt(S(c.v)); cam.fov = 2 * Math.atan(20.25 / 2 / c.f) * 180 / Math.PI; cam.aspect = R; cam.updateMatrixWorld();
+    const s = secousseCam * secousseCam * 0.02, base = cadre.w * (1 - vie * doux((temps - debutPlan) / 12)); let fw = Math.min(base, 1) * Math.min(1, a / R), fh = fw * R / a; if (fh > 1) { fw /= fh; fh = 1; }
+    const x = Math.max(fw / 2, Math.min(1 - fw / 2, cadre.x + Math.sin(temps * 0.23) * 0.004 + (Math.random() - 0.5) * s)), y = Math.max(fh / 2, Math.min(1 - fh / 2, cadre.y + Math.sin(temps * 0.31) * 0.003 + (Math.random() - 0.5) * s));
+    cam.setViewOffset(1600, 900, (x - fw / 2) * 1600, (y - fh / 2) * 900, fw * 1600, fh * 900); decor.U.f.value.set(x - fw / 2, 1 - (y + fh / 2), fw, fh);
+    // la caméra flotte : un petit travelling, avec la vraie perspective (le décor connaît sa profondeur)
+    const G_ = glisse(nomAffiche), age = temps - debutPlan, am = G_.a; de.set((Math.sin(temps * 0.21) * 0.6 + Math.sin(temps * 0.47 + 1) * 0.4) * am + G_.x * doux(age / 9) * sensGlisse, (Math.sin(temps * 0.27 + 2) * 0.6 + Math.sin(temps * 0.61) * 0.25) * am * 0.6, G_.z * doux(age / 9)); if (Q === 'basse') de.set(0, 0, 0);
+    cam.position.addScaledVector(decor.U.pr.value, de.x).addScaledVector(decor.U.pu.value, de.y).addScaledVector(decor.U.pf.value, de.z); cam.updateMatrixWorld(); decor.U.vp.value.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
+  }
+  const GLISSE = { large: { a: 0.10, x: 0.30, z: 0.9 }, accueil: { a: 0.06, x: 0.10, z: 0.5 }, question: { a: 0.05, x: 0.08, z: 0.5 }, mur: { a: 0.05, x: 0.08, z: 0.5 }, public1: { a: 0.02, x: 0.18, z: 0.3 }, public2: { a: 0.02, x: 0.18, z: 0.3 }, salle: { a: 0.04, x: 0.22, z: 0.4 }, hote: { a: 0.02, x: 0.04, z: 0.16 }, cadeau: { a: 0.018, x: 0.03, z: 0.12 }, gros: { a: 0.012, x: 0.02, z: 0.08 } }, glisse = (n) => GLISSE[n] || (n.startsWith('trio') ? { a: 0.018, x: 0.035, z: 0.16 } : { a: 0.010, x: 0.018, z: 0.08 }); let sensGlisse = 1;
+  function boucle() { requestAnimationFrame(boucle); if (!api.pause) { const d = horloge.getDelta(); surveiller(d); image_(Math.min(0.05, d)); } }
+  // si la carte graphique peine, l'image se calcule un peu plus petite (jamais l'inverse en cours de route)
+  function surveiller(d) { if (d > 0.4 || document.hidden) return; mesure += d; lent++; if (mesure < 2.5) return; const ips = lent / mesure; mesure = lent = 0; if (temps > 8 && ips < 43 && echelle > 0.56) { echelle = Math.max(0.55, echelle * (ips < 25 ? 0.72 : 0.86)); largeur = 0; } }
+  let vueFoule = '';
+  const BRUME = { mur: 0.55, hote: 0.55, question: 0.75, gros: 0.30 };
+  const FLOU_FOULE = { mur: 0, trio: 2, trioD: 2, trioG: 2, hote: 2, cadeau: 3, gros: 4 };
+  const miroir = new THREE.Matrix4().makeTranslation(0, 2 * SCENE, 0).multiply(new THREE.Matrix4().makeScale(1, -1, 1)), mSauve = [];
+  function image_(dt) {
+    temps += dt; const t = temps, w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
+    if (w !== largeur || h !== hauteur) { largeur = w; hauteur = h; rendu.setPixelRatio(Math.min(Q === 'haute' ? 1.5 : 1, window.devicePixelRatio || 1) * echelle); rendu.setSize(w, h, false); rendu.getDrawingBufferSize(tampon); L_ = tampon.x; H_ = tampon.y; toileP.setSize(L_, H_); reflet.setSize(Math.ceil(L_ / 2.5), Math.ceil(H_ / 2.5)); contact.taille(L_, H_); decor.U.taille.value.set(L_, H_); faisceaux.U.taille.value.set(L_, H_); amb.taille(H_); if (['question', 'accueil', 'mur'].includes(planCourant)) viser(planCourant); }
+    const k = 1 - Math.exp(-dt * vitesseCadre); cadre.x += (but.x - cadre.x) * k; cadre.y += (but.y - cadre.y) * k; cadre.w += (but.w - cadre.w) * k; secousseCam = Math.max(0, secousseCam - dt * 1.6); coup = Math.max(0, coup - dt * 1.8);
+    const sp = api.spectre ? api.spectre() : null, niveau = sp ? (sp[1] + sp[2] + sp[3] + sp[4]) / 4 : api.ambiance * (0.25 + 0.25 * Math.sin(t * 2.4)); pouls += (niveau - pouls) * Math.min(1, dt * 12);
+    // la vue : tant que la nouvelle n'est pas arrivée, on reste sur la précédente
+    if (decor.choisir(nomVue)) { if (nomAffiche !== nomVue) { nomAffiche = nomVue; sensGlisse = Math.random() < 0.5 ? -1 : 1; } } else decor.choisir(nomAffiche);
+    if (foule.pret && vueFoule !== nomAffiche) { vueFoule = nomAffiche; foule.cadrer(CAMERAS[nomAffiche] || CAMERAS.question, FLOU_FOULE[nomAffiche] || nomAffiche.startsWith('joueur')); }
+    // personnages
+    const E = options.etat ? options.etat() : null, lumP = 0.35 + 0.65 * decor.U.G.value.x;
+    for (const H of Object.values(hotes)) { H.g.visible = H.vu; if (!H.vu) continue; H.g.position.lerp(H.but, 1 - Math.exp(-dt * 3.5)); H.angle += (H.butAngle - H.angle) * (1 - Math.exp(-dt * 4)); H.g.rotation.y = H.angle; animerPerso(H.p, t, dt); }
+    for (const j of joueurs.values()) {
+      j.pos.lerp(j.but, 1 - Math.exp(-dt * 4)); j.angle += (j.butAngle - j.angle) * (1 - Math.exp(-dt * 4)); j.g.position.copy(j.pos); if (!j.devant) j.g.position.y += Math.max(0, Math.min(0.36, (1.58 - tailleYeux(j.perso)) * HUMAIN)); j.g.rotation.y = j.angle; const fige = j.donnees.gel > 0 && (!E || E.now < j.donnees.gel) && !j.devant; if (!fige) j.tGel = t; animerPerso(j.perso, fige ? j.tGel : t, fige && t > j.tGel + 0.25 ? 0 : dt);   // une marche derrière le pupitre pour les petits
+      j.saut = Math.max(0, j.saut - dt * 2.4); j.secousse = Math.max(0, j.secousse - dt * 2.2); j.envol = Math.max(0, j.envol - dt * 0.75);
+      elan(j.id, oElan); j.perso.position.set(Math.sin(t * 46) * 0.03 * j.secousse + oElan.x, Math.sin(j.saut * Math.PI) * 0.08 + Math.sin(j.envol * Math.PI) * 3.2 + oElan.y, 0); j.perso.rotation.set(j.envol * Math.PI * 4, oElan.r, Math.sin(t * 46) * 0.03 * j.secousse + oElan.z);
+      if (t < (j.fume || 0) && j.envol <= 0 && Math.random() < dt * 9 * Math.min(1, (j.fume - t) / 3)) pouvoirs.bouffee(tetePos(j, 0.20).add(tmpV.set((Math.random() - 0.5) * 0.16, 0, (Math.random() - 0.5) * 0.10)), { vy: 0.22, vie: 1.5 + Math.random() * 0.6, de: 0.04, a: 0.30, chaud: 0.12, op: 0.34, monte: 0.32 });
+      if (j.poste != null) { j.dome.position.copy(POSTES[j.poste].dome); j.ecran.placer(j.poste); } j.ecran.avancer(dt); j.ecran.m.visible = j.poste != null && j.donnees.connecte;
+      // la glace dure ce que dit le serveur, et casse en éclats ; la carapace encaisse puis éclate
+      const gele = j.donnees.gel > 0 && (!E || E.now < j.donnees.gel) && j.donnees.connecte && !j.devant; if (pouvoirs.vivre(j.glace, gele, dt, t, { lum: lumP })) eclater(tetePos(j, -0.35), ['#CFF1FF', '#8FD3FF', '#ffffff'], 26, 2.6, 0.55);
+      if (j.touche && t > j.touche + 0.75) { j.touche = 0; eclater(tetePos(j, -0.2), ['#5CC8FF', '#CFEFFF'], 16, 2.4, 0.4); } if (pouvoirs.vivre(j.bulle, (!!j.donnees.bouclier || !!j.touche) && j.donnees.connecte && !j.devant, dt, t, { lum: lumP, monte: 3, baisse: 9 })) j.bulle.scale.setScalar(1); if (j.bulle.visible) j.bulle.scale.setScalar((0.6 + 0.4 * doux(j.bulle.material.uniforms.k.value)) * (1 + Math.sin(t * 2.6) * 0.012));
+    }
+    majVeille(); reglerCamera(w, h);
+    if (roquette.visible) {
+      roquette.scale.setScalar(nomAffiche.startsWith('joueur') ? 0.62 : 1); eR.t += dt; const jp = joueurs.get(eR.porteur), f = roquette.userData.flamme; f.scale.set(1 + Math.random() * 0.14, 0.85 + Math.random() * 0.35, 1 + Math.random() * 0.14); pouvoirs.mFlamme.uniforms.t.value = t; roquette.updateMatrixWorld(); pouvoirs.trainee(tmpV.set(0, -0.72, 0).applyMatrix4(roquette.matrixWorld), dt);
+      if (eR.vol && jp) { eR.vol.t = Math.min(1, eR.vol.t + dt / 1.25); const b = orbite(jp, 0), e = doux(eR.vol.t), d = b.clone().sub(eR.vol.de); roquette.position.lerpVectors(eR.vol.de, b, e); roquette.position.y += Math.sin(e * Math.PI) * 1.1; roquette.rotation.set(0, 0, 0); roquette.lookAt(roquette.position.clone().add(V(d.x, Math.cos(e * Math.PI) * 2.4, d.z))); roquette.rotateX(Math.PI / 2); if (eR.vol.t >= 1) { eR.vol = null; eR.angle = 0; } }
+      else if (jp) { eR.angle += dt * (2.3 + Math.min(1, eR.t / 22) * 4.2); roquette.position.copy(orbite(jp, eR.angle)); roquette.rotation.set(0, 0, 0); roquette.lookAt(orbite(jp, eR.angle + 0.3)); roquette.rotateX(Math.PI / 2); }
+    }
+    avancerTirs(dt, (E && E.e && E.e.vitesse) || 1);
+    for (let i = eclats.length - 1; i >= 0; i--) { const e = eclats[i]; e.t += dt; e.v.y -= 7 * dt; e.m.position.addScaledVector(e.v, dt); if (e.t > e.vie || e.m.position.y < SCENE) { e.m.removeFromParent(); eclats.splice(i, 1); } else e.m.scale.multiplyScalar(Math.pow(0.98, dt * 60)); }
+    tomates.avancer(dt);
+    if (confettis.visible) { conf.forEach((c, i) => { c.y -= c.v * dt; c.r += c.vr * dt; if (c.y < SCENE) c.y = 4.4 + Math.random(); m4.position.set(c.x + Math.sin(c.r * 0.6) * 0.18, c.y, c.z); m4.rotation.set(c.r, c.r * 0.7, c.r * 0.3); m4.scale.setScalar(doux((m4.position.distanceTo(cam.position) - 1.7) / 0.9)); m4.updateMatrix(); confettis.setMatrixAt(i, m4.matrix); }); confettis.instanceMatrix.needsUpdate = true; }
+    if (regie && t > regie.fin) planSuivant();
+    majEpreuve(E, dt, t); pouvoirs.avancer(dt, lumP); majAttitudes(E); majParole(); jouerRemise(dt, t); majPistes(temps, dt); majRegards(t);
+    // les écrans du plateau, puis la lumière
+    amb.A3.set(amb.A.r, amb.A.g, amb.A.b); amb.B3.set(amb.B.r, amb.B.g, amb.B.b); amb.avancer(dt, t, sp, pouls, coup); if (E && E.e) ecrans.avancer(E.e, E.ouvert, E.regle, E.now, t, () => temps); amb.peindre(t);
+    majLumiere(dt, t); majMatieres();
+    // le public : net au loin, flou quand l'objectif est réglé sur quelqu'un
+    const fl = FLOU_FOULE[nomAffiche] || (nomAffiche.startsWith('joueur') ? 5 : 0), F = foule.pret ? foule.scene : null; quadFoule.visible = false;
+    if (F && fl) { if (F.parent) F.removeFromParent(); const l = Math.ceil(L_ / fl), g = Math.ceil(H_ / fl); for (const c of cFoule) if (c.width !== l || c.height !== g) c.setSize(l, g); foule.P.taille.value.set(l, g); rendu.setRenderTarget(cFoule[0]); rendu.setClearColor(0, 0); rendu.clear(); rendu.render(F, cam); mFoule.uniforms.x.value = cFoule[0].texture; mFoule.uniforms.d.value.set(1 / l, 0); decor.dessiner(mFoule, cFoule[1]); mFoule.uniforms.x.value = cFoule[1].texture; mFoule.uniforms.d.value.set(0, 1 / g); decor.dessiner(mFoule, cFoule[0]); mPose.uniforms.x.value = cFoule[0].texture; quadFoule.visible = true; }
+    else if (F) { if (F.parent !== arriere) arriere.add(F); foule.P.taille.value.set(L_, H_); }
+    contact.calculer(scenes, cam);
+    // les reflets dans le sol laqué : la scène de devant, à l'envers
+    const devant = Object.values(hotes).some((x) => x.vu) || [...joueurs.values()].some((j) => j.devant); decor.U.kRef.value = 0;
+    if (Q !== 'basse' && devant && !nomAffiche.startsWith('joueur')) {
+      const auto = rendu.shadowMap.autoUpdate, cv = confettis.visible; rendu.shadowMap.autoUpdate = false; confettis.visible = false; contact.couper(true); mSauve.length = 0; for (const s of spots[1].L) if (s.castShadow) { mSauve.push(s.shadow.matrix.clone()); s.shadow.matrix.multiply(miroir); }
+      avant.scale.y = -1; avant.position.y = 2 * SCENE; avant.updateMatrixWorld(true); rendu.setRenderTarget(reflet); rendu.setClearColor(0, 0); rendu.clear(); rendu.render(avant, cam); avant.scale.y = 1; avant.position.y = 0; avant.updateMatrixWorld(true);
+      let i = 0; for (const s of spots[1].L) if (s.castShadow) s.shadow.matrix.copy(mSauve[i++]); confettis.visible = cv; contact.couper(false); rendu.shadowMap.autoUpdate = auto; decor.U.tRef.value = reflet.texture; decor.U.kRef.value = 1;
+    }
+    // l'image : décor, public, joueurs, faisceaux, pupitres ; puis tout ce qui est devant
+    rendu.setRenderTarget(toileP); rendu.setClearColor(0, 1); rendu.clear(); const pret = !!decor.courante; decor.quadFond.visible = decor.quadDevant.visible = faisceaux.mesh.visible = pret; if (F && !fl) F.visible = pret; quadFoule.visible = quadFoule.visible && pret;
+    rendu.render(arriere, cam); rendu.render(avant, cam);
+    effets.appliquer(toileP.texture, L_, H_, t, dt, amb.Bs); rendu.setRenderTarget(null);
+    images++;
+  }
+  // si la carte graphique se relance (veille du PC, Unreal qui prend tout), le plateau se reconstruit au lieu de rester noir
+  canvas.addEventListener('webglcontextrestored', () => { decor.oublier(); for (const s of sondes.sondes) { s.env = null; s.sale = true; } vueFoule = ''; largeur = 0; ['accueil', 'hote', 'large', 'mur', 'question', 'trio'].forEach(vue); vue(nomAffiche); });
+  Object.assign(api, { image: image_, ambiancer: (a, direct) => amb.regler(a, direct), eclairage, poursuivre, public(nom, force, duree) { foule.humeur(nom, force, duree); }, ola() { foule.ola(); }, photos(k) { foule.photographier(k); }, reflet() { amb.reflet(); } });
+  Object.assign(api._, { toileP, reflet, cFoule, decor, amb, foule, faisceaux, ecrans, spots, sondes, lum, contact, effets, rendu, suivi, vue: () => nomAffiche });
+  ['accueil', 'hote', 'large', 'mur', 'question'].forEach(vue); setTimeout(() => ['trio', 'joueur3', 'joueur4', 'salle', 'public1', 'joueur2', 'joueur5', 'trioD', 'trioG', 'cadeau', 'public2'].slice(0, Q === 'basse' ? 5 : 11).forEach(vue), 3000);
+  plan('accueil', { direct: true }); requestAnimationFrame(boucle);
+  return api;
+}

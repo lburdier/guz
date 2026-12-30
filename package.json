@@ -1,0 +1,16 @@
+{
+  "name": "guz",
+  "version": "2.0.0",
+  "appli": "2.0",
+  "description": "GUZ — quiz de salon : la télé affiche le plateau 3D, les téléphones servent de buzzers.",
+  "homepage": "https://lburdier.github.io/guz/",
+  "repository": "github:lburdier/guz",
+  "private": true,
+  "scripts": {
+    "start": "node server.js --ouvrir",
+    "test": "node tests/partie-auto.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,1639 @@
+{
+ "couleurs": [
+  "#E8483B",
+  "#FF8A2A",
+  "#FFC22E",
+  "#2F9A57",
+  "#1FB5A6",
+  "#2C6BE8",
+  "#28406E",
+  "#7A3DF0",
+  "#FF5E8A",
+  "#F4EBDC",
+  "#FF3F9A",
+  "#5B2FA8"
+ ],
+ "motifs": [
+  {
+   "id": "uni",
+   "nom": "Uni"
+  }
+ ],
+ "atouts": {
+  "gel": {
+   "nom": "Coup de froid",
+   "emoji": "❄️",
+   "cible": true,
+   "battle": true,
+   "desc": "Gèle le téléphone d'un adversaire pendant 8 secondes."
+  },
+  "double": {
+   "nom": "Compte double",
+   "emoji": "✖️",
+   "cible": false,
+   "battle": false,
+   "desc": "Tes prochains points gagnés comptent double."
+  },
+  "vol": {
+   "nom": "Main leste",
+   "emoji": "🧲",
+   "cible": true,
+   "battle": false,
+   "desc": "Pique jusqu'à 150 points à un adversaire."
+  },
+  "moitie": {
+   "nom": "Coup de ciseaux",
+   "emoji": "✂️",
+   "cible": false,
+   "battle": true,
+   "desc": "Efface deux mauvaises réponses sur ton téléphone."
+  },
+  "bouclier": {
+   "nom": "Carapace",
+   "emoji": "🛡️",
+   "cible": false,
+   "battle": true,
+   "desc": "Bloque la prochaine attaque contre toi."
+  },
+  "bazar": {
+   "nom": "Grand bazar",
+   "emoji": "🌀",
+   "cible": true,
+   "battle": true,
+   "desc": "Fait valser les boutons d'un adversaire pendant une question."
+  },
+  "chance": {
+   "nom": "Deuxième service",
+   "emoji": "♻️",
+   "cible": false,
+   "battle": true,
+   "desc": "Ta prochaine erreur ne compte pas : tu rejoues."
+  },
+  "banco": {
+   "nom": "Banco",
+   "emoji": "🎲",
+   "cible": false,
+   "battle": false,
+   "desc": "Ta prochaine réponse : +300 si elle est bonne, −150 sinon."
+  },
+  "miroir": {
+   "nom": "Miroir, mon beau miroir",
+   "emoji": "🪞",
+   "cible": false,
+   "battle": true,
+   "desc": "La prochaine attaque contre toi repart chez celui qui l'a lancée."
+  },
+  "copie": {
+   "nom": "Coup d'œil",
+   "emoji": "👀",
+   "cible": false,
+   "battle": true,
+   "desc": "Vois sur ton téléphone ce que répondent les autres, pendant une question."
+  }
+ },
+ "persos": [
+  {
+   "id": "regis",
+   "nom": "Régis Na",
+   "couleur": 9,
+   "atout": "bouclier",
+   "atoutNom": "Carton à pizza",
+   "trait": "Répond la bouche pleine. Aucune question n'a survécu à sa quatre-fromages.",
+   "lignes": {
+    "entre": [
+     "Salut. Faites pas attention, je finis juste ma part.",
+     "On m'a dit qu'il y avait à manger. On m'a menti ?",
+     "Je m'assois où ? Près de la cuisine, si possible."
+    ],
+    "buzz": [
+     "Mmh ! Attends, attends, j'avale !",
+     "Oh, je sais ! Tiens-moi ça, c'est chaud !",
+     "Moi ! Moi, moi, moi !",
+     "Oh ! Celle-là, je la sens bien !"
+    ],
+    "bon": [
+     "Tu vois ? Faut manger avant de réfléchir.",
+     "Allez, ça mérite une part.",
+     "J'ai répondu au hasard, mais chut.",
+     "Même la bouche pleine, je vous bats.",
+     "Ça, c'est cuit à point."
+    ],
+    "faux": [
+     "Ouais non, j'avais faim, j'étais pas concentré.",
+     "Bon. On commande ?",
+     "C'est parce que c'était froid.",
+     "J'avais compris « calzone », moi.",
+     "J'ai mangé la réponse, pardon."
+    ],
+    "tomate": [
+     "Ah, enfin ! Il manquait plus que la mozza.",
+     "Hé ! La prochaine, avec du basilic !",
+     "Merci, j'avais un petit creux.",
+     "Mmh, elle est bio ?"
+    ],
+    "gagne": [
+     "J'ai gagné ? Attends, j'ai du fromage sur le buzzer.",
+     "Champion ! C'est qui qui paye la tournée ?"
+    ],
+    "perd": [
+     "J'ai perdu, mais il reste deux parts. Donc j'ai gagné.",
+     "Pas grave. Je retourne au four."
+    ]
+   }
+  },
+  {
+   "id": "kevin",
+   "nom": "Kévin Dor",
+   "couleur": 5,
+   "atout": "double",
+   "atoutNom": "Disque de platine",
+   "trait": "Connaît tous les albums de Jul par cœur, même ceux qui sortent demain.",
+   "lignes": {
+    "entre": [
+     "Wesh la famille ! Ça dit quoi ?",
+     "Attends, je gare le scoot et j'arrive.",
+     "C'est quoi ce plateau de fou, frérot ?"
+    ],
+    "buzz": [
+     "Eh, laisse, laisse, c'est pour moi, ça !",
+     "Je l'ai, je l'ai, je l'ai !",
+     "Sur la tête de ma sacoche, je sais !",
+     "Bougez pas, l'expert est là !"
+    ],
+    "bon": [
+     "Trop facile, frérot. Trop facile.",
+     "Eh, c'est qui le patron ? C'est bibi.",
+     "Tu connais ! Enfin non, toi, tu connais pas.",
+     "Allez, viens, je te signe un autographe.",
+     "Allez hop, dans la sacoche !"
+    ],
+    "faux": [
+     "Vas-y, elle est cheatée, ta question.",
+     "Nan mais j'ai pas de réseau, là.",
+     "Eh, ça compte pas, j'ai glissé !",
+     "Oh, elle était chaude, celle-là.",
+     "C'est la manette, elle est cassée."
+    ],
+    "tomate": [
+     "Eh ! Le maillot, il est neuf, gros !",
+     "Non, pas la sacoche, pas la sacoche !",
+     "T'es sérieux, là ? T'es sérieux ?",
+     "Oh, la famille, on se calme !"
+    ],
+    "gagne": [
+     "On est champions, la team ! Klaxonnez !",
+     "Maman, je passe à la télé et j'ai gagné !"
+    ],
+    "perd": [
+     "C'est rien, c'est le game.",
+     "Je vous ai laissés gagner, je suis trop gentil."
+    ]
+   }
+  },
+  {
+   "id": "steeve",
+   "nom": "Steeve Vice",
+   "couleur": 8,
+   "atout": "vol",
+   "atoutNom": "Emprunt de véhicule",
+   "trait": "Fan de GTA. Il a déjà le volant, il cherche encore la voiture.",
+   "lignes": {
+    "entre": [
+     "Je suis garé devant. En travers. Dans la fontaine.",
+     "Elle est à qui, la voiture rouge dehors ? Non, parce que là, elle est à moi.",
+     "Bouclez les ceintures, ça va secouer."
+    ],
+    "buzz": [
+     "Pousse-toi, je double !",
+     "J'y vais, j'y vais !",
+     "Laisse passer, laisse passer !",
+     "Tenez-vous bien, j'accélère !"
+    ],
+    "bon": [
+     "Et voilà. Sans clignotant.",
+     "Mission accomplie. Par ici la monnaie.",
+     "T'as vu la trajectoire ?",
+     "Même pas une rayure.",
+     "Et sans regarder le GPS."
+    ],
+    "faux": [
+     "Oups. C'était un sens interdit.",
+     "Bon. On recharge la partie ?",
+     "C'est pas moi, c'est les freins.",
+     "J'ai raté la sortie.",
+     "J'ai glissé sur la réponse."
+    ],
+    "tomate": [
+     "Eh, doucement, je sors du lavage !",
+     "Et ça, c'est qui qui paye le pressing ?",
+     "Constat ! On fait un constat !",
+     "Qui a bombardé ma carrosserie ?"
+    ],
+    "gagne": [
+     "Allez, tour d'honneur ! Quelqu'un a une voiture ?",
+     "Premier ! Et même pas flashé."
+    ],
+    "perd": [
+     "J'ai calé. Ça arrive.",
+     "La prochaine fois, je prends l'hélico."
+    ]
+   }
+  },
+  {
+   "id": "jeanmi",
+   "nom": "Jean-Mi Synthé",
+   "couleur": 7,
+   "atout": "chance",
+   "atoutNom": "Rembobinage",
+   "trait": "Coincé en 1985. Personne n'a encore osé lui parler d'Internet.",
+   "lignes": {
+    "entre": [
+     "Bonsoir, bonsoir ! Poussez les tables, on va danser.",
+     "Vous m'avez reconnu ? Non ? Top 50, quand même.",
+     "J'ai ressorti la veste à paillettes. Elle rentre encore. Presque."
+    ],
+    "buzz": [
+     "Ah ! Ça, je l'avais en quarante-cinq tours !",
+     "Stop, stop, la musique ! Je sais !",
+     "Chaud devant, voilà le refrain !",
+     "Attention, voilà la vedette !"
+    ],
+    "bon": [
+     "Et on tape dans les mains !",
+     "Ça, mon petit, ça ne s'apprend pas sur Internet.",
+     "Toujours en forme, le vieux !",
+     "Et c'est un tube !",
+     "Et le public est en délire !"
+    ],
+    "faux": [
+     "Ah mince. Ça a changé, depuis ?",
+     "De mon temps, c'était juste.",
+     "Attends, je retourne la cassette.",
+     "J'ai eu un trou. Comme sur scène, en 87.",
+     "Mon micro était coupé."
+    ],
+    "tomate": [
+     "Oh non, le brushing !",
+     "C'est du daim, ça, monsieur !",
+     "On m'en a jeté des pires, à Palavas.",
+     "Je les préférais avec des fleurs, les fans."
+    ],
+    "gagne": [
+     "Merci Palavas ! Merci à tous !",
+     "Une dernière ? Allez, une dernière !"
+    ],
+    "perd": [
+     "Bon. Je vends les CD à la sortie.",
+     "C'est pas grave, j'ai un gala dimanche."
+    ]
+   }
+  },
+  {
+   "id": "bacon",
+   "nom": "Jean Bacon",
+   "couleur": 2,
+   "atout": "banco",
+   "atoutNom": "Supplément bacon",
+   "trait": "Deux mètres, soixante kilos, six burgers par jour. La science cherche.",
+   "lignes": {
+    "entre": [
+     "Bonjour ! C'est ici, la file pour les burgers ?",
+     "J'ai mangé avant de venir. Et pendant. Et là.",
+     "Ma mère m'a dit « va jouer dehors », ben voilà."
+    ],
+    "buzz": [
+     "Euh… Oui ! Moi ! J'ai levé la main !",
+     "Oh, j'ai appuyé ! Faut répondre, du coup ?",
+     "Attends, je pose mon burger.",
+     "Oh ! Je crois que je sais !"
+    ],
+    "bon": [
+     "C'est vrai ? J'ai bon ? Pour de vrai ?",
+     "Oh, maman, t'as vu ?",
+     "J'ai dit la première qui me venait.",
+     "Ça creuse, de réfléchir.",
+     "J'ai droit à un dessert ?"
+    ],
+    "faux": [
+     "Ah. J'étais pourtant sûr à deux pour cent.",
+     "J'avais compris « cheddar ».",
+     "On peut changer ? Non ? D'accord.",
+     "C'était quoi, la question ?",
+     "J'ai confondu avec ma liste de courses."
+    ],
+    "tomate": [
+     "J'avais dit sans tomate !",
+     "Oh. Y a aussi de la salade ?",
+     "Ça, c'est pas très gentil.",
+     "Tiens, elle est pas cuite."
+    ],
+    "gagne": [
+     "J'ai gagné ? Contre des gens ?",
+     "Je voudrais remercier le monsieur du drive."
+    ],
+    "perd": [
+     "C'est pas grave, y a un drive au rond-point.",
+     "J'ai perdu, mais j'ai bien rigolé."
+    ]
+   }
+  },
+  {
+   "id": "gloria",
+   "nom": "Gloria Gloss",
+   "couleur": 10,
+   "atout": "moitie",
+   "atoutNom": "Démaquillant",
+   "trait": "Experte beauté. Elle a déjà fait un contouring à un ficus.",
+   "lignes": {
+    "entre": [
+     "Coucou mes chéris ! Oui, c'est moi, respirez.",
+     "Attendez, la lumière est affreuse. Voilà. Non. Voilà.",
+     "Je reste dix minutes, j'ai un live après."
+    ],
+    "buzz": [
+     "Stop ! C'est mon moment !",
+     "Attention les ongles, je buzze !",
+     "Ah mais ça, je sais, mon chat !",
+     "Laissez passer, mes amours !"
+    ],
+    "bon": [
+     "Belle et intelligente. C'est pas juste, je sais.",
+     "Filmez ça, filmez ça !",
+     "Et hop, sans se décoiffer.",
+     "On like, on partage, on s'abonne !",
+     "Capture d'écran, tout de suite !"
+    ],
+    "faux": [
+     "On la refait ? J'étais pas prête.",
+     "Ça, on ne le poste pas.",
+     "C'était un partenariat, j'ai rien lu.",
+     "Pardon, je me regardais dans l'écran.",
+     "Mon wifi a coupé, mon chat."
+    ],
+    "tomate": [
+     "Non ! Pas le fond de teint !",
+     "Deux heures de maquillage ! Deux heures !",
+     "T'es bloqué. Voilà. Bloqué partout.",
+     "C'est du waterproof, au moins ?"
+    ],
+    "gagne": [
+     "Je pleure pas, c'est le mascara. Si, je pleure.",
+     "Merci ma communauté, je vous aime, je vous adore !"
+    ],
+    "perd": [
+     "Vous aurez de mes nouvelles en story.",
+     "J'ai perdu, oui. Mais regarde ce teint."
+    ]
+   }
+  },
+  {
+   "id": "mangalie",
+   "nom": "Mangalie",
+   "couleur": 4,
+   "atout": "gel",
+   "atoutNom": "Arrêt sur image",
+   "trait": "Fan de mangas. Son pouvoir caché est si bien caché qu'elle le cherche encore.",
+   "lignes": {
+    "entre": [
+     "Salut ! J'ai amené mon sabre, c'est bon ?",
+     "Ça commence comme l'épisode un, j'adore !",
+     "Attention, j'ai dormi trois heures et j'ai bu deux thés glacés."
+    ],
+    "buzz": [
+     "Attaque spéciale !",
+     "À moi ! À moi, à moi, à moi !",
+     "J'active ma transformation !",
+     "Je sens l'énergie monter !"
+    ],
+    "bon": [
+     "Et j'étais même pas à fond !",
+     "Oui ! Niveau supérieur !",
+     "T'as vu ? T'as vu ? Dis que t'as vu !",
+     "Trop stylée. Franchement, trop stylée.",
+     "C'est l'arc de ma victoire !"
+    ],
+    "faux": [
+     "Non, non, non, on rembobine l'épisode !",
+     "C'était un piège du méchant !",
+     "Je l'avais au bout du sabre…",
+     "Pause ! Flashback triste.",
+     "C'est juste un épisode de remplissage."
+    ],
+    "tomate": [
+     "Nani ?!",
+     "Hé ! Mes oreilles de chat !",
+     "Tu viens de te faire une ennemie. Pour douze saisons.",
+     "Aïe ! Mode furie activé !"
+    ],
+    "gagne": [
+     "J'ai gagné ! Générique de fin ! Je pleure !",
+     "Et là, le héros, c'est moi !"
+    ],
+    "perd": [
+     "Je reviendrai plus forte. Après le goûter.",
+     "À suivre…"
+    ]
+   }
+  },
+  {
+   "id": "pauline",
+   "nom": "Pauline Tique",
+   "couleur": 6,
+   "atout": "bazar",
+   "atoutNom": "Débat houleux",
+   "trait": "Fan de politique. Ne répond jamais à la question, mais avec conviction.",
+   "lignes": {
+    "entre": [
+     "Bonsoir. Je serai brève. Non, je plaisante.",
+     "Merci de m'accueillir. Où sont les caméras ?",
+     "Je suis venue vous écouter. Enfin, surtout parler."
+    ],
+    "buzz": [
+     "Laissez-moi répondre !",
+     "Je ne vous ai pas interrompu, moi !",
+     "Alors, je vais être très claire.",
+     "Je demande la parole !"
+    ],
+    "bon": [
+     "Je l'ai toujours dit. Enfin, depuis ce matin.",
+     "C'était dans mon programme. Page trois cents.",
+     "Vous pouvez applaudir, c'est permis.",
+     "Voilà une réponse concrète. Ça change.",
+     "Applaudissez, c'est voté."
+    ],
+    "faux": [
+     "On a sorti ma réponse de son contexte.",
+     "Ce n'est pas un échec, c'est un ajustement.",
+     "Je vous remercie pour cette question. Suivante !",
+     "C'est la faute de mon prédécesseur.",
+     "Je n'ai jamais dit ça."
+    ],
+    "tomate": [
+     "Je condamne fermement ce geste.",
+     "Ah, enfin un sondage honnête.",
+     "Mon tailleur ! C'est remboursé, au moins ?",
+     "C'est une attaque de l'opposition !"
+    ],
+    "gagne": [
+     "Merci ! Je ne tiendrai aucune promesse, mais merci !",
+     "Cette victoire est la vôtre. Surtout la mienne."
+    ],
+    "perd": [
+     "J'en prends acte. Et je demande un recomptage.",
+     "Ce soir, nous avons tous gagné. Surtout les autres."
+    ]
+   }
+  },
+  {
+   "id": "luna",
+   "nom": "Luna Tique",
+   "couleur": 11,
+   "atout": "gel",
+   "atoutNom": "Mercure rétrograde",
+   "trait": "Voyante. Elle savait que tu lirais cette phrase.",
+   "lignes": {
+    "entre": [
+     "Je savais que vous diriez ça. Vous n'avez rien dit ? Attendez.",
+     "Y a un Scorpion dans la pièce. Je le sens. Il le sait.",
+     "J'ai vu la fin. Je dis rien. C'est pas joli pour tout le monde."
+    ],
+    "buzz": [
+     "Attends… Ça vient… Ça vient… Je l'ai !",
+     "Les cartes me crient la réponse !",
+     "Oh ! J'ai eu un frisson !",
+     "Je vois… Je vois… C'est moi !"
+    ],
+    "bon": [
+     "Je vous l'avais dit. Dans votre tête.",
+     "La boule ne se trompe jamais. Presque jamais.",
+     "Ça fera cinquante euros.",
+     "C'était écrit. Juste là, dans le café.",
+     "Les étoiles me font un clin d'œil."
+    ],
+    "faux": [
+     "Mercure rétrograde. Voilà. C'est tout.",
+     "La boule est en charge.",
+     "J'ai vu la réponse de la semaine prochaine.",
+     "Y a une mauvaise énergie. Je regarde personne.",
+     "Mes voix parlaient toutes en même temps."
+    ],
+    "tomate": [
+     "Celle-là… Je l'avais pas vue venir.",
+     "Je sens… Une odeur de ketchup.",
+     "Toi, tu vas avoir une semaine compliquée.",
+     "Ton aura vient de changer de couleur."
+    ],
+    "gagne": [
+     "Je suis tellement surprise. Non.",
+     "Je l'avais annoncé à mon chat."
+    ],
+    "perd": [
+     "Je le savais. Je suis venue quand même, c'est dire.",
+     "Dans une autre vie, j'étais première."
+    ]
+   }
+  },
+  {
+   "id": "theo",
+   "nom": "Théo Courant",
+   "couleur": 3,
+   "atout": "vol",
+   "atoutNom": "Fuite de données",
+   "trait": "Sait tout ce qu'on nous cache. Sauf les bonnes réponses.",
+   "lignes": {
+    "entre": [
+     "C'est filmé, ici ? Par qui ? Pour qui ?",
+     "J'ai mis le chapeau. Vous devriez aussi.",
+     "Bizarre, ce buzzer. Très bizarre."
+    ],
+    "buzz": [
+     "Ah ! Ça, ils veulent pas que je le dise !",
+     "Je sais tout ! Écoutez bien !",
+     "Coupez pas mon micro !",
+     "J'ai les documents ! Je sais !"
+    ],
+    "bon": [
+     "Vous voyez ? Vous voyez ?",
+     "Je l'ai lu sur un forum à trois heures du matin.",
+     "Enfin une question que j'avais vérifiée.",
+     "Je note l'heure. On sait jamais.",
+     "Ils voulaient pas que vous le sachiez."
+    ],
+    "faux": [
+     "Ils ont changé la réponse. En direct !",
+     "Comme par hasard.",
+     "Faux ? C'est exactement ce qu'ils diraient.",
+     "Faites vos recherches.",
+     "On m'a brouillé les ondes."
+    ],
+    "tomate": [
+     "Une tomate. Aujourd'hui. Réfléchissez.",
+     "Qui t'envoie ? Hein ? Qui t'envoie ?",
+     "Et comme par hasard, c'est tombé sur moi.",
+     "Un message codé. En tomate."
+    ],
+    "gagne": [
+     "Attends, j'ai gagné ? C'est trop facile. C'est un piège.",
+     "La vérité a gagné ! Et moi aussi !"
+    ],
+    "perd": [
+     "Je demande à voir les bandes.",
+     "J'ai perdu parce que j'en savais trop."
+    ]
+   }
+  },
+  {
+   "id": "patrick",
+   "nom": "Patrick Merguez",
+   "couleur": 0,
+   "atout": "bouclier",
+   "atoutNom": "Couvercle de barbecue",
+   "trait": "Roi du barbecue. Allume les braises en janvier, dans son salon.",
+   "lignes": {
+    "entre": [
+     "Salut les jeunes ! J'ai amené les saucisses.",
+     "Touchez pas au feu, c'est moi qui gère.",
+     "Qui veut une chipo ? C'est pas une question. Tiens."
+    ],
+    "buzz": [
+     "Attention, c'est chaud !",
+     "Oh, oh, oh, je sais !",
+     "Bouge pas, c'est prêt !",
+     "Poussez-vous, c'est le chef !"
+    ],
+    "bon": [
+     "Et voilà, bien doré des deux côtés.",
+     "Ça, c'est de la viande !",
+     "Allez, santé !",
+     "Trente ans de camping, mon gars.",
+     "Servi chaud, comme d'habitude !"
+    ],
+    "faux": [
+     "Ah, celle-là, je l'ai fait brûler.",
+     "C'est le vent qui a tourné.",
+     "Bon. Qui veut une merguez ?",
+     "J'étais occupé avec les braises.",
+     "Trop cuit, pardon."
+    ],
+    "tomate": [
+     "Impeccable ! Je la mets sur le grill.",
+     "Hé, on joue pas avec la nourriture !",
+     "Et la mayo, elle arrive quand ?",
+     "Ça ferait une bonne salade, ça."
+    ],
+    "gagne": [
+     "Allez, tournée générale ! C'est pour moi !",
+     "Et qui c'est, le roi du camping ? Hein ?"
+    ],
+    "perd": [
+     "C'est pas grave, y a du rab.",
+     "Allez, sans rancune. Passe-moi la moutarde."
+    ]
+   }
+  },
+  {
+   "id": "mamie",
+   "nom": "Mamie Wifi",
+   "couleur": 7,
+   "atout": "double",
+   "atoutNom": "Offre exceptionnelle",
+   "trait": "A cliqué sur toutes les pubs. Attend toujours ses quatorze téléphones.",
+   "lignes": {
+    "entre": [
+     "Bonjour les enfants. C'est quoi, le code du Wi-Fi ?",
+     "J'ai appuyé sur un truc, je sais pas ce que j'ai fait.",
+     "Vous avez mangé, au moins ? Vous êtes tout maigres."
+    ],
+    "buzz": [
+     "J'ai cliqué ! J'ai cliqué, ça marche !",
+     "Attends, mon petit, laisse faire Mamie !",
+     "Oh, ça a vibré !",
+     "Poussez-vous, j'ai mes lunettes !"
+    ],
+    "bon": [
+     "Et toc ! Quatre-vingt-deux ans, mon petit.",
+     "J'ai fait les mots croisés ce matin.",
+     "C'est bon, ça ? J'ai gagné un téléphone ?",
+     "C'est qui, la vieille, maintenant ?",
+     "J'ai lu ça chez le coiffeur."
+    ],
+    "faux": [
+     "J'avais pas mes lunettes.",
+     "C'est mon pouce, il est large.",
+     "Comment on annule ? Y a pas de croix.",
+     "Oh, flûte de zut.",
+     "Oh, ça doit être la nouvelle réforme."
+    ],
+    "tomate": [
+     "Mais ça va pas, la tête ? Je viens de laver !",
+     "Attends que j'appelle ta mère.",
+     "Et ça gâche de la nourriture, en plus.",
+     "Tu vas me ramasser ça tout de suite."
+    ],
+    "gagne": [
+     "J'ai gagné ! Cette fois, c'est pas un virus ?",
+     "Je le mets tout de suite sur Facebook."
+    ],
+    "perd": [
+     "C'est rien. Je vous fais des crêpes ?",
+     "Bon. Comment on éteint ?"
+    ]
+   }
+  },
+  {
+   "id": "albert",
+   "nom": "Albert Rant",
+   "couleur": 1,
+   "atout": "moitie",
+   "atoutNom": "Superposition quantique",
+   "trait": "Fou d'ovnis, d'aliens et de quantique. Il a raison et tort en même temps.",
+   "lignes": {
+    "entre": [
+     "Ah, la bonne dimension ! C'est pas trop tôt.",
+     "Ne touchez pas à mon ami vert, il mord.",
+     "J'ai calculé mes chances : sept cents pour cent."
+    ],
+    "buzz": [
+     "Eurêka ! Attendez… Oui, eurêka !",
+     "J'ai capté un signal !",
+     "Poussez-vous, c'est de la science !",
+     "Silence ! Mon cerveau fait un bruit !"
+    ],
+    "bon": [
+     "La science, mesdames et messieurs !",
+     "Mes calculs étaient justes ! Pour une fois !",
+     "Ha ! Dans tous les univers !",
+     "Notez ça quelque part, vite !",
+     "Logique ! Enfin, pour un génie."
+    ],
+    "faux": [
+     "Dans l'univers d'à côté, c'était bon.",
+     "Ah. J'ai oublié une retenue.",
+     "L'expérience est un succès. Pas le résultat.",
+     "C'est à la fois vrai et faux. Surtout faux.",
+     "Erreur de virgule. Ça arrive."
+    ],
+    "tomate": [
+     "Fascinant ! Elle a suivi la gravité !",
+     "Impact à quatre-vingt-dix kilomètres heure. Aïe.",
+     "Je l'analyse ce soir.",
+     "Trajectoire parabolique. Très joli tir."
+    ],
+    "gagne": [
+     "Prix Nobel ! Enfin, prix du salon, mais quand même !",
+     "Ils ont dit que j'étais fou ! Ils avaient raison !"
+    ],
+    "perd": [
+     "Je remonte dans le temps et on en reparle.",
+     "Résultat négatif. C'est un résultat."
+    ]
+   }
+  },
+  {
+   "id": "cathy",
+   "nom": "Cathy Mini",
+   "couleur": 8,
+   "atout": "bazar",
+   "atoutNom": "Pelote de laine",
+   "trait": "Dix-sept chats, plus une place sur le canapé. Le dix-huitième dort sur sa tête.",
+   "lignes": {
+    "entre": [
+     "Chut… Il vient de s'endormir. Sur ma tête.",
+     "J'en ai laissé seize à la maison. Ça va aller.",
+     "Personne n'est allergique ? Si ? Ah. Tant pis."
+    ],
+    "buzz": [
+     "C'est lui qui a appuyé ! Mais je sais !",
+     "Miaou ! Pardon. Moi !",
+     "Attends, pousse ta patte, mon cœur.",
+     "Il a remué la moustache, c'est un signe !"
+    ],
+    "bon": [
+     "C'est qui le plus intelligent ? C'est mon bébé !",
+     "Il m'a soufflé. Il souffle bien.",
+     "Oh, il ronronne !",
+     "On partage les points, lui et moi.",
+     "On va fêter ça avec du thon."
+    ],
+    "faux": [
+     "Il a marché sur le buzzer, j'y peux rien.",
+     "On est vexés. Tous les deux.",
+     "C'est l'heure des croquettes, il pense plus.",
+     "Il me juge, là. Regarde-le.",
+     "Il a dit la même chose que moi, il s'est trompé aussi."
+    ],
+    "tomate": [
+     "Ah non ! Il vient de faire sa toilette !",
+     "Vous allez entendre parler de nous.",
+     "Il a craché. C'est mauvais signe pour toi.",
+     "Il va bouder trois jours, c'est malin."
+    ],
+    "gagne": [
+     "Double ration pour tout le monde !",
+     "On l'a fait, mon gros ! On l'a fait !"
+    ],
+    "perd": [
+     "C'est rien, il avait sommeil.",
+     "Il fait semblant de s'en moquer. Moi aussi."
+    ]
+   }
+  },
+  {
+   "id": "ella",
+   "nom": "Ella Stique",
+   "couleur": 2,
+   "atout": "chance",
+   "atoutNom": "Deuxième souffle",
+   "trait": "Coach sportive. Fait des squats en attendant l'ascenseur, puis prend l'escalier.",
+   "lignes": {
+    "entre": [
+     "Allez, on se lève, on secoue les bras !",
+     "J'ai couru pour venir. J'habite à trente bornes.",
+     "Qui est fatigué ? Personne ! Voilà !"
+    ],
+    "buzz": [
+     "Allez, allez, allez, à moi !",
+     "Je sprinte, je sprinte !",
+     "On lâche rien !",
+     "J'y vais au sprint !"
+    ],
+    "bon": [
+     "Oui ! Ça, c'est du mental !",
+     "On en refait dix ! Allez !",
+     "J'ai même pas transpiré.",
+     "Trois, deux, un… Bravo moi !",
+     "Et on tient, et on respire !"
+    ],
+    "faux": [
+     "C'est pas grave, on souffle, on y retourne.",
+     "J'ai eu une crampe. Au cerveau.",
+     "Vingt pompes. C'est pour moi.",
+     "J'étais encore à l'échauffement.",
+     "Faux départ, on recommence."
+    ],
+    "tomate": [
+     "Merci ! Ça fait un fruit sur cinq !",
+     "Tu veux jouer à ça ? On va jouer à ça.",
+     "Même pas mal ! Allez, une autre !",
+     "Bon réflexe ! Enfin, pas moi."
+    ],
+    "gagne": [
+     "Championne ! Allez, tout le monde fait un tour de salon !",
+     "Victoire ! On s'étire et on boit de l'eau !"
+    ],
+    "perd": [
+     "Une défaite, c'est un muscle qui pousse.",
+     "Je vais courir un peu. M'attendez pas."
+    ]
+   }
+  },
+  {
+   "id": "alain",
+   "nom": "Alain Proviste",
+   "couleur": 11,
+   "atout": "copie",
+   "atoutNom": "Transmission de pensée",
+   "trait": "Magicien. Le lapin est bien dans le chapeau, c'est lui qui refuse d'en sortir.",
+   "lignes": {
+    "entre": [
+     "Ta-daaa ! Quoi, j'étais déjà entré ? Bon. Je ressors.",
+     "Rien dans les mains. Rien dans les manches. Rien dans la tête non plus.",
+     "Quelqu'un a vu mon lapin ? Non, ne vous retournez pas."
+    ],
+    "buzz": [
+     "Abraca… moi !",
+     "Et hop, c'est pour moi !",
+     "Je l'avais prédit ! Enfin, à peu près.",
+     "Regardez bien ma main. Non, pas celle-là."
+    ],
+    "bon": [
+     "Et voilà ! Ne me demandez pas comment.",
+     "C'était votre carte ? Non ? C'était la bonne réponse, c'est pareil.",
+     "Le lapin avait parié contre moi. Il me doit une carotte.",
+     "Applaudissez, sinon je sors les foulards.",
+     "Magie ! Bon, d'accord, je le savais."
+    ],
+    "faux": [
+     "Ah. D'habitude, à ce moment-là, il y a une colombe.",
+     "Ça marchait très bien devant ma glace.",
+     "C'est le lapin. Il souffle mal.",
+     "Il y avait un truc, et je l'ai oublié.",
+     "Je peux la faire disparaître, cette réponse ? Non ? Tant pis."
+    ],
+    "tomate": [
+     "J'avais demandé une colombe !",
+     "Bougez pas, je la transforme en… en tache.",
+     "Le costume est loué, monsieur ! Loué !",
+     "Le lapin a tout vu, il va témoigner."
+    ],
+    "gagne": [
+     "Et maintenant, je fais disparaître le trophée ! Au revoir !",
+     "J'ai gagné ? Attendez, c'est le tour de qui, ça ?"
+    ],
+    "perd": [
+     "J'ai perdu, mais c'était une illusion. Non ? Ah.",
+     "Rendez-moi au moins mon lapin."
+    ]
+   }
+  },
+  {
+   "id": "anna",
+   "nom": "Anna Conda",
+   "couleur": 2,
+   "atout": "bazar",
+   "atoutNom": "Nœud de vipères",
+   "trait": "Aventurière. Son écharpe s'appelle Nouille, mesure quatre mètres, et n'a pas encore mangé.",
+   "lignes": {
+    "entre": [
+     "N'ayez pas peur, Nouille a mangé. Mardi.",
+     "Bonsoir ! Personne n'est venu avec un hamster ? C'est juste pour savoir.",
+     "J'ai traversé l'Amazonie à pied, je vais bien survivre à Guz."
+    ],
+    "buzz": [
+     "On bouge plus ! C'est moi.",
+     "Nouille a sifflé, c'est à nous !",
+     "Pas de gestes brusques, je réponds.",
+     "Je l'ai, je l'ai ! Lâche mon bras, Nouille !"
+    ],
+    "bon": [
+     "Dans la jungle, si tu te trompes, tu finis en goûter.",
+     "C'est bien, Nouille. Non, on ne mange pas Guz.",
+     "J'ai déjà fait pire, avec une petite cuillère.",
+     "Elle est contente, elle serre. Elle serre beaucoup.",
+     "Et une de plus dans le sac à dos !"
+    ],
+    "faux": [
+     "Nouille ! Tu m'avais dit que t'étais sûre !",
+     "Elle me regarde. Ne dites rien, elle me regarde.",
+     "J'ai perdu le nord. Et la boussole.",
+     "En Amazonie, ça passait.",
+     "On s'est emmêlées. Surtout elle."
+    ],
+    "tomate": [
+     "Vous avez réveillé Nouille. À votre place, je courrais.",
+     "J'ai reçu des fléchettes, des singes, mais ça, jamais.",
+     "Elle aime pas les légumes. Elle préfère ceux qui les lancent.",
+     "J'ai vu pire. Une fois, c'était une mygale."
+    ],
+    "gagne": [
+     "On rentre au camp avec le trésor ! Nouille, lâche la coupe.",
+     "Gagné ! Elle me fait un câlin. Quelqu'un peut appeler les secours ?"
+    ],
+    "perd": [
+     "Je retourne dans la jungle. Les gens y sont plus sympas.",
+     "Perdu. Quelqu'un peut garder Nouille ce soir ?"
+    ]
+   }
+  },
+  {
+   "id": "bernard",
+   "nom": "Bernard Lermite",
+   "couleur": 9,
+   "atout": "miroir",
+   "atoutNom": "Vent contraire",
+   "trait": "Quarante ans de mer, dont trente-huit à chercher le port. Son crabe s'appelle Gérard.",
+   "lignes": {
+    "entre": [
+     "Ohé ! C'est ici, le port ? Non ? Bon, j'amarre quand même.",
+     "Gérard, dis bonjour. Il dit bonjour. Attention aux doigts.",
+     "J'ai suivi le phare. C'était un projecteur."
+    ],
+    "buzz": [
+     "À l'abordage !",
+     "Je la vois, droit devant !",
+     "Gérard a levé la pince, c'est à nous !",
+     "Larguez les amarres, je réponds !"
+    ],
+    "bon": [
+     "Ça mord !",
+     "C'est une mouette qui me l'a dit. Elle mentait rarement.",
+     "On a le vent dans le dos, Gérard !",
+     "Vieux, mais pas rouillé. Enfin, un peu rouillé.",
+     "Double ration de crevettes pour le crabe !"
+    ],
+    "faux": [
+     "J'ai touché le fond. C'est pas la première fois.",
+     "C'est la marée. Revenez dans six heures.",
+     "Gérard est rentré dans sa coquille. Il a honte.",
+     "J'avais la longue-vue à l'envers.",
+     "Un marin à la mer ! C'est moi."
+    ],
+    "tomate": [
+     "Dans ma barbe ! Je vais en retrouver jusqu'en mars.",
+     "Sur mon bateau, on finit à l'eau pour moins que ça.",
+     "Gérard, t'es touché ? Réponds-moi, Gérard !",
+     "Avec deux crevettes, ça ferait une entrée."
+    ],
+    "gagne": [
+     "Terre ! Terre ! Et elle est à moi !",
+     "On remonte le trésor, Gérard ! Serre bien, t'es fait pour ça."
+    ],
+    "perd": [
+     "Je coule, mais avec élégance.",
+     "On repart en mer. Là-bas, personne compte les points."
+    ]
+   }
+  },
+  {
+   "id": "lara",
+   "nom": "Lara Clette",
+   "couleur": 0,
+   "atout": "gel",
+   "atoutNom": "Avalanche de reblochon",
+   "trait": "Monitrice de ski. Elle descend une piste noire en trois minutes, et une meule en deux.",
+   "lignes": {
+    "entre": [
+     "Salut ! Ça sent le fromage ? C'est normal, c'est moi.",
+     "J'ai garé les skis devant. En plein milieu.",
+     "On est combien ? Comptez deux cents grammes par personne."
+    ],
+    "buzz": [
+     "Piste ! Piste ! C'est pour moi !",
+     "Tout schuss !",
+     "Attendez, j'avale… C'est moi !",
+     "Laissez passer la monitrice !"
+    ],
+    "bon": [
+     "Ça glisse tout seul !",
+     "C'est coulant, c'est parfait.",
+     "Facile. C'était une piste verte.",
+     "Je vous attends en bas, avec les patates.",
+     "Et une médaille en croûte de fromage !"
+    ],
+    "faux": [
+     "J'ai pris la piste noire sans faire exprès.",
+     "J'ai trop mangé. J'ai le cerveau en fondue.",
+     "Tout va bien ! J'ai juste perdu un ski.",
+     "C'est le brouillard, on voit rien, là-haut.",
+     "Avec une patate de plus, je l'avais."
+    ],
+    "tomate": [
+     "Avec la raclette, c'est des cornichons, pas des tomates !",
+     "Eh ! Le fromage, il vous a rien fait, lui !",
+     "Une avalanche de tomates, on me l'avait jamais faite.",
+     "Quelqu'un a du pain ? Autant que ça serve."
+    ],
+    "gagne": [
+     "Médaille d'or ! Et dedans, c'est du reblochon !",
+     "Raclette pour tout le monde ! Par contre, vous ramenez le fromage."
+    ],
+    "perd": [
+     "Hors-piste complet.",
+     "Dernière, mais la mieux nourrie."
+    ]
+   }
+  },
+  {
+   "id": "harry",
+   "nom": "Harry Covert",
+   "couleur": 3,
+   "atout": "double",
+   "atoutNom": "Engrais miracle",
+   "trait": "Jardinier. Il parle à ses plantes, et le pire, c'est qu'il attend la réponse.",
+   "lignes": {
+    "entre": [
+     "Bonsoir. Elle, sur ma tête, c'est Germaine. Elle aime pas le bruit.",
+     "Pardon pour la terre sur le tapis. C'est de la bonne.",
+     "Vous avez arrosé vos plantes avant de partir ? Non ? Bande de monstres."
+    ],
+    "buzz": [
+     "J'ai la main verte, laissez-moi faire !",
+     "Ça pousse, ça pousse… C'est moi !",
+     "Germaine a une feuille qui tremble !",
+     "Reculez, je récolte !"
+    ],
+    "bon": [
+     "On récolte ce qu'on sème !",
+     "Et hop, dans le panier !",
+     "C'est mûr. C'est bien mûr.",
+     "Réponse garantie sans pesticides.",
+     "Germaine a pris deux centimètres. C'est la fierté."
+    ],
+    "faux": [
+     "Ah. C'était pas la saison.",
+     "Je me suis planté. Pardon, elle était facile.",
+     "Elle fane. Vous l'avez vexée.",
+     "Il a gelé cette nuit, faut pas m'en vouloir.",
+     "Allez, au compost."
+    ],
+    "tomate": [
+     "Une tomate ! Mais elle vous avait rien fait !",
+     "Germaine, regarde pas. C'était ta cousine.",
+     "En plus, c'est même pas la saison des tomates.",
+     "On joue pas avec la nourriture. Surtout quand je la connais."
+    ],
+    "gagne": [
+     "Le plus gros légume du concours, c'est moi !",
+     "Germaine, on a gagné ! Je t'achète un plus grand pot !"
+    ],
+    "perd": [
+     "Je retourne à mes salades.",
+     "J'ai pas fini d'en faire tout un potage."
+    ]
+   }
+  }
+ ],
+ "buzzers": [
+  {
+   "id": "classique",
+   "nom": "Le classique",
+   "mot": "BUZZ",
+   "c": "#FF3B30",
+   "f": "rond"
+  },
+  {
+   "id": "klaxon",
+   "nom": "Klaxon de camion",
+   "mot": "POUËT",
+   "c": "#FFB01E",
+   "f": "carre"
+  },
+  {
+   "id": "canard",
+   "nom": "Coin-coin",
+   "mot": "COIN",
+   "c": "#FFD93C",
+   "f": "fleur"
+  },
+  {
+   "id": "laser",
+   "nom": "Laser",
+   "mot": "PIOU",
+   "c": "#2CE5D8",
+   "f": "hexa"
+  },
+  {
+   "id": "airhorn",
+   "nom": "Corne de stade",
+   "mot": "TUUUT",
+   "c": "#FF5CA8",
+   "f": "etoile"
+  },
+  {
+   "id": "cloche",
+   "nom": "Cloche de la récré",
+   "mot": "DING",
+   "c": "#F2C14E",
+   "f": "cloche"
+  },
+  {
+   "id": "sirene",
+   "nom": "Sirène",
+   "mot": "PIN-PON",
+   "c": "#3C8CFF",
+   "f": "goutte"
+  },
+  {
+   "id": "prout",
+   "nom": "Coussin péteur",
+   "mot": "PROUT",
+   "c": "#9C6BFF",
+   "f": "nuage"
+  },
+  {
+   "id": "basse",
+   "nom": "Grosse basse",
+   "mot": "WOB",
+   "c": "#7CD838",
+   "f": "rond"
+  },
+  {
+   "id": "arcade",
+   "nom": "Borne d'arcade",
+   "mot": "BLIP",
+   "c": "#FF7A3C",
+   "f": "pixel"
+  },
+  {
+   "id": "gong",
+   "nom": "Gong du dojo",
+   "mot": "GOOONG",
+   "c": "#C98A3A",
+   "f": "rond"
+  },
+  {
+   "id": "ovni",
+   "nom": "Signal extraterrestre",
+   "mot": "ZOUIP",
+   "c": "#5CFF9A",
+   "f": "hexa"
+  }
+ ],
+ "recompenses": [
+  {
+   "id": "boomerang",
+   "rarete": "commun",
+   "nom": "Boomerang qui ne revient pas",
+   "texte": "Lance-le loin. Très loin."
+  },
+  {
+   "id": "cactus",
+   "rarete": "commun",
+   "nom": "Cactus de compagnie",
+   "texte": "Fidèle, silencieux, déteste les câlins."
+  },
+  {
+   "id": "toque",
+   "rarete": "commun",
+   "nom": "Toque de grand chef",
+   "texte": "Jamais servie. Ça se voit."
+  },
+  {
+   "id": "ballon",
+   "rarete": "commun",
+   "nom": "Ballon signé",
+   "texte": "Signé par toi, mais signé."
+  },
+  {
+   "id": "parapluie",
+   "rarete": "commun",
+   "nom": "Parapluie anti-tomates",
+   "texte": "Testé sur le plateau, approuvé par personne."
+  },
+  {
+   "id": "botte",
+   "rarete": "commun",
+   "nom": "Botte gauche",
+   "texte": "La droite est à gagner dans une autre vie."
+  },
+  {
+   "id": "oie",
+   "rarete": "commun",
+   "nom": "Oie de garde",
+   "texte": "Plus efficace qu'une alarme. Plus bruyante aussi."
+  },
+  {
+   "id": "radio",
+   "rarete": "rare",
+   "nom": "Poste de tonton",
+   "texte": "Capte surtout les années 90."
+  },
+  {
+   "id": "cowboy",
+   "rarete": "rare",
+   "nom": "Chapeau de shérif de salon",
+   "texte": "La loi, c'est toi. Jusqu'au dîner."
+  },
+  {
+   "id": "guitare_e",
+   "rarete": "rare",
+   "nom": "Guitare électrique",
+   "texte": "Les voisins n'ont pas été consultés."
+  },
+  {
+   "id": "lunettes",
+   "rarete": "rare",
+   "nom": "Lunettes de star incognito",
+   "texte": "Tout le monde t'a reconnu."
+  },
+  {
+   "id": "disco",
+   "rarete": "rare",
+   "nom": "Boule à facettes de poche",
+   "texte": "Il faut une très grande poche."
+  },
+  {
+   "id": "casque_moto",
+   "rarete": "rare",
+   "nom": "Casque de pilote de canapé",
+   "texte": "Indispensable en marche arrière."
+  },
+  {
+   "id": "vinyle",
+   "rarete": "rare",
+   "nom": "Disque d'or de la fausse note",
+   "texte": "Vendu à zéro exemplaire."
+  },
+  {
+   "id": "sapin",
+   "rarete": "rare",
+   "nom": "Sapin éternel",
+   "texte": "Ne perd pas ses aiguilles, promis.",
+   "saison": "noel"
+  },
+  {
+   "id": "moto",
+   "rarete": "epique",
+   "nom": "Moto de salon",
+   "texte": "Interdite sur le parquet."
+  },
+  {
+   "id": "soucoupe",
+   "rarete": "epique",
+   "nom": "Soucoupe volante d'occasion",
+   "texte": "Un seul propriétaire. Vert."
+  },
+  {
+   "id": "fusee",
+   "rarete": "epique",
+   "nom": "Fusée personnelle",
+   "texte": "Premier décollage offert, retour en option."
+  },
+  {
+   "id": "cerveau",
+   "rarete": "epique",
+   "nom": "Cerveau en cristal",
+   "texte": "À n'utiliser qu'en cas de question difficile."
+  },
+  {
+   "id": "ananas",
+   "rarete": "epique",
+   "nom": "Ananas d'or",
+   "texte": "Personne ne sait pourquoi. Tout le monde le veut."
+  },
+  {
+   "id": "lingots",
+   "rarete": "epique",
+   "nom": "Lingots garantis chocolat",
+   "texte": "Ne pas laisser au soleil."
+  },
+  {
+   "id": "bonhomme",
+   "rarete": "epique",
+   "nom": "Bonhomme de neige",
+   "texte": "Garanti deux hivers.",
+   "saison": "noel"
+  },
+  {
+   "id": "couronne",
+   "rarete": "legendaire",
+   "nom": "La couronne de GUZ",
+   "texte": "À genoux, les perdants."
+  },
+  {
+   "id": "diamant",
+   "rarete": "legendaire",
+   "nom": "Diamant gros comme ton ego",
+   "texte": "On a dû prendre la grande taille."
+  },
+  {
+   "id": "coupe",
+   "rarete": "legendaire",
+   "nom": "La grande coupe GUZ",
+   "texte": "Celle dont Guz rêve la nuit."
+  },
+  {
+   "id": "micro",
+   "rarete": "legendaire",
+   "nom": "Le micro d'or de Guz",
+   "texte": "Il a pleuré en le lâchant."
+  },
+  {
+   "id": "voiture",
+   "rarete": "legendaire",
+   "nom": "Bolide plaqué or",
+   "texte": "Livré sans la clé."
+  },
+  {
+   "id": "yoyo",
+   "rarete": "commun",
+   "nom": "Yoyo de compétition",
+   "texte": "Il descend, il remonte. Comme tes scores."
+  },
+  {
+   "id": "cassette",
+   "rarete": "commun",
+   "nom": "Cassette démêlée",
+   "texte": "Vendue avec le crayon pour la rembobiner."
+  },
+  {
+   "id": "pain",
+   "rarete": "commun",
+   "nom": "Baguette sous le bras",
+   "texte": "Encore tiède. Le quignon a disparu en route."
+  },
+  {
+   "id": "escarpin",
+   "rarete": "commun",
+   "nom": "Escarpin solitaire",
+   "texte": "L'autre est resté au bal."
+  },
+  {
+   "id": "fromage",
+   "rarete": "commun",
+   "nom": "Fromage de garde",
+   "texte": "Il garde la maison. Personne n'ose approcher."
+  },
+  {
+   "id": "chaussons",
+   "rarete": "commun",
+   "nom": "Chaussons de champion",
+   "texte": "Pour gagner sans quitter le canapé."
+  },
+  {
+   "id": "manette",
+   "rarete": "rare",
+   "nom": "Manette du petit frère",
+   "texte": "Elle n'a jamais été branchée. Chut."
+  },
+  {
+   "id": "tortue",
+   "rarete": "rare",
+   "nom": "Tortue de course",
+   "texte": "Départ canon. Arrivée demain."
+  },
+  {
+   "id": "hibou",
+   "rarete": "rare",
+   "nom": "Hibou insomniaque",
+   "texte": "Il te juge, surtout à 3 heures du matin."
+  },
+  {
+   "id": "epee",
+   "rarete": "rare",
+   "nom": "Épée dans le placard",
+   "texte": "La retirer du rocher, c'était le plus facile."
+  },
+  {
+   "id": "basket",
+   "rarete": "rare",
+   "nom": "Basket qui court vite",
+   "texte": "Il en manque une. Elle est déjà partie."
+  },
+  {
+   "id": "dinosaure",
+   "rarete": "epique",
+   "nom": "Dinosaure de compagnie",
+   "texte": "Il est propre. Enfin, il apprend."
+  },
+  {
+   "id": "requin",
+   "rarete": "epique",
+   "nom": "Requin de baignoire",
+   "texte": "Les bains sont plus courts, depuis."
+  },
+  {
+   "id": "train",
+   "rarete": "epique",
+   "nom": "Train à l'heure",
+   "texte": "Le seul de France. Pièce de musée."
+  },
+  {
+   "id": "pieuvre",
+   "rarete": "epique",
+   "nom": "Pieuvre masseuse",
+   "texte": "Huit bras, et pas un rendez-vous de libre."
+  },
+  {
+   "id": "toureiffel",
+   "rarete": "legendaire",
+   "nom": "Tour Eiffel d'appartement",
+   "texte": "Il faut juste pousser un peu le canapé."
+  },
+  {
+   "id": "volcan",
+   "rarete": "legendaire",
+   "nom": "Volcan d'intérieur",
+   "texte": "Idéal pour les soirées raclette."
+  },
+  {
+   "id": "satellite",
+   "rarete": "legendaire",
+   "nom": "Satellite personnel",
+   "texte": "Il te suit partout. C'est gênant, à force."
+  },
+  {
+   "id": "baudruche",
+   "rarete": "commun",
+   "nom": "Ballon increvable",
+   "texte": "Personne n'a osé vérifier."
+  },
+  {
+   "id": "crayon",
+   "rarete": "commun",
+   "nom": "Crayon magique",
+   "texte": "Il dessine tout seul. Mal, mais tout seul."
+  },
+  {
+   "id": "canette",
+   "rarete": "commun",
+   "nom": "Canette tiède",
+   "texte": "Oubliée au soleil depuis juillet."
+  },
+  {
+   "id": "paille",
+   "rarete": "commun",
+   "nom": "Chapeau de plage",
+   "texte": "Livré avec le sable."
+  },
+  {
+   "id": "tournesol",
+   "rarete": "commun",
+   "nom": "Tournesol de salon",
+   "texte": "Il se tourne vers la télé."
+  },
+  {
+   "id": "ramen",
+   "rarete": "rare",
+   "nom": "Ramens sans fin",
+   "texte": "Il en reste toujours. C'est inquiétant."
+  },
+  {
+   "id": "marteau",
+   "rarete": "rare",
+   "nom": "Marteau du dimanche",
+   "texte": "À n'utiliser que quand les voisins dorment."
+  },
+  {
+   "id": "globe",
+   "rarete": "rare",
+   "nom": "Globe de poche",
+   "texte": "Prévoir une très grande poche."
+  },
+  {
+   "id": "volant",
+   "rarete": "rare",
+   "nom": "Volant de secours",
+   "texte": "La voiture est vendue séparément."
+  },
+  {
+   "id": "doigt",
+   "rarete": "rare",
+   "nom": "Main de supporter",
+   "texte": "Elle désigne toujours le coupable."
+  },
+  {
+   "id": "serpent",
+   "rarete": "rare",
+   "nom": "Serpent à sonnette",
+   "texte": "Il sonne, et il n'y a jamais personne."
+  },
+  {
+   "id": "calend",
+   "rarete": "rare",
+   "nom": "Page du 1er janvier",
+   "texte": "Les bonnes résolutions sont au dos.",
+   "saison": "noel"
+  },
+  {
+   "id": "pads",
+   "rarete": "epique",
+   "nom": "Boîte à échos",
+   "texte": "Elle répète tout. Surtout les secrets."
+  },
+  {
+   "id": "astronaute",
+   "rarete": "epique",
+   "nom": "Astronaute égaré",
+   "texte": "Il cherche la Lune. Ne lui dis rien."
+  },
+  {
+   "id": "lapin",
+   "rarete": "epique",
+   "nom": "Lapin de magicien",
+   "texte": "Il en sort d'autres. Préviens les voisins."
+  },
+  {
+   "id": "chateau",
+   "rarete": "legendaire",
+   "nom": "Château de famille",
+   "texte": "Douze tours, et une seule salle de bain."
+  },
+  {
+   "id": "baleine",
+   "rarete": "legendaire",
+   "nom": "Baleine d'aquarium",
+   "texte": "Il faut un aquarium un peu grand."
+  }
+ ],
+ "raretes": {
+  "commun": {
+   "nom": "Commun",
+   "c": "#8FB4D9"
+  },
+  "rare": {
+   "nom": "Rare",
+   "c": "#3C9BFF"
+  },
+  "epique": {
+   "nom": "Épique",
+   "c": "#A45CFF"
+  },
+  "legendaire": {
+   "nom": "Légendaire",
+   "c": "#FFC52E"
+  }
+ },
+ "danses": [
+  {
+   "id": "dehanche",
+   "nom": "Déhanché",
+   "c": "#FF5E8A"
+  },
+  {
+   "id": "pompe",
+   "nom": "La pompe",
+   "c": "#2C8CFF"
+  },
+  {
+   "id": "charleston",
+   "nom": "Charleston",
+   "c": "#FFC22E"
+  },
+  {
+   "id": "vague",
+   "nom": "La vague",
+   "c": "#1FB5A6"
+  },
+  {
+   "id": "pas",
+   "nom": "Petit pas",
+   "c": "#FF8A2A"
+  },
+  {
+   "id": "moonwalk",
+   "nom": "Moonwalk",
+   "c": "#7A3DF0"
+  },
+  {
+   "id": "dab",
+   "nom": "Le dab",
+   "c": "#E8483B"
+  },
+  {
+   "id": "etoile",
+   "nom": "L'étoile",
+   "c": "#46C05A"
+  },
+  {
+   "id": "canard",
+   "nom": "Les canards",
+   "c": "#F2B705"
+  },
+  {
+   "id": "twist",
+   "nom": "Le twist",
+   "c": "#12A5D8"
+  },
+  {
+   "id": "robot",
+   "nom": "Le robot",
+   "c": "#5CC8FF"
+  },
+  {
+   "id": "essuie",
+   "nom": "Essuie-glaces",
+   "c": "#2EC4B6"
+  },
+  {
+   "id": "nage",
+   "nom": "La brasse",
+   "c": "#2C8CFF"
+  },
+  {
+   "id": "guitare",
+   "nom": "Solo de guitare",
+   "c": "#FF4B3A"
+  },
+  {
+   "id": "salsa",
+   "nom": "La salsa",
+   "c": "#FF9F1C"
+  },
+  {
+   "id": "bolly",
+   "nom": "La Bollywood",
+   "c": "#E0379E"
+  }
+ ]
+}

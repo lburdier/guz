@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>GUZ, les personnages</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/commun/base.css">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: linear-gradient(180deg, #C9D3DA, #717B83); color: #1C2127; font-family: Inter, sans-serif; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+  #liste { position: fixed; left: 1.4rem; top: 1.4rem; bottom: 1.4rem; width: 8.6rem; display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; align-content: start; overflow: auto; }
+  #liste button { border: 0; padding: 0; border-radius: 50%; aspect-ratio: 1; overflow: hidden; background: #E9EEF1; cursor: pointer; } #liste img { width: 100%; display: block; } #liste button[aria-pressed=true] { box-shadow: 0 0 0 3px #fff, 0 0 0 6px #3E9BFF; }
+  #fiche { position: fixed; right: 1.4rem; top: 1.4rem; width: 21rem; background: rgba(250,250,250,.93); border-radius: 1.6rem; padding: 1.3rem 1.5rem; } h1 { margin: 0 0 .3rem; font-size: 1.7rem; letter-spacing: -.02em; } p { margin: .2rem 0 .8rem; line-height: 1.45; } small { color: #525C66; }
+  #clips, #tenues { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: 1rem; } #clips button { border: 0; border-radius: 99rem; padding: .55em 1em; background: #E4EAEE; font: 500 .95rem Inter; cursor: pointer; } #clips button:hover { background: #A6D5FC; } #tenues button { width: 1.8rem; height: 1.8rem; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px #c5ccd2; cursor: pointer; }
+  ul { margin: 0; padding-left: 1.1em; line-height: 1.5; font-size: .95rem; }
+</style></head><body>
+<canvas id="c"></canvas><div id="liste"></div>
+<div id="fiche"><h1></h1><p id="trait"></p><div id="clips"></div><div id="tenues"></div><small>Ses répliques</small><ul></ul></div>
+<script type="module">
+import { THREE, creerPerso, animerPerso, majTenue, jouer, eclairer } from '/commun/persos3d.js';
+const $ = (s) => document.querySelector(s), prm = new URLSearchParams(location.search), D = await (await fetch('/commun/persos.json')).json();
+const r = new THREE.WebGLRenderer({ canvas: $('#c'), antialias: true, alpha: true }); r.setPixelRatio(Math.min(2, devicePixelRatio)); r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 0.92; r.shadowMap.enabled = true;
+const s = new THREE.Scene(), cle = eclairer(s); cle.castShadow = true; cle.shadow.mapSize.set(2048, 2048); Object.assign(cle.shadow.camera, { left: -3, right: 3, top: 4, bottom: -1 }); cle.shadow.normalBias = 0.02;
+s.environment = new THREE.PMREMGenerator(r).fromScene(new THREE.RoomEnvironment(), 0.04).texture; s.environmentIntensity = 0.55;
+const sol = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.25 })); sol.rotation.x = -Math.PI / 2; sol.receiveShadow = true; s.add(sol);
+const cam = new THREE.PerspectiveCamera(28, 1, 0.1, 60); let P = null, F = null, a = 0.1, h = 0.4, d = 7.2, prise = null;
+const NOMS = { idle: 'Repos', gag: 'Son numéro', buzz: 'Buzz', bon: 'Bonne réponse', faux: 'Erreur', touche: 'Touché', lance: 'Lancer', victoire: 'Victoire', defaite: 'Défaite', danse_dehanche: 'Déhanché', danse_pompe: 'Pompe', danse_charleston: 'Charleston', danse_vague: 'La vague', danse_pas: 'Petit pas', danse_moonwalk: 'Moonwalk', danse_dab: 'Dab', danse_etoile: 'Étoile' };
+function choisir(id) {
+  F = D.persos.find((p) => p.id === id) || D.persos[0]; if (P) s.remove(P);
+  P = creerPerso({ perso: F.id, couleur: D.couleurs[F.couleur], saison: prm.get('saison') || 'aucune' }); s.add(P);
+  $('h1').textContent = F.nom; $('#trait').textContent = F.trait; $('ul').innerHTML = Object.values(F.lignes).flat().map((x) => `<li>${x}</li>`).join('');
+  document.querySelectorAll('#liste button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.id === F.id));
+}
+$('#liste').innerHTML = D.persos.map((p) => `<button data-id="${p.id}" title="${p.nom}"><img src="/visuels/persos/${p.id}_tete.webp" alt="${p.nom}"></button>`).join('');
+$('#clips').innerHTML = Object.entries(NOMS).map(([k, v]) => `<button data-c="${k}">${v}</button>`).join('');
+$('#tenues').innerHTML = D.couleurs.map((c) => `<button data-t="${c}" style="background:${c}" aria-label="Couleur ${c}"></button>`).join('');
+$('#liste').onclick = (e) => { const b = e.target.closest('button'); if (b) choisir(b.dataset.id); };
+$('#clips').onclick = (e) => { const c = e.target.dataset.c; if (c) { if (c !== 'idle' && !['victoire', 'defaite'].includes(c)) P.userData.repos = 'idle'; jouer(P, c); } };
+$('#tenues').onclick = (e) => { if (e.target.dataset.t) majTenue(P, e.target.dataset.t); };
+$('#c').onpointerdown = (e) => { prise = [e.clientX, e.clientY, a, h]; $('#c').setPointerCapture(e.pointerId); };
+$('#c').onpointermove = (e) => { if (prise) { a = prise[2] - (e.clientX - prise[0]) * 0.008; h = Math.max(-0.6, Math.min(3, prise[3] + (e.clientY - prise[1]) * 0.008)); } };
+$('#c').onpointerup = () => { prise = null; };
+addEventListener('wheel', (e) => { d = Math.max(2.2, Math.min(12, d * (1 + e.deltaY * 0.001))); });
+choisir(prm.get('p') || D.persos[0].id);
+const k = new THREE.Clock();
+(function boucle() {
+  const dt = Math.min(0.05, k.getDelta()), w = innerWidth, H = innerHeight; if (r.domElement.width !== Math.round(w * r.getPixelRatio()) || cam.aspect !== w / H) { r.setSize(w, H, false); cam.aspect = w / H; cam.updateProjectionMatrix(); }
+  animerPerso(P, k.elapsedTime, dt); const y = d < 4 ? P.userData.cadre + 0.7 : P.userData.cadre + 0.15; cam.position.set(Math.sin(a) * d, y + h, Math.cos(a) * d); cam.lookAt(0, y, 0); r.render(s, cam); requestAnimationFrame(boucle);
+})();
+</script></body></html>

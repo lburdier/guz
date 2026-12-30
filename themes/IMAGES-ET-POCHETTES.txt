@@ -1,0 +1,13 @@
+IMAGES DES THEMES ET POCHETTES DES MORCEAUX
+
+Image d'un theme
+  Depose  couverture.jpg  (ou .png, .webp) dans le dossier du theme. Format conseille : 900 x 600.
+  Sans elle, le jeu prend l'image livree avec GUZ, ou une image generique.
+
+Pochette d'un morceau : rien a faire si ton MP3, M4A ou FLAC contient deja sa pochette, le jeu la lit dedans.
+  Sinon, depose une image du meme nom a cote :   Jul - Tchikita.mp3   +   Jul - Tchikita.jpg
+  Sans image, le jeu compose une pochette avec le titre et l'image du theme.
+  Elle ne s'affiche qu'a la reponse : pendant l'extrait, on voit un disque mystere.
+
+Image d'une question
+  Dans theme.json, ajoute  "image": "photo.jpg"  a la question, et depose photo.jpg dans le dossier du theme.

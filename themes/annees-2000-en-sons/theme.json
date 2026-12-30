@@ -1,0 +1,10 @@
+{
+  "nom": "Hits des années 2000",
+  "emoji": "💿",
+  "couleur": "#5CC8FF",
+  "ordre": 20,
+  "description": "Les tubes gravés sur CD et les sonneries qui rendaient fou.",
+  "ambiance": {"couleurs": ["#4DA3FF", "#FF7AC6"], "motif": "disco"},
+  "enLigne": true,
+  "leurres": ["Eminem - Lose Yourself", "OutKast - Hey Ya!", "Beyoncé - Crazy in Love", "Shakira - Hips Don't Lie", "Rihanna - Umbrella", "Lorie - Près de moi", "Jenifer - Au soleil", "Tragédie - Hey oh", "K-Maro - Femme like U", "Magic System - 1er Gaou", "O-Zone - Dragostea din tei", "Las Ketchup - Aserejé (The Ketchup Song)", "Evanescence - Bring Me to Life", "Linkin Park - In the End", "Gorillaz - Feel Good Inc.", "The Black Eyed Peas - Pump It", "Yannick - Ces soirées-là", "Kyo - Dernière danse", "Alizée - Moi... Lolita", "Modjo - Lady (Hear Me Tonight)"]
+}

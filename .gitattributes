@@ -1,0 +1,14 @@
+* text=auto
+*.bat text eol=crlf
+*.sh text eol=lf
+*.mp3 binary
+*.wav binary
+*.webp binary
+*.jpg binary
+*.png binary
+*.glb binary
+*.woff2 binary
+*.apk binary
+*.bin binary
+*.gbin binary
+*.ogg binary
