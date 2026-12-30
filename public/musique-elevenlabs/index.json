@@ -1,0 +1,40 @@
+{
+ "bravo": {
+  "fichier": "bravo.mp3",
+  "duree": 6
+ },
+ "applaudir": {
+  "fichier": "applaudir.mp3",
+  "duree": 4.48
+ },
+ "deception": {
+  "fichier": "deception.mp3",
+  "duree": 3
+ },
+ "surprise": {
+  "fichier": "surprise.mp3",
+  "duree": 3
+ },
+ "rire": {
+  "fichier": "rire.mp3",
+  "duree": 4
+ },
+ "brouhaha": {
+  "fichier": "brouhaha.mp3",
+  "duree": 20,
+  "boucle": true,
+  "fondu": 1.2
+ },
+ "boum": {
+  "fichier": "boum.mp3",
+  "duree": 3
+ },
+ "splash": {
+  "fichier": "splash.mp3",
+  "duree": 1
+ },
+ "sifflement": {
+  "fichier": "sifflement.mp3",
+  "duree": 1.76
+ }
+}
