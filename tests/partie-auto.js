@@ -37,14 +37,14 @@ async function ecouter(pid, surEvenement, signal) {
 async function partie(nb, format, bilan) {
   const ctrl = new AbortController();
   const stats = { phases: new Set(), fx: {}, refus: {}, themes: new Set(), types: new Set(), questions: 0, anomalies: [] };
-  const persos = ['cathy', 'ella', 'albert', 'regis', 'kevin', 'steeve', 'jeanmi', 'bacon', 'gloria', 'mangalie', 'pauline', 'luna', 'theo', 'patrick', 'mamie'];
+  const persos = ['alain', 'bernard', 'anna', 'lara', 'harry', 'cathy', 'ella', 'albert', 'regis', 'kevin', 'steeve', 'jeanmi', 'bacon', 'gloria', 'mangalie', 'pauline', 'luna', 'theo', 'patrick', 'mamie']; bilan.tour = bilan.tour || 0; persos.push(...persos.splice(0, bilan.tour * 3 % persos.length)); bilan.tour++;   // chaque partie fait monter d'autres personnages, donc d'autres atouts
   const noms = ['Lucas', 'Maman', 'Papa', 'Léo', 'Inès', 'Mamie', 'Tonton', 'Zoé'];
   const bots = [];
   let etatTv = null, fini = null;
   const termine = new Promise((r) => { fini = r; });
 
   ecouter('tv', (ev, d) => {
-    if (ev === 'fx') { stats.fx[d.type] = (stats.fx[d.type] || 0) + 1; return; }
+    if (ev === 'fx') { stats.fx[d.type] = (stats.fx[d.type] || 0) + 1; if (d.type === 'atout') bilan.atouts[d.atout] = (bilan.atouts[d.atout] || 0) + 1; return; }
     etatTv = d;
     stats.phases.add(d.phase);
     if (d.manche) { stats.types.add(d.manche.type); if (d.manche.theme) stats.themes.add(d.manche.theme.id); }
@@ -175,7 +175,7 @@ async function partie(nb, format, bilan) {
   serveur.stdout.on('data', (d) => { sortie += d; });
   serveur.stderr.on('data', (d) => { sortie += d; process.stderr.write(d); });
   for (let i = 0; i < 80 && !sortie.includes('GUZ est lancé'); i++) await pause(100);
-  const bilan = { fx: {}, resultats: [], types: new Set() };
+  const bilan = { fx: {}, resultats: [], types: new Set(), atouts: {} };
   try {
     const [nb, format] = process.argv.slice(2);
     const serie = nb ? [[Number(nb), format || 'complete']] : [[4, 'complete'], [8, 'complete'], [2, 'complete'], [3, 'express'], [1, 'complete'], [5, 'marathon'], [6, 'complete'], [7, 'marathon'], [1, 'marathon']];
@@ -185,6 +185,7 @@ async function partie(nb, format, bilan) {
   const ok = bilan.resultats.filter((r) => r === 'OK').length;
   console.log(`\nBILAN : ${ok}/${bilan.resultats.length} parties menées jusqu'au podium sans anomalie.`);
   console.log('Manches jouées :', [...bilan.types].join(', '));
+  console.log('Atouts joués :', Object.entries(bilan.atouts).map(([k, v]) => k + '×' + v).join(' '));
   console.log('Effets vus sur la série :', Object.entries(bilan.fx).map(([k, v]) => k + '×' + v).join(' '));
   process.exit(ok === bilan.resultats.length ? 0 : 1);
 })();

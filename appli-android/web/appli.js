@@ -97,5 +97,5 @@ const dernier = T.length && neuf(T[T.length - 1].id) ? T[T.length - 1].id : null
 if (recus) { toast(recus > 1 ? `${recus} objets ajoutés à ta collection.` : 'Un objet ajouté à ta collection.'); }
 if (location.hash === '#injoignable') { toast('Le PC du jeu ne répond plus.'); }
 if (A) chercher();
-if (!A && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+if (!A && 'serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {});
 window.appliPrete = true;
