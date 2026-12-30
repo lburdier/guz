@@ -1,0 +1,51 @@
+# Publie une version de GUZ : le jeu Windows prêt à lancer et l'appli Android.
+#   Au choix : onglet Actions, « Publier une version », Run workflow, puis un numéro comme 2.1.0
+#   ou : git tag v2.1.0 && git push origin v2.1.0
+name: Publier une version
+on:
+  push:
+    tags: ['v*.*.*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Numéro de la version, par exemple 2.1.0'
+        required: true
+      nouveautes:
+        description: 'Ce qui change, en une phrase (facultatif)'
+        required: false
+permissions:
+  contents: write
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Numéro de version
+        env:
+          CHOISIE: ${{ inputs.version }}
+        run: |
+          V="${CHOISIE:-$GITHUB_REF_NAME}"; V="${V#v}"
+          echo "$V" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || { echo "Le numéro doit ressembler à 2.1.0"; exit 1; }
+          echo "V=$V" >> "$GITHUB_ENV"
+      - name: Des robots jouent des parties entières
+        run: npm test
+      - name: Fabrique les fichiers
+        run: node outils/fabriquer-release.js "$V" sortie
+      - name: Publie
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NOUVEAUTES: ${{ inputs.nouveautes }}
+        run: |
+          { [ -z "$NOUVEAUTES" ] || printf '%s\n\n' "$NOUVEAUTES"; cat docs/notes-de-version.md; } > notes.md
+          gh release create "v$V" sortie/GUZ-Windows.zip sortie/GUZ.apk --target "$GITHUB_SHA" --title "GUZ $V" --notes-file notes.md --latest
+      - name: Met à jour le site de la collection
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node appli-android/assembler.js /tmp/site .
+          cd /tmp/site && touch .nojekyll && git init -q -b gh-pages && git add -A
+          git -c user.name=GUZ -c user.email=guz@users.noreply.github.com commit -qm "La collection, version $V"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" gh-pages

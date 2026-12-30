@@ -1,0 +1,146 @@
+# GUZ
+
+Un quiz de salon pour 1 à 8 joueurs. La télé affiche un plateau de jeu télévisé en 3D, chaque téléphone devient un buzzer en scannant un QR code.
+
+[![Une partie de GUZ : la télé et le téléphone d'un joueur](docs/gameplay.jpg)](docs/gameplay.mp4)
+
+*Clique sur l'image pour ouvrir la vidéo.*
+
+## Télécharger
+
+| | |
+|---|---|
+| **[Le jeu pour Windows](https://github.com/lburdier/guz/releases/latest/download/GUZ-Windows.zip)** (230 Mo) | Décompresse le fichier, ouvre le dossier `GUZ` et double-clique sur `Lancer-GUZ.bat`. Rien d'autre à installer. |
+| **[L'appli Android](https://github.com/lburdier/guz/releases/latest/download/GUZ.apk)** (3 Mo) | La manette, et la collection en 3D à montrer partout. Facultative : on peut jouer avec le navigateur du téléphone. |
+
+Au premier lancement :
+
+- si Windows affiche « Windows a protégé votre ordinateur », choisis **Informations complémentaires**, puis **Exécuter quand même** ;
+- quand il demande si Node.js peut utiliser le réseau, accepte pour les réseaux privés, sinon les téléphones ne peuvent pas entrer.
+
+Ensuite, appuie sur `F` pour le plein écran et scanne le QR code. Les téléphones doivent être sur le même wifi que le PC.
+
+Quand une nouvelle version sort, la télé l'annonce : la touche `U` l'installe. Les profils et les collections restent en place.
+
+<details><summary>Sur Mac ou Linux, ou depuis le code</summary>
+
+Il faut [Node.js](https://nodejs.org) 18 ou plus. Le jeu n'a aucune dépendance, donc pas de `npm install`.
+
+```
+git clone https://github.com/lburdier/guz
+cd guz
+npm start
+```
+
+</details>
+
+| Touche | Effet |
+|---|---|
+| `Entrée` | lancer la partie, passer |
+| `F` | plein écran |
+| `M` / `V` | couper le son / couper les voix |
+| `T` | taille des textes |
+| `G` | qualité des graphismes (haute, moyenne, basse) |
+| `U` | installer la nouvelle version, quand il y en a une |
+| `Échap` deux fois | arrêter la partie |
+
+## Une partie
+
+Le premier arrivé lance la partie depuis son téléphone : express (8 minutes), complète (25 minutes) ou marathon (45 minutes). Guz présente, Ève explique les règles avant chaque manche.
+
+| | |
+|---|---|
+| ![Blind test](docs/blind-test.jpg) | ![La Roquette](docs/roquette.jpg) |
+| ![Les Tomates](docs/tomates.jpg) | ![Ça va péter](docs/ballon.jpg) |
+
+| Manche | Principe |
+|---|---|
+| Le Chrono | Tout le monde répond. Plus on est rapide, plus on marque. |
+| La Roquette | Bonne réponse : on la renvoie sur qui on veut. Elle finit par exploser sur quelqu'un. |
+| Les Tomates | Le premier qui buzze répond, puis choisit sa cible. |
+| Vrai ou Faux | Huit affirmations à la suite. |
+| L'Image mystère | Une image floue devient nette peu à peu. |
+| Le Juste Nombre | Le plus proche gagne. |
+| Ça va péter | On gonfle son ballon en tapotant le téléphone. Le plus gros gagne, sauf s'il éclate. |
+| L'Écho | Des couleurs s'allument sur le mur, on refait la suite sur son téléphone. |
+| Le Gribouillage | Un joueur dessine au doigt, son dessin apparaît sur le mur, les autres devinent. |
+| Qui de nous ? | Un vote sur les joueurs. On marque en votant comme la majorité. |
+| Les Enchères | On mise avant de voir la question. |
+| La Battle | Les points deviennent de l'énergie. Le dernier debout gagne et ouvre un cadeau. |
+
+## Dans la boîte
+
+- 20 personnages, chacun avec sa voix, ses répliques et un atout à jouer une fois par partie. On peut aussi créer le sien sur le téléphone.
+- 34 thèmes : culture générale, cinéma, jeux vidéo, mangas, foot, drapeaux, rébus en émojis, code de la route, recettes, actu, Noël, Nouvel An, blind tests…
+- 713 questions, avec des réponses fausses tirées au hasard à chaque partie, plus 86 vrai ou faux, 132 images mystère, 52 nombres à deviner, 111 mots à dessiner et 74 votes.
+- 1 631 phrases dites par Guz, Ève et les personnages.
+- 12 buzzers et 16 danses.
+- Un décor qui change avec le thème et la saison, et un compte à rebours le 31 décembre.
+
+![Le téléphone d'un joueur pendant la partie](docs/telephone.jpg)
+
+## La collection
+
+Le gagnant de chaque partie ouvre un cadeau : un objet en 3D parmi 62, du cactus de compagnie à la couronne légendaire. L'appli Android les garde tous et les montre sans le PC. Les objets qui restent à gagner apparaissent en silhouette.
+
+![L'appli : une couronne sur son socle, un globe, l'album des objets](docs/appli.jpg)
+
+Sur iPhone, la collection s'ouvre dans Safari depuis « Ma collection », pendant une partie. « Sur l'écran d'accueil » en fait une icône.
+
+## Ajouter ses chansons et ses questions
+
+Un thème est un dossier dans `themes/`.
+
+- **Des chansons** : dépose des fichiers `Artiste - Titre.mp3` dans le dossier. Chaque fichier devient une question, et le jeu n'en joue que 20 secondes.
+- **Des questions** : ajoute-les dans le `theme.json` du dossier.
+
+```json
+{
+  "nom": "Mon thème",
+  "emoji": "🎲",
+  "couleur": "#FF7AC6",
+  "questions": [
+    { "q": "La question ?", "bonne": "La bonne réponse", "fausses": ["Fausse 1", "Fausse 2", "Fausse 3"] }
+  ]
+}
+```
+
+Les thèmes GTA 6, Jul, Rap français, Années 80, Hits des années 2000 et Tubes de soirée lisent en direct les extraits de 30 secondes proposés par Deezer : il faut Internet, et rien n'est enregistré. C'est prévu pour jouer en privé, entre proches. Tout le reste marche hors ligne.
+
+Le mode d'emploi complet est dans [LISEZ-MOI.txt](LISEZ-MOI.txt).
+
+## Publier une nouvelle version
+
+1. Envoie les changements sur `main`.
+2. Onglet **Actions**, **Publier une version**, **Run workflow** : donne un numéro plus grand que le précédent, comme `2.1.0`.
+
+GitHub fait jouer des parties entières à des robots, fabrique `GUZ-Windows.zip` et `GUZ.apk`, et publie la version. Tous les jeux déjà installés la proposent à leur prochain lancement. Pousser une étiquette `v2.1.0` fait la même chose.
+
+## Le code
+
+```
+server.js         le serveur : règles, scores, manches, atouts
+lib/              thèmes, extraits audio, voix, profils, mises à jour
+public/tv/        l'écran de la télé (three.js)
+public/m/         le téléphone
+public/commun/    personnages, voix, réglages partagés
+manches/, themes/ les questions
+appli-android/    l'appli : la page de la collection et le code Android
+outils/           la fabrication d'une version
+tests/            des robots qui jouent des parties entières
+```
+
+`npm test` fait jouer neuf parties complètes à des robots et signale la moindre anomalie. Les profils et les parties jouées sont enregistrés dans `donnees/`, qui n'est jamais envoyé sur GitHub.
+
+L'appli se reconstruit avec `appli-android/construire.sh` (outils Android d'Ubuntu). Sa clé de signature n'est pas dans le dépôt : une appli signée avec une autre clé ne peut pas remplacer celle qui est déjà installée.
+
+## Crédits
+
+- Moteur 3D : [three.js](https://threejs.org) (MIT). QR code : qrcode-generator (MIT).
+- Corps des personnages : MakeHuman (CC0). Animations : Mesh2Motion (CC0) et [CMU Motion Capture Database](http://mocap.cs.cmu.edu), créée avec le financement NSF EIA-0196217.
+- Voix et bruitages : ElevenLabs.
+- Instruments des musiques : FluidR3 GM (MIT).
+- Drapeaux : [flag-icons](https://github.com/lipis/flag-icons) (MIT). Émojis : [Noto Emoji](https://github.com/googlefonts/noto-emoji) (Apache 2.0).
+- Polices : Bagel Fat One et Inter (SIL Open Font).
+- Node.js accompagne la version Windows, avec sa licence.
+- Décor, objets, images et musiques : créés pour GUZ.
