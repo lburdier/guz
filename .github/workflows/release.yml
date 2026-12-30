@@ -39,7 +39,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           NOUVEAUTES: ${{ inputs.nouveautes }}
         run: |
-          { [ -z "$NOUVEAUTES" ] || printf '%s\n\n' "$NOUVEAUTES"; cat docs/notes-de-version.md; } > notes.md
+          N="docs/notes-$V.md"; [ -f "$N" ] || N=docs/notes-de-version.md     # une page de nouveautés écrite pour cette version, sinon la page habituelle
+          { [ -z "$NOUVEAUTES" ] || printf '%s\n\n' "$NOUVEAUTES"; cat "$N"; } > notes.md
           gh release create "v$V" sortie/GUZ-Windows.zip sortie/GUZ.apk --target "$GITHUB_SHA" --title "GUZ $V" --notes-file notes.md --latest
       - name: Met à jour le site de la collection
         env:
