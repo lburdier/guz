@@ -40,7 +40,7 @@ const jour = (d) => new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', mo
 const noms = (l) => (l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' et ' + l[l.length - 1]);
 function choisir(id, remonter) {
   const r = par.get(id); if (!r) return; const g = gagnes.get(id), k = D.raretes[r.rarete], estNeuf = neuf(id); choisi = id;
-  $('scene').style.setProperty('--r', k.c); $('rarete').textContent = k.nom; $('nom').textContent = g ? r.nom : 'À gagner';
+  $('scene').style.setProperty('--r', k.c); { const [a, b] = { legendaire: ['#FFA63A', '#FF6A45'], epique: ['#A45CFF', '#E04DFF'], rare: ['#3C9BFF', '#27C7E8'], commun: ['#9FB6E8', '#7C8CFF'] }[r.rarete] || ['#8A4DFF', '#3F7BFF'], s = document.documentElement.style; s.setProperty('--fa', a); s.setProperty('--fb', b); } $('rarete').textContent = k.nom; $('nom').textContent = g ? r.nom : 'À gagner';
   $('texte').textContent = g ? r.texte : r.saison ? 'On ne le trouve que pendant les fêtes.' : 'Gagne une partie pour tenter ta chance.';
   const t = g && g[g.length - 1]; $('histoire').textContent = t ? `Gagné le ${jour(t.date)}${t.contre && t.contre.length ? ' contre ' + noms(t.contre) : ''}${g.length > 1 ? `. Tu l'as ${g.length} fois.` : ''}` : '';
   const f = $('fiche'); f.classList.remove('neuve'); void f.offsetWidth; f.classList.add('neuve'); $('partager').hidden = !g;

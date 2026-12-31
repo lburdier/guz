@@ -45,7 +45,7 @@ import org.json.JSONObject;
 /** GUZ sur le téléphone : la collection (fichiers de l'appli, sans réseau), la manette (page servie par le PC) et la recherche du PC sur le wifi. */
 public class MainActivity extends Activity {
     /** adresse réservée par Google aux fichiers livrés avec une appli : rien ne part sur Internet */
-    private static final String HOTE = "appassets.androidplatform.net", ACCUEIL = "https://" + HOTE + "/index.html", VERSION = "2.0";
+    private static final String HOTE = "appassets.androidplatform.net", ACCUEIL = "https://" + HOTE + "/index.html", VERSION = "2.1";
     private static final int PORT_RECHERCHE = 3999;
     private WebView vue;
     private SharedPreferences coffre;
