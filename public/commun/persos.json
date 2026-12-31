@@ -1534,9 +1534,149 @@
    "rarete": "legendaire",
    "nom": "Baleine d'aquarium",
    "texte": "Il faut un aquarium un peu grand."
+  },
+  {
+   "id": "gros_bolide",
+   "rarete": "gros",
+   "nom": "Bolide de course",
+   "texte": "0 à 100 en deux secondes. Le coffre est fourni vide.",
+   "gros": {
+    "arrivee": "roule",
+    "taille": 4.7,
+    "couleur": "#FF3B30"
+   },
+   "par": "Unity Fan et Eric Chadwick",
+   "lic": "CC BY 4.0"
+  },
+  {
+   "id": "gros_tokyo",
+   "rarete": "gros",
+   "nom": "Un quartier de Tokyo",
+   "texte": "Livré avec le tramway et trois voisins.",
+   "gros": {
+    "arrivee": "kit",
+    "taille": 4.5,
+    "couleur": "#FF7AB8"
+   },
+   "par": "Glen Fox",
+   "lic": "CC BY 4.0"
+  },
+  {
+   "id": "gros_frigo",
+   "rarete": "gros",
+   "nom": "Frigo de supérette",
+   "texte": "Plein. Il sera vide dans une heure.",
+   "gros": {
+    "arrivee": "grue",
+    "taille": 3.5,
+    "cap": -0.45,
+    "couleur": "#7DD3FC"
+   },
+   "par": "Sean Thomas et Eric Chadwick",
+   "lic": "CC BY 4.0"
+  },
+  {
+   "id": "gros_voltige",
+   "rarete": "gros",
+   "nom": "Avion de voltige",
+   "texte": "Brevet non fourni. Sac en papier, oui.",
+   "gros": {
+    "arrivee": "vole",
+    "taille": 5.0,
+    "couleur": "#FF5A4E"
+   },
+   "par": "Babylon.js",
+   "lic": "CC BY 4.0"
+  },
+  {
+   "id": "gros_ovni",
+   "rarete": "gros",
+   "nom": "Vraie soucoupe volante",
+   "texte": "Un seul défaut : le propriétaire va la réclamer.",
+   "gros": {
+    "arrivee": "vole",
+    "taille": 4.6,
+    "couleur": "#5CF2C8",
+    "ovni": true
+   },
+   "par": "Babylon.js",
+   "lic": "CC BY 4.0"
+  },
+  {
+   "id": "gros_hantee",
+   "rarete": "gros",
+   "nom": "Maison hantée",
+   "texte": "Trois chambres, un grenier, et quelqu'un dedans.",
+   "gros": {
+    "arrivee": "monte",
+    "taille": 4.4,
+    "cap": -0.4,
+    "couleur": "#A78BFA"
+   },
+   "par": "Babylon.js",
+   "lic": "CC BY 4.0"
+  },
+  {
+   "id": "gros_squale",
+   "rarete": "gros",
+   "nom": "Grand requin blanc",
+   "texte": "Prévoir une baignoire. Une très grande.",
+   "gros": {
+    "arrivee": "vague",
+    "taille": 5.0,
+    "couleur": "#38BDF8"
+   },
+   "par": "Babylon.js",
+   "lic": "CC BY 4.0"
+  },
+  {
+   "id": "gros_fauteuil",
+   "rarete": "gros",
+   "nom": "Fauteuil de mamie, format géant",
+   "texte": "On y tient à six, mamie comprise.",
+   "gros": {
+    "arrivee": "tombe",
+    "taille": 3.4,
+    "cap": -0.4,
+    "couleur": "#C084FC"
+   },
+   "par": "Wayfair et Eric Chadwick",
+   "lic": "CC BY 4.0"
+  },
+  {
+   "id": "gros_sofa",
+   "rarete": "gros",
+   "nom": "Canapé de star",
+   "texte": "Huit places, ou une seule si tu t'allonges bien.",
+   "gros": {
+    "arrivee": "tombe",
+    "taille": 4.8,
+    "cap": -0.3,
+    "couleur": "#60A5FA"
+   },
+   "par": "Wayfair",
+   "lic": "CC BY 4.0"
+  },
+  {
+   "id": "gros_robot",
+   "rarete": "gros",
+   "nom": "Robot géant",
+   "texte": "Il fait la vaisselle. À sa façon.",
+   "gros": {
+    "arrivee": "fusee",
+    "taille": 3.9,
+    "cap": -0.2,
+    "couleur": "#FBBF24"
+   },
+   "par": "Tomás Laulhé",
+   "lic": "CC0"
   }
  ],
  "raretes": {
+  "gros": {
+   "nom": "Gros lot",
+   "c": "#FF4D6D"
+  },
   "commun": {
    "nom": "Commun",
    "c": "#8FB4D9"
@@ -1635,5 +1775,19 @@
    "nom": "La Bollywood",
    "c": "#E0379E"
   }
- ]
+ ],
+ "arrivees": {
+  "roule": 4.4,
+  "rail": 4.8,
+  "vole": 6.4,
+  "helico": 6.0,
+  "tombe": 2.6,
+  "parachute": 4.6,
+  "grue": 4.6,
+  "monte": 3.8,
+  "fusee": 4.8,
+  "vague": 4.8,
+  "kit": 4.6,
+  "gonfle": 3.8
+ }
 }

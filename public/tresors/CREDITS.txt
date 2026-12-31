@@ -1,0 +1,17 @@
+Modèles 3D des récompenses
+==========================
+
+Merci à leurs auteurs. Les modèles ont été allégés, remis à la même taille et parfois recolorés pour GUZ.
+
+Bolide de course : CarConcept, par Unity Fan et Eric Chadwick (CC BY 4.0) https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept
+Un quartier de Tokyo : LittlestTokyo, par Glen Fox (CC BY 4.0) https://sketchfab.com/models/94b24a60dc1b48248de50bf087c0f042
+Frigo de supérette : CommercialRefrigerator, par Sean Thomas et Eric Chadwick (CC BY 4.0) https://sketchfab.com/3d-models/commercial-fridge-2174e1e4f1f24f1a95aa110ee060f473
+Avion de voltige : aerobatic_plane, par Babylon.js (CC BY 4.0) https://github.com/BabylonJS/Assets
+Vraie soucoupe volante : ufo, par Babylon.js (CC BY 4.0) https://github.com/BabylonJS/Assets
+Maison hantée : haunted_house, par Babylon.js (CC BY 4.0) https://github.com/BabylonJS/Assets
+Grand requin blanc : shark, par Babylon.js (CC BY 4.0) https://github.com/BabylonJS/Assets
+Fauteuil de mamie, format géant : ChairDamaskPurplegold, par Wayfair et Eric Chadwick (CC BY 4.0) https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/ChairDamaskPurplegold
+Canapé de star : GlamVelvetSofa, par Wayfair (CC BY 4.0) https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/GlamVelvetSofa
+Robot géant : RobotExpressive, par Tomás Laulhé (CC0) https://github.com/mrdoob/three.js/tree/dev/examples/models/gltf/RobotExpressive
+
+CC BY 4.0 : https://creativecommons.org/licenses/by/4.0/deed.fr

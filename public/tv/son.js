@@ -7,8 +7,10 @@ export function creerSon(saison = 'aucune') {
   audio.preload = 'auto';
   let muet = false, ambianceActive = false, extraitActif = false;
 
-  function debloquer() {
-    if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
+  function debloquer() { creer(); if (ctx && ctx.state === 'suspended' && !gele) ctx.resume(); }
+  let gele = false;
+  function creer() {
+    if (ctx) return;
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
     ctx = new AC();
@@ -26,6 +28,19 @@ export function creerSon(saison = 'aucune') {
     prechargerMusiques();
   }
   const pret = () => !!ctx;
+  /** avant le premier appui, le navigateur garde le son endormi ; on charge quand même ce dont l'ouverture a besoin */
+  async function preparer() { creer(); if (ctx) await Promise.all(['ouverture', accueil(), 'brouhaha', 'bravo'].map(morceau)); }
+  /** la musique de l'ouverture ; rend de quoi l'arrêter si on passe */
+  function ouvertureTv() {
+    let s = null, g = null, fini = false; morceau('ouverture').then((m) => { if (!m || fini || !ctx) return; s = ctx.createBufferSource(); g = ctx.createGain(); s.buffer = m.b; g.gain.value = muet ? 0 : 0.95; s.connect(g); g.connect(jingles); s.start(); });
+    const b = setTimeout(() => { if (!fini) public_('bravo', 0.9); }, 7650); return () => { fini = true; clearTimeout(b); if (s) { g.gain.setTargetAtTime(0, ctx.currentTime, 0.12); try { s.stop(ctx.currentTime + 0.6); } catch { /* déjà finie */ } } };
+  }
+  /** la pause : tout s'arrête net, et repart exactement là où ça s'était arrêté */
+  let jouaitExtrait = false;
+  function geler(oui) {
+    if (oui === gele) return; gele = oui; if (oui) { jouaitExtrait = extraitActif && !audio.paused; audio.pause(); if (ctx) { note(440, 0, 0.42, { type: 'sawtooth', vers: 60, vol: 0.14, filtre: 1500 }); setTimeout(() => { if (gele && ctx) ctx.suspend(); }, 460); } }
+    else { if (ctx) ctx.resume(); if (jouaitExtrait && extraitActif && !extraitFini) audio.play().catch(() => {}); jouaitExtrait = false; }
+  }
 
   // ---- briques de synthé
   function note(freq, debut, duree, o = {}) {
@@ -140,6 +155,9 @@ export function creerSon(saison = 'aucune') {
   fx.pompe = (plein = 0) => bref('pompe' + (1 + Math.floor(Math.random() * 3)), 0.42, 0.88 + 0.5 * plein, 0.045); fx.couine = () => bref('ballon-couine', 0.34, 0.9 + Math.random() * 0.35, 0.28);
   fx.paf = () => { bref('ballon-paf', 1); note(70, 0, 0.35, { type: 'sine', vers: 34, vol: 0.4 }); setTimeout(() => public_('rire', 0.6), 520); }; fx.pfrout = () => { for (let i = 0; i < 2; i++) setTimeout(() => bref('ballon-pfrout', 0.55 - 0.18 * i, 0.9 + Math.random() * 0.4), i * 230); };
   fx.echo = (i, vol = 0.9) => bref('echo' + (i + 1), vol); fx.miroir = () => bref('miroir', 0.9); fx.vote = (k = 0) => bref('vote', 0.7, 1 + k * 0.06);
+  // les gros lots : l'alarme, l'engin qui arrive, l'atterrissage, les pièces du kit
+  const FORT = { alarme: 0.8, moteur: 0.95, avion: 0.95, helico: 0.9, impact: 1, pose: 0.9, fusee: 0.95, train: 0.9 };
+  fx.lot = (nom) => { if (nom === 'piece') return bref('lot-piece' + (1 + Math.floor(Math.random() * 3)), 0.75, 0.88 + Math.random() * 0.3, 0.045); coup('lot-' + nom, FORT[nom] || 0.85); }; fx.preparerLot = () => ['alarme', 'impact', 'pose', 'moteur', 'avion', 'helico', 'fusee', 'train', 'treuil', 'vague', 'trappe', 'chute', 'piece1', 'piece2', 'piece3'].reduce((p, n) => p.then(() => morceau('lot-' + n)), Promise.resolve());
   /** le public : bravo, applaudir, deception, surprise, rire */
   function public_(quoi, vol = 1) { coup(quoi, 0.8 * vol, null, etouffe); }
   function suspense(oui, nom = 'suspense') { for (const n of ['suspense', 'battle']) boucle(n, !!oui && n === nom, n === 'battle' ? 0.55 : 0.62, 0.9); }
@@ -152,23 +170,26 @@ export function creerSon(saison = 'aucune') {
   // jamais le morceau entier : « duree » secondes au plus, avec une entrée et une sortie en douceur
   let bornes = null;
   function fondu(v, t) { if (!ctx) return; const g = gainMusique.gain; g.cancelScheduledValues(ctx.currentTime); g.setValueAtTime(Math.max(0.0001, g.value), ctx.currentTime); g.linearRampToValueAtTime(Math.max(0.0001, v), ctx.currentTime + t); }
+  let prepare = null;
+  /** l'extrait se charge pendant que Guz parle : il part pile à l'heure, en même temps que les réponses sur les téléphones */
+  function preparerExtrait(url) { if (!url || extraitActif) return; prepare = url; audio.onloadedmetadata = audio.ontimeupdate = null; audio.src = url; audio.load(); }
   function jouerExtrait(url, o = {}) {
     if (!url) return;
     const max = o.duree || 20, graine = Number((/[?&]g=([\d.]+)/.exec(url) || [])[1]) || 0;
     extraitActif = true; murmure(); bornes = null; audio.loop = false;
-    audio.onloadedmetadata = () => {
+    const caler = audio.onloadedmetadata = () => {
       const d = audio.duration, entier = isFinite(d) && d > max + 6;                // le PC n'a pas pu couper ce format : on se place au milieu et on arrête à temps
       const a = entier && o.depart !== 'debut' ? Math.min(d - max - 2, d * (0.12 + 0.45 * graine)) : 0;
       if (a) audio.currentTime = a; bornes = { fin: a + Math.min(max, isFinite(d) ? d - a : max), sort: false }; fondu(1, 0.5);
     };
     audio.ontimeupdate = () => { if (!bornes) return; if (!bornes.sort && bornes.fin > 6 && audio.currentTime > bornes.fin - 1.3) { bornes.sort = true; fondu(0, 1.2); } if (audio.currentTime >= bornes.fin) { audio.pause(); extraitFini = true; } };
     extraitFini = false; if (gainMusique) gainMusique.gain.value = 0.0001;
-    audio.src = url; audio.volume = muet ? 0 : 1; audio.play().catch(() => {});
+    if (prepare !== url) audio.src = url; else if (audio.readyState >= 1) caler(); prepare = null; audio.volume = muet ? 0 : 1; audio.play().catch(() => {});
   }
   let extraitFini = false;
   function pauseExtrait() { if (extraitActif) audio.pause(); }
   function reprendreExtrait() { if (extraitActif && !extraitFini && audio.paused) audio.play().catch(() => {}); }
-  function arreterExtrait() { const jouait = extraitActif; extraitActif = false; if (jouait) murmure(); audio.pause(); audio.removeAttribute('src'); try { audio.load(); } catch { /* rien */ } }
+  function arreterExtrait() { const jouait = extraitActif; extraitActif = false; prepare = null; if (jouait) murmure(); audio.pause(); audio.removeAttribute('src'); try { audio.load(); } catch { /* rien */ } }
   function volumeExtrait(v) { audio.volume = muet ? 0 : v; }
 
   function spectre() {
@@ -182,5 +203,5 @@ export function creerSon(saison = 'aucune') {
   }
   function couper(oui) { muet = oui; if (maitre) maitre.gain.value = oui ? 0 : 0.9; audio.volume = oui ? 0 : 1; }
 
-  return { recharger() { catalogue = lireCatalogue(); catalogue.then((C) => { for (const [n, m] of [...morceaux]) m.then((x) => { if (C[n] && (!x || x.i.url !== C[n].url)) { morceaux.delete(n); if (boucles.has(n)) { const L = boucles.get(n); if (L.src) { boucle(n, false); boucle(n, true, 0.8); } } } }); }); }, ctx: () => ctx, sortie: () => parole || maitre, public: public_, suspense, finale: () => sortieFinale, baisser, debloquer, pret, fx, ambiance, jouerExtrait, pauseExtrait, reprendreExtrait, arreterExtrait, volumeExtrait, spectre, couper, estMuet: () => muet, relancerAmbiance() { if (ambianceActive && ctx) ambiance(true); } };
+  return { recharger() { catalogue = lireCatalogue(); catalogue.then((C) => { for (const [n, m] of [...morceaux]) m.then((x) => { if (C[n] && (!x || x.i.url !== C[n].url)) { morceaux.delete(n); if (boucles.has(n)) { const L = boucles.get(n); if (L.src) { boucle(n, false); boucle(n, true, 0.8); } } } }); }); }, ctx: () => ctx, sortie: () => parole || maitre, public: public_, suspense, finale: () => sortieFinale, baisser, debloquer, preparer, ouvertureTv, geler, pret, fx, ambiance, preparerExtrait, jouerExtrait, pauseExtrait, reprendreExtrait, arreterExtrait, volumeExtrait, spectre, couper, estMuet: () => muet, relancerAmbiance() { if (ambianceActive && ctx) ambiance(true); } };
 }

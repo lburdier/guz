@@ -45,6 +45,7 @@ async function partie(nb, format, bilan) {
 
   ecouter('tv', (ev, d) => {
     if (ev === 'fx') { stats.fx[d.type] = (stats.fx[d.type] || 0) + 1; if (d.type === 'atout') bilan.atouts[d.atout] = (bilan.atouts[d.atout] || 0) + 1; return; }
+    if (ev !== 'etat') return;                                                      // le pouls de chaque seconde n'est pas un état
     etatTv = d;
     stats.phases.add(d.phase);
     if (d.manche) { stats.types.add(d.manche.type); if (d.manche.theme) stats.themes.add(d.manche.theme.id); }

@@ -1,11 +1,12 @@
 // GUZ sur le téléphone : la collection, visible partout, et le chemin vers la partie en cours.
 import { creerFond } from './fond.js';
+import { lireCode } from './code.js';
 const A = window.GuzAppli || null, $ = (i) => document.getElementById(i), PC = 'guz-dernier-pc';
 const lire = (k) => { try { if (A) { const v = A.lire(k); if (v) return v; } } catch { /* vieille appli */ } try { return localStorage.getItem(k) || ''; } catch { return ''; } };
 const ecrire = (k, v) => { try { if (A) A.ecrire(k, v); } catch { /* vieille appli */ } try { localStorage.setItem(k, v); } catch { /* stockage fermé */ } };
 const json = (k, d) => { try { return JSON.parse(lire(k)) || d; } catch { return d; } }, vibrer = (n) => { try { navigator.vibrate(n); } catch { /* pas de vibreur */ } };
 const el = (n, props = {}, ...enfants) => { const e = Object.assign(document.createElement(n), props); e.append(...enfants); return e; };
-const calme = matchMedia('(prefers-reduced-motion: reduce)').matches, D = await (await fetch('donnees.json')).json(), ORDRE = ['legendaire', 'epique', 'rare', 'commun'], UN = { legendaire: 'légendaire', epique: 'épique', rare: 'rare', commun: 'commun' };
+const calme = matchMedia('(prefers-reduced-motion: reduce)').matches, D = await (await fetch('donnees.json')).json(), ORDRE = ['gros', 'legendaire', 'epique', 'rare', 'commun'], UN = { gros: 'trop gros', legendaire: 'légendaire', epique: 'épique', rare: 'rare', commun: 'commun' };
 let minuteur = 0; const toast = (t) => { $('toast').textContent = t; $('toast').classList.add('la'); clearTimeout(minuteur); minuteur = setTimeout(() => $('toast').classList.remove('la'), 3200); };
 
 // ---------------------------------------------------------------- la collection
@@ -26,9 +27,9 @@ let choisi = null, vitrine = null; const fond = creerFond($('fond'), { dossier: 
 
 function dresser() {
   $('titre').textContent = profil.nom ? 'La collection ' + eli(profil.nom) : 'Ma collection'; $('compte').textContent = `${n} sur ${liste.length}`; $('jauge').style.width = n / liste.length * 100 + '%'; $('jauge').hidden = !n;
-  for (const k of ORDRE) {
+  for (const k of ORDRE.filter((x) => liste.some((r) => r.rarete === x))) {
     const l = liste.filter((r) => r.rarete === k), cases = el('div', { className: 'cases' });
-    for (const r of l) {
+    for (const r of k === 'gros' ? l.filter((x, i) => gagnes.has(x.id) || i < 6) : l) {                       // les gros lots sont nombreux : ceux qu'on a, et quelques ombres
       const q = gagnes.has(r.id) ? gagnes.get(r.id).length : 0, b = el('button', { type: 'button', className: (q ? '' : 'manque') + (neuf(r.id) ? ' neuf' : '') }, el('img', { src: q ? `r/${r.id}.webp` : `o/${r.id}.webp`, alt: '', loading: 'lazy', decoding: 'async' }));
       b.dataset.id = r.id; b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', q ? r.nom : `Objet ${UN[k]} à gagner`); if (q > 1) b.append(el('em', { textContent: '×' + q })); cases.append(b);
     }
@@ -41,7 +42,7 @@ const jour = (d) => new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', mo
 const noms = (l) => (l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' et ' + l[l.length - 1]);
 function choisir(id, remonter) {
   const r = par.get(id); if (!r) return; const g = gagnes.get(id), k = D.raretes[r.rarete], estNeuf = neuf(id); choisi = id;
-  $('scene').style.setProperty('--r', k.c); { const [a, b] = { legendaire: ['#FFA63A', '#FF6A45'], epique: ['#A45CFF', '#E04DFF'], rare: ['#3C9BFF', '#27C7E8'], commun: ['#9FB6E8', '#7C8CFF'] }[r.rarete] || ['#8A4DFF', '#3F7BFF']; fond.teindre(a, b); } $('rarete').textContent = k.nom; $('nom').textContent = g ? r.nom : 'À gagner';
+  $('scene').style.setProperty('--r', k.c); { const [a, b] = { gros: ['#FF4D6D', '#FFC93A'], legendaire: ['#FFA63A', '#FF6A45'], epique: ['#A45CFF', '#E04DFF'], rare: ['#3C9BFF', '#27C7E8'], commun: ['#9FB6E8', '#7C8CFF'] }[r.rarete] || ['#8A4DFF', '#3F7BFF']; fond.teindre(a, b); } $('rarete').textContent = k.nom; $('nom').textContent = g ? r.nom : 'À gagner';
   $('texte').textContent = g ? r.texte : r.saison ? 'On ne le trouve que pendant les fêtes.' : 'Gagne une partie pour tenter ta chance.';
   const t = g && g[g.length - 1]; $('histoire').textContent = t ? `Gagné le ${jour(t.date)}${t.contre && t.contre.length ? ' contre ' + noms(t.contre) : ''}${g.length > 1 ? `. Tu l'as ${g.length} fois.` : ''}` : '';
   const f = $('fiche'); f.classList.remove('neuve'); void f.offsetWidth; f.classList.add('neuve'); $('partager').hidden = !g;
@@ -76,27 +77,44 @@ window.surFin = (nb) => { cherche = false; tours++; if (!nb) { parties = []; pil
 window.surErreur = () => toast('Cette adresse n\'est pas sur ton réseau.');
 function feuille(titre, ...corps) { $('feuille-titre').textContent = titre; $('feuille-corps').replaceChildren(...corps); $('voile').hidden = false; }
 const fermer = () => { $('voile').hidden = true; };
-function aide() {
-  const encore = el('button', { type: 'button', id: 'chercher-encore', className: 'bouton', textContent: 'Chercher encore', onclick() { encore.disabled = true; encore.textContent = 'Je cherche…'; cherche = false; chercher(); } }), champ = el('input', { inputMode: 'decimal', placeholder: '192.168.1.20:3000', autocomplete: 'off', id: 'adresse' }), derniere = lire(PC).replace('http://', ''); if (derniere) champ.value = derniere;
-  const aller = () => { let v = champ.value.trim().replace(/^https?:\/\//, '').replace(/\/.*$/, ''); if (!/^\d+(\.\d+){3}(:\d+)?$/.test(v)) { toast('Tape l\'adresse affichée par la touche A, par exemple 192.168.1.20:3000.'); return; } if (!v.includes(':')) v += ':3000'; A.rejoindre('http://' + v); };
-  champ.addEventListener('keydown', (e) => { if (e.key === 'Enter') aller(); }); for (const n of ['focus', 'click']) champ.addEventListener(n, () => { try { if (A && A.clavier) A.clavier(); } catch { /* vieille appli */ } });
-  feuille('Trouver la partie', el('p', { textContent: 'Ouvre GUZ sur le PC branché à la télé, et mets ce téléphone sur le même wifi. L\'appli trouve la partie toute seule.' }), encore, el('label', { htmlFor: 'adresse', textContent: 'Ou tape l\'adresse du PC (touche A sur la télé)' }), el('div', { className: 'adresse' }, champ, el('button', { type: 'button', textContent: 'Aller', onclick: aller })));
+/** l'adresse du PC, depuis le code de la télé ou une adresse tapée en entier ; null si ce n'est ni l'un ni l'autre */
+function adresseDe(texte) {
+  const v = String(texte).trim().replace(/^https?:\/\//, '').replace(/,/g, '.').replace(/\/.*$/, ''); if (/^\d{1,3}(\.\d{1,3}){3}(:\d+)?$/.test(v)) return 'http://' + v + (v.includes(':') ? '' : ':3000'); return lireCode(v);
 }
-$('partie').onclick = () => { vibrer(15); if (parties.length === 1) A.rejoindre(parties[0].url); else if (parties.length) feuille('Quelle partie ?', ...parties.map((p) => el('button', { type: 'button', className: 'bouton pc', onclick: () => A.rejoindre(p.url) }, p.nom, el('small', { textContent: p.url.replace('http://', '') })))); else aide(); };
+/** l'appli ouvre la partie elle-même ; un navigateur y va comme sur n'importe quelle page */
+let enRoute = 0;
+function aller(base) { ecrire(PC, base); if (A) { A.rejoindre(base); return; } clearTimeout(enRoute); enRoute = setTimeout(() => { if (!document.hidden) toast('Toujours rien ? Vérifie que ce téléphone est sur le même wifi que le PC du jeu.'); }, 6000); location.href = base + '/m'; }
+/** le code affiché à la télé : six chiffres, regroupés pendant qu'on les tape */
+function saisieCode() {
+  const champ = el('input', { inputMode: 'decimal', placeholder: '482 913', autocomplete: 'off', id: 'code', maxLength: 26, className: 'code' }), valider = () => { const b = adresseDe(champ.value); if (b) { champ.blur(); aller(b); } else toast('Ce code n\'existe pas. Vérifie les chiffres sur la télé.'); };
+  champ.addEventListener('input', () => { if (/[.:,]/.test(champ.value)) return; const c = champ.value.replace(/\D/g, '').slice(0, 10); champ.value = c.length > 6 ? c.replace(/(\d)(?=(\d{3})+$)/g, '$1 ') : c.replace(/^(\d{3})(\d)/, '$1 $2'); if (c.length === 6 && lireCode(c)) vibrer(20); });
+  champ.addEventListener('keydown', (e) => { if (e.key === 'Enter') valider(); }); for (const n of ['focus', 'click']) champ.addEventListener(n, () => { try { if (A && A.clavier) A.clavier(); } catch { /* vieille appli */ } });
+  return [el('label', { htmlFor: 'code', textContent: 'Le code affiché sur la télé' }), el('div', { className: 'adresse' }, champ, el('button', { type: 'button', textContent: 'Entrer', onclick: valider }))];
+}
+function aide() {
+  const encore = el('button', { type: 'button', id: 'chercher-encore', className: 'bouton', textContent: 'Chercher encore', onclick() { encore.disabled = true; encore.textContent = 'Je cherche…'; cherche = false; chercher(); } });
+  feuille('Trouver la partie', el('p', { textContent: 'Ouvre GUZ sur le PC branché à la télé, et mets ce téléphone sur le même wifi. L\'appli trouve la partie toute seule.' }), encore, ...saisieCode());
+}
+/** depuis un navigateur : pas de recherche possible, on passe par le code */
+function entrer() { feuille('Rejoindre une partie', el('p', { textContent: 'Mets ce téléphone sur le même wifi que le PC du jeu, puis tape les six chiffres.' }), ...saisieCode()); setTimeout(() => { const c = $('code'); if (c) c.focus(); }, 60); }
+$('partie').onclick = () => { vibrer(15); if (!A) entrer(); else if (parties.length === 1) A.rejoindre(parties[0].url); else if (parties.length) feuille('Quelle partie ?', ...parties.map((p) => el('button', { type: 'button', className: 'bouton pc', onclick: () => A.rejoindre(p.url) }, p.nom, el('small', { textContent: p.url.replace('http://', '') })))); else aide(); };
 $('feuille-fermer').onclick = fermer; $('voile').onclick = (e) => { if (e.target === $('voile')) fermer(); };
 /** le bouton retour du téléphone : vrai si la page s'en est servie */
 window.surRetour = () => { if (!$('voile').hidden) { fermer(); return true; } if (scrollY > 40) { scrollTo({ top: 0, behavior: 'smooth' }); return true; } return false; };
 
 // ---------------------------------------------------------------- c'est parti
+// un lien d'invitation finit par le code de la partie : on y va tout droit
+let partance = false; function suivreInvitation() { const m = /^#(\d{6}|\d{10})$/.exec(location.hash), b = m && lireCode(m[1]); if (!m) return; history.replaceState(null, '', location.pathname); if (b) { partance = true; feuille('Je t\'emmène à la partie', el('p', { textContent: 'Ce téléphone doit être sur le même wifi que le PC du jeu.' }), el('button', { type: 'button', className: 'bouton', textContent: 'Rejoindre la partie', onclick: () => aller(b) })); setTimeout(() => aller(b), 700); } else toast('Ce lien n\'est plus bon. Demande le code affiché sur la télé.'); }
+suivreInvitation(); addEventListener('hashchange', suivreInvitation);
 dresser();
 $('rayons').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { vibrer(10); choisir(b.dataset.id, true); } });
 $('avant').onclick = () => voisin(-1); $('apres').onclick = () => voisin(1); $('partager').onclick = () => { vibrer(10); partager().catch(() => toast('Le partage n\'a pas marché sur ce téléphone.')); };
-try { const { creerVitrine } = await import('./vitrine.js'); vitrine = creerVitrine($('toile'), { calme, zone: () => [$('partager').offsetTop + 34, $('fiche').offsetTop - 6] }); } catch { vitrine = null; }
+if (!partance) try { const { creerVitrine } = await import('./vitrine.js'); vitrine = creerVitrine($('toile'), { calme, zone: () => [$('partager').offsetTop + 34, $('fiche').offsetTop - 6] }); } catch { vitrine = null; }
 const eveil = () => { if (vitrine) vitrine.marche(!document.hidden && scrollY < $('scene').clientHeight * 0.86); }; addEventListener('scroll', eveil, { passive: true }); document.addEventListener('visibilitychange', () => { eveil(); chercher(); });
 // on ouvre sur la nouveauté, sinon sur la plus belle pièce, sinon sur un objet légendaire à gagner
 const dernier = T.length && neuf(T[T.length - 1].id) ? T[T.length - 1].id : null; choisir(dernier || liste[0].id); if (premiere && n) { vus = [...gagnes.keys()]; ecrire('guz-vus', JSON.stringify(vus)); } eveil();
 if (recus) { toast(recus > 1 ? `${recus} objets ajoutés à ta collection.` : 'Un objet ajouté à ta collection.'); }
 if (location.hash === '#injoignable') { toast('Le PC du jeu ne répond plus.'); }
-if (A) chercher();
+if (A) chercher(); else pilule('libre', 'Rejoindre une partie', 'avec le code de la télé');
 if (!A && 'serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {});
 window.appliPrete = true;

@@ -11,7 +11,7 @@ Un quiz de salon pour 1 à 8 joueurs. La télé affiche un plateau de jeu télé
 | À télécharger | Pour l'installer |
 |---|---|
 | **[Le jeu pour Windows](https://github.com/lburdier/guz/releases/latest/download/GUZ-Windows.zip)** (260 Mo) | Décompresse le fichier, ouvre le dossier `GUZ` et double-clique sur `Lancer-GUZ.bat`. Rien d'autre à installer. |
-| **[L'appli Android](https://github.com/lburdier/guz/releases/latest/download/GUZ.apk)** (3 Mo) | Ouvre le fichier sur ton téléphone. C'est la manette, et la collection en 3D à montrer partout. Facultative : on peut jouer avec le navigateur du téléphone. |
+| **[L'appli Android](https://github.com/lburdier/guz/releases/latest/download/GUZ.apk)** (8 Mo) | Ouvre le fichier sur ton téléphone. C'est la manette, et la collection en 3D à montrer partout. Facultative : on peut jouer avec le navigateur du téléphone. |
 
 Toutes les versions, avec leurs nouveautés : [versions publiées](https://github.com/lburdier/guz/releases).
 
@@ -43,6 +43,11 @@ npm start
 | `M` / `V` | couper le son / couper les voix |
 | `T` | taille des textes |
 | `G` | qualité des graphismes (haute, moyenne, basse) |
+| `P` | mettre la partie en pause, et la reprendre |
+| `Q` / `L` | montrer le QR code et le code / copier le lien d'invitation |
+| `+` / `−` | nombre de manches, de 1 à 15 |
+| `C` | envoyer l'image et le son sur une autre télé |
+| `D` | dans la salle d'attente, faire arriver un gros lot pour voir |
 | `U` | installer la nouvelle version, quand il y en a une |
 | `Échap` deux fois | arrêter la partie |
 
@@ -70,6 +75,14 @@ Le premier arrivé lance la partie depuis son téléphone : express (8 minutes),
 | Les Enchères | On mise avant de voir la question. |
 | La Battle | Les points deviennent de l'énergie. Le dernier debout gagne et ouvre un cadeau. |
 
+## Regarder le plateau depuis sa place
+
+L'œil, en haut du téléphone, installe le joueur derrière son pupitre : la salle, les présentateurs, le public et les autres joueurs en 3D, avec les mêmes gestes et les mêmes écrans que la télé, au même moment. On tourne la tête au doigt, ou en bougeant le téléphone avec l'appli.
+
+## Sur une Android TV
+
+Le plus simple reste un câble HDMI entre le PC et la télé. Par le wifi : installe `GUZ.apk` sur la télé, ou ouvre dans son navigateur l'adresse du PC suivie de `/tele`, puis appuie sur `C` sur le PC. L'image passe directement du PC à la télé, et la télécommande lance, passe et met en pause.
+
 ## Dans la boîte
 
 - 20 personnages, chacun avec sa voix, ses répliques et un atout à jouer une fois par partie. On peut aussi créer le sien sur le téléphone : il est en grand sur son podium, on le tourne et on s'en approche avec les doigts.
@@ -84,6 +97,8 @@ Le premier arrivé lance la partie depuis son téléphone : express (8 minutes),
 ## La collection
 
 Le gagnant de chaque partie ouvre un cadeau : un objet en 3D parmi 62, du cactus de compagnie à la couronne légendaire. L'appli Android les garde tous et les montre sans le PC. Les objets qui restent à gagner apparaissent en silhouette.
+
+Parfois, la boîte est vide. L'alarme sonne et un gros lot arrive tout seul sur le plateau : un bolide sort du tunnel et dérape, un avion fait le tour de la salle, un quartier de Tokyo se monte pièce par pièce, un requin surfe sur une vague. C'est rare, mais la chance monte à chaque partie qui n'en a pas donné.
 
 ![L'appli : une couronne sur son socle, un globe, l'album des objets](docs/appli.jpg)
 
@@ -145,4 +160,5 @@ L'appli se reconstruit avec `appli-android/construire.sh` (outils Android d'Ubun
 - Drapeaux : [flag-icons](https://github.com/lipis/flag-icons) (MIT). Émojis : [Noto Emoji](https://github.com/googlefonts/noto-emoji) (Apache 2.0).
 - Polices : Bagel Fat One et Inter (SIL Open Font).
 - Node.js accompagne la version Windows, avec sa licence.
-- Décor, objets, images et musiques : créés pour GUZ.
+- Gros lots : modèles sous licence CC BY 4.0 ou CC0, chaque auteur est nommé dans [CREDITS.txt](public/tresors/CREDITS.txt).
+- Décor, images et musiques : créés pour GUZ.

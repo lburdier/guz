@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GUZ sur la télé</title><link rel="preload" href="/fonts/bagel-fat-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@import url("/commun/base.css");
+html, body { margin: 0; height: 100%; background: #0b0820; color: #fff; font-family: Inter, system-ui, sans-serif; overflow: hidden; cursor: none; }
+video { position: fixed; inset: 0; width: 100vw; height: 100vh; object-fit: contain; background: #000; opacity: 0; transition: opacity .5s; } body.image video { opacity: 1; }
+#attente { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; text-align: center; gap: 1.6vh; background: radial-gradient(90vw 90vh at 50% 40%, #3b1f8f, #14093e 55%, #0b0820); } #attente[hidden] { display: none; }
+.logo { font: 400 22vh/1 "Bagel Fat One", sans-serif; letter-spacing: -.02em; text-shadow: 0 0 6vh rgba(170,130,255,.75); } #attente h1 { margin: 0; font-weight: 600; font-size: 5.6vh; letter-spacing: -.035em; } #attente p { margin: 0; font-size: 3.3vh; color: #cfc8f5; max-width: 70vw; line-height: 1.4; }
+kbd { font: 700 .95em Inter, sans-serif; background: #fff; color: #17131f; border-radius: .35em; padding: .08em .5em; } #son { position: fixed; left: 50%; bottom: 6vh; transform: translateX(-50%); background: rgba(18,12,44,.85); border-radius: 99vh; padding: 1.6vh 3.4vh; font-size: 2.8vh; } #son[hidden] { display: none; }
+</style></head>
+<body><video autoplay playsinline></video><div id="attente"><div class="logo">GUZ</div><h1>La télé est prête</h1><p>Un instant.</p></div><div id="son" hidden>Appuie sur OK pour mettre le son</div><script type="module" src="/tele/tele.js"></script></body></html>

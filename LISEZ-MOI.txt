@@ -14,13 +14,23 @@ LANCER LE JEU
 3. Le navigateur s'ouvre sur le plateau. Mets-le en plein écran (touche F) sur la télé.
 4. Au premier lancement, Windows demande s'il faut autoriser Node.js sur le réseau : réponds oui,
    pour les réseaux privés. Sans ça, les téléphones ne peuvent pas rejoindre.
-5. Les téléphones doivent être sur le même wifi que le PC. Ils scannent le QR code affiché.
+5. Les téléphones doivent être sur le même wifi que le PC. Ils scannent le QR code affiché, ou tapent le code (voir plus bas).
+6. Le plateau se charge pendant que les ampoules du gros buzzer s'allument. Appuie dessus, ou sur n'importe quelle touche :
+   c'est le générique. Une autre touche le passe.
 
-Touches sur le PC :  Entrée = lancer / passer   F = plein écran   M = couper le son   V = couper les voix
+Un seul GUZ tourne à la fois : si tu le relances, le nouveau ferme l'ancien et prend sa place. Deux jeux ouverts en même
+temps, c'était la cause des téléphones décalés. Pareil pour les onglets : le dernier ouvert garde la main.
+
+Touches sur le PC :  Entrée = lancer / passer / reprendre après une pause   F = plein écran   M = couper le son   V = couper les voix
+                     P = mettre la partie en pause, n'importe quand
+                     Q = montrer le QR code et le code, pour faire entrer quelqu'un   L = copier le lien à envoyer
+                     + et − = choisir le nombre de manches, dans la salle d'attente
                      T = taille des textes à l'écran (petite, normale, grande)
                      G = qualité des graphismes (haute, moyenne, basse)
                      A = montrer l'adresse du PC pendant 15 secondes (elle reste cachée le reste du temps) ;
                          encore A = essayer une autre adresse pour le QR code
+                     C = envoyer l'image et le son du jeu sur une autre télé de la maison (voir « Sur une Android TV »)
+                     D = dans la salle d'attente, faire arriver un gros lot pour voir (personne ne le gagne)
                      U = installer la nouvelle version, quand la télé en annonce une
                      Échap deux fois = arrêter la partie
 
@@ -28,6 +38,19 @@ Les graphismes : le studio est calculé d'avance, caméra par caméra, mais en c
 rallume en direct : la salle s'assombrit, vire au rouge, s'allume en vert, et les mêmes projecteurs éclairent les
 personnages, qui font de vraies ombres sur le plateau. Les personnages, le public et les écrans sont en 3D temps réel.
 Le jeu règle tout seul la finesse de l'image sur ta carte graphique. Si elle saccade quand même, appuie sur G.
+
+
+SUR UNE ANDROID TV
+------------------
+Le plus simple : un câble HDMI entre le PC et la télé. Sinon, par le wifi, trois possibilités :
+  a) L'appli GUZ sur la télé. Installe « Downloader » depuis le Play Store de la télé, tape l'adresse affichée par la touche A
+     du PC, suivie de /apk (par exemple 192.168.1.20:3000/apk), et accepte l'installation. Ouvre GUZ sur la télé : elle trouve
+     le PC toute seule. Sur le PC, dans Chrome, appuie sur C puis « Partager ». Sur la télécommande, OK lance et passe,
+     lecture/pause met en pause.
+  b) Un navigateur sur la télé : ouvre la même adresse suivie de /tele, puis C sur le PC.
+  c) Sans rien installer : dans Chrome sur le PC, menu à trois points, « Caster, enregistrer et partager », « Caster », et choisis
+     la télé. L'image a alors un petit retard.
+Garde la fenêtre du jeu visible sur le PC pendant la partie : c'est lui qui dessine.
 
 
 UNE PARTIE
@@ -39,11 +62,23 @@ Le premier arrivé est le meneur : c'est lui qui lance la partie depuis son tél
   Partie express     2 manches, environ 8 minutes    une manche rapide, puis la Battle finale
   Partie complète    5 manches, environ 25 minutes   le Chrono, une attaque, un mini-jeu, une manche de savoir, la Battle
   Marathon           8 manches, environ 45 minutes   presque toutes les manches, puis la Battle finale
+  À la carte         de 1 à 15 manches, avec + et − sur le téléphone du meneur ou sur le PC. Il y a un raccourci pour 10,
+                     environ 55 minutes. La dernière est toujours la Battle finale, dès qu'on est deux.
 Les manches surprises changent d'une partie à l'autre.
 
 Sur le téléphone, une réponse compte dès que le doigt se pose, même s'il glisse un peu ou si un autre doigt touche l'écran.
 Tant que les réponses ne sont pas ouvertes, la touche secoue la tête : c'est trop tôt. L'écran reste allumé pendant la partie,
 et l'image 3D s'allège toute seule si le téléphone n'arrive pas à suivre.
+
+Le téléphone fait aussi du bruit et vibre : un battement de cœur quand le temps presse, une secousse quand le ballon gonfle, la
+mèche de la roquette qui s'accélère, la tomate qui s'écrase sur l'écran au moment où elle touche ton personnage à la télé.
+Monte le volume du téléphone. Pour couper : le bouton aux trois points, en haut à droite.
+
+Regarder le plateau : l'œil en haut du téléphone t'installe à la place de ton personnage, derrière ton pupitre. Tu vois la salle,
+Guz, Ève et les autres joueurs en 3D, avec leurs gestes, leurs danses, les tomates et les écrans au même moment que sur la télé.
+« Suivre l'action » tourne la tête tout seul vers ce qui se passe. Sinon, fais glisser ton doigt, pince pour zoomer, ou touche un
+visage en bas. Avec l'appli GUZ, tourne simplement le téléphone autour de toi. La vue se ferme dès que c'est à toi de répondre,
+et revient après.
 
 Au début, Ève explique le jeu en une minute sur le grand mur : le téléphone, les points, les atouts, le programme.
 « Passer les explications » sur un téléphone, ou Entrée sur le PC, saute tout. Elle ne le fait qu'une fois : pour la
@@ -78,6 +113,24 @@ Guz l'attrape et le lui donne.
 Avant le Chrono, la Roquette, les Tomates et les Enchères, un joueur choisit le thème : le meneur d'abord, puis le
 dernier au classement. Sur son téléphone, les 34 thèmes défilent en grandes affiches, avec ce qu'on va y trouver ; la
 télé et les autres téléphones montrent celle qu'il est en train de regarder. Il a 40 secondes, et un dé s'il hésite.
+
+
+REJOINDRE SANS QR CODE
+----------------------
+La télé affiche un code de six chiffres à côté du QR code. Sur le téléphone, ouvre  lburdier.github.io/guz , touche
+« Rejoindre une partie » et tape le code. Dans l'appli GUZ, le même code marche aussi. Le téléphone doit être sur le wifi du PC.
+Pour envoyer une invitation : touche L sur le PC, ou « Faire venir quelqu'un » sur un téléphone. Le lien contient le code.
+
+
+ON PERD LA CONNEXION, ON FAIT UNE PAUSE
+---------------------------------------
+Un téléphone qui perd le wifi le dit au bout de deux secondes et revient tout seul dès qu'il peut. Son joueur garde sa place,
+ses points et son atout ; la télé le signale et la partie continue sans l'attendre.
+Pour l'attendre, mets en pause : touche P sur le PC, ou les trois points sur le téléphone du meneur. Le temps, la
+musique et les questions s'arrêtent, et le QR code s'affiche. À la reprise, trois secondes pour se remettre en place.
+Téléphone déchargé ou fermé ? Scanne le QR code avec un autre : le jeu propose de reprendre la place de l'absent.
+Une nouvelle personne peut aussi entrer pendant la partie.
+Si tout le monde a disparu, la partie se met en pause toute seule.
 
 
 LES PERSONNAGES ET LEURS ATOUTS (une fois par partie)
@@ -191,6 +244,11 @@ qualité moyenne ou basse si le PC est vraiment juste.
 LES CADEAUX ET LA COLLECTION
 ----------------------------
 62 objets en 3D : communs, rares, épiques et légendaires. Le hasard évite les objets que le gagnant a déjà.
+Et les gros lots : bolide de course, avion, maison hantée, requin, robot, quartier de Tokyo… Trop gros pour la boîte. Elle s'ouvre
+vide, l'alarme sonne, et l'objet arrive tout seul : il sort du tunnel et dérape, fait le tour de la salle, tombe du ciel, surfe sur
+une vague ou se monte pièce par pièce. Ils sont rares, mais la chance monte à chaque partie qui n'en a pas donné, et ils tombent
+plus souvent le soir du 31 décembre. Pour en voir un sans jouer : touche D dans la salle d'attente.
+Les auteurs des modèles 3D sont dans Serveur/public/tresors/CREDITS.txt.
 Chaque cadeau est gardé avec la date et les adversaires, sur le téléphone et sur le PC (donnees/profils.json).
 « Ma collection » les montre ; on touche un objet pour le voir tourner.
 Chaque profil a un code de 8 caractères : tape-le sur un autre téléphone pour y retrouver ta collection.

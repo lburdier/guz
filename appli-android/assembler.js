@@ -9,7 +9,7 @@ fs.mkdirSync(SORTIE, { recursive: true });
 for (const f of fs.readdirSync(path.join(__dirname, 'web'))) if (fs.statSync(path.join(__dirname, 'web', f)).isFile()) copier(path.join(__dirname, 'web', f), f);
 for (const id of ids) { copier(path.join(P, 'tresors', id + '.glb'), 'tresors/' + id + '.glb'); copier(path.join(P, 'visuels/r', id + '.webp'), 'r/' + id + '.webp'); copier(path.join(P, 'visuels/o', id + '.webp'), 'o/' + id + '.webp'); }
 copier(path.join(P, 'vendor/three.min.js'), 'three.min.js'); copier(path.join(P, 'fonts/bagel-fat-one-latin-400-normal.woff2'), 'polices/bagel.woff2'); copier(path.join(P, 'fonts/inter-latin-wght-normal.woff2'), 'polices/inter.woff2');
-copier(path.join(P, 'm/fond.js'), 'fond.js'); for (const f of ['calme.webp', 'calme-coeur.webp']) copier(path.join(P, 'visuels/fond', f), 'fond/' + f);
+copier(path.join(P, 'm/fond.js'), 'fond.js'); copier(path.join(P, 'commun/code.js'), 'code.js'); for (const f of ['calme.webp', 'calme-coeur.webp']) copier(path.join(P, 'visuels/fond', f), 'fond/' + f);
 for (const n of [180, 192, 512]) copier(path.join(P, 'appli', `icone-${n}.png`), `icone-${n}.png`);
 fs.writeFileSync(path.join(SORTIE, 'donnees.json'), JSON.stringify({ recompenses: d.recompenses, raretes: d.raretes }));
 const tout = []; (function lister(r) { for (const e of fs.readdirSync(path.join(SORTIE, r), { withFileTypes: true })) e.isDirectory() ? lister(r + e.name + '/') : tout.push(r + e.name); })('');

@@ -2,7 +2,7 @@
 // Les vitres (réponses, barre du haut…) montrent ce même fond, flouté d'avance : le verre dépoli ne coûte plus rien, même sur un petit téléphone.
 const NUIT = '#0D0920', charger = (u) => new Promise((ok, non) => { const i = new Image(); i.onload = () => ok(i); i.onerror = non; i.src = u; });
 /** tout ce qui est en verre pendant la partie */
-const VITRES = '#tete, .atout, .etiquette, .rep, .raccourcis button, .format, .morceau, .bascule, .rond-de';
+const VITRES = '#tete, .atout, .etiquette, .rep, .raccourcis button, .manches, .morceau, .bascule, .rond-de';
 const toile = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; };
 
 /** `dossier` : où sont les images ; `voile` : assombrir le milieu, derrière les textes de la partie ; `verre` : préparer le fond flouté des vitres */

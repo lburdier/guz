@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <title>GUZ — le plateau</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="/appli/icone-192.png">
+<link rel="preload" href="/fonts/bagel-fat-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/commun/base.css">
+<link rel="stylesheet" href="/tv/ouverture.css">
 <link rel="stylesheet" href="/tv/tv.css">
 </head>
 <body>
@@ -14,6 +17,44 @@
 <div id="annonce" role="status" aria-live="polite"></div>
 <div id="pops" aria-hidden="true"></div>
 <div id="flash" aria-hidden="true"></div>
+
+<!-- l'écran de chargement : là tout de suite, avant le moindre programme. Le buzzer allume ses ampoules à mesure que le plateau arrive. -->
+<div id="ouverture" class="charge" role="dialog" aria-modal="true" aria-label="GUZ">
+  <div class="scene-o">
+    <div class="soleil" aria-hidden="true"><i></i></div>
+    <div class="trame" aria-hidden="true"></div>
+    <div class="nuit" aria-hidden="true"></div>
+    <div class="faisceau g" aria-hidden="true"></div><div class="faisceau d" aria-hidden="true"></div>
+    <div class="cadre-o">
+      <div class="troupe" aria-hidden="true"></div>
+      <div class="plancher" aria-hidden="true"></div>
+      <div class="logo-o" aria-label="GUZ"><b data-l="G">G</b><b data-l="U">U</b><b data-l="Z">Z</b></div>
+      <svg class="gros-buzzer" viewBox="0 0 640 400" aria-hidden="true">
+        <defs>
+          <clipPath id="trou"><path d="M-40 -200H680V262H468A148 76 0 0 1 172 262H-40Z"/></clipPath>
+          <radialGradient id="dome" cx=".36" cy=".2" r=".95"><stop offset="0" stop-color="#FF8A70"/><stop offset=".42" stop-color="#FF4434"/><stop offset="1" stop-color="#D21E1B"/></radialGradient>
+          <linearGradient id="flanc" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#7E0D12"/><stop offset=".3" stop-color="#C21D1C"/><stop offset=".62" stop-color="#A81518"/><stop offset="1" stop-color="#6B0A10"/></linearGradient>
+          <linearGradient id="socle" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#F7F8FF"/><stop offset="1" stop-color="#C6CBE4"/></linearGradient>
+          <filter id="flou" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="9"/></filter>
+        </defs>
+        <ellipse cx="320" cy="322" rx="292" ry="64" fill="#0B0420" opacity=".62" filter="url(#flou)"/>
+        <path d="M40 262v30a280 104 0 0 0 560 0v-30z" fill="#7C83A8"/><ellipse cx="320" cy="262" rx="280" ry="104" fill="url(#socle)"/>
+        <ellipse cx="320" cy="262" rx="182" ry="78" fill="#171226"/>
+        <g class="ampoules"></g>
+        <g clip-path="url(#trou)"><g class="dome"><path d="M172 176v86a148 76 0 0 0 296 0v-86z" fill="url(#flanc)"/><ellipse cx="320" cy="176" rx="148" ry="76" fill="url(#dome)"/><ellipse cx="282" cy="142" rx="64" ry="19" fill="#fff" opacity=".42" transform="rotate(-9 282 142)"/><ellipse class="allume" cx="320" cy="176" rx="148" ry="76" fill="#FFE9A8"/></g></g>
+      </svg>
+      <p class="etape" role="status">On allume la salle</p>
+      <div class="invite-o" hidden><button type="button" data-o="ouvrir"><kbd>Entrée</kbd><span>pour ouvrir le plateau</span></button><p>F : plein écran. P : pause. M : son. V : voix. T : taille des textes. G : graphismes.</p></div>
+      <progress max="100" value="0" aria-label="Chargement du jeu"></progress>
+    </div>
+    <div class="defile" aria-hidden="true"></div>
+    <div class="bouquet" aria-hidden="true"></div>
+  </div>
+  <div class="blanc" aria-hidden="true"></div>
+</div>
+<noscript><p style="position:fixed;inset:0;display:grid;place-items:center;color:#fff;background:#1b1036;font:600 24px system-ui">GUZ a besoin de JavaScript pour s'afficher.</p></noscript>
+
+<script type="module" src="/tv/ouverture.js"></script>
 <script src="/vendor/qrcode.js"></script>
 <script type="module" src="/tv/tv.js"></script>
 </body>

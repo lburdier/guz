@@ -325,6 +325,25 @@
   ],
   "eveMinuit": [
    "Dans dix minutes, on change d'année. Guz, surtout, ne touche à rien."
+  ],
+  "vide": [
+   "Ah. Elle est vide. C'est gênant, ça.",
+   "Mais… y a rien dedans ! Ève, t'as encore oublié ?",
+   "Vide. Bon. Fais semblant d'être content.",
+   "Y a rien. Attends… c'est quoi ce bruit ?"
+  ],
+  "alerte": [
+   "Reculez tous ! Ça, ça rentrait pas dans la boîte !",
+   "Oh non. Ils l'ont vraiment commandé. Poussez-vous !",
+   "Gros lot ! Gros lot ! Planquez les tasses !",
+   "Écartez-vous, ça arrive, et ça freine pas !"
+  ],
+  "grosLot": [
+   "C'est pour toi ! Par contre, tu te débrouilles pour le ramener.",
+   "Le gros lot ! T'as une place de parking, au moins ?",
+   "Voilà, c'est cadeau. L'assurance, c'est pas nous.",
+   "On a réussi à le faire rentrer. Pour le sortir, on verra.",
+   "Magnifique ! Et ça passe pas dans l'ascenseur, j'ai vérifié."
   ]
  },
  "aide": {

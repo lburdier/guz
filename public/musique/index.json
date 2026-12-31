@@ -92,5 +92,54 @@
  },
  "vote": {
   "duree": 0.16
+ },
+ "ouverture": {
+  "duree": 10.8,
+  "tempo": 126
+ },
+ "lot-alarme": {
+  "duree": 3.2
+ },
+ "lot-moteur": {
+  "duree": 5.6
+ },
+ "lot-avion": {
+  "duree": 7.6
+ },
+ "lot-helico": {
+  "duree": 7.4
+ },
+ "lot-chute": {
+  "duree": 2.75
+ },
+ "lot-impact": {
+  "duree": 2.6
+ },
+ "lot-pose": {
+  "duree": 1.6
+ },
+ "lot-treuil": {
+  "duree": 5.4
+ },
+ "lot-trappe": {
+  "duree": 4.4
+ },
+ "lot-fusee": {
+  "duree": 5.8
+ },
+ "lot-vague": {
+  "duree": 6.4
+ },
+ "lot-train": {
+  "duree": 6.0
+ },
+ "lot-piece1": {
+  "duree": 0.5
+ },
+ "lot-piece2": {
+  "duree": 0.5
+ },
+ "lot-piece3": {
+  "duree": 0.5
  }
 }

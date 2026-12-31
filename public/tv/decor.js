@@ -92,7 +92,13 @@ export function creerDecor(rendu, { saison, qualite, cameras }) {
   // la profondeur est tirée d'un seul rayon par point : au bord des objets elle est dentelée. On la lisse le long du contour, sans mélanger l'objet et le fond, puis on l'élargit de deux points
   const mLisse = passe('precision highp float; precision highp sampler2D; uniform sampler2D t; in vec2 u; out vec4 c; float l(ivec2 p){ vec2 x = texelFetch(t, clamp(p, ivec2(0), textureSize(t, 0) - 1), 0).rg; float k = (x.r * 65280. + x.g * 255.) / 65535.; return k * k * (2. - 1. / 60.) + 1. / 60.; } void main(){ ivec2 p = ivec2(gl_FragCoord.xy); float a = l(p), n = a, m = a; for (int i = -2; i <= 2; i++) for (int j = -2; j <= 2; j++) { float v = l(p + ivec2(i, j)); n = min(n, v); m = max(m, v); } if (m > n * 1.10) { float s = sqrt(n * m); vec4 k = vec4(0.); for (int i = -3; i <= 3; i++) for (int j = -3; j <= 3; j++) { float v = l(p + ivec2(i, j)), w = exp(-float(i * i + j * j) / 4.5); k += v > s ? vec4(w, w * v, 0., 0.) : vec4(0., 0., w, w * v); } a = mix(k.w / max(k.z, 1e-5), k.y / max(k.x, 1e-5), smoothstep(.36, .64, k.x / (k.x + k.z))); } c = vec4(a, a, 0., 1.); }', { t: { value: null } });
   const mProf = passe('precision highp float; precision highp sampler2D; uniform sampler2D t; in vec2 u; out vec4 c; float l(ivec2 p){ return texelFetch(t, clamp(p, ivec2(0), textureSize(t, 0) - 1), 0).r; } void main(){ ivec2 p = ivec2(gl_FragCoord.xy); float a = l(p), m = a; for (int i = -2; i <= 2; i++) for (int j = -2; j <= 2; j++) m = max(m, l(p + ivec2(i, j))); c = vec4(a, m, 0., 1.); }', { t: { value: null } });
-  const lireImage = (u, large) => fetch(u).then((r) => (r.ok ? r.blob() : null)).then((b) => b && createImageBitmap(b, Object.assign({ premultiplyAlpha: 'none', colorSpaceConversion: 'none', imageOrientation: 'flipY' }, large ? { resizeWidth: large, resizeHeight: Math.round(large * 9 / 16), resizeQuality: 'medium' } : {}))).catch(() => null);
+  // trois essais par image : un réseau occupé ou une mémoire pleine, ça passe souvent la fois d'après
+  async function lireImage(u, large) {
+    for (let i = 0; i < 3; i++) {
+      try { const r = await fetch(u); if (r.status === 404) return null; if (!r.ok) throw new Error(u); return await createImageBitmap(await r.blob(), Object.assign({ premultiplyAlpha: 'none', colorSpaceConversion: 'none', imageOrientation: 'flipY' }, large ? { resizeWidth: large, resizeHeight: Math.round(large * 9 / 16), resizeQuality: 'medium' } : {})); }
+      catch { await new Promise((ok) => setTimeout(ok, 250 + 450 * i)); }
+    } return null;
+  }
   const texture = (im, o = {}) => { const t = new THREE.Texture(im); Object.assign(t, { flipY: false, generateMipmaps: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, colorSpace: THREE.NoColorSpace }, o); t.needsUpdate = true; return t; };
   const vues = new Map(); let horloge = 0;
   async function charger(nom, d) {
@@ -105,7 +111,7 @@ export function creerDecor(rendu, { saison, qualite, cameras }) {
   function vue(nom) {
     let v = vues.get(nom); if (!v) { v = { nom, T: null, pret: null, vu: 0 }; vues.set(nom, v); }
     v.vu = ++horloge;
-    if (!v.T && !v.pret) v.pret = (async () => { for (const d of dossiers) { const T = await charger(nom, d); if (T) { v.T = T; break; } } if (!v.T) v.vide = true; menage(); return v; })();
+    if (!v.T && !v.pret) v.pret = (async () => { for (const d of dossiers) { const T = await charger(nom, d); if (T) { v.T = T; break; } } if (v.T) v.echecs = 0; else { v.vide = true; v.echecs = (v.echecs || 0) + 1; if (v.echecs < 6) setTimeout(() => { v.pret = null; }, 900 * v.echecs); } menage(); return v; })();      // ratée : on retente un peu plus tard, au lieu de rester dans le noir
     return v;
   }
   function menage() { const L = [...vues.values()].filter((v) => v.T).sort((a, b) => b.vu - a.vu); for (const v of L.slice(GARDE)) { for (const x of Object.values(v.T)) x.dispose(); v.T = null; v.pret = null; } }

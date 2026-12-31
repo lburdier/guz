@@ -18,6 +18,7 @@ const { ambianceDe, deTheme } = require('./lib/ambiances');
 const voixEleven = require('./lib/voix-elevenlabs-poser');
 const { chargerManches } = require('./lib/manches');
 const { creerMaj } = require('./lib/mise-a-jour');
+const unSeul = require('./lib/un-seul');
 const DONNEES = require('./public/commun/persos.json');
 const PAQUET = require('./package.json'), APPLI = PAQUET.appli || '1.0', SITE = process.env.GUZ_SITE || PAQUET.homepage || '';
 let POCHETTES = {}; try { POCHETTES = require('./public/visuels/musiques.json'); } catch { /* pas d'images de morceaux */ }
@@ -60,8 +61,8 @@ const R = {
   echo: { n: 4, texte: 15, resultat: 5.4, longueurs: [4, 5, 6, 7], note: 0.62, juste: 40, complet: 300, rapide: 200 },
   dessin: { n: 4, texte: 46, resultat: 8, avance: 9, gain: 300, vitesse: 400, artiste: 200 },
   quidenous: { n: 5, texte: 14, resultat: 7.5, gain: 300, elu: 150 },
-  cadeau: { attente: 14, remise: 17 },
-  gel: 8, volAtout: 150, bancoGain: 300, bancoPerte: 150,
+  cadeau: { attente: 14, remise: 17, depart: 6.4, vitrine: 9.4 },      // un gros lot : l'alarme, puis l'arrivée (DONNEES.arrivees), puis le temps de l'admirer
+  gel: 8, volAtout: 150, trajet: 0.15, duel: 0.06, bancoGain: 300, bancoPerte: 150,
 };
 // les manches où tout le monde répond en même temps
 const COLLECTIVES = new Set(['chrono', 'battle', 'vraifaux', 'image', 'nombre', 'mise', 'ballon', 'echo', 'dessin', 'quidenous']);
@@ -172,16 +173,16 @@ function historiquePublic() {
 const etat = {
   phase: 'accueil',
   joueurs: [],
-  reglages: { format: 'complete', aide: true },
+  reglages: { format: 'complete', nb: 5, aide: true },
   manches: [], mancheIndex: -1,
   utilisees: new Set(),
   q: null, reponses: {}, verrouilles: new Set(), pertes: {},
   choisisseurId: null, finChoixA: 0,
   porteurId: null, buzzeurId: null, finReponseA: 0,
   cible: null, transfert: null, resultat: null, boom: null, final: null, cadeau: null,
-  mises: {}, finMiseA: 0, proposes: [], aide: null, dessin: [],
+  mises: {}, finMiseA: 0, proposes: [], aide: null, dessin: [], pause: null,
 };
-let compteurQ = 0;
+let compteurQ = Date.now() % 1e8;                       // jamais les mêmes numéros d'un lancement à l'autre : un téléphone resté ouvert confondrait deux questions
 const joueur = (id) => etat.joueurs.find((j) => j.id === id);
 const connectes = () => etat.joueurs.filter((j) => j.connecte);
 const meneur = () => connectes()[0] || etat.joueurs[0] || null;
@@ -197,7 +198,7 @@ function etatPublic() {
   const montrerQ = q && ['question', 'reponseBuzz', 'cible', 'transfert', 'resultat', 'boom'].includes(etat.phase);
   const me = meneur();
   return {
-    maintenant: now, phase: etat.phase, saison: SAISON, voix: Object.keys(VOIX).length, installation: installation || undefined, version: PAQUET.version, maj: MAJ.etat || undefined, vitesse: VITESSE,
+    maintenant: now, r: revision, pouls: POULS, pause: etat.pause && { depuis: etat.pause.depuis, par: etat.pause.par, vide: etat.pause.vide || undefined, finA: etat.pause.finA || undefined }, phase: etat.phase, saison: SAISON, voix: Object.keys(VOIX).length, installation: installation || undefined, version: PAQUET.version, maj: MAJ.etat || undefined, vitesse: VITESSE,
     joueurs: etat.joueurs.map((j) => ({
       id: j.id, nom: j.nom, perso: j.perso, couleur: j.couleur, motif: j.motif, score: j.score, connecte: j.connecte,
       creation: j.creation || null, cv: j.cv || 0, images: Object.keys(j.images || {}),
@@ -230,14 +231,23 @@ function etatPublic() {
 }
 
 // ---------------------------------------------------------------- diffusion (SSE)
-const flux = new Set();
-function envoyer(evenement, objet) {
-  const data = 'event: ' + evenement + '\ndata: ' + JSON.stringify(objet) + '\n\n';
-  for (const f of flux) { try { f.res.write(data); } catch { /* flux fermé */ } }
+const flux = new Set(), POULS = 1000; let revision = 0;
+const paquet = (evenement, objet) => 'event: ' + evenement + '\ndata: ' + JSON.stringify(objet) + '\n\n';
+function ecrire(f, data) { try { if (f.res.writableLength > 3e6) f.res.destroy(); else f.res.write(data); } catch { /* flux fermé */ } }      // un téléphone parti sans prévenir ne garde pas des mégaoctets en attente
+function envoyer(evenement, objet) { const data = paquet(evenement, objet); for (const f of flux) ecrire(f, data); }
+/** l'état de la partie, pour tout le monde. La liste des thèmes et les anciennes parties pèsent les trois quarts du message : pendant une question, on ne les renvoie pas à qui les a déjà. */
+function diffuser() {
+  revision++; const e = etatPublic(), tout = paquet('etat', e), alleger = !['accueil', 'choixTheme', 'final'].includes(etat.phase); let leger = null;
+  for (const f of flux) if (alleger && f.v && f.tout) ecrire(f, leger || (leger = paquet('etat', Object.assign({}, e, { themes: undefined, historique: undefined })))); else { ecrire(f, tout); f.tout = true; }
 }
-const diffuser = () => envoyer('etat', etatPublic());
+// la vue dans le plateau : la télé raconte ce qu'elle montre, et seuls les téléphones qui regardent le reçoivent. Personne ne regarde : rien ne circule.
+const regards = new Set(), ecransTele = new Map(), ECRANS = ['mur', 'dalles', 'bandeau'];
+function compterRegards(neuf) { for (const p of [...regards]) if (![...flux].some((f) => f.pid === p)) regards.delete(p); const d = paquet('regards', { n: regards.size, neuf: !!neuf }); for (const f of flux) if (f.pid === 'tv') ecrire(f, d); }
+function raconter(texte) { const d = 'event: scene\ndata: ' + texte + '\n\n'; for (const f of flux) if (regards.has(f.pid)) ecrire(f, d); }
+// un battement par seconde : la télé et les téléphones savent tout de suite que la liaison est coupée, et gardent la même heure que ce PC
+setInterval(() => { if (flux.size) envoyer('pouls', { t: Date.now(), r: revision }); }, POULS).unref();
 // les derniers effets sont numérotés pour Unreal, qui les lit par /api/etat?depuis=N
-const journalFx = [], BAVARDS = new Set(['pompe', 'note', 'trait']); let numeroFx = 0;
+const journalFx = [], BAVARDS = new Set(['pompe', 'note', 'trait', 'tele']); let numeroFx = 0;
 const fx = (type, d = {}) => {
   if (!BAVARDS.has(type)) { journalFx.push(Object.assign({ n: ++numeroFx, type }, d)); if (journalFx.length > 60) journalFx.shift(); }
   envoyer('fx', Object.assign({ type }, d));
@@ -251,16 +261,43 @@ function reveillon() {
 }
 
 // ---------------------------------------------------------------- minuterie de phase
-let minuterie = null, minuterieFn = null;
+let minuterie = null, minuterieFn = null, minuterieA = 0;
 function annuler() { if (minuterie) clearTimeout(minuterie); minuterie = null; minuterieFn = null; }
 function planifierMs(delai, fn) {
   annuler();
-  minuterieFn = fn;
-  minuterie = setTimeout(() => { const f = minuterieFn; minuterie = null; minuterieFn = null; if (f) f(); }, Math.max(0, delai));
+  minuterieFn = fn; armer(delai);
 }
+function armer(delai) { minuterieA = Date.now() + Math.max(0, delai); minuterie = setTimeout(() => { const f = minuterieFn; minuterie = null; minuterieFn = null; if (f) f(); }, Math.max(0, delai)); }
 const planifier = (sec, fn) => planifierMs(ms(sec), fn);
+// ---------------------------------------------------------------- la pause
+// Tout s'arrête : les chronos, les réponses, la musique. On en profite pour laisser revenir quelqu'un. À la reprise, chaque heure de fin est repoussée d'autant.
+const PERMIS_EN_PAUSE = new Set(['regard', 'rejoindre', 'profilJoueur', 'reprendre', 'danse', 'buzzer', 'mesure', 'arreter', 'tele']);
+function mettreEnPause(par, vide) {
+  if (etat.pause) return oui();
+  if (etat.phase === 'accueil' || etat.phase === 'final') return non('Il n\'y a rien à mettre en pause.');
+  const t = Date.now(); etat.pause = { depuis: t, par: par || null, vide: !!vide, finA: 0, reste: minuterie ? Math.max(0, minuterieA - t) : null };
+  if (minuterie) clearTimeout(minuterie); minuterie = null; diffuser(); return oui();
+}
+function reprendre() {
+  const p = etat.pause; if (!p) return non('Le jeu n\'est pas en pause.'); if (p.finA) return oui();
+  p.finA = Date.now() + ms(3.2); p.fil = setTimeout(finPause, ms(3.2)); diffuser(); return oui();
+}
+function decaler(d) {
+  const plus = (o, ...L) => { if (o) for (const k of L) if (o[k]) o[k] += d; }, q = etat.q, m = manche();
+  plus(etat, 'finChoixA', 'finMiseA', 'finReponseA'); plus(etat.cible, 'finA'); plus(etat.cadeau, 'finA', 'ouvertA'); plus(m, 'tapisA'); plus(q, 'ouvreA', 'finA', 'finReelle', 'montreA', 'debutA');
+  if (q && q.ballons) for (const b of Object.values(q.ballons)) plus(b, 't', 'r'); for (const x of Object.values(etat.reponses)) plus(x, 't'); for (const j of etat.joueurs) plus(j, 'gelJusqua');
+}
+function finPause() {
+  const p = etat.pause; if (!p) return; clearTimeout(p.fil); const t = Date.now(), q = etat.q; etat.pause = null; let reste = p.reste;
+  if (q && q.epreuve === 'echo' && etat.phase === 'question' && p.depuis < q.ouvreA) {                       // l'écho s'est arrêté au milieu de sa mélodie : on la rejoue du début
+    decaler(t - p.depuis); q.montreA = t + ms(0.9); q.ouvreA = q.montreA + q.pas * q.suite.length + ms(0.35); q.finA = q.finReelle = q.ouvreA + q.duree; reste = q.finReelle - t; q.reprise = (q.reprise || 0) + 1;
+  } else decaler(t - p.depuis);
+  if (reste != null && minuterieFn) armer(reste); diffuser();
+}
+const oublierPause = () => { if (etat.pause) { clearTimeout(etat.pause.fil); etat.pause = null; } };
+
 function passer() {
-  if (!minuterieFn || !PASSABLES.has(etat.phase)) return false;
+  if (etat.pause || !minuterieFn || !PASSABLES.has(etat.phase)) return false;
   if (etat.phase === 'aide') { annuler(); etat.aide = null; etat.reglages.aide = false; mancheSuivante(); return true; }          // on passe toute la présentation, pas une page
   const f = minuterieFn; annuler(); f(); return true;
 }
@@ -314,7 +351,7 @@ function fabriquer(t, b) {
 // ce que la télé et les téléphones ont le droit de savoir d'une épreuve en cours
 function epreuvePublique(q) {
   const fini = etat.phase === 'resultat';
-  if (q.epreuve === 'ballon') return { type: 'ballon', ballons: Object.fromEntries(Object.entries(q.ballons).map(([k, b]) => [k, { n: b.n, t: b.t, creve: b.creve }])), fuite: R.ballon.fuite * VITESSE, repos: ms(R.ballon.repos), max: R.ballon.limite[1], tendu: q.limite * 0.8, limite: fini ? q.limite : undefined };
+  if (q.epreuve === 'ballon') return { type: 'ballon', ballons: Object.fromEntries(Object.entries(q.ballons).map(([k, b]) => [k, { n: b.n, t: b.t, creve: b.creve, c: b.c }])), fuite: R.ballon.fuite * VITESSE, repos: ms(R.ballon.repos), max: R.ballon.limite[1], tendu: q.limite * 0.8, limite: fini ? q.limite : undefined };
   if (q.epreuve === 'echo') return { type: 'echo', suite: q.suite, montreA: q.montreA, pas: q.pas, faits: q.faits, rates: q.rates };
   if (q.epreuve === 'dessin') return { type: 'dessin', artiste: q.artiste, debutA: q.debutA, mot: fini ? q.mot : undefined };
   return { type: q.epreuve, qui: q.qui, votes: fini ? q.votes : undefined, elus: fini ? q.elus : undefined };
@@ -415,7 +452,7 @@ function ouvrirQuestion() {
     const a = j.attente; j.attente = {};
     for (const e of Object.keys(a)) effetSurQuestion(j, e);
   }
-  planifierMs(q.finReelle - Date.now(), tempsEcoule);
+  planifierMs(q.finReelle - Date.now() + ms(R.trajet), tempsEcoule);
   diffuser();
 }
 
@@ -425,7 +462,7 @@ function tempsEcoule() {
   if (m.type === 'chrono') return cloreChrono();
   if (m.type === 'battle') return cloreBattle();
   if (COLLECTIVES.has(m.type)) return cloreSpeciale();
-  if (m.type === 'tomates') return revelerTomates(null, null, 0);
+  if (m.type === 'tomates') return duel && duel.q === etat.q ? planifierMs(ms(R.duel), tempsEcoule) : revelerTomates(null, null, 0);
   if (m.type === 'roquette') { bruler(); return m.meche <= 0 ? boom() : rateRoquette(-1); }
 }
 
@@ -516,11 +553,13 @@ function cloreSpeciale() {
 // ---- les épreuves : ballon, écho, gribouillage, qui de nous
 // un ballon qu'on ne pompe plus fuit doucement : on calcule sa taille au moment où on la demande
 const taille = (b, t) => (b ? Math.max(0, b.n - Math.max(0, t - b.t - ms(R.ballon.repos)) / 1000 * R.ballon.fuite * VITESSE) : 0);
-function pomper(j, n) {
+// le téléphone envoie le total de ses coups (c) : si le wifi en perd un paquet, le suivant le rattrape. Les anciennes pages envoient des coups (n).
+function pomper(j, m) {
   const q = etat.q, now = Date.now(); if (!q || q.epreuve !== 'ballon' || etat.phase !== 'question') return non('Pas maintenant.');
-  if (now < q.ouvreA) return non('Trop tôt.'); if (now > q.finA) return non('Trop tard.'); if (j.gelJusqua > now) return non('Tu es gelé.');
-  const b = q.ballons[j.id] || (q.ballons[j.id] = { n: 0, t: now, creve: false, reserve: 3, r: now }); if (b.creve) return non('Il a éclaté !');
-  b.reserve = Math.min(4, b.reserve + (now - b.r) / 1000 * R.ballon.cadence * VITESSE); b.r = now; const k = Math.min(Math.max(1, Math.min(4, Math.round(Number(n) || 1))), Math.floor(b.reserve)); if (k < 1) return oui({ n: b.n });      // plus vite que ça, c'est un robot
+  if (now < q.ouvreA) return non('Trop tôt.'); if (now > q.finA + ms(R.trajet)) return non('Trop tard.'); if (j.gelJusqua > now) return non('Tu es gelé.');
+  const b = q.ballons[j.id] || (q.ballons[j.id] = { n: 0, t: now, creve: false, reserve: 4, r: now, c: 0 }), total = Number.isFinite(m.c) ? Math.round(m.c) : null; if (b.creve) return Object.assign(non('Il a éclaté !'), { creve: true });
+  const veut = total != null ? Math.max(0, total - b.c) : Math.max(1, Math.min(4, Math.round(Number(m.n) || 1))); if (total != null) b.c = Math.max(b.c, total);
+  b.reserve = Math.min(total != null ? 14 : 4, b.reserve + (now - b.r) / 1000 * R.ballon.cadence * VITESSE); b.r = now; const k = Math.min(veut, Math.floor(b.reserve)); if (k < 1) return oui({ n: taille(b, now) });      // plus vite que ça, c'est un robot
   b.reserve -= k; b.n = taille(b, now) + k; b.t = now;
   if (b.n < q.limite) { fx('pompe', { id: j.id, n: Math.round(b.n * 10) / 10 }); return oui({ n: b.n }); }
   b.n = q.limite; b.creve = true; etat.reponses[j.id] = { choix: 0, t: now }; fx('creve', { id: j.id });
@@ -569,11 +608,11 @@ function cloreEpreuve(q, m, res, L) {
   for (const j of L) { const r = etat.reponses[j.id], vise = r && q.qui[r.choix], ok = !!r && elus.includes(vise), elu = elus.includes(j.id), pts = (ok ? X.gain : 0) + (elu ? X.elu : 0); res[j.id] = { choix: r ? r.choix : -1, ok, elu, gain: pts ? gagner(j, pts) : 0, voix: (V[j.id] || []).length }; }
   reveler(res, X.resultat, ouvrirQuestion, { epreuve: 'quidenous' });
 }
-function estimer(j, valeur) {
+function estimer(j, valeur, quand = Date.now()) {
   const q = etat.q, m = manche(), now = Date.now(); if (!q || !m || m.type !== 'nombre' || etat.phase !== 'question') return non('Pas maintenant.');
   if (now < q.ouvreA) return non('Trop tôt.'); if (j.gelJusqua > now) return non('Tu es gelé.'); if (etat.reponses[j.id]) return non('Tu as déjà répondu.');
   const v = Number(valeur); if (!Number.isFinite(v) || v < q.nombre.min || v > q.nombre.max) return non('Nombre hors limites.');
-  etat.reponses[j.id] = { choix: 0, valeur: v, t: now };
+  etat.reponses[j.id] = { choix: 0, valeur: v, t: Math.max(q.ouvreA, Math.min(quand, q.finA)) };
   if (connectes().every((x) => etat.reponses[x.id])) cloreSpeciale(); else diffuser();
   return oui();
 }
@@ -621,21 +660,29 @@ function boom() {
 }
 
 // ---- manche « Tomates » : le premier qui buzze répond ; s'il a bon, il arrose qui il veut
-function buzz(j) {
+let duel = null;
+function buzz(j, quand = Date.now()) {
   const q = etat.q, m = manche(), now = Date.now();
-  if (etat.phase !== 'question' || !m || m.type !== 'tomates') return non('Pas maintenant.');
+  if (etat.phase !== 'question' || !m || m.type !== 'tomates') return non(etat.phase === 'reponseBuzz' ? 'Un autre a été plus rapide.' : 'Pas maintenant.');
   if (now < q.ouvreA) return non('Trop tôt.');
   if (j.gelJusqua > now) return non('Tu es gelé.');
   if (etat.verrouilles.has(j.id)) return non('Tu as déjà tenté ta chance.');
+  if (duel && duel.q === q) { if (!duel.L.some((x) => x.j === j)) duel.L.push({ j, t: quand }); return oui(); }
+  const D_ = duel = { q, L: [{ j, t: quand }] }, trancher = () => { if (duel === D_) duel = null; if (etat.pause || etat.phase !== 'question' || etat.q !== q) return; prendreLaMain(D_.L.sort((a, b) => a.t - b.t)[0].j); };
+  // deux buzz presque en même temps : on attend l'autre un instant, puis on compare les doigts
+  if (connectes().some((x) => x !== j && !etat.verrouilles.has(x.id) && !(x.gelJusqua > now))) setTimeout(trancher, ms(R.duel)); else trancher();
+  return oui();
+}
+function prendreLaMain(j) {
+  const q = etat.q, now = Date.now();
   annuler();
   q.restant = q.finA - now;
   etat.buzzeurId = j.id;
   etat.finReponseA = now + ms(R.tomates.reponse);
   etat.phase = 'reponseBuzz';
   fx('buzz', { id: j.id, buzzer: j.buzzer || 'classique' });
-  planifier(R.tomates.reponse, () => rateBuzz(j, -1));
+  planifierMs(ms(R.tomates.reponse) + ms(R.trajet), () => rateBuzz(j, -1));
   diffuser();
-  return oui();
 }
 function rateBuzz(j, choix) {
   annuler();
@@ -650,7 +697,7 @@ function rateBuzz(j, choix) {
   q.finA = Date.now() + Math.max(q.restant || 0, ms(5));
   q.finReelle = q.finA;
   etat.phase = 'question';
-  planifierMs(q.finA - Date.now(), tempsEcoule);
+  planifierMs(q.finA - Date.now() + ms(R.trajet), tempsEcoule);
   diffuser();
 }
 function revelerTomates(gagnant, cible, perte, gain, miroir) {
@@ -736,12 +783,12 @@ function cloreBattle() {
 
 // ---------------------------------------------------------------- déroulé
 function lancer() {
-  rechargerThemes();
+  oublierPause(); rechargerThemes();
   if (!themesJouables().length) return non('Aucun thème jouable dans le dossier « themes ».');
   if (!connectes().length) return non('Il faut au moins un joueur.');
   etat.utilisees = new Set();
   for (const j of etat.joueurs) reinitJoueur(j);
-  const types = composer(connectes().length, etat.reglages.format);
+  const types = composer(connectes().length, etat.reglages.nb);
   etat.manches = types.map((type) => ({ type, themeId: null, n: 0, total: 0 }));
   etat.mancheIndex = -1;
   etat.q = null; etat.resultat = null; etat.final = null; etat.cadeau = null; etat.boom = null; etat.cible = null;
@@ -752,7 +799,7 @@ function lancer() {
 }
 // ---- la présentation : Ève montre comment on joue sur le grand mur, une page après l'autre
 function pageAide(i) {
-  const express = etat.reglages.format === 'express', seul = connectes().length < 2, pages = ['bonjour', 'telephone', 'vitesse', 'atouts', 'programme', ...(express ? [] : ['danse']), 'fin'].filter((p) => !(seul && p === 'atouts'));
+  const express = etat.reglages.nb <= 2, seul = connectes().length < 2, pages = ['bonjour', 'telephone', 'vitesse', 'atouts', 'programme', ...(express ? [] : ['danse']), 'fin'].filter((p) => !(seul && p === 'atouts'));
   if (i >= pages.length) { etat.aide = null; etat.reglages.aide = false; return mancheSuivante(); }      // vue une fois : la partie suivante démarre tout de suite, sauf si on la redemande
   etat.phase = 'aide'; etat.aide = { page: pages[i], n: i + 1, total: pages.length };
   planifier(R.aide[pages[i]], () => pageAide(i + 1));
@@ -760,15 +807,22 @@ function pageAide(i) {
 }
 // le menu de la partie : une manche où on s'attaque, une épreuve où on joue, une où il faut savoir ; et jamais les mêmes deux fois de suite
 let recentes = [];
-function composer(n, format) {
+const NB_MANCHES = { express: 2, complete: 5, marathon: 8 }, MAX_MANCHES = 15, formatDe = (nb) => Object.keys(NB_MANCHES).find((k) => NB_MANCHES[k] === nb) || 'libre-' + nb;
+/** le menu pour n joueurs : le Chrono pour commencer, la Battle pour finir, et entre les deux on alterne attaque, épreuve et savoir */
+function composer(n, nb) {
   if (process.env.GUZ_MANCHES) return process.env.GUZ_MANCHES.split(',');
-  const pret = (t) => (!SPECIALES[t] || SPECIALES[t].length >= 6) && (!EPREUVES[t] || n >= EPREUVES[t]), ancien = (t) => recentes.lastIndexOf(t), ATTAQUE = ['roquette', 'tomates'], SAVOIR = ['vraifaux', 'image', 'nombre', 'mise'], JEUX = Object.keys(EPREUVES), pris = [];
-  const tirer = (L, k) => { const x = melanger(L.filter((t) => pret(t) && !pris.includes(t))).sort((a, b) => ancien(a) - ancien(b)).slice(0, k); pris.push(...x); return x; };
-  let menu;
-  if (n < 2) menu = format === 'express' ? ['chrono', ...tirer([...JEUX, 'vraifaux', 'image', 'nombre'], 1)] : ['chrono', ...melanger(format === 'marathon' ? [...tirer(JEUX, 2), ...tirer(SAVOIR, 2)] : [...tirer(JEUX, 1), ...tirer(SAVOIR, 1)])];
-  else if (format === 'express') menu = [...tirer([...JEUX, 'chrono', 'vraifaux', 'image'], 1), 'battle'];
-  else { const k = format === 'marathon' ? 2 : 1; menu = ['chrono', ...melanger([...tirer(ATTAQUE, k), ...tirer(JEUX, k), ...tirer(SAVOIR, k)]), 'battle']; }
-  recentes = [...recentes, ...pris].slice(-12); return menu;
+  const seul = n < 2, pret = (t) => (!SPECIALES[t] || SPECIALES[t].length >= 6) && (!EPREUVES[t] || n >= EPREUVES[t]), ancien = (t) => recentes.lastIndexOf(t);
+  const F = { attaque: seul ? [] : ['roquette', 'tomates'], jeu: Object.keys(EPREUVES).filter(pret), savoir: ['vraifaux', 'image', 'nombre', 'mise', ...(nb > 8 ? ['chrono'] : [])].filter(pret) };
+  const menu = [], combien = (t) => menu.filter((x) => x === t).length, fin = !seul && nb > 1 ? ['battle'] : [], milieu = () => nb - fin.length - menu.length;
+  if (seul || nb > 2) menu.push('chrono'); else if (nb === 2) menu.push(tirer([...F.jeu, 'chrono', 'vraifaux', 'image'].filter(pret))); else menu.push(tirer([...F.jeu, ...F.savoir, 'chrono']));
+  function tirer(L) { return melanger(L).sort((a, b) => combien(a) - combien(b) || ancien(a) - ancien(b))[0]; }      // jamais jouée ce soir d'abord, puis la plus ancienne
+  let tour = [];
+  while (milieu() > 0) {
+    if (!tour.length) { const avant = Object.keys(F).find((k) => F[k].includes(menu[menu.length - 1])); tour = melanger(Object.keys(F).filter((k) => F[k].length)); if (tour.length > 1 && tour[0] === avant) tour.push(tour.shift()); }
+    const L = F[tour.shift()], neuves = L.filter((t) => !combien(t)), reste = Object.values(F).flat().some((t) => !combien(t)); if (!neuves.length && reste) continue;      // une famille épuisée laisse la place, tant qu'il reste des manches jamais vues
+    const t = tirer(neuves.length ? neuves : L); if (t === menu[menu.length - 1] && Object.values(F).flat().length > 1) continue; menu.push(t);
+  }
+  recentes = [...recentes, ...menu.filter((t) => t !== 'chrono')].slice(-12); return [...menu, ...fin];
 }
 function reinitJoueur(j) {
   Object.assign(j, { score: 0, serie: 0, atout: true, gelJusqua: 0, bazar: false, caches: [], attente: {}, double: false, banco: false, bouclier: false, chance: false, miroir: false, espion: false, energie: null, elimine: false });
@@ -870,8 +924,15 @@ function finPartie() {
 }
 function montrerFinal() { annuler(); etat.phase = 'final'; diffuser(); }
 // ---- le cadeau du gagnant : il l'ouvre sur son téléphone, Guz le lui remet sur le plateau
+/** la chance d'un gros lot : rare, mais elle monte à chaque partie qui n'en a pas donné, et le soir du réveillon ils tombent plus souvent */
+function chanceGros() {
+  if (process.env.GUZ_GROS) return Number(process.env.GUZ_GROS);
+  let sans = 0; for (let i = parties.length - 2; i >= 0 && !parties[i].gros && sans < 12; i--) sans++;
+  const d = new Date(), fete = (d.getMonth() === 11 && d.getDate() === 31) || (d.getMonth() === 0 && d.getDate() === 1); return Math.min(0.6, fete ? 0.18 + 0.12 * sans : 0.07 + 0.045 * sans);
+}
 function annoncerCadeau(j, ordre) {
-  const r = profils.tirer(j.code, SAISON);
+  const r = profils.tirer(j.code, SAISON, chanceGros());
+  if (r.gros && parties.length) { parties[parties.length - 1].gros = r.id; if (!MODE_TEST || process.env.GUZ_TEST === 'ecrire') ecrireParties(parties); }
   etat.cadeau = { id: j.id, finA: Date.now() + ms(R.cadeau.attente), ouvert: false, objet: null, _objet: r.id, _contre: ordre.slice(1).map((x) => x.nom) };
   etat.phase = 'cadeau';
   planifier(R.cadeau.attente, ouvrirCadeau);
@@ -882,20 +943,50 @@ function ouvrirCadeau() {
   const c = etat.cadeau, j = c && joueur(c.id);
   if (!c || c.ouvert) return;
   const t = { id: c._objet, date: new Date().toISOString(), contre: c._contre, score: j ? j.score : 0 };
-  Object.assign(c, { ouvert: true, objet: c._objet, ouvertA: Date.now(), duree: ms(R.cadeau.remise), tresor: t });
+  const lot = DONNEES.recompenses.find((x) => x.id === c._objet), dure = lot && lot.gros ? R.cadeau.depart + (DONNEES.arrivees[lot.gros.arrivee] || 5) + R.cadeau.vitrine : R.cadeau.remise;
+  Object.assign(c, { ouvert: true, objet: c._objet, ouvertA: Date.now(), duree: ms(dure), tresor: t });
   if (j && j.code) profils.donner(j.code, t);
   fx('cadeau', { id: c.id, objet: c.objet });
-  planifier(R.cadeau.remise, montrerFinal);
+  planifier(dure, montrerFinal);
   diffuser();
 }
 function retourAccueil() {
-  annuler();
+  annuler(); oublierPause();
   etat.joueurs = etat.joueurs.filter((j) => j.connecte);
   for (const j of etat.joueurs) reinitJoueur(j);
   Object.assign(etat, { phase: 'accueil', aide: null, mises: {}, manches: [], mancheIndex: -1, q: null, resultat: null, final: null, cadeau: null, boom: null, cible: null, transfert: null, porteurId: null, buzzeurId: null, choisisseurId: null });
   rechargerThemes();
   diffuser();
 }
+
+// ---------------------------------------------------------------- qui est là, qui est parti
+// Un téléphone est là si sa liaison est ouverte et s'il donne signe de vie. Un wifi qui lâche ne prévient pas : au bout de neuf secondes de silence, on le compte parti.
+const SILENCE = 9000;
+function presence() {
+  const t = Date.now(); let change = false;
+  for (const j of etat.joueurs) {
+    const la = [...flux].some((f) => f.pid === j.id && (!f.v || t - f.vu < SILENCE)) || t < (j.sursis || 0); if (la === j.connecte) continue;
+    j.connecte = la; change = true; clearTimeout(j.depart);
+    if (la) { if (j.partiA) fx('retour', { id: j.id }); j.partiA = 0; }
+    else { j.partiA = t; fx('depart', { id: j.id }); j.depart = setTimeout(() => { if (!j.connecte && etat.phase === 'accueil') { etat.joueurs = etat.joueurs.filter((x) => x !== j); diffuser(); } }, ms(20)); }
+  }
+  if (change) { diffuser(); sansLui(); } return change;
+}
+/** quelqu'un est parti : la partie n'attend pas une réponse qui ne viendra plus */
+function sansLui() {
+  if (etat.pause) return; const C = connectes(), q = etat.q, m = manche(), t = Date.now(), parti = (id) => { const j = joueur(id); return !j || (!j.connecte && t - (j.partiA || 0) > ms(5)); };
+  if (!C.length) { if (!['accueil', 'final'].includes(etat.phase) && etat.joueurs.some((j) => j.v)) mettreEnPause(null, true); return; }      // plus personne : on attend, au lieu de jouer dans le vide
+  if (etat.phase === 'choixTheme' && parti(etat.choisisseurId)) { etat.choisisseurId = choisir(C).id; etat.survol = null; etat.finChoixA = Math.max(etat.finChoixA, t + ms(20)); if (minuterieFn) { const f = minuterieFn; planifierMs(etat.finChoixA - t, f); } return diffuser(); }
+  if (etat.phase === 'mise' && C.every((j) => etat.mises[j.id] != null)) return fermerMises();
+  if (etat.phase !== 'question' || !q || !m || t < q.ouvreA) return;
+  if (q.epreuve === 'dessin' && parti(q.artiste)) return cloreSpeciale();
+  if (q.epreuve === 'ballon' || !COLLECTIVES.has(m.type)) return;
+  const attendus = C.filter((j) => !(m.type === 'battle' && j.elimine) && j.id !== q.artiste); if (attendus.length && attendus.every((j) => etat.reponses[j.id])) (m.type === 'chrono' ? cloreChrono : m.type === 'battle' ? cloreBattle : cloreSpeciale)();
+}
+setInterval(() => { if (etat.joueurs.length && !presence() && etat.joueurs.some((j) => !j.connecte)) sansLui(); }, 1000).unref();
+/** les places que quelqu'un peut reprendre, avec son score et son atout */
+const placePublique = (j, code) => ({ id: j.id, nom: j.nom, perso: j.perso, couleur: j.couleur, score: j.score, creation: j.creation || null, cv: j.cv || 0, images: Object.keys(j.images || {}), toi: !!code && j.code === code });
+const enPartie = () => !['accueil', 'final'].includes(etat.phase);
 
 // ---------------------------------------------------------------- actions des joueurs
 const oui = (x) => Object.assign({ ok: true }, x || {});
@@ -949,13 +1040,18 @@ function nettoyerProfil(m, j) {
 
 function rejoindre(m) {
   const deja = m.pid && joueur(m.pid);
-  if (deja) { if (m.code || !deja.code) deja.code = profils.accorder(m.code, deja.nom, m.tresors).code; return oui({ pid: deja.id, profil: profils.lire(deja.code) }); }
-  if (etat.joueurs.length >= R.maxJoueurs) return non('Le plateau est complet (8 joueurs).');
+  if (deja) { if ((m.code || !deja.code) && !m.prete) deja.code = profils.accorder(m.code, deja.nom, m.tresors).code; return oui({ pid: deja.id, profil: m.prete ? undefined : profils.lire(deja.code) }); }
+  if (m.place) {                                                             // il jouait déjà : il reprend sa place, d'où il veut
+    const j = joueur(m.place); if (!j) return non('Cette place n\'existe plus.'); if (j.connecte) return non(`${j.nom} est déjà revenu.`);
+    j.sursis = Date.now() + ms(6); presence(); return oui({ pid: j.id, repris: true, profil: !m.code || m.code === j.code ? profils.lire(j.code) : undefined, prete: !!m.code && m.code !== j.code });
+  }
+  { const L = etat.joueurs.filter((j) => !j.connecte), n = cle(String(m.nom || '')), j = m.v && !m.neuf && n && L.find((x) => cle(x.nom) === n); if (j) return Object.assign(non(), { e: undefined, place: placePublique(j, m.code) }); }      // même prénom qu'un absent : c'est sûrement lui
+  if (etat.joueurs.length >= R.maxJoueurs) return non(etat.joueurs.some((j) => !j.connecte) ? 'Le plateau est complet. Si tu jouais déjà, reprends ta place.' : 'Le plateau est complet (8 joueurs).');
   const p = nettoyerProfil(m, null);
   if (!p.nom) return non('Choisis un prénom ou un pseudo.');
   const libres = DONNEES.couleurs.map((_, i) => i).filter((i) => !etat.joueurs.some((x) => x.couleur === i));
   const j = {
-    id: crypto.randomBytes(5).toString('hex'), nom: p.nom,
+    id: crypto.randomBytes(5).toString('hex'), nom: p.nom, v: !!m.v, sursis: 0,
     perso: p.perso || choisir(DONNEES.persos).id,
     couleur: p.couleur != null ? p.couleur : (libres.length ? libres[0] : 0),
     motif: p.motif || 0, connecte: false, creation: p.creation || null, cv: 0, images: {}, buzzer: p.buzzer || 'classique',
@@ -971,7 +1067,9 @@ function rejoindre(m) {
   return oui({ pid: j.id, profil: profils.lire(j.code) });
 }
 
-function repondre(j, choix) {
+/** l'instant où le doigt s'est posé, à l'heure de ce PC. Un wifi lent ne coûte plus de points ; au-delà d'une seconde et demie, on ne remonte pas plus loin. */
+const auDoigt = (m) => { const n = Date.now(), t = Number(m && m.t); return Number.isFinite(t) && t > 0 ? Math.max(n - 1500, Math.min(n, t)) : n; };
+function repondre(j, choix, quand = Date.now()) {
   const q = etat.q, m = manche(), now = Date.now();
   if (!q || !m) return non('Pas de question en cours.');
   if (!Number.isInteger(choix) || choix < 0 || choix >= q.choix.length) return non('Réponse inconnue.');
@@ -988,7 +1086,7 @@ function repondre(j, choix) {
       if (q.artiste === j.id) return non('C\'est toi qui dessines !');
       if (q.epreuve && q.epreuve !== 'dessin' && q.epreuve !== 'quidenous') return non('Pas de réponse à donner ici.');
       if (faux && j.chance && q.bonne >= 0) return rejoue();
-      etat.reponses[j.id] = { choix, t: now };
+      etat.reponses[j.id] = { choix, t: Math.max(q.ouvreA, Math.min(quand, q.finA)) };
       const attendus = etat.joueurs.filter((x) => x.connecte && !(m.type === 'battle' && x.elimine) && x.id !== q.artiste);
       if (attendus.every((x) => etat.reponses[x.id])) (m.type === 'chrono' ? cloreChrono : m.type === 'battle' ? cloreBattle : cloreSpeciale)();
       else diffuser();
@@ -1066,7 +1164,14 @@ function agir(m) {
   const j = tv ? null : joueur(m.pid);
   if (!tv && !j) return non('Joueur inconnu : rescanne le QR code.');
   const chef = tv || (meneur() && j.id === meneur().id);
+  if (etat.pause && !PERMIS_EN_PAUSE.has(m.a)) return non('C\'est la pause.');
   switch (m.a) {
+    case 'tele':                                          // la télé dit aux téléphones : le coup porte maintenant
+      if (!tv) return non(); fx('tele', { quoi: String(m.quoi || '').slice(0, 20), id: joueur(m.id) ? m.id : undefined }); return oui();
+    case 'regard':                                        // ce téléphone montre le plateau depuis la place de son joueur
+      if (!j) return non(); if (m.oui) regards.add(j.id); else regards.delete(j.id); compterRegards(m.oui); return oui({ tele: [...flux].some((f) => f.pid === 'tv'), ecrans: Object.fromEntries([...ecransTele].map(([k, x]) => [k, x.n])) });
+    case 'pause': return chef ? mettreEnPause(tv ? null : j.id) : non('Seul le meneur met le jeu en pause.');
+    case 'reprendre': return chef || (etat.pause && etat.pause.par === j.id) ? reprendre() : non('Le meneur relance la partie.');
     case 'profil': {
       if (!j) return non();
       if (etat.phase !== 'accueil') return non('On ne change plus de tenue pendant la partie.');
@@ -1076,7 +1181,7 @@ function agir(m) {
     }
     case 'danse': {                                       // les touches de danse : quand on n'a rien à répondre, son personnage danse sur la télé
       if (!j || !DONNEES.danses.some((x) => x.id === m.danse)) return non('Danse inconnue.');
-      const occupe = (etat.phase === 'question' && !etat.reponses[j.id] && !etat.verrouilles.has(j.id) && !j.elimine) || (etat.phase === 'mise' && etat.mises[j.id] == null) || (etat.phase === 'reponseBuzz' && etat.buzzeurId === j.id) || (etat.phase === 'cadeau' && etat.cadeau && etat.cadeau.id === j.id);
+      const occupe = !etat.pause && ((etat.phase === 'question' && !etat.reponses[j.id] && !etat.verrouilles.has(j.id) && !j.elimine) || (etat.phase === 'mise' && etat.mises[j.id] == null) || (etat.phase === 'reponseBuzz' && etat.buzzeurId === j.id) || (etat.phase === 'cadeau' && etat.cadeau && etat.cadeau.id === j.id));
       if (occupe) return non('Réponds d\'abord, tu danseras après.');
       if (Date.now() - (j.derniereDanse || 0) < 500) return oui();
       j.derniereDanse = Date.now(); fx('danse', { id: j.id, danse: m.danse });
@@ -1093,7 +1198,8 @@ function agir(m) {
       return oui();
     case 'reglage':
       if (!chef || etat.phase !== 'accueil') return non('Réservé au meneur, avant la partie.');
-      if (['complete', 'express', 'marathon'].includes(m.format)) etat.reglages.format = m.format;
+      if (NB_MANCHES[m.format]) Object.assign(etat.reglages, { format: m.format, nb: NB_MANCHES[m.format] });
+      if (Number.isInteger(m.nb)) { const nb = Math.max(1, Math.min(MAX_MANCHES, m.nb)); Object.assign(etat.reglages, { nb, format: formatDe(nb) }); }
       if (typeof m.aide === 'boolean') etat.reglages.aide = m.aide;
       diffuser();
       return oui();
@@ -1108,14 +1214,14 @@ function agir(m) {
     case 'theme':
       if (!(tv || chef || j.id === etat.choisisseurId)) return non('Ce n\'est pas à toi de choisir.');
       return choisirTheme(m.themeId);
-    case 'repondre': return j ? repondre(j, m.choix) : non();
-    case 'estimer': return j ? estimer(j, m.valeur) : non();
+    case 'repondre': return j ? repondre(j, m.choix, auDoigt(m)) : non();
+    case 'estimer': return j ? estimer(j, m.valeur, auDoigt(m)) : non();
     case 'miser': return j ? miser(j, m.mise) : non();
-    case 'pompe': return j ? pomper(j, m.n) : non();
+    case 'pompe': return j ? pomper(j, m) : non();
     case 'note': return j ? jouerNote(j, m.i) : non();
     case 'trait': return j ? tracer(j, m) : non();
     case 'mot': return j ? motADessiner(j, !!m.change) : non();
-    case 'buzz': return j ? buzz(j) : non();
+    case 'buzz': return j ? buzz(j, auDoigt(m)) : non();
     case 'cibler': {
       if (!j || etat.phase !== 'cible' || !etat.cible || etat.cible.id !== j.id) return non('Pas maintenant.');
       const c = joueur(m.cibleId);
@@ -1156,6 +1262,7 @@ function agir(m) {
 
 // ---------------------------------------------------------------- réseau
 function adresses() {
+  if (MODE_TEST && process.env.GUZ_ADRESSE) return process.env.GUZ_ADRESSE.split(',').map((ip) => ({ nom: 'essai', ip }));
   const liste = [];
   for (const [nom, infos] of Object.entries(os.networkInterfaces())) {
     for (const i of infos || []) {
@@ -1221,6 +1328,12 @@ function servirFichier(req, res, base, relatif, cache) {
 
 let port = Number(arg('port') || process.env.PORT || 3000);
 
+const faites = new Map();                               // les dernières réponses, pour une action renvoyée parce que le wifi a perdu la première
+const EMPREINTE = unSeul.empreinteDe(RACINE), chezNous = (req) => /^(::ffff:)?127\.|^::1$/.test(req.socket.remoteAddress || '');
+const relais = new Set(), ipDe = (req) => String(req.socket.remoteAddress || '').replace(/^::ffff:/, '').replace(/^::1$/, '127.0.0.1');
+const envoyerImage = (f, m) => { try { f.res.write('event: image\ndata: ' + JSON.stringify(m) + '\n\n'); } catch { /* fermé */ } }, relayer = (qui, m) => { for (const f of relais) if (f.qui === qui) envoyerImage(f, m); };
+/** l'adresse de ce PC sur le même réseau que cet appareil */
+const voisine = (ip) => { const L = adresses(), tete = ip.split('.').slice(0, 3).join('.') + '.', x = L.find((a) => a.ip.startsWith(tete)); return x ? x.ip : ip === '127.0.0.1' || !L.length ? '127.0.0.1' : L[0].ip; };
 const serveur = http.createServer((req, res) => {
   let url;
   try { url = new URL(req.url, 'http://x'); } catch { res.writeHead(400); return res.end(); }
@@ -1232,24 +1345,33 @@ const serveur = http.createServer((req, res) => {
     res.writeHead(200, { 'Content-Type': 'text/event-stream; charset=utf-8', 'Cache-Control': 'no-cache, no-transform', Connection: 'keep-alive', 'X-Accel-Buffering': 'no' });
     res.write('retry: 1500\n\n');
     req.socket.setNoDelay(true);
-    const f = { res, pid };
+    const f = { res, pid, v: url.searchParams.get('v') || '', vu: Date.now(), tout: false };
     flux.add(f);
-    const j = joueur(pid);
-    if (j) { j.connecte = true; clearTimeout(j.depart); }
     if (pid === 'tv' && etat.phase === 'accueil') rechargerThemes();
-    diffuser();
+    if (joueur(pid)) joueur(pid).sursis = 0;
+    if (pid === 'tv') setImmediate(() => compterRegards(true));
+    if (!presence()) { if (pid === 'tv') diffuser(); else { ecrire(f, paquet('etat', etatPublic())); f.tout = true; } }      // un téléphone qui se rebranche ne dérange pas les autres
     req.on('close', () => {
-      flux.delete(f);
-      const jj = joueur(pid);
-      if (!jj || [...flux].some((x) => x.pid === pid)) return;
-      jj.connecte = false;
-      clearTimeout(jj.depart);
-      jj.depart = setTimeout(() => {
-        if (!jj.connecte && etat.phase === 'accueil') { etat.joueurs = etat.joueurs.filter((x) => x !== jj); diffuser(); }
-      }, ms(20));
-      diffuser();
+      flux.delete(f); if (regards.has(pid)) setTimeout(compterRegards, 4000); const j = joueur(pid); if (!j || !j.connecte || [...flux].some((x) => x.pid === pid)) return;
+      j.sursis = Date.now() + ms(2.5); setTimeout(presence, ms(2.5) + 20);                                    // une coupure de deux secondes ne compte pas
     });
     return;
+  }
+
+  // l'image du jeu sur une autre télé (voir public/tv/diffusion.js) : le serveur met le PC et la télé en relation, puis ils se parlent en direct
+  if (chemin === '/flux-image') {
+    const f = { res, qui: url.searchParams.get('qui') === 'pc' ? 'pc' : 'tele', id: String(url.searchParams.get('id') || '').replace(/[^0-9a-f]/g, '').slice(0, 12), ip: ipDe(req) };
+    res.writeHead(200, { 'Content-Type': 'text/event-stream; charset=utf-8', 'Cache-Control': 'no-cache, no-transform', Connection: 'keep-alive', 'X-Accel-Buffering': 'no' }); res.write('retry: 1500\n\n'); req.socket.setNoDelay(true); relais.add(f);
+    const vie = setInterval(() => { try { res.write(': \n\n'); } catch { /* fermé */ } }, 15000); req.on('close', () => { clearInterval(vie); relais.delete(f); if (f.qui === 'tele') relayer('pc', { de: f.id, type: 'adieu' }); }); return;
+  }
+  if (chemin === '/api/image' && req.method === 'POST') {
+    let t = ''; req.setEncoding('utf8'); req.on('data', (d) => { t += d; if (t.length > 60000) req.destroy(); });
+    req.on('end', () => {
+      let m = null; try { m = JSON.parse(t); } catch { /* illisible */ } res.writeHead(204, { 'Cache-Control': 'no-store' }); res.end(); if (!m || typeof m.type !== 'string') return;
+      // Chrome cache l'adresse de chaque appareil derrière un nom en « .local », que l'autre ne sait pas toujours trouver : on remet la vraie
+      const vraie = (ip) => JSON.parse(JSON.stringify(m).replace(/[0-9a-f]{8}-[0-9a-f-]{27}\.local/g, ip));
+      if (req.headers['x-guz'] === 'pc') { for (const f of relais) if (f.qui === 'tele' && (m.a === '*' || m.a === f.id)) envoyerImage(f, vraie(voisine(f.ip))); } else { const de = String(m.de || '').slice(0, 12), x = [...relais].find((f) => f.qui === 'tele' && f.id === de); if (x || m.type === 'adieu') relayer('pc', { ...vraie(ipDe(req)), de }); }
+    }); return;
   }
 
   const im = /^\/creation\/([0-9a-f]{10})\/(tete|carte|dessin)$/.exec(chemin);
@@ -1272,12 +1394,28 @@ const serveur = http.createServer((req, res) => {
     return;
   }
 
+  if (chemin === '/api/scene' && req.method === 'POST') {      // la télé raconte : le texte passe tel quel aux téléphones qui regardent
+    if (req.headers['x-guz'] !== 'tv') { res.writeHead(403); return res.end(); } let t = '';
+    req.setEncoding('utf8'); req.on('data', (d) => { t += d; if (t.length > 60000) req.destroy(); }); req.on('end', () => { if (t[0] === '{' && !/[\r\n]/.test(t)) raconter(t); res.writeHead(204, { 'Cache-Control': 'no-store' }); res.end(); }); return;
+  }
+  const ec = /^\/api\/ecran\/([a-z]+)$/.exec(chemin);
+  if (ec && ECRANS.includes(ec[1])) {                     // ce que montrent le grand mur et les écrans de la télé, en petit
+    if (req.method === 'POST') {
+      if (req.headers['x-guz'] !== 'tv') { res.writeHead(403); return res.end(); } const L = []; let n = 0; req.on('data', (d) => { n += d.length; if (n > 600000) req.destroy(); else L.push(d); });
+      req.on('end', () => { const b = Buffer.concat(L), type = b.toString('latin1', 8, 12) === 'WEBP' ? 'image/webp' : b[0] === 0xff ? 'image/jpeg' : null; if (type) { const x = { b, type, n: ((ecransTele.get(ec[1]) || {}).n || 0) + 1 }; ecransTele.set(ec[1], x); raconter(JSON.stringify({ e: { [ec[1]]: x.n } })); } res.writeHead(204, { 'Cache-Control': 'no-store' }); res.end(); }); return;
+    }
+    const x = ecransTele.get(ec[1]); if (!x) { res.writeHead(404); return res.end(); } res.writeHead(200, { 'Content-Type': x.type, 'Content-Length': x.b.length, 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' }); return res.end(x.b);
+  }
+
   if (chemin === '/api/action' && req.method === 'POST') {
     let corps = '';
     req.on('data', (d) => { corps += d; if (corps.length > 20000) req.destroy(); });
     req.on('end', () => {
       let r;
-      try { r = agir(JSON.parse(corps || '{}')); } catch (e) { console.error(e); r = non('Erreur du serveur.'); }
+      try {
+        const m = JSON.parse(corps || '{}'), k = typeof m.k === 'string' && m.k.length <= 24 ? (m.pid || '') + '|' + m.k : null; r = k && faites.get(k);
+        if (!r) { r = agir(m); if (k) { faites.set(k, r); if (faites.size > 600) faites.delete(faites.keys().next().value); } }
+      } catch (e) { console.error(e); r = non('Erreur du serveur.'); }
       res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
       res.end(JSON.stringify(r));
     });
@@ -1296,9 +1434,21 @@ const serveur = http.createServer((req, res) => {
   if (chemin === '/api/dessin') {                      // le dessin en cours, pour une télé qui vient de se recharger
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }); return res.end(JSON.stringify(etat.dessin || []));
   }
+  if (chemin === '/api/ici') {                         // un signe de vie toutes les quatre secondes ; la réponse redonne l'heure
+    const pid = url.searchParams.get('pid') || '', j = joueur(pid), t = Date.now(); for (const f of flux) if (f.pid === pid) f.vu = t; if (j && !j.connecte) presence();
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }); return res.end(JSON.stringify({ t: Date.now(), r: revision, la: !!j, relie: [...flux].some((f) => f.pid === pid) }));
+  }
+  if (chemin === '/api/places') {                      // qui a perdu la connexion, et peut reprendre sa place
+    const code = url.searchParams.get('code') || ''; res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+    return res.end(JSON.stringify({ enCours: enPartie(), pause: !!etat.pause, joueurs: etat.joueurs.length, max: R.maxJoueurs, places: etat.joueurs.filter((j) => !j.connecte).map((j) => placePublique(j, code)) }));
+  }
+  if (chemin === '/api/ceder' && req.method === 'POST') {      // un GUZ plus récent vient d'être lancé sur ce PC : celui-ci lui laisse la place (voir lib/un-seul.js)
+    if (!chezNous(req) || !req.headers['x-guz']) { res.writeHead(403); return res.end(); }
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', Connection: 'close' }); res.end('{"ok":true}'); console.log('\n  Un autre GUZ vient d\'être lancé : il prend la suite, cette fenêtre se ferme.'); fx('cede'); serveur.close(); setTimeout(() => process.exit(unSeul.DEJA), 350); return;
+  }
   if (chemin === '/api/info') {
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
-    return res.end(JSON.stringify({ port, adresses: adresses().map((a) => ({ nom: a.nom, url: 'http://' + a.ip + ':' + port + '/m' })), saison: SAISON, appli: APPLI, site: SITE }));
+    return res.end(JSON.stringify({ version: PAQUET.version, empreinte: EMPREINTE, port, adresses: adresses().map((a) => ({ nom: a.nom, url: 'http://' + a.ip + ':' + port + '/m' })), saison: SAISON, appli: APPLI, site: SITE }));
   }
 
   if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405); return res.end(); }
@@ -1333,6 +1483,8 @@ const serveur = http.createServer((req, res) => {
   }
   if (chemin === '/') chemin = '/tv/index.html';
   else if (chemin === '/m' || chemin === '/m/') chemin = '/m/index.html';
+  else if (chemin === '/tele' || chemin === '/tele/') chemin = '/tele/index.html';
+  else if (chemin === '/apk') { res.writeHead(302, { Location: '/appli/GUZ.apk' }); return res.end(); }
   else if (chemin === '/appli' || chemin === '/appli/') chemin = '/appli/index.html';
   else if (chemin === '/favicon.ico') { res.writeHead(204); return res.end(); }
   const longCache = chemin.startsWith('/vendor/') || chemin.startsWith('/fonts/');
@@ -1344,7 +1496,7 @@ function ecouterAppli() {
   try {
     const s = require('dgram').createSocket({ type: 'udp4', reuseAddr: true });
     s.on('error', () => { try { s.close(); } catch { /* déjà fermé */ } });
-    s.on('message', (m, de) => { if (m.toString('latin1', 0, 4) === 'GUZ?') { const r = Buffer.from('GUZ!' + JSON.stringify({ port, nom: os.hostname().slice(0, 30) })); s.send(r, de.port, de.address); } });
+    s.on('message', (m, de) => { if (m.toString('latin1', 0, 4) === 'GUZ?') { const r = Buffer.from('GUZ!' + JSON.stringify({ port, nom: os.hostname().slice(0, 30), version: PAQUET.version, tele: [...flux].some((f) => f.pid === 'tv') })); s.send(r, de.port, de.address); } });
     s.bind(3999, '0.0.0.0'); s.unref();
   } catch { /* pas de réseau */ }
 }
@@ -1364,13 +1516,25 @@ async function poserVoix() {
     if (b.posees || b.erreurs) diffuser();
   } catch (e) { installation = null; console.error('  Voix ElevenLabs :', e.message); }
 }
-function demarrer() {
+function ouvrirNavigateur(p) {
+  const u = 'http://localhost:' + p + '/'; exec(process.platform === 'win32' ? 'start "" "' + u + '"' : process.platform === 'darwin' ? 'open "' + u + '"' : 'xdg-open "' + u + '"', () => {});
+}
+const SEUL = process.env.GUZ_SEUL === '1' || !(arg('port') || process.env.PORT || MODE_TEST);
+/** le même GUZ tourne déjà : on rouvre le plateau dans le navigateur, et cette fenêtre se ferme */
+function dejaLance(p) { console.log('\n  GUZ est déjà lancé sur ce PC. Je rouvre le plateau.\n'); if (ARGS.includes('--ouvrir')) ouvrirNavigateur(p); setTimeout(() => process.exit(unSeul.DEJA), 1200); }
+async function faireLaPlace() {
+  const L = await unSeul.chercher(), meme = L.find((g) => g.empreinte === EMPREINTE);
+  for (const g of L) { if (g === meme) continue; console.log(`  Un autre GUZ${g.version ? ' (version ' + g.version + ')' : ''} était resté ouvert : je le ferme, pour que la télé et les téléphones soient dans la même partie.`); if (!(await unSeul.fermer(g, { dire: console.log }))) console.log('  Il ne se ferme pas. Ferme toi-même son autre fenêtre noire, puis relance GUZ.'); }
+  return meme || null;
+}
+async function demarrer() {
+  if (SEUL) { let g = null; try { g = await faireLaPlace(); } catch { /* on démarre quand même */ } if (g) return dejaLance(g.port); }
   relireVoix();
   fs.mkdirSync(DOSSIER_THEMES, { recursive: true });
   fs.mkdirSync(DOSSIER_DONNEES, { recursive: true });
   rechargerThemes();
   serveur.on('error', (e) => {
-    if (e.code === 'EADDRINUSE' && port < 3020) { port++; serveur.listen(port, '0.0.0.0'); }
+    if (e.code === 'EADDRINUSE' && port < 3020) unSeul.estUnGuz(port).then((g) => { if (SEUL && g && g.empreinte === EMPREINTE) return dejaLance(port); port++; serveur.listen(port, '0.0.0.0'); });
     else { console.error('Le serveur ne démarre pas :', e.message); process.exit(1); }
   });
   serveur.on('listening', () => {
@@ -1386,12 +1550,9 @@ function demarrer() {
     if (vides.length) console.log('  Dossiers en attente de musiques : ' + vides.map((t) => t.id).join(', '));
     console.log('\n  Laisse cette fenêtre ouverte pendant la partie. Ctrl+C pour arrêter.\n');
     poserVoix(); reveillon(); MAJ.ranger(); if (!ARGS.includes('--sans-maj') && (!MODE_TEST || process.env.GUZ_MAJ)) MAJ.chercher().then((oui_) => { if (oui_) console.log('  Une nouvelle version de GUZ est sortie : ' + MAJ.etat.version + '. ' + (MAJ.etat.etape === 'dispo' ? 'Touche U sur la télé pour l\'installer.' : 'Elle est sur ' + PAGE + '\n')); }).catch(() => { /* pas d'Internet : on joue quand même */ });
-    if (ARGS.includes('--ouvrir')) {
-      const u = 'http://localhost:' + port + '/';
-      const cmd = process.platform === 'win32' ? 'start "" "' + u + '"' : process.platform === 'darwin' ? 'open "' + u + '"' : 'xdg-open "' + u + '"';
-      exec(cmd, () => {});
-    }
+    if (ARGS.includes('--ouvrir')) ouvrirNavigateur(port);
   });
+  serveur.keepAliveTimeout = 75000; serveur.headersTimeout = 80000;                  // les téléphones gardent leur liaison ouverte : un appui part sans refaire connaissance
   serveur.listen(port, '0.0.0.0');
 }
-demarrer();
+demarrer().catch((e) => { console.error(e); process.exit(1); });

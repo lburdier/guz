@@ -9,6 +9,12 @@ import { html } from '/commun/dom.js';
 import { MANCHES, img, pochette, platine, precharger, secourirImages, nombreFr } from '/commun/visuels.js';
 import { TOUCHES } from '/tv/tableaux.js';
 import { creerMinuit } from '/tv/minuit.js';
+import { creerLiaison } from '/commun/liaison.js';
+import { creerAntenne } from '/tv/antenne.js';
+import * as ouverture from '/tv/ouverture.js';
+import { aJour } from '/commun/version.js';
+import { creerDiffusion } from '/tv/diffusion.js';
+import { creerTemoin } from '/tv/temoin.js';
 
 secourirImages();
 const $ = (s) => document.querySelector(s);
@@ -22,7 +28,7 @@ function tirer(L, va = null) {
   let s = sacs.get(L); if (!s || !s.length) { const d = s && s.dite; s = L.slice(); for (let i = s.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [s[i], s[j]] = [s[j], s[i]]; } if (s.length > 1 && s[s.length - 1] === d) s.unshift(s.pop()); sacs.set(L, s); }
   let i = s.length - 1; if (va) while (i >= 0 && !va(s[i])) i--; const x = i >= 0 ? s.splice(i, 1)[0] : choisir(L.filter(va)); if (x) s.dite = x; return x; }
 const D = await (await fetch('/commun/persos.json')).json();
-const info = await (await fetch('/api/info')).json();
+const info = await (await fetch('/api/info')).json(); if (!aJour(info, true)) await new Promise(() => {});
 const prm = new URLSearchParams(location.search);
 const saison = prm.get('saison') || info.saison;
 
@@ -41,14 +47,28 @@ if (!['haute', 'moyenne', 'basse'].includes(qualite)) qualite = 'haute';
 // superposé à Unreal : pas de plateau 3D ici, seulement l'interface et le son
 const superpose = !!prm.get('superpose');
 if (superpose) { document.documentElement.classList.add('superpose'); $('#plateau').remove(); }
+// un seul plateau à la fois dans ce navigateur : le dernier ouvert garde la main, les autres rendent la carte graphique et se taisent
+if (!prm.get('auto') && !superpose && window.BroadcastChannel) { const canal = new BroadcastChannel('guz-plateau'), moi = Math.random(); canal.onmessage = (ev) => { if (ev.data && ev.data.neuf !== moi) location.replace('/tv/endormi.html'); }; canal.postMessage({ neuf: moi }); }
 const lien = { lire: null };                            // le plateau lit l'état de la partie quand il en a besoin
 const plateau = superpose
   ? new Proxy({}, { get: (o, k) => (k in o ? o[k] : k === 'ecran' ? () => null : k === 'compterImages' ? () => 999
     : k === 'sequence' ? (l) => l.forEach(([d, f]) => setTimeout(f, d)) : () => {}) })
   : creerPlateau($('#plateau'), D, saison, { qualite, persoDe: (id) => persoDe(id), NOMS, ICONES, etat: () => (lien.lire ? lien.lire() : null) });
 const son = creerSon(saison);
+const jalon = () => { let ok; const p = new Promise((r) => { ok = r; }); return { p, ok }; }, voixLa = jalon(), regieLa = jalon();
+if (!superpose) {
+  const accueilLa = plateau.arrive('accueil').then((ok) => { if (!ok) throw new Error('décor'); });
+  ouverture.etape('On branche les projecteurs', 4, accueilLa, { max: 40000 });
+  ouverture.etape('Le public s\'installe. Doucement, on ne pousse pas', 2, plateau.publicPret());
+  ouverture.etape('Guz cherche sa veste. Ève l\'a cachée', 2, plateau.hotesPrets());
+  ouverture.etape('L\'orchestre accorde ses cuivres', 1, son.preparer());
+  ouverture.etape('Guz s\'éclaircit la voix', 1, voixLa.p);
+  ouverture.etape('On astique les buzzers', 1, Promise.all([ouverture.preparer(D), document.fonts ? document.fonts.ready : 0]));
+  ouverture.etape('Les caméras se mettent en place', 3, accueilLa.then(() => Promise.all(['question', 'hote', 'mur', 'large'].map((v) => plateau.arrive(v)))), { max: 30000 });
+  ouverture.etape('On attend le feu vert de la régie', 1, regieLa.p, { max: 0, aide: 'Le jeu est fermé sur ce PC ? Relance Lancer-GUZ.bat : cette page repartira toute seule.' });
+}
 const cartes = creerCartes({ D, persoDe: (id) => persoDe(id), son });
-const voix = await creerVoix({ son, bouche: (qui, v) => plateau.bouche(qui, v) });
+const voix = await creerVoix({ son, bouche: (qui, v) => plateau.bouche(qui, v) }); voixLa.ok();
 plateau.spectre = () => son.spectre();
 if (document.fonts) {
   document.fonts.load('96px "Bagel Fat One"').then(() => plateau.redessinerPlaques()).catch(() => {});
@@ -56,19 +76,28 @@ if (document.fonts) {
 }
 
 let adresseVue = false, minuterieAdresse = null;       // l'adresse du PC reste cachée ; la touche A la montre quinze secondes
-let etat = null, decalage = 0, ouvert = false, iAdresse = 0, minuterieExtrait = null, dernierTic = 0, dernierEchap = 0;
-const maintenant = () => Date.now() + decalage;
+let etat = null, ouvert = false, iAdresse = 0, minuterieExtrait = null, dernierTic = 0, dernierEchap = 0, aLHeure = 0;
+const liaison = creerLiaison({
+  pid: () => 'tv', surFx: (f) => surFx(f), surCoupure: (oui) => { antenne.coupure(oui); }, autres: { regards: (x) => { if (temoin) temoin.regards(x.n, x.neuf); } },
+  surEtat(p, e) {
+    etat = e; regieLa.ok(); if (p && p.version && e.version && p.version !== e.version) { location.reload(); return; }          // le jeu vient d'être mis à jour
+    if (p && p.voix !== e.voix) { voix.recharger(); if (!e.installation) son.recharger(); }          // les voix ElevenLabs viennent d'arriver
+    if (p && !!p.pause !== !!e.pause) surPause(p, e); surEtat(p, e); rendre(); ouvrirAlHeure();
+  },
+});
+const maintenant = liaison.maintenant;
+/** les réponses s'affichent à l'instant exact où elles s'ouvrent sur les téléphones */
+function ouvrirAlHeure() { clearTimeout(aLHeure); const q = !etat.pause && etat.phase === 'question' && etat.question, d = q ? q.ouvreA - maintenant() : 0; if (d > 0 && d < 90000) aLHeure = setTimeout(rendre, d + 3); }
+/** la télé prévient les téléphones au moment où le coup porte à l'image : leurs sons et leurs vibrations tombent juste */
+const signaler = (quoi, id) => { liaison.agir('tele', { quoi, id }, { patient: false }); };
+const antenne = creerAntenne({ esc, D, persoDe: (id) => persoDe(id), qrSvg: (u) => qrSvg(u), adresse: () => adresseJeu(), info, annoncer: (t, ms) => annoncer(t, ms), agir: (a, x) => act(a, x), heure: liaison.heure, son });
+let lot = null, demo = null;                              // le gros lot en cours : { scene, id, nom } ; demo : on le montre pour le plaisir, depuis l'accueil
 let regleVue = false;                                   // Ève montre la règle de la manche
-lien.lire = () => ({ e: etat, ouvert, regle: regleVue, now: maintenant() });
+lien.lire = () => ({ e: etat, ouvert, regle: regleVue, now: maintenant(), lot });
 const nomDe = (id) => { const j = etat && etat.joueurs.find((x) => x.id === id); return j ? esc(j.nom) : 'Quelqu\'un'; };
 
 async function act(a, extra) {
-  try {
-    const r = await fetch('/api/action', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ pid: 'tv', a }, extra)) });
-    const j = await r.json();
-    if (!j.ok && j.e) annoncer(j.e);
-    return j;
-  } catch { return { ok: false }; }
+  const j = await liaison.agir(a, extra); if (!j.ok && j.e) annoncer(j.e); return j;
 }
 
 // ---------------------------------------------------------------- petits éléments d'affichage
@@ -163,10 +192,33 @@ function popBuzzer(id, buzzer) {
 }
 // ---------------------------------------------------------------- la remise du cadeau
 function lancerRemise(f) {
-  const r = D.recompenses.find((x) => x.id === f.objet), c = D.raretes[r.rarete].c, v = etat.vitesse; clearTimeout(minuterieExtrait); dire(null);
-  plateau.remettreCadeau(f.id, f.objet, { vitesse: v, couleur: c, son: (n) => son.fx[n] && son.fx[n]() });
+  const r = D.recompenses.find((x) => x.id === f.objet), c = D.raretes[r.rarete].c, v = etat.vitesse; if (r.gros) return lancerGros(f.id, r, heureCadeau, v); clearTimeout(minuterieExtrait); dire(null);
+  plateau.remettreCadeau(f.id, f.objet, { vitesse: v, couleur: c, son: (n) => { if (n === 'ouverture') signaler('ouverture'); if (son.fx[n]) son.fx[n](); } });
   plateau.sequence([[3300 / v, () => dire(tirer(REPLIQUES.remise), 4600 / v)], [9600 / v, () => { dire(null); replique(f.id, 'gagne', 500); }]]);
 }
+// ---- les gros lots : trop gros pour la boîte, ils arrivent sur le plateau par leurs propres moyens
+const heureCadeau = () => { const k = etat && etat.cadeau; return k && k.ouvertA ? Math.max(0, (etat.pause ? etat.pause.depuis : maintenant()) - k.ouvertA) * etat.vitesse / 1000 : 0; };
+const finGros = (r) => 6.4 + (D.arrivees[r.gros.arrivee] || 5);                       // de l'ouverture de la boîte jusqu'à l'objet posé, en secondes
+const AMB_GROS = { alerte: { cle: 'alerte', a: '#ff2a1c', b: '#ff8a1c', motif: 'vitesse', grains: 'braises' }, pose: { cle: 'grosLot', a: '#ff4fa0', b: '#ffc93a', motif: 'rayons', grains: 'paillettes' } };
+function lancerGros(id, r, heure, v, o = {}) {
+  clearTimeout(minuterieExtrait); dire(null); const scene = (s) => { lot = { scene: s, id: r.id, nom: r.nom }; plateau.ambiancer(AMB_GROS[s]); rendre(); }, ici = () => lot && lot.id === r.id;
+  if (o.direct) { lot = { scene: 'pose', id: r.id, nom: r.nom }; return plateau.grosLot(id, { ...r.gros, id: r.id }, { direct: true }); }
+  plateau.grosLot(id, { ...r.gros, id: r.id }, { vitesse: v, heure, graine: Math.floor(heure() * 7 + r.id.length * 131 + (etat.cadeau ? etat.cadeau.ouvertA % 1e6 : 5)), son: (n) => { if (n === 'ouverture') signaler('ouverture'); if (son.fx[n]) son.fx[n](); else son.fx.lot(n); }, quand(m) {
+    if (m === 'vide') { son.public('deception', 0.8); dire(tirer(REPLIQUES.vide), 2500 / v); }
+    if (m === 'alerte') { scene('alerte'); signaler('alarme'); son.ambiance(false); plateau.poursuivre(null); plateau.public('suspense', 1, 0); setTimeout(() => { if (ici()) dire(tirer(REPLIQUES.alerte), 3000 / v); }, 700 / v); }
+    if (m === 'pose') {
+      scene('pose'); signaler('lot'); dire(null); son.fx.gagne(); plateau.eclairage('geant', 9); plateau.public('delire', 1, 8 / v); plateau.ola(); plateau.photos(3); if (!demo) replique(id, 'gagne', 900 / v);
+      setTimeout(() => { if (ici()) { son.ambiance(true); dire(tirer(REPLIQUES.grosLot), 4200 / v); } }, 3300 / v); if (demo) setTimeout(finDemo, 9000 / v);
+    }
+  } });
+}
+/** depuis l'accueil, la touche D fait arriver un gros lot, sans rien donner à personne : juste pour voir */
+const melange = []; function demoLot(nom, heure) {
+  const L = D.recompenses.filter((r) => r.gros), r = nom ? L.find((x) => x.id === nom || x.id === 'gros_' + nom) : (melange.length || melange.push(...L.slice().sort(() => Math.random() - 0.5)), melange.pop()); if (!r || demo || !etat || etat.phase !== 'accueil') return;
+  const t0 = performance.now() - 3350, j = etat.joueurs[0]; demo = r.id; plateau.confettis(false); lancerGros(j ? j.id : '', r, heure || (() => (performance.now() - t0) / 1000), 1);
+}
+function finDemo() { if (!demo) return; demo = null; lot = null; dire(null); plateau.rangerCadeau(); if (etat.phase === 'accueil') { plateau.ambiancer(etat.ambiance); plateau.podium(null); plateau.confettis(false); plateau.eclairage('accueil', 2); plateau.public('calme', 0, 0); plateau.plan('accueil', { direct: true }); son.ambiance(true); } rendre(); }
+const carteGros = (id) => { const r = D.recompenses.find((x) => x.id === id); return `<div class="lot-titre" style="--r:${D.raretes.gros.c}"><span class="rarete">${D.raretes.gros.nom}</span><h1>${esc(r.nom)}</h1><p>${esc(r.texte)}</p>${etat.phase === 'cadeau' && etat.cadeau ? `<p class="garde">${nu('bon')} Rangé dans la collection de ${nomDe(etat.cadeau.id)}</p>` : ''}</div>`; };
 const vignetteTresor = (id) => `/visuels/r/${id}.webp`;
 function carteTresor(id, classe = '', bas = '') {
   const r = D.recompenses.find((x) => x.id === id), n = r && D.raretes[r.rarete]; if (!r) return '';
@@ -175,6 +227,7 @@ function carteTresor(id, classe = '', bas = '') {
 function vueCadeau(e) {
   const c = e.cadeau, t = c.ouvert ? (maintenant() - c.ouvertA) * e.vitesse : -1;
   if (!c.ouvert) return `<div class="haut"><div class="pancarte titre-phase">Un cadeau pour ${nomDe(c.id)}</div><div class="barre" style="width:26rem;justify-self:center"><i data-fin="${c.finA}" data-duree="${14000 / e.vitesse}"></i></div></div><p class="suite-final bas">${nomDe(c.id)} l'ouvre depuis son téléphone</p>`;
+  const x = D.recompenses.find((r) => r.id === c.objet); if (x && x.gros) return t > (finGros(x) + 1) * 1000 ? carteGros(c.objet) : '';
   return t > 2300 ? carteTresor(c.objet, t > 9300 ? 'posee' : '', t > 9300 ? `<p class="garde">${nu('bon')} Rangé dans la collection de ${nomDe(c.id)}</p>` : '') : '';
 }
 /** le volet qui passe devant l'image entre deux moments ; rend le temps à attendre avant de changer de plan */
@@ -205,15 +258,6 @@ function compte(t) {
 }
 
 // ---------------------------------------------------------------- vues
-function vueTitre() {
-  return `<div class="titre" data-a="ouvrir">
-    <div class="logo" data-t="GUZ">GUZ</div>
-    <p class="devise">Le quiz qui fait du boucan</p>
-    <p class="invite">Appuie sur Entrée pour ouvrir le plateau</p>
-    <p class="touches">F : plein écran &nbsp; M : couper le son &nbsp; V : couper les voix &nbsp; T : taille des textes &nbsp; G : qualité des graphismes</p>
-  </div>`;
-}
-
 function blocHistorique(h, classe, max) {
   if (!h || !h.total) return '';
   const recentes = h.recentes.slice(0, max).map((p) => `<li><span>${dateCourte(p.date)}</span><b>${esc(p.joueurs[0] ? p.joueurs[0].nom : '')}</b><span>${p.joueurs[0] ? p.joueurs[0].score + ' pts' : ''}</span></li>`).join('');
@@ -229,16 +273,16 @@ function vueAccueil(e) {
   const url = adresseJeu();
   const n = e.joueurs.length;
   const meneur = e.joueurs.find((j) => j.id === e.meneurId);
-  const format = { express: 'Partie express', marathon: 'Marathon' }[e.reglages.format] || 'Partie complète';
+  const nb = e.reglages.nb || 5, format = `Partie de ${nb} manche${nb > 1 ? 's' : ''} (touches + et −)`;
   return `<div class="pancarte rejoindre">
       <h2>Scanne pour jouer</h2>
-      ${url ? `<div class="qr">${qrSvg(url)}</div>${adresseVue ? `<p class="url">${esc(url.replace('http://', ''))}</p>` : ''}<p class="aide">Téléphone sur le même wifi que ce PC.</p>${info.adresses.length > 1 ? '<p class="aide">Le code ne s\'ouvre pas ? Touche A.</p>' : ''}`
+      ${url ? `<div class="qr">${qrSvg(url)}</div>${adresseVue ? `<p class="url">${esc(url.replace('http://', ''))}</p>` : ''}<p class="aide">Téléphone sur le même wifi que ce PC.</p>${antenne.sansPhoto()}${info.adresses.length > 1 ? '<p class="aide">Le code ne s\'ouvre pas ? Touche A.</p>' : ''}`
     : '<p class="url">Aucun réseau détecté</p><p class="aide">Connecte ce PC au wifi, puis recharge la page.</p>'}
     </div>
     <div class="pied-accueil">
       <p>${n ? `<b>${n} joueur${n > 1 ? 's' : ''}</b> sur le plateau. ${meneur ? esc(meneur.nom) + ' lance la partie depuis son téléphone.' : ''}` : 'Le plateau attend ses premiers joueurs.'}</p>
     </div>
-    <p class="touches-accueil">${format}. Entrée : lancer. F : plein écran. M : son. V : voix. T : taille des textes. G : graphismes (qualité ${qualite}).${e.themes.some((t) => t.deezer) ? '<br>Extraits musicaux : Deezer, pour une écoute privée en famille.' : ''}${e.installation ? `<br>Installation des voix : ${e.installation.fait} sur ${e.installation.total}` : ''}</p>
+    <p class="touches-accueil">${format}. Entrée : lancer. F : plein écran. M : son. V : voix. T : taille des textes. G : graphismes (qualité ${qualite}). C : image sur une autre télé.${D.recompenses.some((r) => r.gros) ? ' D : voir arriver un gros lot.' : ''}${e.themes.some((t) => t.deezer) ? '<br>Extraits musicaux : Deezer, pour une écoute privée en famille.' : ''}${e.installation ? `<br>Installation des voix : ${e.installation.fait} sur ${e.installation.total}` : ''}</p>
     ${e.themes.length && !n ? `<div class="pancarte programme"><h3>${e.themes.length > 9 ? `Au programme : ${e.themes.length} thèmes` : 'Au programme'}</h3><div>${vitrine(e.themes).map((t) => `<figure>${img(t.image)}<figcaption>${esc(t.nom)}</figcaption></figure>`).join('')}</div></div>` : ''}
     ${blocHistorique(e.historique, 'anciennes', 3)}${e.maj ? puceMaj(e.maj) : ''}`;
 }
@@ -363,7 +407,7 @@ function listeClassement(lignes, max) {
 const auChoix = (e) => { const L = e.themes.filter((t) => (e.proposes || []).includes(t.id)); return L.length ? L : e.themes; };
 const colonnes = (n) => (n <= 3 ? Math.max(1, n) : n <= 6 ? 3 : n <= 8 ? 4 : n === 9 ? 3 : n <= 10 ? 5 : n <= 12 ? 6 : Math.ceil(n / 3));
 function vue(e) {
-  if (!ouvert) return vueTitre();
+  if (!ouvert) return ''; if (demo) return lot && lot.scene === 'pose' ? carteGros(lot.id) : '';
   const m = e.manche;
   switch (e.phase) {
     case 'accueil': return vueAccueil(e);
@@ -404,7 +448,7 @@ function vue(e) {
 
 let prechargees = 0;
 function rendre() {
-  if (!etat) return;
+  if (!etat) return; antenne.maj(etat);
   if (prechargees !== etat.themes.length) { prechargees = etat.themes.length; precharger([...D.recompenses.map((r) => `/visuels/r/${r.id}.webp`), ...Object.values(MANCHES), ...etat.themes.map((t) => t.image)]); }
   const ui = $('#ui'), phase = ouvert ? etat.phase : 'titre', famille = ['question', 'reponseBuzz', 'cible', 'transfert', 'resultat'].includes(phase) ? 'jeu' : phase;
   if (ui.dataset.famille && ui.dataset.famille !== famille && ui.childNodes.length && !superpose) { const f = ui.cloneNode(true); f.removeAttribute('id'); f.className = 'sortie'; f.setAttribute('aria-hidden', 'true'); ui.after(f); setTimeout(() => f.remove(), 280); ui.replaceChildren(); ui._h = null; }
@@ -413,7 +457,7 @@ function rendre() {
 }
 
 // ---------------------------------------------------------------- la présentation d'Ève et les règles de chaque manche
-const attendre = (ms) => new Promise((r) => setTimeout(r, ms));
+const attendre = async (ms) => { let reste = ms; while (reste > 0) { const t = performance.now(); await new Promise((r) => setTimeout(r, Math.min(reste, 160))); if (!(etat && etat.pause)) reste -= performance.now() - t; } };      // la pause ne compte pas
 const lecture = (t) => 1.6 + t.length * 0.062;                                     // le temps de lire, quand il n'y a pas de voix
 const variante = (L, cle) => L[Math.abs([...cle].reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 7)) % L.length];
 const graineSoiree = String(Math.floor(Math.random() * 1e6));
@@ -458,6 +502,15 @@ function resultatEpreuve(e, V_) {
 }
 const seriesDites = new Map();                                                    // trois bonnes réponses d'affilée, puis cinq : on le dit une fois, pas à chaque question
 let tension = false;                                                             // les cinq dernières secondes : la salle s'assombrit et retient son souffle
+/** la pause : le son s'arrête net, l'image continue de vivre derrière ; à la reprise, tout repart où ça en était */
+function surPause(p, e) {
+  if (!ouvert) return; clearTimeout(minuterieExtrait); if (e.pause) { son.geler(true); echos.forEach(clearTimeout); echos = []; return; }
+  son.geler(false); const q = e.question; if (e.phase !== 'question' || !q) return;
+  if (q.epreuve && q.epreuve.type === 'echo' && maintenant() < q.ouvreA) jouerEcho(q); if (q.type === 'audio' && maintenant() < q.ouvreA) programmerExtrait(q);
+}
+/** les notes sonnent en même temps que les lumières */
+function jouerEcho(q) { const ep = q.epreuve; echos.forEach(clearTimeout); echos = ep.suite.map((i, k) => setTimeout(() => son.fx.echo(i), Math.max(0, ep.montreA + k * ep.pas - maintenant()))); echos.push(setTimeout(() => { if (etat.phase === 'question') { son.suspense(true); son.fx.bon(); } }, Math.max(0, q.ouvreA - maintenant()))); }
+function programmerExtrait(q) { son.preparerExtrait(q.audio); minuterieExtrait = setTimeout(() => son.jouerExtrait(q.audio, { depart: q.depart, duree: q.extrait }), Math.max(0, q.ouvreA - maintenant())); }
 function entrerPhase(e, nouvelleQ, avant = null) {
   clearTimeout(minuterieExtrait); tension = false; if (e.phase !== 'annonceManche') regleVue = false;
   if (['choixTheme', 'annonceManche', 'scores', 'final'].includes(e.phase)) document.querySelectorAll('.replique').forEach((x) => x.remove());
@@ -507,10 +560,10 @@ function entrerPhase(e, nouvelleQ, avant = null) {
       if (nouvelleQ) {
         document.querySelectorAll('.pop').forEach((x) => x.remove()); plateau.eteindreDomes(); son.arreterExtrait(); son.fx.carte();
         if (ep && ep.type === 'dessin' && plateau.feuille) plateau.feuille.effacer();
-        if (ep && ep.type === 'echo') { echos = ep.suite.map((i, k) => setTimeout(() => son.fx.echo(i), Math.max(0, ep.montreA + k * ep.pas - maintenant()))); echos.push(setTimeout(() => { if (etat.phase === 'question') { son.suspense(true); son.fx.bon(); } }, Math.max(0, q.ouvreA - maintenant()))); }      // les notes sonnent en même temps que les lumières
+        if (ep && ep.type === 'echo') jouerEcho(q);
         if (q.type !== 'audio') Promise.resolve(voix.dire('guz', q.dite || q.texte, { delai: 0.25 })).then((s) => plateau.parler('guz', s || 3));
         else if (q.ouvreA - maintenant() > 1800) voix.dire('guz', tirer(REPLIQUES.titre), { delai: 0.1 });
-        if (q.type === 'audio') minuterieExtrait = setTimeout(() => son.jouerExtrait(q.audio, { depart: q.depart, duree: q.extrait }), Math.max(0, q.ouvreA - maintenant()));
+        if (q.type === 'audio') programmerExtrait(q);
       } else son.reprendreExtrait();
       son.suspense(q.type !== 'audio' && !(ep && ep.type === 'echo' && maintenant() < q.ouvreA), m.type === 'battle' ? 'battle' : 'suspense');
       if (m.type === 'roquette') plateau.roquetteSur(e.porteurId);
@@ -572,7 +625,7 @@ function entrerPhase(e, nouvelleQ, avant = null) {
       break;
     }
     case 'cadeau':
-      plateau.sequence([]); son.arreterExtrait(); plateau.roquetteSur(null); son.ambiance(true); plateau.ambiance = 0.6; plateau.confettis(false); plateau.eteindreDomes(); plateau.preparerCadeau(e.cadeau.id); plateau.eclairage('cadeau', 3); plateau.poursuivre(e.cadeau.id, 0.55); plateau.public('suspense', 1, 0);
+      plateau.sequence([]); son.arreterExtrait(); plateau.roquetteSur(null); son.ambiance(true); plateau.ambiance = 0.6; plateau.confettis(false); plateau.eteindreDomes(); plateau.preparerCadeau(e.cadeau.id); son.fx.preparerLot(); plateau.eclairage('cadeau', 3); plateau.poursuivre(e.cadeau.id, 0.55); plateau.public('suspense', 1, 0);
       if (!e.cadeau.ouvert) dire(tirer(REPLIQUES.cadeau), 7000 / e.vitesse);
       break;
     case 'scores':
@@ -582,6 +635,7 @@ function entrerPhase(e, nouvelleQ, avant = null) {
       break;
     case 'final':
       plateau.sequence([]); son.arreterExtrait(); plateau.roquetteSur(null); son.suspense(false); son.fx.victoire(); setTimeout(() => { if (etat.phase === 'final') son.ambiance(true); }, 5200); plateau.ambiance = 0.95; plateau.eclairage('fete', 3); plateau.public('delire', 1, 9 / V_); plateau.ola(); plateau.photos(3);
+      { const r = e.cadeau && e.cadeau.objet && D.recompenses.find((x) => x.id === e.cadeau.objet); if (r && r.gros && !plateau.gros) lancerGros(e.cadeau.id, r, heureCadeau, e.vitesse, { direct: true }); }
       plateau.confettis(true); plateau.podium(e.final.classement); if (e.final.classement[0]) plateau.poursuivre(e.final.classement[0].id, 0.5); dire(null); setTimeout(() => { if (etat.phase === 'final') Promise.resolve(voix.dire('guz', tirer(REPLIQUES.final))).then((s) => plateau.parler('guz', s || 4)); }, 2300);
       break;
     default: break;
@@ -589,7 +643,8 @@ function entrerPhase(e, nouvelleQ, avant = null) {
 }
 
 function surEtat(p, e) {
-  plateau.majJoueurs(e.joueurs); plateau.ambiancer(e.ambiance);      // lumières et grand mur : ceux du thème de la manche
+  if (lot && !demo && !['cadeau', 'final'].includes(e.phase)) lot = null; if (demo && e.phase !== 'accueil') { demo = lot = null; plateau.rangerCadeau(); }
+  plateau.majJoueurs(e.joueurs); plateau.ambiancer(lot && e.phase !== 'final' ? AMB_GROS[lot.scene] : e.ambiance);      // lumières et grand mur : ceux du thème de la manche
   if (!ouvert) return;
   const q = e.question, qp = p && p.question;
   const nouvelleQ = !!q && (!qp || qp.uid !== q.uid);
@@ -598,10 +653,10 @@ function surEtat(p, e) {
 }
 
 function surFx(f) {
-  if (!ouvert || !etat) return;
+  if (!ouvert || !etat || f.type === 'tele') return;
   const a = f.atout && D.atouts[f.atout]; cartes.fx(f);
   switch (f.type) {
-    case 'rejoint': son.fx.pop(); if (etat.phase === 'accueil') { plateau.plan('accueil', { raideur: 2 }); plateau.public('applaudit', 0.8, 2.5); son.public('applaudir', 0.5); } setTimeout(() => plateau.geste(f.id, 'salut'), 900); replique(f.id, 'entre', 1500); break;
+    case 'rejoint': son.fx.pop(); if (etat.phase === 'accueil' && !demo) { plateau.plan('accueil', { raideur: 2 }); plateau.public('applaudit', 0.8, 2.5); son.public('applaudir', 0.5); } setTimeout(() => plateau.geste(f.id, 'salut'), 900); replique(f.id, 'entre', 1500); break;
     case 'buzzer': if (etat.phase === 'accueil') son.fx.buzzer(f.buzzer); break;
     case 'danse': { const c = D.couleurs[(etat.joueurs.find((j) => j.id === f.id) || {}).couleur || 0]; plateau.danser(f.id, f.danse, c); if (etat.phase !== 'question') son.fx.danse(); if (etat.phase === 'accueil' && Math.random() < 0.3) dire(tirer(REPLIQUES.danse), 3200); break; }
     case 'mise': son.fx.pop(); pop(f.id, f.tapis ? 'Tapis !' : 'Misé', f.tapis ? 'buzz' : 'bon'); plateau.sauter(f.id); if (f.tapis) { plateau.public('joie', 0.7, 2); if (Math.random() < 0.7) setTimeout(() => { if (etat.phase === 'mise') dire(tirer(REPLIQUES.tapis), 3400); }, 200); } break;
@@ -609,14 +664,14 @@ function surFx(f) {
     case 'buzz': voix.taire('plateau'); son.fx.buzzer(f.buzzer); popBuzzer(f.id, f.buzzer); if (plateau.hote) plateau.hote('guz', 'buzz'); plateau.onde(); plateau.allumer(f.id, '#FFD23F'); plateau.jouer(f.id, 'buzz'); replique(f.id, 'buzz', 450); break;
     case 'bon': son.fx.bon(); plateau.sauter(f.id); plateau.eclairage('bon', 6); plateau.public('debout', 1, 2.6); plateau.applaudir(f.id, 2.2); replique(f.id, 'bon', 200); break;
     case 'faux': son.fx.faux(); plateau.secouer(f.id); plateau.public('decu', 1, 2); replique(f.id, 'faux', 250, etat.manche && etat.manche.type === 'roquette' ? 2.9 : 0); break;
-    case 'autoTomate': son.fx.faux(); plateau.tomate(f.id, f.id, false, { arrive() { son.fx.splash(); if (f.perte) pop(f.id, '🍅 -' + f.perte, 'moins'); replique(f.id, 'tomate', 1500 / (etat.vitesse || 1)); }, fin() { if (etat.phase === 'resultat') plateau.plan(plateau.general(), { direct: true }); } }); break;
+    case 'autoTomate': son.fx.faux(); plateau.tomate(f.id, f.id, false, { arrive() { signaler('splash', f.id); son.fx.splash(); if (f.perte) pop(f.id, '🍅 -' + f.perte, 'moins'); replique(f.id, 'tomate', 1500 / (etat.vitesse || 1)); }, fin() { if (etat.phase === 'resultat') plateau.plan(plateau.general(), { direct: true }); } }); break;
     case 'tomate': {
       const v = etat.vitesse || 1; plateau.sequence([]); plateau.eclairage('viser', 9); plateau.poursuivre(f.de, 0.7); plateau.public('suspense', 1, 1.2 / v);
       const V = f.miroir ? f.de : f.a;                                            // avec un miroir, c'est le lanceur qui la prend
       plateau.tomate(f.de, f.a, f.protege, {
-        miroir: f.miroir, rebond() { son.fx.miroir(); pop(f.a, '🪞', 'emoji'); plateau.poursuivre(f.de, 0.8); setTimeout(() => son.fx.sifflement(), 120 / v); },
+        miroir: f.miroir, rebond() { signaler('rebond', f.a); son.fx.miroir(); pop(f.a, '🪞', 'emoji'); plateau.poursuivre(f.de, 0.8); setTimeout(() => son.fx.sifflement(), 120 / v); },
         part() { son.fx.sifflement(); plateau.poursuivre(f.a, 0.8); },
-        arrive() { son.fx.splash(); plateau.public('joie', 1, 3 / v); plateau.regarder(V, 3); if (f.protege) pop(f.a, '🛡️', 'emoji'); else { if (f.perte) pop(V, '🍅 -' + f.perte, 'moins'); if (Math.random() < 0.45) setTimeout(() => { if (etat.phase === 'resultat') dire(tirer(REPLIQUES.tomate), 3200 / v); }, 700 / v); else replique(V, 'tomate', 2300 / v); } if (!f.miroir) setTimeout(() => plateau.geste(f.de, 'rit'), 500 / v); },
+        arrive() { signaler('splash', V); son.fx.splash(); plateau.public('joie', 1, 3 / v); plateau.regarder(V, 3); if (f.protege) pop(f.a, '🛡️', 'emoji'); else { if (f.perte) pop(V, '🍅 -' + f.perte, 'moins'); if (Math.random() < 0.45) setTimeout(() => { if (etat.phase === 'resultat') dire(tirer(REPLIQUES.tomate), 3200 / v); }, 700 / v); else replique(V, 'tomate', 2300 / v); } if (!f.miroir) setTimeout(() => plateau.geste(f.de, 'rit'), 500 / v); },
         fin() { if (etat.phase !== 'resultat') return; plateau.plan(plateau.general(), { direct: true }); plateau.eclairage('bon', 5); setTimeout(() => { if (etat.phase === 'resultat') plateau.eclairage('jeu', 1.6); }, 1600 / v); plateau.sauter(f.miroir ? f.a : f.de); plateau.applaudir(f.miroir ? f.a : f.de, 2); },
       });
       break;
@@ -636,6 +691,8 @@ function surFx(f) {
       break;
     case 'bouclier': son.fx.bouclier(); pop(f.id, '🛡️', 'emoji'); annoncer(`${(persoDe(f.id) || {}).atoutNom || 'Le bouclier'} : ${nomDe(f.id)} bloque l'attaque`); break;
     case 'chance': son.fx.atout(); pop(f.id, '♻️', 'emoji'); break;
+    case 'retour': son.fx.pop(); annoncer(`${(etat.joueurs.find((x) => x.id === f.id) || {}).nom || 'Quelqu\'un'} est de retour !`, 2200); setTimeout(() => plateau.geste(f.id, 'salut'), 500); break;
+    case 'cede': annoncer('GUZ redémarre.', 4000); break;
     case 'elimine': setTimeout(() => { son.fx.faux(); pop(f.id, 'K.-O.', 'ko'); }, 400); break;
     default: break;
   }
@@ -664,7 +721,7 @@ function animerBarres() {
 setInterval(() => {
   rendre();
   const e = etat;
-  if (!ouvert || !e || e.phase !== 'question' || !e.question) return;
+  if (!ouvert || !e || e.pause || e.phase !== 'question' || !e.question) return;
   const now = maintenant(), q = e.question;
   if (now < q.ouvreA) return;
   const reste = (q.finA - now) * e.vitesse;
@@ -676,20 +733,10 @@ setInterval(() => {
 requestAnimationFrame(animerBarres);
 
 // ---------------------------------------------------------------- liaison et commandes
-const flux = new EventSource('/flux?pid=tv');
-flux.addEventListener('etat', (ev) => {
-  const p = etat;
-  etat = JSON.parse(ev.data);
-  decalage = etat.maintenant - Date.now();
-  if (p && p.version && etat.version && p.version !== etat.version) { location.reload(); return; }          // le jeu vient d'être mis à jour
-  if (p && p.voix !== etat.voix) { voix.recharger(); if (!etat.installation) son.recharger(); }          // les voix ElevenLabs viennent d'arriver
-  surEtat(p, etat);
-  rendre();
-});
-flux.addEventListener('fx', (ev) => surFx(JSON.parse(ev.data)));
+liaison.brancher();
 if (!superpose) creerMinuit({
-  heure: maintenant, essai: Number(prm.get('minuit')) || 0, phrases: REPLIQUES, dire: (qui, t) => dire(t, 0, qui === 'eve' ? 'Ève' : 'Guz'), tic: () => son.fx.tic(), petard: (x) => son.fx.petard(x),
-  libre: () => !!etat && ['accueil', 'choixTheme', 'scores', 'final'].includes(etat.phase) && !voix.occupe('plateau'),
+  heure: liaison.heure, essai: Number(prm.get('minuit')) || 0, phrases: REPLIQUES, dire: (qui, t) => dire(t, 0, qui === 'eve' ? 'Ève' : 'Guz'), tic: () => son.fx.tic(), petard: (x) => son.fx.petard(x),
+  libre: () => !!etat && !etat.pause && ['accueil', 'choixTheme', 'scores', 'final'].includes(etat.phase) && !voix.occupe('plateau'),
   fete() { plateau.confettis(true); plateau.public('delire', 1, 13); plateau.ola(); plateau.photos(3); son.fx.fanfare(); son.public('bravo', 1); if (['accueil', 'scores', 'final', 'choixTheme'].includes(etat.phase)) { plateau.eclairage('fete', 3); for (const j of etat.joueurs) plateau.geste(j.id, 'gagne'); setTimeout(() => { if (['accueil', 'choixTheme', 'scores'].includes(etat.phase)) plateau.eclairage(etat.phase === 'accueil' ? 'accueil' : 'jeu', 1.2); }, 14000); } },
   finFete() { if (etat.phase !== 'final') plateau.confettis(false); },
 });
@@ -699,15 +746,18 @@ if (plateau.feuille) fetch('/api/dessin').then((r) => r.json()).then((l) => { if
 document.addEventListener('click', (ev) => {
   const el = ev.target.closest('[data-a]');
   if (!el) return;
-  if (el.dataset.a === 'ouvrir') ouvrir();
   if (el.dataset.a === 'theme') act('theme', { themeId: el.dataset.id });
 });
 document.addEventListener('keydown', (ev) => {
   if (ev.repeat) return;
-  const k = ev.key.toLowerCase();
+  const k = ev.key.toLowerCase(); if (k === 'c' && diffusion && !ev.ctrlKey && !ev.metaKey) { diffusion.basculer(); return; }
   if (k === 'f') { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => {}); return; }
+  if (!superpose && !ouverture.enPlace()) { if (!['shift', 'control', 'alt', 'meta', 'tab', 'f5', 'f11', 'f12'].includes(k)) { ev.preventDefault(); ouverture.appuyer(); } return; }
   if (!ouvert) { if (k === 'enter' || k === ' ') { ev.preventDefault(); ouvrir(); } return; }
   if (!etat) return;
+  if (k === 'p') { antenne.pause(); return; } if (k === 'q') { antenne.code(); return; } if (k === 'l') { antenne.lien(); return; }
+  if (etat.phase === 'accueil' && ['+', '=', '-', '_'].includes(k)) { const nb = Math.max(1, Math.min(15, (etat.reglages.nb || 5) + ('+='.includes(k) ? 1 : -1))); act('reglage', { nb }); annoncer(nb > 1 ? `${nb} manches` : '1 manche', 1200); return; }
+  if (etat.pause) { if (k === 'enter' || k === ' ') { ev.preventDefault(); antenne.pause(); return; } if (k !== 'escape') return; }
   if (k === 'v') { voix.couper(!voix.estCoupee()); annoncer(voix.estCoupee() ? 'Voix coupées' : 'Voix rétablies'); }
   if (k === 'm') { son.couper(!son.estMuet()); annoncer(son.estMuet() ? 'Son coupé' : 'Son rétabli'); }
   if (k === 'g') {
@@ -716,6 +766,7 @@ document.addEventListener('keydown', (ev) => {
     location.reload();
   }
   if (k === 't') { const L = Object.keys(TAILLES); taille = L[(L.indexOf(taille) + 1) % L.length]; try { localStorage.setItem('guz-taille', taille); } catch { /* stockage indisponible */ } reglerTaille(); annoncer({ petite: 'Petits textes', normale: 'Textes normaux', grande: 'Grands textes' }[taille], 1500); }
+  if (k === 'd' && etat.phase === 'accueil') { demoLot(); return; }
   if (k === 'u' && etat.phase === 'accueil' && etat.maj && ['dispo', 'rate'].includes(etat.maj.etape)) act('maj');
   if (k === 'a' && etat.phase === 'accueil') { if (adresseVue) iAdresse++; adresseVue = true; clearTimeout(minuterieAdresse); minuterieAdresse = setTimeout(() => { adresseVue = false; rendre(); }, 15000); rendre(); }
   if (k === 'enter' || k === ' ') {
@@ -742,9 +793,13 @@ const veille = setInterval(() => {
   }
 }, 3000);
 // la fluidité mesurée reste sur ce PC (donnees/image.json) : elle dit si l'image est réglée comme il faut
-setInterval(() => { const f = plateau._ && plateau._.finesse, m = f && f.etat; if (ouvert && !document.hidden && m && m.ms) act('mesure', { carte: plateau._.carte, qualite, fenetre: innerWidth + 'x' + innerHeight + (devicePixelRatio === 1 ? '' : ' @' + devicePixelRatio), finesse: m.k, ms: m.ms.image, gpu: m.ms.carte }); }, 20000);
+setInterval(() => { const f = plateau._ && plateau._.finesse, m = f && f.etat; if (ouvert && !document.hidden && m && m.ms) liaison.agir('mesure', { carte: plateau._.carte, qualite, fenetre: innerWidth + 'x' + innerHeight + (devicePixelRatio === 1 ? '' : ' @' + devicePixelRatio), finesse: m.k, ms: m.ms.image, gpu: m.ms.carte }, { patient: false }); }, 20000);
+if (prm.get('cadeau')) { const f = setInterval(() => { if (ouvert && etat && etat.phase === 'accueil' && !document.hidden) { clearInterval(f); setTimeout(() => demoLot(prm.get('cadeau')), 1200); } }, 300); }      // ?cadeau=gros_avion dans l’adresse : pour voir arriver un gros lot précis
 if (prm.get('auto')) ouvrir();
-window.guz = { plateau, son, voix, ouvrir, etat: () => etat, poser: (e) => { const p = etat; flux.close(); etat = e; decalage = 0; surEtat(p, e); rendre(); } };
+else if (!superpose) ouverture.surAppui(() => { son.debloquer(); ouverture.jouer({ court: !etat || etat.phase !== 'accueil', musique: () => son.ouvertureTv(), calmer: (oui) => { plateau.pause = oui; }, ouvrir }); });      // au milieu d'une partie, pas de générique : on revient tout de suite
+const diffusion = superpose ? null : creerDiffusion({ annoncer, touche: (t) => { const k = { ok: 'Enter', pause: 'p', menu: 'q', haut: '+', bas: '-' }[t]; if (k) document.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true })); } });      // l'image du jeu sur une autre télé
+const temoin = superpose ? null : creerTemoin({ plateau, heure: liaison.heure });      // les téléphones qui regardent le plateau voient la même chose que la télé
+window.guz = { diffusion, demoLot, finDemo, temoin, plateau, son, voix, ouvrir, etat: () => etat, liaison, antenne, poser: (e) => { const p = etat; liaison.essai(e); etat = e; surEtat(p, e); rendre(); } };
 window.guzPret = true;
 
 // ---------------------------------------------------------------- vitres : Unreal floute la 3D sous chaque panneau.

@@ -97,9 +97,11 @@ const chargeur = new THREE.GLTFLoader();
 chargeur.setMeshoptDecoder(THREE.MeshoptDecoder);
 const FICHES = await (await fetch('/persos/fiches.json')).json();
 export const LISTE_PERSOS = Object.keys(FICHES);
-export const reglages = { eclat: 1 };
+export const reglages = { eclat: 1, temoin: null };      // temoin : prévenu de chaque geste (voir tv/temoin.js)
 const modeles = new Map();
-export function chargerModele(id) {
+/** `leger` : la version pour les voir à plusieurs sur un téléphone, trois fois moins de triangles */
+export function chargerModele(id, leger = false) {
+  const fichier = leger === true ? 'l/' + id : id; if (fichier !== id) id = fichier;
   if (!modeles.has(id)) {
     const p = chargeur.loadAsync(`/persos/${id}.glb`).then((g) => {
       const vues = new Set();
@@ -113,9 +115,9 @@ export function chargerModele(id) {
 }
 chargerModele.loader = chargeur;
 /** le téléphone ne garde que les personnages voisins de celui qu'il montre : les autres rendent leurs images et leurs formes */
-export function oublierModeles(garder) {
+export function oublierModeles(garder, legers = false) {
   for (const [id, p] of [...modeles]) {
-    if (garder.includes(id)) continue; modeles.delete(id);
+    if (garder.includes(id) || id.startsWith('l/') !== legers) continue; modeles.delete(id);      // la cabine et la vue du plateau rangent chacune les leurs
     p.then((g) => g.scene.traverse((o) => { if (!o.isMesh) return; o.geometry.dispose(); for (const m of [].concat(o.material)) { for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap', 'alphaMap']) { const t = m[k]; if (t) { t.dispose(); const i = t.image; if (i && i.close) i.close(); } } m.dispose(); } })).catch(() => {});
   }
 }
@@ -137,7 +139,7 @@ function teindre(m, couleur) {
   return teinte;
 }
 
-export function creerPerso({ perso = 'regis', couleur = '#FF4B3A', saison = 'aucune', creation = null, dessin = null } = {}) {
+export function creerPerso({ perso = 'regis', couleur = '#FF4B3A', saison = 'aucune', creation = null, dessin = null, leger = false } = {}) {
   if (creation) return creerSurMesure({ perso, couleur, saison, creation, dessin });
   const id = FICHES[perso] ? perso : 'regis', f = FICHES[id];
   const racine = new THREE.Group(), corps = new THREE.Group(), tete = new THREE.Group();
@@ -151,7 +153,7 @@ export function creerPerso({ perso = 'regis', couleur = '#FF4B3A', saison = 'auc
   corps.visible = false;                                // rien ne flotte dans le vide pendant le chargement
   racine.userData = { perso: id, corps, tete, chapeau, couleur, saison: null, mixeur: null, clips: null, enCours: null, demande: 'idle', repos: 'idle', gag: 6 + Math.random() * 16, teinte: null, haut: f.haut, oeil: f.oeil, cadre: f.haut * ECHELLE - (f.chapeau ? 0.92 : 1.02) };
   poserChapeau(racine, saison);
-  racine.userData.pret = chargerModele(id).then((g) => { installer(racine, g); return racine; }).catch(() => racine);
+  racine.userData.pret = chargerModele(id, leger).then((g) => { installer(racine, g); return racine; }).catch(() => racine);
   return racine;
 }
 function reposer0(u) {
@@ -234,7 +236,12 @@ function lancerClip(u, nom, fondu = 0.3) {
   a.enabled = true; a.paused = false; a.setEffectiveTimeScale(boucle ? u.rythme : 0.97 + 0.06 * Math.random()); a.play();
   if (fondu <= 0 || !P.size) { for (const b of P.keys()) if (b !== a) b.stop(); P.clear(); P.set(a, 1); a.setEffectiveWeight(1); u.fondu = null; }
   else { const de = [...P].filter(([b]) => b !== a); u.fondu = { vers: a, de, w0, t: 0, d: fondu }; P.set(a, w0); a.setEffectiveWeight(Math.max(w0, 0.0001)); }
-  u.enCours = a; u.nom = nom; return true;
+  u.enCours = a; u.nom = nom; if (reglages.temoin) reglages.temoin(u, 'c', nom, fondu, a); return true;
+}
+/** un téléphone qui regarde le plateau : le personnage fait ce que la télé vient de lui faire faire, au même instant du geste. Il ne décide plus de rien tout seul. */
+export function suivre(perso, nom, fondu = 0.3, temps = 0, allure = 0) {
+  const u = perso.userData; u.sage = true; if (BOUCLES.has(nom)) u.repos = nom; if (!u.clips) { u.demande = nom; return; } if (!u.clips[nom]) return;
+  lancerClip(u, nom, fondu); const a = u.enCours, d = a.getClip().duration; if (temps > 0) a.time = BOUCLES.has(nom) || nom.startsWith('danse_') ? temps % d : Math.min(temps, Math.max(0, d - 0.05)); if (allure > 0) a.setEffectiveTimeScale(allure);
 }
 function fondre(u, dt) {
   const f = u.fondu; if (!f) return; f.t = Math.min(1, f.t + dt / f.d); const k = f.t * f.t * (3 - 2 * f.t), P = u.poids;
@@ -255,15 +262,15 @@ export function reposer(perso, nom, fondu = 0.6) {
 export const sait = (perso, nom) => !!(perso.userData.clips && perso.userData.clips[nom]);
 
 // après l'explosion : des plaques de cendre grise sur la peau, la tenue et le bonnet (voir CENDRE plus bas)
-export function noircir(perso, oui) { const u = perso.userData; u.cendre = u.cendre || { value: 0 }; u.cendreBut = oui ? 1 : 0; if (!oui) u.cendre.value = 0; }
+export function noircir(perso, oui) { const u = perso.userData; u.cendre = u.cendre || { value: 0 }; u.cendreBut = oui ? 1 : 0; if (!oui) u.cendre.value = 0; if (reglages.temoin) reglages.temoin(u, 'n', !!oui); }
 
 // une tomate en pleine figure : la pulpe colle au visage, épaisse et luisante, coule, puis glisse en laissant des traces (voir TOMATE plus bas)
-export function tacher(perso, oui = true) {
+export function tacher(perso, oui = true, graine = Math.random()) {
   const u = perso.userData, T = u.tomate = u.tomate || { value: new THREE.Vector4() }, C = u.visage = u.visage || { value: new THREE.Vector3(0, 1.65, 0.06) }, f = u.creation ? u.fiche : FICHES[u.perso]; if (f && f.oeil) C.value.set(0, f.oeil, f.tete);
-  u.essuie = null; if (oui) { T.value.set(0, 0, Math.random(), 0); u.tache = 0; } else { T.value.set(0, 0, 0, 0); u.tache = null; }
+  u.essuie = null; if (oui) { T.value.set(0, 0, graine, 0); u.tache = 0; } else { T.value.set(0, 0, 0, 0); u.tache = null; } if (reglages.temoin) reglages.temoin(u, 't', !!oui, graine);
 }
 /** il s'essuie : la moitié de la pulpe part d'un revers de main, le reste sèche plus tard */
-export function essuyer(perso) { const u = perso.userData; if (u.tache != null) u.essuie = u.tache; }
+export function essuyer(perso) { const u = perso.userData; if (u.tache != null) { u.essuie = u.tache; if (reglages.temoin) reglages.temoin(u, 'e'); } }
 /** la main avec laquelle il lance, et si elle est libre pour s'essuyer */
 export const mainDe = (perso) => { const u = perso.userData, f = FICHES[u.creation ? u.creation.comme : u.perso] || {}; return { cote: f.main || 'r', libre: f.libre !== false }; };
 /** le relief du visage, en mètres depuis le milieu des yeux : (x, y) => z ; pour y poser quelque chose */

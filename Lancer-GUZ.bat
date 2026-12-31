@@ -17,6 +17,7 @@ if errorlevel 1 (
 set "GUZ_LANCEUR=1"
 if "%~1"=="--deja-ouvert" ("%NOEUD%" server.js) else ("%NOEUD%" server.js --ouvrir)
 if "%errorlevel%"=="42" goto nouvelle
+if "%errorlevel%"=="43" exit /b 0
 echo.
 echo   GUZ s'est arrete.
 pause

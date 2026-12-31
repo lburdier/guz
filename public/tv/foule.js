@@ -21,7 +21,8 @@ function corps(pose, [coupe, carrure]) {
   c(5, a(te, .02, 0, .105), a(te, .055, .05, .27), .098, .022); c(6, a(te, .062, .075, .285), a(te, .062, .075, .287), .036, .036); c(6, a(te, .012, 0, .085), a(te, .012, .0001, .092), .113, .113, [1.02, .92]);
   c(7, main[0].clone().addScaledVector(main[1], .06).add(v3(-.02, 0, -.05)), main[0].clone().addScaledVector(main[1], .06).add(v3(-.03, .02, .26)), .015, .015); return L;
 }
-export function creerFoule({ qualite, decor, D, persoDe }) {
+/** `finale` : ce que devient la couleur quand rien ne la retouche ensuite (sur un téléphone) */
+export function creerFoule({ qualite, decor, D, persoDe, finale = '' }) {
   const n = { haute: 8, moyenne: 7, basse: 5 }[qualite] || 7, k = qualite === 'basse' ? 1 : 2, scene = new THREE.Scene(), modele = corps(0, TYPES[0]), parV = [], ix = [], prof = []; for (let i = 0; i <= k; i++) prof.push([Math.sin(i / k * Math.PI / 2), -Math.cos(i / k * Math.PI / 2), 0]); for (let i = 0; i <= k; i++) prof.push([Math.cos(i / k * Math.PI / 2), Math.sin(i / k * Math.PI / 2), 1]);
   const anneaux = prof.length - 2, parC = anneaux * n + 2, V = modele.length * parC; modele.forEach((c, i) => { const o = i * parC; for (let j = 0; j < parC; j++) parV.push(c.m); for (let a = 0; a < n; a++) { const b = (a + 1) % n; ix.push(o + parC - 2, o + b, o + a); for (let r = 0; r < anneaux - 1; r++) ix.push(o + r * n + a, o + r * n + b, o + (r + 1) * n + b, o + r * n + a, o + (r + 1) * n + b, o + (r + 1) * n + a); ix.push(o + parC - 1, o + (anneaux - 1) * n + a, o + (anneaux - 1) * n + b); } });
   const pos = new Float32Array(V * 8 * POSES * 4), nor = new Float32Array(V * 8 * POSES * 4), q = new THREE.Quaternion(), z = v3(0, 0, 1), t1 = v3(0, 0, 0), t2 = v3(0, 0, 0);
@@ -59,7 +60,7 @@ export function creerFoule({ qualite, decor, D, persoDe }) {
   const teinte = (reel) => `precision highp float; precision highp sampler2D; in vec3 vC, vP; in float vH; out vec4 c; uniform sampler2D tZ; ${reel ? 'uniform sampler2D atlas; in vec2 vU; in vec3 vT; flat in float vR;' : ''} uniform vec4 f; uniform vec3 pc, pf, de; uniform vec2 ta, taille; ${SURFACES}
     float prof(vec2 q){ return 1. / max(texture(tZ, q).r, .0167); }
     void main(){ vec2 s = f.xy + gl_FragCoord.xy / taille * f.zw, q = s; if (dot(de, de) > 1e-9) for (int i = 0; i < 4; i++) { float z = 1. / max(texture(tZ, q).g, .0167); q = .5 + .5 * ((2. * s - 1.) * (z - de.z) + de.xy / ta) / z; } if (dot(vP - pc, pf) > prof(q) + mix(.04, .42, smoothstep(.42, .72, vH))) discard;
-      ${reel ? `vec4 x = texture(atlas, vU); vec3 a; if (vR < .5 || (vR > 2.5 && vR < 3.5)) a = x.rgb * mix(vec3(1.), vT * 1.3, clamp((1. - x.a) * 2., 0., 1.)); else if (vR < 1.5) a = x.rgb; else if (vR < 2.5) { if (x.a < .30) discard; a = vT * min(x.rgb * 2.4, vec3(3.)); } else if (vR < 4.5) a = x.rgb * .8; else a = vT; c = vec4(a * vC, 1.);` : 'c = vec4(vC, 1.);'} }`;
+      ${reel ? `vec4 x = texture(atlas, vU); vec3 a; if (vR < .5 || (vR > 2.5 && vR < 3.5)) a = x.rgb * mix(vec3(1.), vT * 1.3, clamp((1. - x.a) * 2., 0., 1.)); else if (vR < 1.5) a = x.rgb; else if (vR < 2.5) { if (x.a < .30) discard; a = vT * min(x.rgb * 2.4, vec3(3.)); } else if (vR < 4.5) a = x.rgb * .8; else a = vT; c = vec4(a * vC, 1.);` : 'c = vec4(vC, 1.);'} ${finale} }`;
   const mat = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: P, toneMapped: false, side: THREE.FrontSide, vertexShader: sommets(false), fragmentShader: teinte(false) });
   const foule = new THREE.Mesh(g, mat); foule.frustumCulled = false; scene.add(foule); let places = [], pret = false, tableaux = null, vueC = null, vueFlou = 0; const gens = [], loins = [];
   // les vrais projecteurs du public
@@ -86,7 +87,7 @@ export function creerFoule({ qualite, decor, D, persoDe }) {
   }
   /** à chaque changement de caméra : qui est dans le champ, et qui est assez près pour être dessiné en vrai */
   function cadrer(c, flou) {
-    vueC = c; vueFlou = flou; if (!tableaux || !c) return; const S = (p) => v3(-p[1], p[2], -p[0]), o = S(c.p), av = S(c.v).sub(o).normalize(), dr = v3().crossVectors(av, v3(0, 1, 0)).normalize(), ha = v3().crossVectors(dr, av), q = v3(), tx = 18 / c.f, ty = 10.125 / c.f, A = tableaux[0][1], N = places.length, seuil = { haute: 75, moyenne: 95 }[qualite] || 120, nG = gens.map(() => 0), nL = loins.map(() => 0); let n = 0;
+    vueC = c; vueFlou = flou; if (!tableaux || !c) return; const S = (p) => v3(-p[1], p[2], -p[0]), o = S(c.p), av = S(c.v).sub(o).normalize(), dr = v3().crossVectors(av, v3(0, 1, 0)).normalize(), ha = v3().crossVectors(dr, av), q = v3(), tx = c.tx || 18 / c.f, ty = c.ty || 10.125 / c.f, A = tableaux[0][1], N = places.length, seuil = { haute: 75, moyenne: 95 }[qualite] || 120, nG = gens.map(() => 0), nL = loins.map(() => 0); let n = 0;
     const copier = (G, k, i) => { for (const [nom, x, t] of tableaux) { const y = G.attributes[nom].array; for (let j = 0; j < t; j++) y[k * t + j] = x[i * t + j]; } };
     for (let i = 0; i < N; i++) {
       q.set(A[i * 4], A[i * 4 + 1] + 0.75, A[i * 4 + 2]).sub(o); const d = q.dot(av); if (d < 0.4 || Math.abs(q.dot(dr)) / d > tx * 1.08 + 0.9 / d || Math.abs(q.dot(ha)) / d > ty * 1.08 + 1.3 / d) continue;

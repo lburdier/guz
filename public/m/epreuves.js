@@ -3,20 +3,26 @@ import { TOUCHES, ENCRES, TRAITS, tracer } from '/tv/tableaux.js';
 
 const FORMES = { rond: '<circle cx="50" cy="50" r="34"/>', triangle: '<path d="M50 12L92 84H8z" stroke-linejoin="round" stroke-width="10" stroke="currentColor"/>', carre: '<rect x="18" y="18" width="64" height="64" rx="10"/>', etoile: '<path d="M50 6l13 28 31 4-23 21 6 31-27-15-27 15 6-31L6 38l31-4z"/>' };
 const forme = (i) => `<svg viewBox="0 0 100 100" aria-hidden="true" fill="currentColor">${FORMES[TOUCHES[i][1]]}</svg>`, BAUDRUCHE = 'M100 226C58 196 14 142 14 86 14 38 52 6 100 6s86 32 86 80c0 56-44 110-86 140z', NOMS = ['Rond vert', 'Triangle jaune', 'Carré rose', 'Étoile bleue'];
-export function creerEpreuves({ flash = () => {}, act, maintenant, vibrer, esc, nu, D, ficheDe, moiId, toast, rendre, html }) {
-  let pompe = { uid: 0 }, echo = { uid: 0 }, dessin = { uid: 0 }, ctx = null;
+export function creerEpreuves({ sons, secouer = () => {}, flash = () => {}, act, maintenant, vibrer, esc, nu, D, ficheDe, moiId, toast, rendre, html }) {
+  let pompe = { uid: 0 }, echo = { uid: 0 }, dessin = { uid: 0 };
   const nomDe = (e, id) => { const j = e.joueurs.find((x) => x.id === id); return j ? esc(j.nom) : 'Quelqu\'un'; };
   // les notes sonnent aussi dans la main ; aucun fichier, juste un petit vibraphone
   function note(i, juste = true) {
-    try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === 'suspended') ctx.resume(); const t = ctx.currentTime, f = juste ? [523.25, 659.25, 783.99, 1046.5][i] : 130; for (const [k, v, d] of juste ? [[1, 0.22, 0.5], [2, 0.07, 0.3], [4, 0.05, 0.16]] : [[1, 0.2, 0.3], [1.06, 0.2, 0.3]]) { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = juste ? 'sine' : 'sawtooth'; o.frequency.value = f * k; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + d); o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + d + 0.05); } } catch { /* pas de son sur ce téléphone */ }
+    const ctx = sons.ctx; if (sons.coupe || !ctx) return; try { const t = ctx.currentTime, f = juste ? [523.25, 659.25, 783.99, 1046.5][i] : 130; for (const [k, v, d] of juste ? [[1, 0.22, 0.5], [2, 0.07, 0.3], [4, 0.05, 0.16]] : [[1, 0.2, 0.3], [1.06, 0.2, 0.3]]) { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = juste ? 'sine' : 'sawtooth'; o.frequency.value = f * k; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + d); o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + d + 0.05); } } catch { /* pas de son sur ce téléphone */ }
   }
   // ---------------------------------------------------------------- la pompe
   function vuePompe(e, moi, q, tete) {
-    const E = q.epreuve, now = maintenant(), b = E.ballons[moiId()], pret = now >= q.ouvreA && now < q.finA; if (pompe.uid !== q.uid) pompe = { uid: q.uid, n: b ? b.n : 0, t: now, file: 0, envoi: false, creve: !!(b && b.creve), e: 0, ve: 0, E }; if (b && b.creve) pompe.creve = true; pompe.E = E; pompe.pret = pret; pompe.de = q.ouvreA; pompe.a = q.finA; souffler();
+    const E = q.epreuve, now = maintenant(), b = E.ballons[moiId()], pret = now >= q.ouvreA && now < q.finA; if (pompe.uid !== q.uid) pompe = { uid: q.uid, n: b ? b.n : 0, t: now, coups: b ? b.c || 0 : 0, recu: b ? b.c || 0 : 0, vol: 0, dernier: 0, rates: 0, minuteur: 0, creve: !!(b && b.creve), e: 0, ve: 0, E }; if (b && b.creve) pompe.creve = true; pompe.E = E; pompe.pret = pret; pompe.de = q.ouvreA; pompe.a = q.finA; souffler();
     if (pompe.creve) return tete + '<div class="paf"><p class="grand rouge">PAF !</p></div><p class="note">Ton ballon a éclaté. Chut, ne dis pas aux autres à combien.</p>';
     return tete + `<div class="zone-pompe" data-cle="pompe" style="--c:${D.couleurs[moi.couleur]}"><button class="pompe" data-p="pompe" aria-label="Pomper" ${pret ? '' : 'aria-disabled="true"'}><svg viewBox="0 0 200 250" aria-hidden="true"><path class="corps" d="${BAUDRUCHE}"/><path class="noeud" d="M86 244l14-20 14 20z"/><path class="reflet" d="M52 92c2-26 16-44 38-50"/></svg><b>${pret ? 'Pompe !' : 'Prêt ?'}</b></button></div><p class="note">${pret ? 'Tapote partout, avec tous tes doigts. Arrête-toi avant que ça pète.' : 'Tu vas tapoter ici le plus vite possible.'}</p>`;
   }
-  async function viderPompe() { if (pompe.envoi || !pompe.file) return; pompe.envoi = true; const p = pompe, n = Math.min(4, p.file); p.file -= n; const r = await act('pompe', { n }, true); p.envoi = false; if (p !== pompe) return; if (r.creve) { p.creve = true; p.file = 0; vibrer([260, 40, 90]); flash(); rendre(); } else if (r.ok && r.n != null && !p.file) { p.n = r.n; p.t = maintenant(); } if (p.file) viderPompe(); }
+  // on envoie le total des coups de pompe, pas chaque coup : si le wifi en perd un paquet, le suivant le rattrape, et rien ne reste bloqué
+  function viderPompe() { const p = pompe; if (p.minuteur || p.creve || p.coups <= p.recu) return; p.minuteur = setTimeout(() => { p.minuteur = 0; pousser(p); }, Math.max(0, 70 - (performance.now() - p.dernier))); }
+  async function pousser(p) {
+    if (p !== pompe || p.creve || p.vol > 2) return; p.vol++; p.dernier = performance.now(); const c = p.coups, r = await act('pompe', { c }, true, { patient: false, delai: 1300 }); p.vol--; if (p !== pompe) return;
+    if (r.creve) { if (!p.creve) { p.creve = true; flash(); sons.S.paf(); rendre(); } return; }
+    if (r.ok) { p.rates = 0; p.recu = Math.max(p.recu, c); if (r.n != null && p.coups === c) { p.n = r.n; p.t = maintenant(); } } else if (r.perdu) { if (++p.rates === 2) secouer(); } else p.recu = Math.max(p.recu, c); viderPompe();
+  }
   // le ballon du téléphone respire, rebondit à chaque coup, tremble quand il est tendu ; quand il n'est pas à l'écran, rien ne tourne
   let avant = 0, souffle = false, vuLa = 0;
   function souffler() { vuLa = performance.now(); if (!souffle) { souffle = true; avant = 0; requestAnimationFrame(animer); } }
@@ -65,7 +71,7 @@ export function creerEpreuves({ flash = () => {}, act, maintenant, vibrer, esc, 
   document.addEventListener('pointerdown', (ev) => {
     const el = ev.target.closest('[data-p]'); if (!el || el.disabled) return; const p = el.dataset.p;
     const now = maintenant();
-    if (p === 'pompe') { ev.preventDefault(); if (now < pompe.de || now >= pompe.a || pompe.creve) return; const fuite = Math.max(0, maintenant() - pompe.t - pompe.E.repos) / 1000 * pompe.E.fuite; pompe.n = Math.max(0, pompe.n - fuite) + 1; pompe.t = maintenant(); pompe.ve += 5; pompe.file++; vibrer(8); viderPompe(); }
+    if (p === 'pompe') { ev.preventDefault(); if (!pompe.E || now < pompe.de || now >= pompe.a || pompe.creve) return; const fuite = Math.max(0, maintenant() - pompe.t - pompe.E.repos) / 1000 * pompe.E.fuite; pompe.n = Math.max(0, pompe.n - fuite) + 1; pompe.t = maintenant(); pompe.ve += 5; pompe.coups++; sons.S.pompe(Math.min(1, pompe.n / pompe.E.max), Math.max(0, Math.min(1, (pompe.n - pompe.E.tendu) / (pompe.E.tendu * 0.25)))); viderPompe(); }
     else if (p === 'note') { ev.preventDefault(); if (now < echo.de || now >= echo.a || echo.faux || echo.n + echo.file.length + (echo.envoi ? 1 : 0) >= echo.l) return; const i = Number(el.dataset.i); echo.file.push(i); note(i); vibrer(14); if (el.animate) el.animate([{ filter: 'brightness(1.6)', transform: 'scale(.95)' }, { filter: 'none', transform: 'none' }], 260); viderEcho(); }
     else if (p === 'encre') { dessin.c = Number(el.dataset.i); if (dessin.c === 7 && dessin.e < 2) { dessin.eAvant = dessin.e; dessin.e = 2; } else if (dessin.c !== 7 && dessin.eAvant != null) { dessin.e = dessin.eAvant; dessin.eAvant = null; } vibrer(8); rendre(); }
     else if (p === 'taille') { dessin.e = Number(el.dataset.i); dessin.eAvant = null; vibrer(8); rendre(); }

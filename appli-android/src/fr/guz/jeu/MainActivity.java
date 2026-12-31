@@ -6,15 +6,23 @@ import android.content.ClipData;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.ActivityInfo;
 import android.graphics.Bitmap;
 import android.graphics.Rect;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
+import android.media.AudioAttributes;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.Vibrator;
 import android.util.Base64;
 import android.view.MotionEvent;
+import android.view.Surface;
 import android.view.View;
 import android.view.ViewTreeObserver;
 import android.view.WindowManager;
@@ -50,12 +58,19 @@ import org.json.JSONObject;
 /** GUZ sur le téléphone : la collection (fichiers de l'appli, sans réseau), la manette (page servie par le PC) et la recherche du PC sur le wifi. */
 public class MainActivity extends Activity {
     /** adresse réservée par Google aux fichiers livrés avec une appli : rien ne part sur Internet */
-    private static final String HOTE = "appassets.androidplatform.net", ACCUEIL = "https://" + HOTE + "/index.html", VERSION = "2.2";
+    private static final String HOTE = "appassets.androidplatform.net", ACCUEIL = "https://" + HOTE + "/index.html", VERSION = "2.3";
     private static final int PORT_RECHERCHE = 3999;
-    private WebView vue;
+    protected WebView vue;
     private SharedPreferences coffre;
     private final Handler principal = new Handler(Looper.getMainLooper());
     private volatile boolean cherche = false, clavierOuvert = false;
+    private SensorManager capteurs;
+    private volatile String cap = "";
+    private boolean regarde = false;
+
+    /** la page ouverte au lancement : la collection sur un téléphone, l'écran d'attente sur une télé */
+    protected String accueil() { return ACCUEIL; }
+    protected boolean estTele() { return false; }
 
     /** seules les adresses du réseau de la maison sont ouvertes dans l'appli */
     static boolean adresseLocale(String hote) {
@@ -115,7 +130,7 @@ public class MainActivity extends Activity {
             }
             @Override
             public void onReceivedError(WebView v, WebResourceRequest q, WebResourceError e) {
-                if (q.isForMainFrame() && !HOTE.equals(q.getUrl().getHost())) v.loadUrl(ACCUEIL + "#injoignable");
+                if (q.isForMainFrame() && !HOTE.equals(q.getUrl().getHost())) v.loadUrl(accueil() + "#injoignable");
             }
         });
         // une nouvelle version de l'appli se télécharge avec le navigateur du téléphone
@@ -126,7 +141,7 @@ public class MainActivity extends Activity {
         racine.getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() { @Override public void onGlobalLayout() {
             Rect r = new Rect(); racine.getWindowVisibleDisplayFrame(r); int h = racine.getRootView().getHeight(); clavierOuvert = h > 0 && h - r.bottom > h * 0.16;
         } });
-        if (!suivreLien(getIntent())) vue.loadUrl(ACCUEIL);
+        if (!suivreLien(getIntent())) vue.loadUrl(accueil());
     }
 
     /** glisser depuis le bord de l'écran fait tourner le personnage ou défiler les thèmes, au lieu de quitter le jeu ; le geste « retour » reste libre dans le bas de l'écran */
@@ -199,14 +214,53 @@ public class MainActivity extends Activity {
         vue.evaluateJavascript("(window.surRetour && surRetour()) ? 1 : 0", new ValueCallback<String>() { @Override public void onReceiveValue(String fait) {
             if ("1".equals(fait)) return;
             String u = vue.getUrl();
-            if (u != null && u.startsWith("http://")) vue.loadUrl(ACCUEIL + "#retour"); else finish();
+            if (u != null && u.startsWith("http://")) vue.loadUrl(accueil() + "#retour"); else finish();
         } });
     }
 
     @Override
-    protected void onDestroy() { cherche = false; vue.destroy(); super.onDestroy(); }
+    protected void onPause() { super.onPause(); if (regarde && capteurs != null) capteurs.unregisterListener(oeil); }
 
-    private void prevenir(final String js) { principal.post(new Runnable() { @Override public void run() { vue.evaluateJavascript(js, null); } }); }
+    @Override
+    protected void onResume() { super.onResume(); if (regarde) suivreRegard(true); }
+
+    @Override
+    protected void onDestroy() { cherche = false; regarde = false; if (capteurs != null) capteurs.unregisterListener(oeil); vue.destroy(); super.onDestroy(); }
+
+    /** la vue dans le plateau : bouger le téléphone fait tourner la tête */
+    private final SensorEventListener oeil = new SensorEventListener() {
+        private final float[] q = new float[4];
+        @Override public void onSensorChanged(SensorEvent e) {
+            SensorManager.getQuaternionFromVector(q, e.values);
+            int o = getWindowManager().getDefaultDisplay().getRotation();
+            cap = q[0] + "," + q[1] + "," + q[2] + "," + q[3] + "," + (o == Surface.ROTATION_90 ? 90 : o == Surface.ROTATION_180 ? 180 : o == Surface.ROTATION_270 ? 270 : 0);
+        }
+        @Override public void onAccuracyChanged(Sensor s, int precision) { }
+    };
+    private boolean suivreRegard(boolean oui) {
+        if (capteurs == null) capteurs = (SensorManager) getSystemService(Context.SENSOR_SERVICE);
+        if (capteurs == null) return false;
+        capteurs.unregisterListener(oeil); cap = "";
+        if (!oui) return false;
+        Sensor s = capteurs.getDefaultSensor(Sensor.TYPE_GAME_ROTATION_VECTOR); if (s == null) s = capteurs.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR);
+        return s != null && capteurs.registerListener(oeil, s, SensorManager.SENSOR_DELAY_GAME);
+    }
+
+    /** une vibration dessinée : des durées, et la force de chacune (0 à 255). Faux si ce téléphone ne sait pas doser : la page fait alors autrement. */
+    private boolean sentir(String durees, String forces) {
+        try {
+            Vibrator v = (Vibrator) getSystemService(Context.VIBRATOR_SERVICE);
+            if (v == null || !v.hasVibrator() || Build.VERSION.SDK_INT < 26 || !Boolean.TRUE.equals(Vibrator.class.getMethod("hasAmplitudeControl").invoke(v))) return false;
+            String[] d = durees.split(","), f = forces.split(","); if (d.length != f.length || d.length > 200) return false;
+            long[] temps = new long[d.length]; int[] force = new int[d.length];
+            for (int i = 0; i < d.length; i++) { temps[i] = Math.max(1, Math.min(4000, Long.parseLong(d[i].trim()))); force[i] = Math.max(0, Math.min(255, Integer.parseInt(f[i].trim()))); }
+            Class<?> c = Class.forName("android.os.VibrationEffect"); Object e = c.getMethod("createWaveform", long[].class, int[].class, int.class).invoke(null, temps, force, -1);
+            AudioAttributes jeu = new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_GAME).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build();
+            Vibrator.class.getMethod("vibrate", c, AudioAttributes.class).invoke(v, e, jeu); return true;
+        } catch (Exception e) { return false; }
+    }
+
+    protected void prevenir(final String js) { principal.post(new Runnable() { @Override public void run() { vue.evaluateJavascript(js, null); } }); }
 
     /** ce que la page peut demander à l'appli */
     private class Pont {
@@ -237,7 +291,29 @@ public class MainActivity extends Activity {
                 } catch (Exception e) { prevenir("window.surPartageRate && surPartageRate()"); }
             } });
         }
-        @JavascriptInterface public void accueil() { principal.post(new Runnable() { @Override public void run() { vue.loadUrl(ACCUEIL); } }); }
+        /** envoie une invitation par message, au choix du joueur */
+        @JavascriptInterface public void envoyer(final String texte) {
+            if (texte == null || texte.length() > 2000) return;
+            principal.post(new Runnable() { @Override public void run() { try { startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, texte), "Inviter")); } catch (Exception e) { /* aucune appli pour ça */ } } });
+        }
+        @JavascriptInterface public boolean vibrer(String durees, String forces) { return sentir(durees, forces); }
+        /** suit les mouvements du téléphone, pour la vue dans le plateau ; faux s'il n'a pas de quoi */
+        @JavascriptInterface public boolean regard(final boolean oui) {
+            final SensorManager m = (SensorManager) getSystemService(Context.SENSOR_SERVICE); boolean peut = m != null && (m.getDefaultSensor(Sensor.TYPE_GAME_ROTATION_VECTOR) != null || m.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR) != null);
+            principal.post(new Runnable() { @Override public void run() { regarde = oui; suivreRegard(oui); } }); return oui && peut;
+        }
+        /** « w,x,y,z,rotation de l'écran » ; vide tant que rien n'est mesuré */
+        @JavascriptInterface public String cap() { return cap; }
+        /** laisse l'écran se coucher pendant la vue dans le plateau */
+        @JavascriptInterface public void pivoter(final boolean oui) { principal.post(new Runnable() { @Override public void run() { if (!estTele()) setRequestedOrientation(oui ? ActivityInfo.SCREEN_ORIENTATION_FULL_USER : ActivityInfo.SCREEN_ORIENTATION_PORTRAIT); } }); }
+        @JavascriptInterface public boolean tele() { return MainActivity.this.estTele(); }
+        /** sur une télé : reçoit l'image du PC */
+        @JavascriptInterface public void regarder(final String base) {
+            final Uri u = Uri.parse(base); if (!"http".equals(u.getScheme()) || !adresseLocale(u.getHost())) { prevenir("window.surErreur && surErreur('adresse')"); return; }
+            coffre.edit().putString("guz-dernier-pc", base).apply();
+            principal.post(new Runnable() { @Override public void run() { vue.loadUrl(base + "/tele?appli=1"); } });
+        }
+        @JavascriptInterface public void accueil() { principal.post(new Runnable() { @Override public void run() { vue.loadUrl(MainActivity.this.accueil()); } }); }
         @JavascriptInterface public void chercher() { if (!cherche) { cherche = true; new Thread(new Recherche()).start(); } }
     }
 
@@ -264,7 +340,7 @@ public class MainActivity extends Activity {
                         String hote = p.getAddress().getHostAddress(), base = "http://" + hote + ":" + o.optInt("port", 3000);
                         if (!adresseLocale(hote) || vus.contains(base)) continue;
                         vus.add(base);
-                        trouves.put(new JSONObject().put("url", base).put("nom", o.optString("nom", "PC")));
+                        trouves.put(new JSONObject().put("url", base).put("nom", o.optString("nom", "PC")).put("version", o.optString("version", "")).put("tele", o.optBoolean("tele")));
                         prevenir("window.surTrouve && surTrouve(" + trouves.toString() + ")");
                         fin = Math.min(fin, System.currentTimeMillis() + 1200);
                     } catch (SocketTimeoutException e) { /* on réessaie */ }
