@@ -12,6 +12,8 @@ body::before, body:has(#creation:not([hidden]))::before { content: none; }
 #fond .coeur { background: url('/visuels/fond/calme-coeur.webp') 50% 0 / cover no-repeat; animation: respire 6s ease-in-out infinite; }
 #fond .voile { background: linear-gradient(180deg, rgba(9,6,24,.04) 0, rgba(9,6,24,.46) 9%, rgba(9,6,24,.44) 64%, rgba(9,6,24,.06)); }
 @keyframes respire { 50% { opacity: .72; } }
+/* pendant la partie, les néons s'éteignent derrière les titres : une barre lumineuse ne passe plus au travers des lettres */
+body:has(#jeu:not([hidden])) #fond .voile { background: radial-gradient(56% 128px at 50% calc(112px + env(safe-area-inset-top)), rgba(9,6,24,.88) 30%, rgba(9,6,24,.60) 62%, rgba(9,6,24,0)), linear-gradient(180deg, rgba(9,6,24,.04) 0, rgba(9,6,24,.46) 9%, rgba(9,6,24,.44) 64%, rgba(9,6,24,.06)); }
 body:has(#creation:not([hidden])) #fond { visibility: hidden; }
 
 /* ---------- la vitre : plus sombre et plus franche, pour que tout se lise devant les néons ---------- */
