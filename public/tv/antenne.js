@@ -1,10 +1,11 @@
 // GUZ — ce qui se passe autour de l'émission : la pause, quelqu'un qui a perdu la connexion et peut revenir, le code pour rejoindre sans appareil photo, et les boutons de la souris.
 import { codeDe } from '/commun/code.js';
 import { nu } from '/commun/icones.js';
+import { flotter, ranger } from '/tv/flottants.js';
 
 export function creerAntenne({ esc, D, persoDe, qrSvg, adresse, info, annoncer, agir, heure, son }) {
   const cree = (id, props = {}) => { const d = document.createElement('div'); d.id = id; d.hidden = true; Object.assign(d, props); document.body.insertBefore(d, document.querySelector('#flash')); return d; };
-  const P = cree('pause-tv'), A = cree('absent'), S = cree('souris'), L = cree('liaison-tv'); P.setAttribute('role', 'dialog'); P.setAttribute('aria-label', 'Pause');
+  const P = cree('pause-tv'), A = cree('absent'), S = cree('souris'), L = cree('liaison-tv'); P.setAttribute('role', 'dialog'); P.setAttribute('aria-label', 'Pause'); flotter(S, ['droite', 'bas', 'haut', 'gauche']); flotter(A, ['haut', 'sous', 'plus-bas', 'milieu']);
   let etat = null, demande = 0, vuP = '', vuA = '', finSouris = 0, compteVu = 0, perdueA = 0; const partis = new Map();
   const site = (info.site || '').replace(/^https?:\/\//, '').replace(/\/$/, ''), code = () => codeDe(adresse() || '');
   const ecrire = (z, h, vu) => { if (h !== vu) z.innerHTML = h; return h; };
@@ -30,13 +31,14 @@ export function creerAntenne({ esc, D, persoDe, qrSvg, adresse, info, annoncer, 
   function maj(e) {
     etat = e; const t = performance.now(); for (const j of e.joueurs) if (j.connecte) partis.delete(j.id); else if (!partis.has(j.id)) partis.set(j.id, t);
     document.body.classList.toggle('en-pause', !!e.pause); if (!!e.pause === P.hidden) { P.hidden = !e.pause; if (!e.pause) { vuP = ''; P.replaceChildren(); } } if (e.pause) { P.classList.toggle('reprise', !!e.pause.finA); vuP = ecrire(P, vuePause(e), vuP); }
-    const h = vueAbsent(e); if (h !== vuA) { vuA = ecrire(A, h, vuA); A.hidden = !h; }
+    const h = vueAbsent(e); if (h !== vuA) { vuA = ecrire(A, h, vuA); A.hidden = !h; if (h) ranger(A); }
   }
   // la souris bouge : les boutons apparaissent, puis se cachent avec le curseur
   function boutons() { const jeu = enJeu(); return (jeu ? `<button type="button" data-t="${etat.pause ? 'reprendre' : 'pause'}">${etat.pause ? 'Reprendre' : 'Pause'}<kbd>P</kbd></button><button type="button" data-t="code">Code<kbd>Q</kbd></button>` : '') + `<button type="button" data-t="plein">${document.fullscreenElement ? 'Quitter le plein écran' : 'Plein écran'}<kbd>F</kbd></button>`; }
-  addEventListener('mousemove', (ev) => { if (!ev.movementX && !ev.movementY) return; clearTimeout(finSouris); document.body.classList.add('souris'); if (document.querySelector('#ouverture:not(.fini)')) return; if (S.hidden) { S.innerHTML = boutons(); S.hidden = false; } finSouris = setTimeout(() => { S.hidden = true; document.body.classList.remove('souris'); }, 2600); }, { passive: true });
+  addEventListener('mousemove', (ev) => { if (!ev.movementX && !ev.movementY) return; clearTimeout(finSouris); document.body.classList.add('souris'); if (document.querySelector('#ouverture:not(.fini)')) return; api.boutons(true); finSouris = setTimeout(() => { S.hidden = true; document.body.classList.remove('souris'); }, 2600); }, { passive: true });
   const api = {
     maj, sansPhoto,
+    boutons(oui) { if (oui && S.hidden) { S.innerHTML = boutons(); S.hidden = false; ranger(S); } else if (!oui) S.hidden = true; },
     /** met en pause, ou reprend ; rend vrai si la touche a servi */
     pause() { if (!enJeu()) return false; agir(etat.pause ? 'reprendre' : 'pause'); return true; },
     code() { if (!enJeu() || etat.pause) return; demande = performance.now() < demande ? 0 : performance.now() + 25000; maj(etat); },

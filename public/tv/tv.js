@@ -274,16 +274,17 @@ function vueAccueil(e) {
   const url = adresseJeu();
   const n = e.joueurs.length;
   const meneur = e.joueurs.find((j) => j.id === e.meneurId);
-  const nb = e.reglages.nb || 5, format = `Partie de ${nb} manche${nb > 1 ? 's' : ''} (touches + et −)`;
+  const nb = e.reglages.nb || 5, touche = (t, quoi) => `<span>${[].concat(t).map((k) => `<kbd>${k}</kbd>`).join('')}${quoi}</span>`;
+  const touches = [[['+', '−'], `${nb} manche${nb > 1 ? 's' : ''}`], ['Entrée', 'lancer'], ['F', 'plein écran'], ['M', 'son'], ['V', 'voix'], ['T', 'taille des textes'], ['G', `graphismes : ${qualite}`], ['C', 'image sur une autre télé'], ...(D.recompenses.some((x) => x.gros) ? [['D', 'voir un gros lot']] : [])];
   return `<div class="pancarte rejoindre">
       <h2>Scanne pour jouer</h2>
       ${url ? `<div class="qr">${qrSvg(url)}</div>${adresseVue ? `<p class="url">${esc(url.replace('http://', ''))}</p>` : ''}<p class="aide">Téléphone sur le même wifi que ce PC.</p>${antenne.sansPhoto()}${info.adresses.length > 1 ? '<p class="aide">Le code ne s\'ouvre pas ? Touche A.</p>' : ''}`
     : '<p class="url">Aucun réseau détecté</p><p class="aide">Connecte ce PC au wifi, puis recharge la page.</p>'}
     </div>
-    <div class="pied-accueil">
+    <div class="bas-accueil"><div class="pied-accueil">
       <p>${n ? `<b>${n} joueur${n > 1 ? 's' : ''}</b> sur le plateau. ${meneur ? esc(meneur.nom) + ' lance la partie depuis son téléphone.' : ''}` : 'Le plateau attend ses premiers joueurs.'}</p>
     </div>
-    <p class="touches-accueil">${format}. Entrée : lancer. F : plein écran. M : son. V : voix. T : taille des textes. G : graphismes (qualité ${qualite}). C : image sur une autre télé.${D.recompenses.some((r) => r.gros) ? ' D : voir arriver un gros lot.' : ''}${e.themes.some((t) => t.deezer) ? '<br>Extraits musicaux : Deezer, pour une écoute privée en famille.' : ''}${e.installation ? `<br>Installation des voix : ${e.installation.fait} sur ${e.installation.total}` : ''}</p>
+    <div class="touches-accueil">${touches.map(([t, q]) => touche(t, q)).join('')}${e.themes.some((t) => t.deezer) ? '<p>Extraits musicaux : Deezer, pour une écoute privée en famille.</p>' : ''}${e.installation ? `<p>Installation des voix : ${e.installation.fait} sur ${e.installation.total}</p>` : ''}</div></div>
     ${e.themes.length && !n ? `<div class="pancarte programme"><h3>${e.themes.length > 9 ? `Au programme : ${e.themes.length} thèmes` : 'Au programme'}</h3><div>${vitrine(e.themes).map((t) => `<figure>${img(t.image)}<figcaption>${esc(t.nom)}</figcaption></figure>`).join('')}</div></div>` : ''}
     ${blocHistorique(e.historique, 'anciennes', 3)}${e.maj ? puceMaj(e.maj) : ''}`;
 }
@@ -437,9 +438,9 @@ function vue(e) {
     case 'cadeau': return e.cadeau ? vueCadeau(e) : '';
     case 'final': {
       const c = e.final.classement;
-      return `<div class="final">
+      return `<div class="final"><div class="cote-final">
         <div class="pancarte gagnant"><div class="affiche heros">${c[0] ? `<img src="${(persoDe(c[0].id) || { carte: `/visuels/persos/${c[0].perso}_carte.webp` }).carte}" alt="">` : img(MANCHES.battle)}</div><p>${e.final.battle ? 'Dernier debout de la Battle finale' : 'Meilleur score'}</p><h1>${c[0] ? esc(c[0].nom) + ' remporte la partie' : 'Partie terminée'}</h1>${c[0] ? `<p class="mot">«&nbsp;${esc(((persoDe(c[0].id) || D.persos.find((p) => p.id === c[0].perso) || D.persos[0]).lignes.gagne)[0])}&nbsp;»</p>` : ''}${e.final.record ? `<p class="record">Record battu${c[0] && e.final.record.id !== c[0].id ? ' par ' + esc(e.final.record.nom) : ''} : ${e.final.record.score.toLocaleString('fr-FR')} points</p>` : ''}${e.cadeau && e.cadeau.objet ? carteTresor(e.cadeau.objet) : ''}</div>
-        <div class="pancarte classement"><h2>Classement de la partie</h2>${e.final.battle ? '<p class="note">Dans l\'ordre de la Battle finale. À droite, les points marqués avant.</p>' : ''}${listeClassement(c, null)}</div>
+        <div class="pancarte classement"><h2>Classement de la partie</h2>${e.final.battle ? '<p class="note">Dans l\'ordre de la Battle finale. À droite, les points marqués avant.</p>' : ''}${listeClassement(c, null)}</div></div>
         ${blocHistorique(e.historique, 'historique', 4)}
         <p class="suite-final">Entrée, ou le téléphone du meneur, pour revenir à l'accueil</p></div>`;
     }

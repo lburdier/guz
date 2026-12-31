@@ -2,11 +2,12 @@
 // Pour l'essayer un autre jour : ajouter  ?minuit=20  à l'adresse de la télé (minuit dans vingt secondes).
 const COULEURS = ['#FFD23F', '#FF5FA8', '#5CE0E6', '#9BE564', '#FF8A3D', '#B48CFF', '#FFFFFF'];
 /** heure() : l'heure du PC du jeu ; dire(qui, texte) ; libre() : personne ne parle et aucune question n'est posée ; fete() et finFete() : la salle */
+import { flotter, ranger } from '/tv/flottants.js';
 export function creerMinuit({ heure, essai, phrases, dire, libre, tic, petard, fete, finFete }) {
-  const boite = document.createElement('div'); boite.id = 'minuit'; boite.hidden = true; document.body.append(boite);
+  const boite = document.createElement('div'); boite.id = 'minuit'; boite.hidden = true; document.body.append(boite); flotter(boite, ['haut', 'sous', 'plus-bas', 'gauche', 'droite', 'bas'], '.puce');
   let cible = 0, an = 0, dernier = null, fait = false; const dits = new Set();
   const viser = () => { const d = new Date(heure()); an = d.getFullYear() + 1; if (essai) cible = heure() + essai * 1000; else if (d.getMonth() === 11 && d.getDate() === 31) cible = new Date(an, 0, 1).getTime(); };
-  const montrer = (cle, html) => { if (dernier === cle) return false; dernier = cle; boite.hidden = !html; boite.innerHTML = html || ''; return true; };
+  const montrer = (cle, html) => { if (dernier === cle) return false; dernier = cle; boite.hidden = !html; boite.innerHTML = html || ''; if (html) ranger(boite); return true; };
   const une = (qui, texte) => { if (!texte || dits.has(texte) || !libre()) return; dits.add(texte); dire(qui, texte); };
   function tic_() {
     if (!cible) return; const r = (cible - heure()) / 1000;

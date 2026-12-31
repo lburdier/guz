@@ -29,6 +29,7 @@
 **Et aussi**
 
 - De 1 à 15 manches, au choix.
+- À la télé, plus aucun texte n'en couvre un autre, même à huit sur le podium.
 - Un écran de chargement et un générique d'émission.
 - Des sons et des vibrations qui suivent le jeu sur le téléphone.
 - Un seul GUZ à la fois sur le PC : deux jeux ouverts en même temps, c'était la cause des téléphones décalés. Le ballon se gonfle toujours.
