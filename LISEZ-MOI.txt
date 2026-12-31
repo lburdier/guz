@@ -32,13 +32,18 @@ Le jeu règle tout seul la finesse de l'image sur ta carte graphique. Si elle sa
 
 UNE PARTIE
 ----------
-Chaque joueur choisit un personnage et la couleur de sa tenue, et tape son prénom.
+Chaque joueur choisit un personnage et la couleur de sa tenue, et tape son prénom. Si le clavier du téléphone ne s'ouvre
+pas, le jeu affiche le sien au bout d'une seconde.
 Le premier arrivé est le meneur : c'est lui qui lance la partie depuis son téléphone.
 
   Partie express     2 manches, environ 8 minutes    une manche rapide, puis la Battle finale
   Partie complète    5 manches, environ 25 minutes   le Chrono, une attaque, un mini-jeu, une manche de savoir, la Battle
   Marathon           8 manches, environ 45 minutes   presque toutes les manches, puis la Battle finale
 Les manches surprises changent d'une partie à l'autre.
+
+Sur le téléphone, une réponse compte dès que le doigt se pose, même s'il glisse un peu ou si un autre doigt touche l'écran.
+Tant que les réponses ne sont pas ouvertes, la touche secoue la tête : c'est trop tôt. L'écran reste allumé pendant la partie,
+et l'image 3D s'allège toute seule si le téléphone n'arrive pas à suivre.
 
 Au début, Ève explique le jeu en une minute sur le grand mur : le téléphone, les points, les atouts, le programme.
 « Passer les explications » sur un téléphone, ou Entrée sur le PC, saute tout. Elle ne le fait qu'une fois : pour la

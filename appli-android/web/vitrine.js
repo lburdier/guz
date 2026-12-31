@@ -37,8 +37,11 @@ export function creerVitrine(toile, { calme = false, zone = (H) => [0, H] } = {}
     eclat = Math.max(0, eclat - dt * 0.55); const m = poussiere.material; m.opacity += ((eclat > 0 ? 1 : brille) - m.opacity) * Math.min(1, dt * 4);
     for (let i = 0; i < N; i++) { const p = V[i]; p.y = (p.y + p.v * dt * (1 + eclat * 7)) % 1; const r = p.r * (1 + eclat * 0.35); P[i * 3] = Math.cos(p.a + t * 0.12) * r; P[i * 3 + 1] = HAUT + p.y * 1.5; P[i * 3 + 2] = Math.sin(p.a + t * 0.12) * r; } geo.attributes.position.needsUpdate = true;
   }
-  function boucle() {
-    if (!actif) return; requestAnimationFrame(boucle); const dt = Math.min(0.05, horloge.getDelta());
+  // si le téléphone n'arrive pas à suivre, l'image s'allège
+  let densite = Math.min(2, window.devicePixelRatio || 1), avantT = 0, images = 0, lentes = 0;
+  function suivre(t) { const e = t - avantT; avantT = t; if (!(e > 0 && e < 600)) return; images++; if (e > 24) lentes++; if (images < 50 && lentes < 30) return; if (lentes > images * 0.6 && densite > 1) { densite = Math.max(1, densite * 0.78); rendu.setPixelRatio(densite); w = 0; } images = lentes = 0; }
+  function boucle(t) {
+    if (!actif) return; requestAnimationFrame(boucle); if (t) suivre(t); const dt = Math.min(0.05, horloge.getDelta());
     const l = toile.clientWidth, H = toile.clientHeight; if (l && (l !== w || H !== h)) { w = l; h = H; rendu.setSize(w, h, false); cadrer(w, h, zone(h)); } if (!w) return;
     avancer(dt, horloge.elapsedTime); rendu.render(scene, cam);
   }
@@ -50,7 +53,7 @@ export function creerVitrine(toile, { calme = false, zone = (H) => [0, H] } = {}
     },
     marche(oui) { if (oui && !actif) { actif = true; horloge.getDelta(); requestAnimationFrame(boucle); } actif = oui; },
     /** une photo de la vitrine, fond transparent */
-    photo(l, H, z) { rendu.setPixelRatio(1); rendu.setSize(l, H, false); cadrer(l, H, z); rendu.render(scene, cam); const c = document.createElement('canvas'); c.width = l; c.height = H; c.getContext('2d').drawImage(toile, 0, 0); rendu.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); w = 0; return c; },
+    photo(l, H, z) { rendu.setPixelRatio(1); rendu.setSize(l, H, false); cadrer(l, H, z); rendu.render(scene, cam); const c = document.createElement('canvas'); c.width = l; c.height = H; c.getContext('2d').drawImage(toile, 0, 0); rendu.setPixelRatio(densite); w = 0; return c; },
     avancer, scene, cam, rendu, _: { NOIR, tournant, charger, poser, THREE },
   };
 }

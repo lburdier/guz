@@ -1,5 +1,5 @@
 // GUZ — manette téléphone : choix du perso, buzzer, réponses, atout.
-import { THREE, creerPerso, animerPerso, majTenue, jouer, chargerModele } from '/commun/persos3d.js';
+import { THREE, creerPerso, animerPerso, majTenue, jouer, chargerModele, oublierModeles } from '/commun/persos3d.js';
 import { creerAtelier } from '/m/atelier.js';
 import { creerCabine } from '/m/cabine.js';
 import { ic, nu, picto } from '/commun/icones.js';
@@ -8,6 +8,10 @@ secourirImages();
 import { dessinBuzzer, unBuzzer } from '/commun/buzzers.js';
 import { creerCoffre } from '/m/coffre.js';
 import { html, compter, calme } from '/commun/dom.js';
+import { creerToucher, onde } from '/m/toucher.js';
+import { creerClavier } from '/m/clavier.js';
+import { creerFond } from '/m/fond.js';
+import { veiller, dormir } from '/m/veille.js';
 import { creerEpreuves } from '/m/epreuves.js';
 const VISEUR = '<svg class="viseur" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="31"/><path d="M50 4v24M50 72v24M4 50h24M72 50h24"/></svg>';
 
@@ -70,9 +74,12 @@ function toast(texte) {
   minuterieToast = setTimeout(() => t.classList.remove('vu'), 2600);
 }
 function vibrer(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch { /* pas de vibreur */ } }
-function flash(c) { document.body.classList.remove('flash-bon', 'flash-faux'); void document.body.offsetWidth; document.body.classList.add(c); }
+const eclair = Object.assign(document.createElement('div'), { id: 'eclair' }); document.body.appendChild(eclair);
+function flash(c) { eclair.className = c; if (eclair.animate) eclair.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 550, easing: 'ease-out' }); }
+/** rejoue une petite animation sur un élément */
+const rejouer = (el, images, ms, o = {}) => { if (el && el.animate && !calme()) el.animate(images, { duration: ms, easing: 'ease-out', ...o }); };
 // une gerbe de confettis quand on a bon
-function confettis(n = 30, haut = 40) {
+function confettis(n = 24, haut = 40) {
   if (calme()) return; const c = document.createElement('div'); c.className = 'confettis'; c.setAttribute('aria-hidden', 'true'); c.style.setProperty('--h', haut + '%');
   c.innerHTML = Array.from({ length: n }, (_, i) => { const a = Math.random() * Math.PI * 2, d = 70 + Math.random() * 190; return `<i style="--x:${(Math.cos(a) * d).toFixed(0)}px;--y:${(Math.sin(a) * d * 0.8 - 130).toFixed(0)}px;--r:${Math.round(Math.random() * 900 - 450)}deg;--c:${['#FFC93C', '#FF6A5E', '#37E39B', '#7CC7FF', '#C39BFF', '#ffffff'][i % 6]};--t:${(0.95 + Math.random() * 0.75).toFixed(2)}s"></i>`; }).join('');
   document.body.appendChild(c); setTimeout(() => c.remove(), 1900);
@@ -100,24 +107,29 @@ async function act(a, extra, silencieux) {
 }
 
 // ---------------------------------------------------------------- création du perso
-let cabine = null;
-function initCabine() { try { cabine = creerCabine($('.scene-perso'), { surBalayage: (sens) => { if (mode !== 'casting') return false; changerPerso(sens); vibrer(12); return true; } }); } catch { $('#apercu').hidden = true; } }
+let cabine = null, sans3D = false;
+function initCabine() {
+  if (cabine || sans3D) return;
+  try { cabine = creerCabine($('.scene-perso'), { surBalayage: (sens) => { if (mode !== 'casting') return false; changerPerso(sens); vibrer(12); return true; }, gelee: () => !$('#feuille').hidden, surPerte: () => { fermerCabine(); setTimeout(() => { if (!$('#creation').hidden) { initCabine(); majApercu(true); if (cabine) cabine.marche(true); } }, 400); } }); }
+  catch { sans3D = true; $('.scene-perso').classList.add('sans-3d'); }
+}
+/** pendant la partie, le personnage en 3D ne sert plus : le téléphone récupère sa mémoire et sa carte graphique */
+function fermerCabine() { if (!cabine) return; const c = cabine; cabine = null; c.fermer(); oublierModeles([]); }
 function majApercu(reconstruire) {
   if (!cabine) return;
   const couleur = D.couleurs[profil.couleur], perso = mode === 'atelier' ? atelier.creation.comme : profil.perso; cabine.teinter(mode === 'atelier' ? atelier.creation.c1 : couleur);
   if (!reconstruire && cabine.perso) { if (mode === 'casting') majTenue(cabine.perso, couleur); return; }
-  const saison = (etat && etat.saison) || info.saison;
-  const p = creerPerso({ perso, couleur, saison: mode === 'atelier' ? 'aucune' : saison, creation: mode === 'atelier' ? JSON.parse(JSON.stringify(atelier.creation)) : null, dessin: () => atelier.imageDessin() });
-  p.userData.sage = true; cabine.poser(p); if (mode === 'casting') { cabine.tour = 0; cabine.tailles({ haut: p.userData.haut + (saison === 'noel' ? 0.13 : 0), oeil: p.userData.oeil }); cabine.cadrer('entier', true); }
-  $('.scene-perso').classList.add('charge');
-  p.userData.pret.then(() => {
-    if (cabine.perso !== p) return;
-    $('.scene-perso').classList.remove('charge');
-    if (mode === 'atelier') { poserVue(vueAtelier, true); return; }
-    jouer(p, 'gag', 0);
-    const i = D.persos.findIndex((x) => x.id === profil.perso), n = D.persos.length;   // les voisins, d'avance
-    setTimeout(() => { if (mode !== 'casting') return; chargerModele(D.persos[(i + 1) % n].id); chargerModele(D.persos[(i + n - 1) % n].id); }, 700);
-  }).catch(() => { $('.scene-perso').classList.remove('charge'); toast('Le personnage ne se charge pas. Recharge la page.'); });
+  const saison = (etat && etat.saison) || info.saison, ici = cabine, m = mode;
+  const p = creerPerso({ perso, couleur, saison: m === 'atelier' ? 'aucune' : saison, creation: m === 'atelier' ? JSON.parse(JSON.stringify(atelier.creation)) : null, dessin: () => atelier.imageDessin() });
+  p.userData.sage = true; const tourne = setTimeout(() => $('.scene-perso').classList.add('charge'), 350);
+  ici.presenter(p).then((la) => {
+    clearTimeout(tourne); if (!la || ici !== cabine) return; $('.scene-perso').classList.remove('charge');
+    if (m === 'atelier') { poserVue(vueAtelier, true); return; }
+    ici.tour = 0; ici.tailles({ haut: p.userData.haut + (saison === 'noel' ? 0.13 : 0), oeil: p.userData.oeil }); ici.cadrer('entier', true); majTenue(p, D.couleurs[profil.couleur]); jouer(p, 'gag', 0);
+    // les voisins, d'avance ; les autres rendent leur place : un téléphone ne garde pas vingt personnages en mémoire
+    const i = D.persos.findIndex((x) => x.id === perso), n = D.persos.length, autour = [0, 1, -1, 2].map((k) => D.persos[(i + k + n) % n].id); oublierModeles(autour);
+    setTimeout(() => { if (mode === 'casting' && cabine === ici && profil.perso === perso) chargerModele(autour[1]).then(() => (profil.perso === perso ? chargerModele(autour[2]) : 0)).catch(() => {}); }, 600);
+  }).catch(() => { clearTimeout(tourne); $('.scene-perso').classList.remove('charge'); toast('Le personnage ne se charge pas. Recharge la page.'); });
 }
 
 // ---------------------------------------------------------------- l'atelier
@@ -127,7 +139,7 @@ const atelier = creerAtelier({ hote: $('#atelier'), D,
   surVue(v) { vueAtelier = v; poserVue(v); } });
 async function travailler() {                           // seul le dernier réglage compte : le doigt va plus vite que les calculs
   enTravail = true;
-  while (prochaine) { const n = prochaine, p = cabine && cabine.perso; prochaine = null; if (p && p.userData.appliquer) { await p.userData.appliquer(n); cabine.teinter(n.c1); if (!prochaine) poserVue(vueAtelier); } }
+  while (prochaine) { const n = prochaine, p = cabine && cabine.perso; prochaine = null; if (p && p.userData.appliquer) { await p.userData.appliquer(n); if (!cabine) break; cabine.teinter(n.c1); cabine.reveil(); if (!prochaine) poserVue(vueAtelier); await new Promise((ok) => requestAnimationFrame(() => setTimeout(ok, 0))); } }
   enTravail = false;
 }
 function poserVue(v, direct) {
@@ -181,13 +193,13 @@ function majFiche() {
 
 function montrer(quoi) {
   $('#creation').hidden = quoi !== 'creation';
-  $('#jeu').hidden = quoi !== 'jeu';
+  $('#jeu').hidden = quoi !== 'jeu'; document.body.classList.toggle('en-jeu', quoi === 'jeu'); document.body.classList.toggle('fixe', false); teindreFond();
   if (quoi === 'creation') {
-    $('#nom').value = profil.nom;
-    if (!cabine) initCabine(); voirEnGrand(false);
+    dormir(); $('#nom').value = profil.nom;
+    initCabine(); voirEnGrand(false);
     if (mode === 'atelier') { $('#creation').classList.add('attente'); changerMode('atelier'); $('#creation').classList.remove('attente'); } else { majFiche(); majApercu(true); }
     if (cabine) cabine.marche(true);
-  } else if (cabine) cabine.marche(false);
+  } else fermerCabine();
 }
 
 // chaque perso arrive avec sa couleur, sauf si le joueur en a choisi une lui-même
@@ -202,11 +214,15 @@ function changerPerso(sens) {
   majApercu(true);
 }
 
+/** le prénom se demande en haut de l'écran : le clavier ne le cache jamais */
+function demanderPrenom() {
+  const f = $('#feuille'); f.className = 'haut'; f.innerHTML = '<div class="carte"><h2>C\'est quoi ton prénom ?</h2><input id="nom2" class="champ" type="text" maxlength="12" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Écris ton prénom"><button class="bouton" data-a="prenom">C\'est parti</button></div>';
+  f.hidden = false; $('#nom2').focus({ preventScroll: true });
+}
+function fermerFeuille() { const f = $('#feuille'); if (f.contains(document.activeElement)) document.activeElement.blur(); f.hidden = true; f.className = ''; }
 async function entrer() {
   const nom = $('#nom').value.replace(/\s+/g, ' ').trim();
-  if (!nom) {
-    { $('#feuille').innerHTML = '<div class="carte"><h2>C\'est quoi ton prénom ?</h2><input id="nom2" class="champ" type="text" maxlength="12" autocomplete="off" autocapitalize="words" enterkeyhint="done" placeholder="Écris ton prénom"><button class="bouton" data-a="prenom">C\'est parti</button></div>'; $('#feuille').hidden = false; $('#nom2').focus(); return; }
-  }
+  if (!nom) { demanderPrenom(); return; }
   profil.nom = nom;
   let photos = null;
   if (mode === 'atelier') {
@@ -232,7 +248,7 @@ async function entrer() {
   mem.ecrire('guz-pid', pid);
   brancher();
   montrer('jeu');
-  try { if (navigator.wakeLock) navigator.wakeLock.request('screen').catch(() => {}); } catch { /* indisponible */ }
+  veiller();
 }
 
 // ---------------------------------------------------------------- vues de la partie
@@ -247,19 +263,28 @@ function ficheDe(j) {
 // les thèmes proposés à la télé d'abord, puis tous les autres
 function themesRanges(e) { const P = e.proposes || [], la = e.themes.filter((t) => P.includes(t.id)), reste = e.themes.filter((t) => !P.includes(t.id)); return [...la.filter((t) => !t.joue), ...reste.filter((t) => !t.joue), ...e.themes.filter((t) => t.joue)]; }
 let vise = null, survole = null, minuterieSurvol = null;
-const afficheTheme = (t, classe = '', balise = 'button') => { const [a, b] = t.teintes || [t.couleur || '#8A4DFF', '#3F7BFF']; return `<${balise} class="affiche-theme ${classe}" data-cle="${esc(t.id)}" ${balise === 'button' ? `data-a="theme-voir" data-id="${esc(t.id)}"` : ''} style="--a:${esc(a)};--b:${esc(b)}">${img(t.affiche || t.image)}<span class="sorte">${picto(t.emoji)}${compte(t)}</span>${t.joue ? '<span class="joue">Déjà joué</span>' : ''}<span class="bas"><b>${esc(t.nom)}</b><em>${esc(t.description || '')}</em></span></${balise}>`; };
+const mini = (t) => (t.affiche ? t.affiche.replace('/a/', '/a/mini/') : t.image);
+const afficheTheme = (t, classe = '', balise = 'button') => { const [a, b] = t.teintes || [t.couleur || '#8A4DFF', '#3F7BFF']; return `<${balise} class="affiche-theme ${classe}" data-cle="${esc(t.id)}" ${balise === 'button' ? `data-a="theme-voir" data-id="${esc(t.id)}"` : ''} style="--a:${esc(a)};--b:${esc(b)}"><img src="${esc(t.affiche || t.image)}" alt="" draggable="false" ${balise === 'button' ? 'loading="lazy"' : ''} decoding="async"><span class="sorte">${picto(t.emoji)}${compte(t)}</span>${t.joue ? '<span class="joue">Déjà joué</span>' : ''}<span class="bas"><b>${esc(t.nom)}</b><em>${esc(t.description || '')}</em></span></${balise}>`; };
 /** l'affiche du milieu est celle qu'on regarde : elle s'allume, le fond prend ses couleurs, et la télé la montre à tout le monde */
+function suivreAffiches(R) {
+  let n = 0, X = null, W = 0; const mesurer = () => { W = R.clientWidth; X = [...R.children].map((x) => [x.dataset.id, x.offsetLeft + x.offsetWidth / 2]); };
+  R.addEventListener('scroll', () => { if (n) return; n = requestAnimationFrame(() => { n = 0; if (!X || X.length !== R.children.length || W !== R.clientWidth) mesurer(); const c = R.scrollLeft + W / 2; let id = null, d = 1e9; for (const [k, x] of X) { const e = Math.abs(x - c); if (e < d) { d = e; id = k; } } if (id && id !== vise) { vise = id; vibrer(6); majAffiches(); } }); }, { passive: true });
+}
+let viseLa = null;
 function majAffiches(glisse) {
-  const R = $('.affiches'); if (!R) return; if (!R._suivi) { R._suivi = true; let n = 0; R.addEventListener('scroll', () => { cancelAnimationFrame(n); n = requestAnimationFrame(() => { const c = R.scrollLeft + R.clientWidth / 2; let b = null, d = 1e9; for (const x of R.children) { const e = Math.abs(x.offsetLeft + x.offsetWidth / 2 - c); if (e < d) { d = e; b = x; } } if (b && b.dataset.id !== vise) { vise = b.dataset.id; vibrer(6); majAffiches(); } }); }, { passive: true }); }
-  for (const x of R.children) x.classList.toggle('visee', x.dataset.id === vise); const M = $('.mini-themes'); for (const x of M.children) { const la = x.dataset.id === vise; if (la !== (x.getAttribute('aria-current') === 'true')) { x.setAttribute('aria-current', la); if (la) M.scrollTo({ left: x.offsetLeft - M.clientWidth / 2 + 27, behavior: 'smooth' }); } }
-  const g = $('.choix-theme > .bouton'); if (g && g.dataset.id !== vise) g.dataset.id = vise; if (glisse) { const x = [...R.children].find((y) => y.dataset.id === vise); if (x) R.scrollTo({ left: x.offsetLeft + x.offsetWidth / 2 - R.clientWidth / 2, behavior: glisse === 'net' ? 'auto' : 'smooth' }); }
-  teindreFond(); if (survole !== vise) { clearTimeout(minuterieSurvol); minuterieSurvol = setTimeout(() => { survole = vise; act('survol', { themeId: vise }, true); }, 160); }
+  const R = $('.affiches'); if (!R) return; const M = $('.mini-themes'); if (!R._suivi) { R._suivi = true; suivreAffiches(R); viseLa = null; }
+  if (viseLa !== vise) {
+    viseLa = vise; for (const x of R.children) x.classList.toggle('visee', x.dataset.id === vise);
+    for (const x of M.children) { const la = x.dataset.id === vise; if (la !== (x.getAttribute('aria-current') === 'true')) { x.setAttribute('aria-current', la); if (la) M.scrollTo({ left: x.offsetLeft - M.clientWidth / 2 + 27, behavior: 'smooth' }); } }
+  }
+  if (glisse) { const x = [...R.children].find((y) => y.dataset.id === vise); if (x) R.scrollTo({ left: x.offsetLeft + x.offsetWidth / 2 - R.clientWidth / 2, behavior: glisse === 'net' ? 'auto' : 'smooth' }); }
+  teindreFond(); if (survole !== vise) { clearTimeout(minuterieSurvol); minuterieSurvol = setTimeout(() => { survole = vise; act('survol', { themeId: vise }, true); }, 180); }
 }
 // les néons du fond suivent la partie : le thème, la manche, une bonne ou une mauvaise réponse
-let teinteLa = '';
+const fond = creerFond($('#fond')); let teinteLa = '';
 function teindreFond() {
   const e = etat; let c = ['#8A4DFF', '#3F7BFF']; if (e) { const t = e.phase === 'choixTheme' && e.themes.find((x) => x.id === (e.choisisseurId === pid ? vise : e.survol)), r = e.phase === 'resultat' && e.resultat && e.resultat.resultats && e.resultat.resultats[pid]; if (t && t.teintes) c = t.teintes; else if (r && (r.ok || r.choix >= 0)) c = r.ok ? ['#1FE08F', '#22B8E6'] : ['#FF3B4E', '#9A2BFF']; else if (e.ambiance) c = [e.ambiance.a, e.ambiance.b]; }
-  if (c.join() === teinteLa) return; teinteLa = c.join(); const s = document.documentElement.style; s.setProperty('--fa', c[0]); s.setProperty('--fb', c[1]);
+  if ($('#jeu').hidden || c.join() === teinteLa) return; teinteLa = c.join(); fond.teindre(c[0], c[1], e && e.phase === 'choixTheme' ? 260 : 0);
 }
 function compte(t) {
   if (t.nbAudio && t.nbTexte) return `${t.nbTexte} questions et ${t.nbAudio} extraits`;
@@ -277,13 +302,13 @@ function reponses(q, moi, actifs, choisie) {
   return `<div class="reponses ${taille}">` + ordre.map((i) => {
     if (moi.caches.includes(i)) return '<div class="rep cachee"></div>';
     const c = q.choix[i];
-    return `<button class="rep rep-${LETTRES[i]} ${choisie === i ? 'choisie' : ''}" data-a="repondre" data-choix="${i}" ${actifs || choisie === i ? '' : 'disabled'} ${choisie === i ? 'aria-pressed="true"' : ''}><b>${LETTRES[i]}</b><div><span>${esc(c.t)}</span>${c.s ? `<small>${esc(c.s)}</small>` : ''}</div>${epreuves.espions(etat, moi, i)}</button>`;
+    return `<button class="rep rep-${LETTRES[i]} ${choisie === i ? 'choisie' : ''}" data-a="repondre" data-choix="${i}" ${actifs || choisie === i ? '' : 'aria-disabled="true"'} ${choisie === i ? 'aria-pressed="true"' : ''}><b>${LETTRES[i]}</b><div><span>${esc(c.t)}</span>${c.s ? `<small>${esc(c.s)}</small>` : ''}</div>${epreuves.espions(etat, moi, i)}</button>`;
   }).join('') + '</div>';
 }
 
 // les touches de danse : elles font bouger son personnage sur la télé quand on n'a rien à répondre
 const danses = (titre = 'Fais danser ton perso') => `<div class="danses"><p>${titre}</p><div>${D.danses.map((d) => `<button data-a="danse" data-id="${d.id}" style="--c:${d.c}" aria-label="${esc(d.nom)}"><i></i><span>${esc(d.nom)}</span></button>`).join('')}</div></div>`;
-const epreuves = creerEpreuves({ act: (a, x, s) => act(a, x, s), maintenant, vibrer, esc, nu, D, ficheDe, moiId: () => pid, toast, rendre: () => rendre(), html });
+const epreuves = creerEpreuves({ flash: () => flash('flash-faux'), act: (a, x, s) => act(a, x, s), maintenant, vibrer, esc, nu, D, ficheDe, moiId: () => pid, toast, rendre: () => rendre(), html });
 const PEUT_DANSER = new Set(['accueil', 'intro', 'aide', 'choixTheme', 'annonceManche', 'transfert', 'resultat', 'boom', 'scores', 'cadeau', 'final']);
 function vue(e, moi) {
   const h = scene_(e, moi), q = e.question;
@@ -336,11 +361,11 @@ function scene_(e, moi) {
     }
     case 'choixTheme':
       if (e.choisisseurId === pid) {
-        const L = themesRanges(e), t = L.find((x) => x.id === vise) || L[0]; if (!L.some((x) => x.id === vise)) vise = L[0].id;
+        const L = themesRanges(e); if (!L.some((x) => x.id === vise)) vise = L[0].id;
         return `<div class="choix-theme"><div class="tete-choix"><p class="grand">Choisis le thème</p><button class="rond-de" data-a="theme-hasard" aria-label="Un thème au hasard">${nu('banco')}</button></div>${barre(e.finChoixA, (e.dureeChoix || 40000))}
           <div class="affiches" tabindex="0" aria-label="Les thèmes">${L.map((x) => afficheTheme(x)).join('')}</div>
-          <div class="mini-themes">${L.map((x) => `<button data-a="theme-voir" data-id="${esc(x.id)}" class="${x.joue ? 'joue' : ''}" aria-label="${esc(x.nom)}">${img(x.image)}</button>`).join('')}</div>
-          <button class="bouton gros" data-a="theme" data-id="${esc(t.id)}">Je prends ce thème</button></div>`;
+          <div class="mini-themes">${L.map((x) => `<button data-a="theme-voir" data-id="${esc(x.id)}" class="${x.joue ? 'joue' : ''}" aria-label="${esc(x.nom)}"><img src="${esc(mini(x))}" alt="" draggable="false" decoding="async"></button>`).join('')}</div>
+          <button class="bouton gros" data-a="theme">Je prends ce thème</button></div>`;
       }
       { const t = e.themes.find((x) => x.id === e.survol); return attente(`${nomDe(e.choisisseurId)} choisit le thème`, t ? 'Son doigt hésite…' : 'Regarde la télé.') + (t ? afficheTheme(t, 'visee seule', 'div') : ''); }
     case 'annonceManche':
@@ -356,7 +381,7 @@ function scene_(e, moi) {
       if (q.epreuve) { const mien = envoi && envoi.uid === q.uid ? envoi.choix : -1; return epreuves.question(e, moi, entete + barre(q.finA, q.duree), mien, (actifs) => reponses(q, moi, actifs, mien)); }
       if (m.type === 'nombre') {
         const n = q.nombre, fait = !!e.repondu[pid] || (envoi && envoi.uid === q.uid); if (!curseur || curseur.uid !== q.uid) curseur = { uid: q.uid, v: milieu(n), n };
-        return entete + barre(q.finA, q.duree) + `<p class="intitule">${esc(q.texte)}</p><output class="mon-nombre" id="mon-nombre"></output><div class="reglette"><button data-a="moins" aria-label="Moins" ${fait ? 'disabled' : ''}>−</button><input type="range" id="curseur" min="${n.min}" max="${n.max}" step="${n.pas}" aria-label="Ton nombre" ${fait ? 'disabled' : ''}><button data-a="plus" aria-label="Plus" ${fait ? 'disabled' : ''}>+</button></div><div class="bornes"><span>${esc(nombreFr(n.min, n))}</span><span>${esc(nombreFr(n.max, n))}</span></div><button class="bouton gros rouge" data-a="estimer" ${ouvert && !fait ? '' : 'disabled'}>${fait ? 'C\'est envoyé' : ouvert ? 'Valider mon nombre' : 'Prépare-toi…'}</button>` + (moi.espion && e.vus ? `<p class="note">Les autres : ${e.joueurs.filter((j) => j.id !== pid && e.vus[j.id] != null).map((j) => `${esc(j.nom)} <b>${esc(nombreFr(e.vus[j.id], { ...n, unite: '' }))}</b>`).join(', ') || 'personne pour l\'instant'}</p>` : '');
+        return entete + barre(q.finA, q.duree) + `<p class="intitule">${esc(q.texte)}</p><output class="mon-nombre" id="mon-nombre"></output><div class="reglette"><button data-a="moins" aria-label="Moins" ${fait ? 'disabled' : ''}>−</button><input type="range" id="curseur" min="${n.min}" max="${n.max}" step="${n.pas}" aria-label="Ton nombre" ${fait ? 'disabled' : ''}><button data-a="plus" aria-label="Plus" ${fait ? 'disabled' : ''}>+</button></div><div class="bornes"><span>${esc(nombreFr(n.min, n))}</span><span>${esc(nombreFr(n.max, n))}</span></div><button class="bouton gros rouge" data-a="estimer" ${ouvert && !fait ? '' : 'aria-disabled="true"'}>${fait ? 'C\'est envoyé' : ouvert ? 'Valider mon nombre' : 'Prépare-toi…'}</button>` + (moi.espion && e.vus ? `<p class="note">Les autres : ${e.joueurs.filter((j) => j.id !== pid && e.vus[j.id] != null).map((j) => `${esc(j.nom)} <b>${esc(nombreFr(e.vus[j.id], { ...n, unite: '' }))}</b>`).join(', ') || 'personne pour l\'instant'}</p>` : '');
       }
       if (COLLECTIF.has(m.type)) {
         if (m.type === 'battle' && moi.elimine) return attente('Tu es éliminé', 'Encourage les autres. Ou siffle-les.');
@@ -370,7 +395,7 @@ function scene_(e, moi) {
         return `<div class="alerte">${nu('roquette')} La roquette est sur toi !</div>` + barre(q.finA, q.duree) + reponses(q, moi, ouvert, -1);
       }
       return entete + barre(q.finA, q.duree)
-        + `<div class="zone-buzz"><button class="buzz-choisi" data-a="buzz" aria-label="Buzzer" ${ouvert && !moi.verrou ? '' : 'disabled'}>${dessinBuzzer(unBuzzer(D, monBuzzer()))}</button></div>` + coffre.carrousel(monBuzzer(), 'Change quand tu veux')
+        + `<div class="zone-buzz"><button class="buzz-choisi" data-a="buzz" aria-label="Buzzer" ${ouvert && !moi.verrou ? '' : 'aria-disabled="true"'}>${dessinBuzzer(unBuzzer(D, monBuzzer()))}</button></div>` + coffre.carrousel(monBuzzer(), 'Change quand tu veux')
         + `<p class="note">${moi.verrou ? 'Tu as déjà tenté ta chance sur cette question.' : 'Buzze dès que tu connais la réponse.'}</p>`;
     }
     case 'reponseBuzz':
@@ -469,50 +494,58 @@ function rendre() {
   const enBattle = !!e.manche && e.manche.type === 'battle';
   html($('#tete'), `<span class="logo">GUZ</span><span class="nom">${esc(moi.nom)}</span><span class="score">${enBattle && moi.energie != null ? nu('battle') + ' ' + moi.energie : moi.score + ' pts'}</span>`);
   const ecran = $('#vue'), q_ = e.question, k = [e.phase, e.mancheIndex, q_ ? q_.uid : '', e.aide ? e.aide.n : '', e.phase === 'question' && (e.porteurId === pid) + '' + !!moi.elimine, e.phase === 'cadeau' && !!(e.cadeau && e.cadeau.ouvert), e.phase === 'mise' && `${!!(e.mises && e.mises[pid] != null)}${e.manche && e.manche.n}`].join('|'), neuf = k !== cleEcran;
-  if (neuf) { ecran.replaceChildren(); ecran._h = null; }
+  if (neuf) { ecran.replaceChildren(); ecran._h = null; ecranDepuis = performance.now(); }
   const places = moi.bazar && !neuf ? new Map([...ecran.querySelectorAll('.rep[data-choix]')].map((x) => [x.dataset.choix, x.getBoundingClientRect().top])) : null;
-  html(ecran, vue(e, moi)); poserCurseur(); teindreFond(); if (e.phase !== 'choixTheme') survole = null; else if ($('.affiches')) majAffiches(neuf && 'net');
+  const avant = ecran._h; html(ecran, vue(e, moi)); const change = avant !== ecran._h; if (change) { poserCurseur(); lancerBarres(); } teindreFond(); if (e.phase !== 'choixTheme') survole = null; else if (change || viseLa !== vise) majAffiches(neuf && 'net');
   if (places && places.size && !calme()) for (const x of ecran.querySelectorAll('.rep[data-choix]')) { const y = places.get(x.dataset.choix) - x.getBoundingClientRect().top; if (y) x.animate([{ transform: `translateY(${y}px)` }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.3,1.35,.5,1)' }); }
-  if (neuf) { const premier = !cleEcran; cleEcran = k; ecran.classList.remove('entre', 'secoue', 'theme-pris'); void ecran.offsetWidth; ecran.classList.add('entre'); clearTimeout(finEntree); finEntree = setTimeout(() => ecran.classList.remove('entre'), 1000); if (!premier) arrivee(e, moi, ecran); }
-  { const s = $('#tete .score'); if (s && !enBattle && scoreVu != null && scoreVu !== moi.score) { compter(s, scoreVu, moi.score, 800, (x) => x + ' pts'); s.classList.remove('monte', 'baisse'); void s.offsetWidth; s.classList.add(moi.score > scoreVu ? 'monte' : 'baisse'); } scoreVu = moi.score; }
-  $('#pied').hidden = e.phase === 'choixTheme' && e.choisisseurId === pid; html($('#pied'), pied(e, moi));
-  const gele = moi.gel > maintenant();
-  $('#gel').hidden = !gele;
-  if (gele) $('#gel-texte').textContent = 'Encore ' + Math.ceil((moi.gel - maintenant()) / 1000 * (e.vitesse || 1)) + ' secondes sans pouvoir répondre';
+  if (neuf) { const premier = !cleEcran; cleEcran = k; ecran.classList.remove('theme-pris'); ecran.classList.add('entre'); clearTimeout(finEntree); finEntree = setTimeout(() => ecran.classList.remove('entre'), 1000); if (!premier) arrivee(e, moi, ecran); }
+  { const s = $('#tete .score'); if (s && !enBattle && scoreVu != null && scoreVu !== moi.score) { compter(s, scoreVu, moi.score, 800, (x) => x + ' pts'); const c = moi.score > scoreVu ? '#7CF2B8' : '#FF9A92'; rejouer(s, [{ transform: 'none' }, { transform: 'scale(1.28)', color: c, offset: 0.3 }, { color: c, offset: 0.75 }, { transform: 'none' }], 700); } scoreVu = moi.score; }
+  $('#pied').hidden = e.phase === 'choixTheme' && e.choisisseurId === pid; html($('#pied'), pied(e, moi)); caler(change || neuf);
+  const gele = moi.gel > maintenant(), G = $('#gel'); if (G.hidden === gele) G.hidden = !gele;
+  if (gele) { const t = 'Encore ' + Math.ceil((moi.gel - maintenant()) / 1000 * (e.vitesse || 1)) + ' secondes sans pouvoir répondre', g = $('#gel-texte'); if (g.textContent !== t) g.textContent = t; }
+}
+/** quand tout tient à l'écran, la page ne défile plus : un doigt qui glisse sur une réponse reste une réponse. Et chaque vitre retrouve son morceau de fond. */
+let calage = '';
+function caler(force) {
+  const k = innerWidth + 'x' + innerHeight + $('#pied').hidden; if (!force && k === calage) return; calage = k;
+  const J = $('#jeu'), b = document.body.classList, V = $('#vue'), h = V.firstElementChild, z = V.lastElementChild; b.add('fixe'); if (h && (h.offsetTop < V.offsetTop - 1 || z.offsetTop + z.offsetHeight > V.offsetTop + V.offsetHeight + 2 || J.offsetHeight > innerHeight + 4)) b.remove('fixe'); fond.vitrer(J);      // on serre d'abord ce qui peut l'être (l'affiche, le personnage, la hauteur des réponses)
 }
 
 // ce qui se passe quand un nouvel écran s'ouvre : le gain défile, confettis si c'est bon, un petit sursaut sinon
-let cleEcran = '', finEntree = null, scoreVu = null;
+let cleEcran = '', finEntree = null, scoreVu = null, ecranDepuis = 0;
+const sursaut = (el) => rejouer(el, [0, -13, 11, -8, 6, -3, 0].map((x) => ({ transform: `translateX(${x}px)` })), 460, { easing: 'ease-in-out' });
 function arrivee(e, moi, ecran) {
   const c = ecran.querySelector('.chiffre'), n = c && Number(c.textContent.replace(/[^0-9-]/g, '')); if (c && n > 20 && !c.classList.contains('moins')) { const p = c.textContent.trim().startsWith('+') ? '+' : ''; compter(c, 0, n, 650, (x) => p + x); }
-  if (e.phase === 'resultat' && e.resultat) { const r = e.resultat.resultats[pid]; if (r && (r.ok || r.rang === 1 && Object.keys(e.resultat.resultats).length > 1)) { confettis(r.pile || r.rapide ? 46 : 30); vibrer([25, 40, 25]); } else if (r && r.choix >= 0 && !(e.resultat.nombre && r.gain)) { ecran.classList.add('secoue'); vibrer(90); } }
-  if (e.phase === 'final' && e.final) { const f = e.final.classement.find((x) => x.id === pid); if (f && f.rang === 1) for (const t of [0, 500, 1000, 1700]) setTimeout(() => confettis(34, 22 + Math.random() * 26), t); }
-  if (e.phase === 'boom' && e.boom && e.boom.victimeId === pid && !e.boom.protege) ecran.classList.add('secoue');
+  if (e.phase === 'resultat' && e.resultat) { const r = e.resultat.resultats[pid]; if (r && (r.ok || r.rang === 1 && Object.keys(e.resultat.resultats).length > 1)) { confettis(r.pile || r.rapide ? 34 : 24); vibrer([25, 40, 25]); } else if (r && r.choix >= 0 && !(e.resultat.nombre && r.gain)) { sursaut(ecran); vibrer(90); } }
+  if (e.phase === 'final' && e.final) { const f = e.final.classement.find((x) => x.id === pid); if (f && f.rang === 1) for (const t of [0, 500, 1000, 1700]) setTimeout(() => confettis(26, 22 + Math.random() * 26), t); }
+  if (e.phase === 'boom' && e.boom && e.boom.victimeId === pid && !e.boom.protege) sursaut(ecran);
 }
 
-function animerBarres() {
-  const now = maintenant();
-  for (const i of document.querySelectorAll('.barre i')) {
-    const f = Math.max(0, Math.min(1, (Number(i.dataset.fin) - now) / Number(i.dataset.duree)));
-    i.style.transform = 'scaleX(' + f.toFixed(3) + ')';
-    i.style.background = f < 0.25 ? 'var(--klaxon)' : 'var(--citron)';
+// la barre de temps avance toute seule (c'est la carte graphique qui s'en occupe) ; elle rougit au dernier quart
+function lancerBarres() {
+  for (const i of document.querySelectorAll('#vue .barre i')) {
+    const fin = Number(i.dataset.fin), d = Number(i.dataset.duree), k = fin + '|' + d; if (i._cle === k || !(d > 0)) continue; i._cle = k; if (i._anim) i._anim.cancel(); const reste = fin - maintenant();
+    if (i.animate) { i._anim = i.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }], { duration: d, fill: 'both' }); i._anim.currentTime = d - reste; }
+    clearTimeout(i._rouge); const rougir = () => { if (i._cle === k) i.style.background = 'var(--klaxon)'; }; i.style.background = ''; if (reste < d * 0.25) rougir(); else i._rouge = setTimeout(rougir, reste - d * 0.25);
   }
-  requestAnimationFrame(animerBarres);
 }
 
 // ---------------------------------------------------------------- liaison avec le PC du jeu
+let ecarts = [], ouverture = 0, coupure = 0;
+/** les réponses s'allument à l'instant exact où elles s'ouvrent, pas un quart de seconde après */
+function ouvrirAlHeure() { clearTimeout(ouverture); const q = etat && etat.phase === 'question' && etat.question, d = q ? q.ouvreA - maintenant() : 0; if (d > 0 && d < 90000) ouverture = setTimeout(rendre, d + 3); }
 function brancher() {
   if (flux) flux.close();
   flux = new EventSource('/flux?pid=' + encodeURIComponent(pid || ''));
   flux.addEventListener('etat', (ev) => {
     etat = JSON.parse(ev.data);
-    decalage = etat.maintenant - Date.now();
+    { const d = etat.maintenant - Date.now(), n = performance.now(); ecarts = ecarts.filter((x) => n - x[1] < 45000).slice(-40); ecarts.push([d, n]); decalage = Math.max(...ecarts.map((x) => x[0])); }
     if (envoi && (!etat.question || etat.question.uid !== envoi.uid)) envoi = null;
-    rendre();
+    rendre(); ouvrirAlHeure();
   });
   flux.addEventListener('fx', (ev) => reagir(JSON.parse(ev.data)));
-  flux.onopen = () => { $('#hors-ligne').hidden = true; };
-  flux.onerror = () => { $('#hors-ligne').hidden = false; };
+  flux.onopen = () => { clearTimeout(coupure); $('#hors-ligne').hidden = true; };
+  flux.onerror = () => { clearTimeout(coupure); coupure = setTimeout(() => { if (!flux || flux.readyState !== 1) $('#hors-ligne').hidden = false; }, 900); };
 }
 
 function reagir(f) {
@@ -542,9 +575,11 @@ function reagir(f) {
 }
 
 // ---------------------------------------------------------------- gestes
-document.addEventListener('click', async (ev) => {
-  const el = ev.target.closest('[data-a]');
-  if (!el || el.disabled) return;
+// pendant la partie, ces touches partent dès que le doigt se pose ; ailleurs, la page peut défiler : elles attendent qu'il se lève
+const TOUT_DE_SUITE = new Set(['repondre', 'buzz', 'cibler', 'miser', 'estimer', 'danse', 'moins', 'plus', 'ouvrir-cadeau']);
+const nonNon = (el) => rejouer(el, [0, -5, 5, -3, 0].map((x) => ({ transform: `translateX(${x}px)` })), 240);
+creerToucher({ agir, onde, direct: (el) => TOUT_DE_SUITE.has(el.dataset.a) && document.body.classList.contains('fixe') && $('#feuille').hidden });
+async function agir(el, appui) {
   const a = el.dataset.a;
   switch (a) {
     case 'perso': choisirPerso(el.dataset.id); majFiche(); majApercu(true); break;
@@ -552,7 +587,7 @@ document.addEventListener('click', async (ev) => {
     case 'hasard': atelier.hasard(); if (cabine) cabine.tour = 0; if (!$('#creation').classList.contains('plein')) poserVue(vueAtelier = 'corps'); vibrer(20); break;
     case 'grand': voirEnGrand(!$('#creation').classList.contains('plein')); vibrer(12); break;
     case 'reprendre': { const x = collection[Number(el.dataset.i)]; if (!x) break; const im = await dessinDe(x.dessin); atelier.ouvrir(x.creation, im); changerMode('atelier'); break; }
-    case 'prenom': { const v = $('#nom2').value.replace(/\s+/g, ' ').trim(); if (!v) { $('#nom2').focus(); break; } $('#nom').value = v; $('#feuille').hidden = true; entrer(); break; }
+    case 'prenom': { const v = $('#nom2').value.replace(/\s+/g, ' ').trim(); if (!v) { $('#nom2').focus(); break; } $('#nom').value = v; fermerFeuille(); entrer(); break; }
     case 'perso-prec': changerPerso(-1); break;
     case 'perso-suiv': changerPerso(1); break;
     case 'couleur': profil.couleur = Number(el.dataset.i); profil.libre = couleurChoisie = true; majFiche(); majApercu(false); break;
@@ -567,61 +602,68 @@ document.addEventListener('click', async (ev) => {
     case 'aide': act('reglage', { aide: el.dataset.v === '1' }); break;
     case 'passer': act('passer'); break;
     case 'lancer': act('lancer'); break;
-    case 'theme': vibrer([25, 30, 25]); $('#vue').classList.add('theme-pris'); act('theme', { themeId: vise || el.dataset.id }).then((r) => { if (!r.ok) $('#vue').classList.remove('theme-pris'); }); break;
+    case 'theme': if (!etat || etat.phase !== 'choixTheme') break; vibrer([25, 30, 25]); $('#vue').classList.add('theme-pris'); act('theme', { themeId: vise }).then((r) => { if (!r.ok) $('#vue').classList.remove('theme-pris'); }); break;
     case 'theme-voir': if (el.dataset.id !== vise) { vise = el.dataset.id; majAffiches('doux'); } else if (el.classList.contains('affiche-theme')) vibrer(8); break;
     case 'theme-hasard': { const L = [...document.querySelectorAll('.affiches > :not(:has(.joue))')].map((x) => x.dataset.id); if (L.length > 1) { let n; do n = L[Math.floor(Math.random() * L.length)]; while (n === vise); vise = n; vibrer([10, 40, 10, 40, 20]); majAffiches('doux'); } break; }
-    case 'buzz': vibrer(40); { const z = el.closest('.zone-buzz'); if (z) { z.classList.remove('parti'); void z.offsetWidth; z.classList.add('parti'); } } act('buzz'); break;
+    case 'buzz': {
+      const q = etat && etat.phase === 'question' && etat.question, moi = q && etat.joueurs.find((j) => j.id === pid); if (!q) break;
+      if (moi.verrou || maintenant() < q.ouvreA) { vibrer(12); nonNon(el); break; }
+      act('buzz'); vibrer(40); const z = el.closest('.zone-buzz'); if (z) { const i = z.classList.contains('parti') ? 'parti-b' : 'parti'; z.classList.remove('parti', 'parti-b'); z.classList.add(i); } break;
+    }
     case 'buzzers': coffre.grille($('#feuille')); break;
     case 'buzzer': choisirBuzzer(el.dataset.id); document.querySelectorAll('.grille-buzzers button').forEach((b) => b.setAttribute('aria-pressed', b === el)); break;
     case 'buzzer-prec': choisirBuzzer(coffre.voisin(-1)); break;
     case 'buzzer-suiv': choisirBuzzer(coffre.voisin(1)); break;
     case 'essai-buzzer': coffre.jouerBuzzer(monBuzzer()); vibrer(40); break;
-    case 'danse': vibrer(18); el.classList.remove('jouee'); void el.offsetWidth; el.classList.add('jouee'); act('danse', { danse: el.dataset.id }, true); break;
+    case 'danse': act('danse', { danse: el.dataset.id }, true); vibrer(18); rejouer(el.querySelector('i'), [{ transform: 'scale(.84)' }, { transform: 'scale(1.12)', offset: 0.45 }, { transform: 'none' }], 340); break;
     case 'collection': coffre.ouvrir(); break;
     case 'ouvrir-cadeau': vibrer([30, 30, 80]); el.classList.add('ouverte'); act('ouvrirCadeau'); break;
-    case 'moins': decaler(-1); break;
-    case 'plus': decaler(1); break;
-    case 'miser': { const v = el.dataset.v; pari = { v }; vibrer(v === 'tapis' ? [40, 40, 120] : 30); const r = await act('miser', { mise: v === 'tapis' ? v : Number(v) }); if (!r.ok) pari = null; break; }
-    case 'estimer': {
-      const q = etat && etat.question; if (!q || !curseur) break; envoi = { uid: q.uid, choix: -1 }; vibrer(30); rendre();
-      const r = await act('estimer', { valeur: curseur.v }); if (!r.ok) { envoi = null; rendre(); } break;
+    case 'moins': case 'plus': {                          // on garde le doigt dessus : ça continue, de plus en plus vite
+      const s = a === 'plus' ? 1 : -1; decaler(s); if (appui && !appui.fin) { let n = 0, m = setTimeout(function suite() { n++; decaler(s * (n > 45 ? 10 : n > 18 ? 3 : 1)); m = setTimeout(suite, 60); }, 380); appui.fin = () => clearTimeout(m); } break;
     }
-    case 'cibler': act('cibler', { cibleId: el.dataset.id }); break;
+    case 'miser': { if (el.getAttribute('aria-disabled') === 'true') { nonNon(el); break; } const v = el.dataset.v; pari = { v }; vibrer(v === 'tapis' ? [40, 40, 120] : 30); const r = await act('miser', { mise: v === 'tapis' ? v : Number(v) }); if (!r.ok) pari = null; break; }
+    case 'estimer': {
+      const q = etat && etat.question; if (!q || !curseur || etat.repondu[pid] || (envoi && envoi.uid === q.uid)) break; if (maintenant() < q.ouvreA) { vibrer(12); nonNon(el); break; }
+      envoi = { uid: q.uid, choix: -1 }; const r_ = act('estimer', { valeur: curseur.v }); vibrer(30); rendre(); const r = await r_; if (!r.ok) { envoi = null; rendre(); } break;
+    }
+    case 'cibler': if (appui && performance.now() - ecranDepuis < 260) break; act('cibler', { cibleId: el.dataset.id }); vibrer(30); break;
     case 'rejouer': act('rejouer'); break;
     case 'repondre': {
-      const q = etat && etat.question;
-      if (!q) break;
-      const choix = Number(el.dataset.choix);
-      const direct = etat.manche && COLLECTIF.has(etat.manche.type) && etat.phase === 'question';
-      if (direct) { envoi = { uid: q.uid, choix }; rendre(); }
-      const r = await act('repondre', { choix });
-      if (direct && (!r.ok || r.rejoue)) { envoi = null; rendre(); }
+      const q = etat && etat.question, choix = Number(el.dataset.choix); if (!q) break;
+      const collectif = etat.manche && COLLECTIF.has(etat.manche.type) && etat.phase === 'question', deja = etat.repondu[pid] || (envoi && envoi.uid === q.uid); if (collectif && deja) break;
+      // il vient de buzzer et martèle encore : ce doigt-là ne choisit pas une réponse
+      if (etat.phase === 'reponseBuzz' && appui && performance.now() - ecranDepuis < 320) break;
+      if (etat.phase === 'question' && maintenant() < q.ouvreA) { vibrer(12); nonNon(el); break; }
+      const reponse = act('repondre', { choix }); vibrer(14); if (collectif) { envoi = { uid: q.uid, choix }; rendre(); }      // la réponse part d'abord, l'écran suit
+      const r = await reponse; if (collectif && (!r.ok || r.rejoue)) { envoi = null; rendre(); }
       break;
     }
     case 'atout': { const moi = etat && etat.joueurs.find((j) => j.id === pid); if (moi) ouvrirFeuille(etat, moi); break; }
-    case 'atout-go': $('#feuille').hidden = true; act('atout', { cibleId: el.dataset.id || null }); break;
-    case 'fermer': $('#feuille').hidden = true; break;
+    case 'atout-go': fermerFeuille(); act('atout', { cibleId: el.dataset.id || null }); break;
+    case 'fermer': fermerFeuille(); break;
     default: break;
   }
-});
-// une onde part du doigt sur tout ce qui se touche
-document.addEventListener('pointerdown', (ev) => { const b = ev.target.closest('.rep, .bouton, .jeton, .atout, .bascule'); if (!b || b.disabled) return; const r = b.getBoundingClientRect(); b.style.setProperty('--px', (ev.clientX - r.left).toFixed(0) + 'px'); b.style.setProperty('--py', (ev.clientY - r.top).toFixed(0) + 'px'); b.classList.remove('onde'); void b.offsetWidth; b.classList.add('onde'); setTimeout(() => b.classList.remove('onde'), 620); }, { passive: true });
-$('#feuille').addEventListener('click', (ev) => { if (ev.target.id === 'feuille') $('#feuille').hidden = true; });
-$('#nom').addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); $('#nom').blur(); } });
+}
+creerClavier({ vibrer, valider: (c) => { if (c.id === 'nom2') $('[data-a="prenom"]').click(); } });
+$('#feuille').addEventListener('click', (ev) => { if (ev.target.id === 'feuille' && !$('#nom2')) fermerFeuille(); });
+document.addEventListener('keydown', (ev) => { if (ev.key !== 'Enter' || !ev.target.matches('#nom, #nom2')) return; ev.preventDefault(); if (ev.target.id === 'nom2') $('[data-a="prenom"]').click(); else ev.target.blur(); });
 
 // ---------------------------------------------------------------- démarrage
 $('[data-a="hasard"]').innerHTML = nu('banco'); $('[data-a="grand"]').innerHTML = nu('agrandir');
 $('.fleche.gauche').innerHTML = nu('gauche'); $('.fleche.droite').innerHTML = nu('droite'); $('#gel-icone').innerHTML = ic('gel');
-setInterval(rendre, 200);
-requestAnimationFrame(animerBarres);
+setInterval(() => { if (!document.hidden) rendre(); }, 200); addEventListener('resize', () => { if (!$('#jeu').hidden) caler(); });
+// on revient sur la page : on se rebranche tout de suite, sans attendre
+document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (pid && !$('#jeu').hidden) { if (!flux || flux.readyState !== 1) brancher(); veiller(); } rendre(); });
 // on passe du navigateur à l'appli : la collection et la partie suivent
 if (window.GuzAppli) { const q = new URLSearchParams(location.search), c = q.get('code'), p = q.get('pid'); if (c && c !== coffre.code) { const r = await act('profilJoueur', { code: c, restaurer: true }, true); if (r.ok) { coffre.garder(r.profil); toast('Ta collection est dans l\'appli.'); } } if (p && !pid) { pid = p; mem.ecrire('guz-pid', p); } }
 // le bouton retour du téléphone, dans l'appli : il ferme ce qui est ouvert, et demande deux fois avant de quitter la partie
 let dernierRetour = 0;
-window.surRetour = () => { const v = $('.vitrine [data-c="retour"]'), c = $('#coffre:not([hidden]) [data-c="fermer"]'); if (v) v.click(); else if (c) c.click(); else if (!$('#feuille').hidden) $('#feuille').hidden = true; else if (etat && Date.now() - dernierRetour > 2600) { dernierRetour = Date.now(); toast('Encore une fois retour pour revoir ta collection.'); } else return false; return true; };
+window.surRetour = () => { const v = $('.vitrine [data-c="retour"]'), c = $('#coffre:not([hidden]) [data-c="fermer"]'); if (v) v.click(); else if (c) c.click(); else if (!$('#feuille').hidden) fermerFeuille(); else if (etat && Date.now() - dernierRetour > 2600) { dernierRetour = Date.now(); toast(window.GuzAppli ? 'Encore une fois retour pour revoir ta collection.' : 'Encore une fois retour pour quitter la partie.'); } else return false; return true; };
+// dans le navigateur aussi : un doigt parti du bord de l'écran ne fait plus quitter la page par accident
+if (!window.GuzAppli) { let garde = false; const garder = () => { if (!garde) { garde = true; history.pushState({ guz: 1 }, ''); } }; addEventListener('pointerup', garder); addEventListener('popstate', () => { if (!garde) return; garde = false; if (window.surRetour()) garder(); else history.back(); }); }
 if (pid) {
   const r = await act('rejoindre', { code: coffre.code, tresors: coffre.tresors }, true);
-  if (r.ok) { coffre.garder(r.profil); brancher(); montrer('jeu'); }
+  if (r.ok) { coffre.garder(r.profil); brancher(); montrer('jeu'); veiller(); }
   else { pid = null; mem.ecrire('guz-pid', null); montrer('creation'); }
 } else montrer('creation');
 window.guzCabine = () => cabine; window.guzPret = true;

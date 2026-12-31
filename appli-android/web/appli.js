@@ -1,4 +1,5 @@
 // GUZ sur le téléphone : la collection, visible partout, et le chemin vers la partie en cours.
+import { creerFond } from './fond.js';
 const A = window.GuzAppli || null, $ = (i) => document.getElementById(i), PC = 'guz-dernier-pc';
 const lire = (k) => { try { if (A) { const v = A.lire(k); if (v) return v; } } catch { /* vieille appli */ } try { return localStorage.getItem(k) || ''; } catch { return ''; } };
 const ecrire = (k, v) => { try { if (A) A.ecrire(k, v); } catch { /* vieille appli */ } try { localStorage.setItem(k, v); } catch { /* stockage fermé */ } };
@@ -21,7 +22,7 @@ const profil = json('guz-profil', {}), gagnes = new Map(); for (const t of T) { 
 let vus = json('guz-vus', null); const premiere = !Array.isArray(vus); if (premiere) vus = [];
 const liste = ORDRE.flatMap((k) => { const l = D.recompenses.filter((r) => r.rarete === k); return [...l.filter((r) => gagnes.has(r.id)), ...l.filter((r) => !gagnes.has(r.id))]; }), par = new Map(liste.map((r) => [r.id, r]));
 const n = liste.filter((r) => gagnes.has(r.id)).length, neuf = (id) => gagnes.has(id) && !vus.includes(id) && !premiere, eli = (m) => (/^[aeiouyhéèêâîô]/i.test(m) ? 'd\'' : 'de ') + m;
-let choisi = null, vitrine = null;
+let choisi = null, vitrine = null; const fond = creerFond($('fond'), { dossier: 'fond/', voile: false, verre: false });
 
 function dresser() {
   $('titre').textContent = profil.nom ? 'La collection ' + eli(profil.nom) : 'Ma collection'; $('compte').textContent = `${n} sur ${liste.length}`; $('jauge').style.width = n / liste.length * 100 + '%'; $('jauge').hidden = !n;
@@ -40,7 +41,7 @@ const jour = (d) => new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', mo
 const noms = (l) => (l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' et ' + l[l.length - 1]);
 function choisir(id, remonter) {
   const r = par.get(id); if (!r) return; const g = gagnes.get(id), k = D.raretes[r.rarete], estNeuf = neuf(id); choisi = id;
-  $('scene').style.setProperty('--r', k.c); { const [a, b] = { legendaire: ['#FFA63A', '#FF6A45'], epique: ['#A45CFF', '#E04DFF'], rare: ['#3C9BFF', '#27C7E8'], commun: ['#9FB6E8', '#7C8CFF'] }[r.rarete] || ['#8A4DFF', '#3F7BFF'], s = document.documentElement.style; s.setProperty('--fa', a); s.setProperty('--fb', b); } $('rarete').textContent = k.nom; $('nom').textContent = g ? r.nom : 'À gagner';
+  $('scene').style.setProperty('--r', k.c); { const [a, b] = { legendaire: ['#FFA63A', '#FF6A45'], epique: ['#A45CFF', '#E04DFF'], rare: ['#3C9BFF', '#27C7E8'], commun: ['#9FB6E8', '#7C8CFF'] }[r.rarete] || ['#8A4DFF', '#3F7BFF']; fond.teindre(a, b); } $('rarete').textContent = k.nom; $('nom').textContent = g ? r.nom : 'À gagner';
   $('texte').textContent = g ? r.texte : r.saison ? 'On ne le trouve que pendant les fêtes.' : 'Gagne une partie pour tenter ta chance.';
   const t = g && g[g.length - 1]; $('histoire').textContent = t ? `Gagné le ${jour(t.date)}${t.contre && t.contre.length ? ' contre ' + noms(t.contre) : ''}${g.length > 1 ? `. Tu l'as ${g.length} fois.` : ''}` : '';
   const f = $('fiche'); f.classList.remove('neuve'); void f.offsetWidth; f.classList.add('neuve'); $('partager').hidden = !g;
@@ -78,7 +79,7 @@ const fermer = () => { $('voile').hidden = true; };
 function aide() {
   const encore = el('button', { type: 'button', id: 'chercher-encore', className: 'bouton', textContent: 'Chercher encore', onclick() { encore.disabled = true; encore.textContent = 'Je cherche…'; cherche = false; chercher(); } }), champ = el('input', { inputMode: 'decimal', placeholder: '192.168.1.20:3000', autocomplete: 'off', id: 'adresse' }), derniere = lire(PC).replace('http://', ''); if (derniere) champ.value = derniere;
   const aller = () => { let v = champ.value.trim().replace(/^https?:\/\//, '').replace(/\/.*$/, ''); if (!/^\d+(\.\d+){3}(:\d+)?$/.test(v)) { toast('Tape l\'adresse affichée par la touche A, par exemple 192.168.1.20:3000.'); return; } if (!v.includes(':')) v += ':3000'; A.rejoindre('http://' + v); };
-  champ.addEventListener('keydown', (e) => { if (e.key === 'Enter') aller(); });
+  champ.addEventListener('keydown', (e) => { if (e.key === 'Enter') aller(); }); for (const n of ['focus', 'click']) champ.addEventListener(n, () => { try { if (A && A.clavier) A.clavier(); } catch { /* vieille appli */ } });
   feuille('Trouver la partie', el('p', { textContent: 'Ouvre GUZ sur le PC branché à la télé, et mets ce téléphone sur le même wifi. L\'appli trouve la partie toute seule.' }), encore, el('label', { htmlFor: 'adresse', textContent: 'Ou tape l\'adresse du PC (touche A sur la télé)' }), el('div', { className: 'adresse' }, champ, el('button', { type: 'button', textContent: 'Aller', onclick: aller })));
 }
 $('partie').onclick = () => { vibrer(15); if (parties.length === 1) A.rejoindre(parties[0].url); else if (parties.length) feuille('Quelle partie ?', ...parties.map((p) => el('button', { type: 'button', className: 'bouton pc', onclick: () => A.rejoindre(p.url) }, p.nom, el('small', { textContent: p.url.replace('http://', '') })))); else aide(); };

@@ -12,8 +12,11 @@ export function vitrine(canvas) {
   scene.environment = new THREE.PMREMGenerator(rendu).fromScene(new THREE.RoomEnvironment(), 0.03).texture; scene.environmentIntensity = 0.9; const l = new THREE.DirectionalLight(0xfff0dc, 2.4), r = new THREE.DirectionalLight(0xff5fb0, 2), b = new THREE.DirectionalLight(0x4fa8ff, 2); l.position.set(2, 4, 4); r.position.set(-4, 2, -3); b.position.set(4, 2, -3); scene.add(l, r, b);
   let actif = false, w = 0, h = 0, tour = 0, elan = 0, arrivee = 0, doigt = null, demande = 0; const horloge = new THREE.Clock();
   canvas.addEventListener('pointerdown', (e) => { doigt = e.clientX; canvas.setPointerCapture(e.pointerId); }); canvas.addEventListener('pointermove', (e) => { if (doigt == null) return; elan = (e.clientX - doigt) * 0.012; tour += elan; doigt = e.clientX; }); for (const x of ['pointerup', 'pointercancel']) canvas.addEventListener(x, () => { doigt = null; });
-  function boucle() {
-    if (!actif) return; requestAnimationFrame(boucle); const dt = Math.min(0.05, horloge.getDelta()), t = horloge.elapsedTime;
+  // si le téléphone n'arrive pas à suivre, l'image s'allège
+  let densite = Math.min(2, window.devicePixelRatio || 1), avantT = 0, images = 0, lentes = 0;
+  function suivre(t) { const e = t - avantT; avantT = t; if (!(e > 0 && e < 600)) return; images++; if (e > 24) lentes++; if (images < 50 && lentes < 30) return; if (lentes > images * 0.6 && densite > 1) { densite = Math.max(1, densite * 0.78); rendu.setPixelRatio(densite); w = 0; } images = lentes = 0; }
+  function boucle(t_) {
+    if (!actif) return; requestAnimationFrame(boucle); if (t_) suivre(t_); const dt = Math.min(0.05, horloge.getDelta()), t = horloge.elapsedTime;
     if (canvas.clientWidth && (canvas.clientWidth !== w || canvas.clientHeight !== h)) { w = canvas.clientWidth; h = canvas.clientHeight; rendu.setSize(w, h, false); cam.aspect = w / h; cam.position.z = 2.6 * Math.max(1, 1.05 / cam.aspect); cam.updateProjectionMatrix(); }
     if (doigt == null) { elan *= 0.95; tour += elan + dt * 0.7; } arrivee = Math.min(1, arrivee + dt * 1.5); const k = 1 - Math.pow(1 - arrivee, 3); socle.scale.setScalar(k * (1 + 0.25 * Math.sin(Math.PI * k) * (1 - k))); socle.rotation.y = tour + (1 - k) * 7; socle.position.y = Math.sin(t * 1.8) * 0.02; rendu.render(scene, cam);
   }

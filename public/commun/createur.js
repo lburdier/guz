@@ -210,7 +210,7 @@ export async function fabriquer(creation, chargerPerso, chargerImage) {
     if (visage) { geo.morphTargetsRelative = true; m.morphTargetInfluences = new Array(F).fill(0); m.morphTargetDictionary = Object.fromEntries(B.formes.map((f, i) => [f, i])); }
     m.bind(squelette, new THREE.Matrix4()); g.add(m); return m;
   }
-  function retirer(nom) { const s = slots[nom]; if (s) { g.remove(s.mesh); s.mesh.geometry.dispose(); [].concat(s.mesh.material).forEach((m) => m.dispose()); delete slots[nom]; } }
+  function retirer(nom) { const s = slots[nom]; if (s) { g.remove(s.mesh); s.mesh.geometry.dispose(); const vieux = [].concat(s.mesh.material); setTimeout(() => vieux.forEach((m) => m.dispose()), 2500); delete slots[nom]; } }
   function poserPiece(nom, id, D, mats) {
     retirer(nom);
     const geo = new THREE.BufferGeometry(), [I, W] = D.peau || (D.peau = poids(D)), vis = VISAGE.includes(nom);

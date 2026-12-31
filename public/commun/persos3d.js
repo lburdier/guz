@@ -112,6 +112,13 @@ export function chargerModele(id) {
   return modeles.get(id);
 }
 chargerModele.loader = chargeur;
+/** le téléphone ne garde que les personnages voisins de celui qu'il montre : les autres rendent leurs images et leurs formes */
+export function oublierModeles(garder) {
+  for (const [id, p] of [...modeles]) {
+    if (garder.includes(id)) continue; modeles.delete(id);
+    p.then((g) => g.scene.traverse((o) => { if (!o.isMesh) return; o.geometry.dispose(); for (const m of [].concat(o.material)) { for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap', 'alphaMap']) { const t = m[k]; if (t) { t.dispose(); const i = t.image; if (i && i.close) i.close(); } } m.dispose(); } })).catch(() => {});
+  }
+}
 const ECHELLE = 1.3;      // les humains sont en mètres, le plateau est un peu plus grand que nature
 const TETE = 0.26;        // les accessoires ajoutés à la tête (bonnet, tomate) sont dessinés pour une tête quatre fois plus grosse
 const BOUCLES = new Set(['dessine', 'idle', 'victoire', 'defaite', 'neutre', 'pense', 'guette', 'nerveux', 'applaudit', 'montre']);

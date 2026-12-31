@@ -7,13 +7,18 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Bitmap;
+import android.graphics.Rect;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.util.Base64;
+import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewTreeObserver;
 import android.view.WindowManager;
+import android.view.inputmethod.InputMethodManager;
 import android.webkit.DownloadListener;
 import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
@@ -45,12 +50,12 @@ import org.json.JSONObject;
 /** GUZ sur le téléphone : la collection (fichiers de l'appli, sans réseau), la manette (page servie par le PC) et la recherche du PC sur le wifi. */
 public class MainActivity extends Activity {
     /** adresse réservée par Google aux fichiers livrés avec une appli : rien ne part sur Internet */
-    private static final String HOTE = "appassets.androidplatform.net", ACCUEIL = "https://" + HOTE + "/index.html", VERSION = "2.1";
+    private static final String HOTE = "appassets.androidplatform.net", ACCUEIL = "https://" + HOTE + "/index.html", VERSION = "2.2";
     private static final int PORT_RECHERCHE = 3999;
     private WebView vue;
     private SharedPreferences coffre;
     private final Handler principal = new Handler(Looper.getMainLooper());
-    private volatile boolean cherche = false;
+    private volatile boolean cherche = false, clavierOuvert = false;
 
     /** seules les adresses du réseau de la maison sont ouvertes dans l'appli */
     static boolean adresseLocale(String hote) {
@@ -68,13 +73,24 @@ public class MainActivity extends Activity {
         super.onCreate(etat);
         coffre = getSharedPreferences("guz", Context.MODE_PRIVATE);
         vue = new WebView(this);
-        vue.setBackgroundColor(0xFF241B4A);
+        vue.setBackgroundColor(0xFF0D0920);
         vue.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        vue.setVerticalScrollBarEnabled(false);
+        vue.setHorizontalScrollBarEnabled(false);
+        vue.setFocusable(true);
+        vue.setFocusableInTouchMode(true);
+        vue.setHapticFeedbackEnabled(false);
+        // un appui long sur un bouton ou une image ne sélectionne rien ; dans un champ, il sert toujours à coller
+        vue.setOnLongClickListener(new View.OnLongClickListener() { @Override public boolean onLongClick(View v) { WebView.HitTestResult t = vue.getHitTestResult(); return t == null || t.getType() != WebView.HitTestResult.EDIT_TEXT_TYPE; } });
+        // sans la main sur la vue, Android refuse d'ouvrir le clavier : on la reprend dès qu'un doigt se pose
+        vue.setOnTouchListener(new View.OnTouchListener() { @Override public boolean onTouch(View v, MotionEvent e) { if (e.getActionMasked() == MotionEvent.ACTION_DOWN && !v.hasFocus()) v.requestFocus(); return false; } });
+        vue.addOnLayoutChangeListener(new View.OnLayoutChangeListener() { @Override public void onLayoutChange(View v, int g, int h, int d, int b, int g0, int h0, int d0, int b0) { garderLesBords(d - g, b - h); } });
         WebSettings r = vue.getSettings();
         r.setJavaScriptEnabled(true);
         r.setDomStorageEnabled(true);
         r.setMediaPlaybackRequiresUserGesture(false);
         r.setTextZoom(100);
+        r.setSupportZoom(false);
         r.setAllowFileAccess(false);
         r.setAllowContentAccess(false);
         vue.addJavascriptInterface(new Pont(), "GuzAppli");
@@ -105,7 +121,30 @@ public class MainActivity extends Activity {
         // une nouvelle version de l'appli se télécharge avec le navigateur du téléphone
         vue.setDownloadListener(new DownloadListener() { @Override public void onDownloadStart(String url, String agent, String disposition, String genre, long taille) { dehors(Uri.parse(url)); } });
         setContentView(vue);
+        vue.requestFocus();
+        final View racine = getWindow().getDecorView();
+        racine.getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() { @Override public void onGlobalLayout() {
+            Rect r = new Rect(); racine.getWindowVisibleDisplayFrame(r); int h = racine.getRootView().getHeight(); clavierOuvert = h > 0 && h - r.bottom > h * 0.16;
+        } });
         if (!suivreLien(getIntent())) vue.loadUrl(ACCUEIL);
+    }
+
+    /** glisser depuis le bord de l'écran fait tourner le personnage ou défiler les thèmes, au lieu de quitter le jeu ; le geste « retour » reste libre dans le bas de l'écran */
+    private void garderLesBords(int l, int h) {
+        if (Build.VERSION.SDK_INT < 29 || l <= 0 || h <= 0) return;
+        try { View.class.getMethod("setSystemGestureExclusionRects", List.class).invoke(vue, Collections.singletonList(new Rect(0, h / 10, l, h * 7 / 10))); } catch (Exception e) { /* cet Android ne sait pas faire */ }
+    }
+
+    /** la page attend qu'on écrive : on insiste un peu, certains téléphones ne sont pas prêts tout de suite */
+    private void demanderClavier(final int essai) {
+        if (clavierOuvert || essai > 4 || isFinishing()) return;
+        if (!vue.hasFocus()) vue.requestFocus();
+        InputMethodManager c = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+        if (c != null) c.showSoftInput(vue, essai < 2 ? InputMethodManager.SHOW_IMPLICIT : 0);
+        if (essai >= 2 && Build.VERSION.SDK_INT >= 30) {
+            try { Object o = View.class.getMethod("getWindowInsetsController").invoke(vue); int ime = (Integer) Class.forName("android.view.WindowInsets$Type").getMethod("ime").invoke(null); if (o != null) Class.forName("android.view.WindowInsetsController").getMethod("show", int.class).invoke(o, ime); } catch (Exception e) { /* autre façon de faire sur cet Android */ }
+        }
+        principal.postDelayed(new Runnable() { @Override public void run() { demanderClavier(essai + 1); } }, 170);
     }
 
     /** guz://192.168.1.20:3000 : lien « Ouvrir dans l'appli » de la page du jeu */
@@ -150,6 +189,7 @@ public class MainActivity extends Activity {
     @Override
     public void onWindowFocusChanged(boolean oui) {
         super.onWindowFocusChanged(oui);
+        if (oui && !vue.hasFocus()) vue.requestFocus();
         if (oui) getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_LAYOUT_STABLE);
     }
 
@@ -176,6 +216,8 @@ public class MainActivity extends Activity {
             if (valeur == null || valeur.isEmpty()) coffre.edit().remove(cle).apply(); else coffre.edit().putString(cle, valeur).apply();
         }
         @JavascriptInterface public String version() { return VERSION; }
+        @JavascriptInterface public void clavier() { principal.post(new Runnable() { @Override public void run() { demanderClavier(0); } }); }
+        @JavascriptInterface public boolean clavierOuvert() { return clavierOuvert; }
         @JavascriptInterface public void rejoindre(final String base) {
             final Uri u = Uri.parse(base);
             if (!"http".equals(u.getScheme()) || !adresseLocale(u.getHost())) { prevenir("window.surErreur && surErreur('adresse')"); return; }

@@ -1,4 +1,4 @@
-GUZ 2.1 — ce qui est vérifié, ce qui ne l'est pas
+GUZ 2.2 — ce qui est vérifié, ce qui ne l'est pas
 ==================================================
 Version du 31 décembre 2026. Tout a été essayé sur une machine sans carte graphique, sans vrai téléphone et sans
 haut-parleur.
@@ -18,10 +18,13 @@ VÉRIFIÉ
 3. Le téléphone, sur captures d'un navigateur au format mobile, du petit écran (360 × 640) au grand : casting, atelier,
    salle d'attente, choix du thème, questions, résultats, collection. Les gestes sur le personnage : tourner, écarter
    deux doigts, taper deux fois, passer au suivant, plein écran.
+   Le tactile, avec de vrais événements de doigt et un processeur ralenti quatre fois : 14 réponses sur 14 arrivent au PC
+   (6 sur 14 avec la 2.1), que le doigt glisse, qu'il reste, qu'un autre soit posé ou que la question vienne de s'ouvrir.
+   Le prénom : tapé avec le clavier du jeu quand celui du téléphone ne vient pas, et avec un clavier qui s'ouvre.
 4. Le choix du thème : la télé et les autres téléphones montrent l'affiche regardée par celui qui choisit.
 5. Les questions : chaque image, chaque réponse et chaque objet 3D existent, et aucune image ne montre la réponse.
 6. Les voix : les 1 631 phrases sont là, sur les vrais fichiers de ton PC.
-7. L'appli Android 2.1 : la page de la collection, sur captures (vide, remplie, petit écran), le partage d'un objet et
+7. L'appli Android 2.2 : la page de la collection, sur captures (vide, remplie, petit écran), le partage d'un objet et
    la recherche d'une partie. Le fichier est construit, aligné et signé avec la même clé que les versions d'avant : il
    s'installe par-dessus.
 8. La version Windows (essayée pour la 2.0) : le fichier zip se lance avec son propre Node.js, et la touche U télécharge,
@@ -31,7 +34,7 @@ VÉRIFIÉ
 PAS VÉRIFIÉ
 -----------
 - La fluidité sur ton PC. Le jeu la note tout seul dans donnees/image.json pendant que tu joues.
-- L'appli et les gestes sur un vrai téléphone.
+- L'appli 2.2 sur un vrai téléphone : l'ouverture du clavier, les gestes au bord de l'écran, la fluidité de la 3D.
 - Le son à l'oreille : les volumes des voix, des buzzers et de la musique ensemble, et le jeu des voix.
 - Le vrai Deezer : jamais joint depuis la machine d'essai.
 - Tes vrais mp3 : seuls des fichiers fabriqués ont été découpés.

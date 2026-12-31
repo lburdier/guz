@@ -6,11 +6,11 @@
 #creation.sur-mesure .scene-perso { flex: 1 1 42%; min-height: 0; height: auto; margin: 0; touch-action: pan-y; cursor: grab; }
 #creation:not(.sur-mesure) #atelier, #creation:not(.sur-mesure) .de-scene { display: none; }
 #atelier { flex: 0 0 50%; min-height: 0; display: flex; flex-direction: column; }
-.de-scene { position: absolute; right: 16px; bottom: 12px; display: flex; gap: 10px; z-index: 2; } .de-scene button { display: flex; align-items: center; gap: .5em; border: 0; border-radius: 99px; padding: .6em 1em; font-weight: 550; font-size: .92rem; color: var(--encre); background: rgba(255,255,255,.9); } .de-scene svg { width: 1.3em; height: 1.3em; } .de-scene button:active { transform: scale(.95); }
+.de-scene { position: absolute; right: 16px; bottom: 12px; display: flex; gap: 10px; z-index: 2; } .de-scene button { display: flex; align-items: center; gap: .5em; border: 0; border-radius: 99px; padding: .6em 1em; font-weight: 550; font-size: .92rem; color: var(--encre); background: rgba(255,255,255,.9); } .de-scene svg { width: 1.3em; height: 1.3em; } .de-scene button:active, .de-scene button.presse { transform: scale(.95); }
 .onglets { flex: none; display: flex; gap: 6px; overflow-x: auto; padding: 6px 16px 10px; scrollbar-width: none; } .onglets::-webkit-scrollbar { display: none; }
 .onglets button { flex: none; min-width: 66px; display: grid; justify-items: center; gap: 4px; border: 0; background: none; padding: 7px 8px 6px; border-radius: 18px; color: rgba(255,255,255,.86); font-size: .74rem; font-weight: 500; } .onglets svg { width: 25px; height: 25px; }
 .onglets button[aria-selected="true"] { background: rgba(255,255,255,.94); color: var(--encre); }
-.panneau { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 4px 18px 104px; background: linear-gradient(180deg, rgba(38,42,48,.50), rgba(38,42,48,.64)); border-top: 1px solid rgba(255,255,255,.16); border-radius: 28px 28px 0 0; -webkit-backdrop-filter: blur(24px) saturate(1.4); backdrop-filter: blur(24px) saturate(1.4); }
+.panneau { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 4px 18px 104px; background: linear-gradient(180deg, rgba(38,42,48,.50), rgba(38,42,48,.64)); border-top: 1px solid rgba(255,255,255,.16); border-radius: 28px 28px 0 0; }
 .panneau h3 { margin: 20px 0 10px; font-weight: 600; font-size: 1rem; letter-spacing: -.01em; } .panneau h3 small { display: block; font-weight: 450; font-size: .84rem; color: var(--doux); margin-top: 1px; }
 #creation.sur-mesure .profil-perso { display: none; }
 #creation.sur-mesure #entrer { position: fixed; left: 18px; right: 18px; width: auto; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 5; box-shadow: 0 12px 30px -8px rgba(0,0,0,.55); }

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="app_name">GUZ</string>
-  <color name="fond">#241B4A</color>
+  <color name="fond">#0D0920</color>
   <style name="Guz" parent="@android:style/Theme.Material.NoActionBar">
     <item name="android:windowBackground">@color/fond</item>
     <item name="android:statusBarColor">@color/fond</item>
