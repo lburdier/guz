@@ -25,7 +25,7 @@ export function creerVitrine(toile, { calme = false, zone = (H) => [0, H] } = {}
   toile.addEventListener('pointermove', (e) => { if (!doigt) return; elan = (e.clientX - doigt.x) * 0.011; tour += elan; doigt = { x: e.clientX, y: e.clientY }; }); for (const n of ['pointerup', 'pointercancel']) toile.addEventListener(n, () => { doigt = null; });
   function cadrer(l, H, [haut, bas]) { const z = Math.max(1.5 / (bas - haut), 1.42 / l) * H / 0.4987; cam.aspect = l / H; cam.position.set(0, 0.2 * z - 0.1, z); cam.lookAt(0, -0.1, 0); cam.setViewOffset(l, H, 0, H / 2 - (haut + bas) / 2, l, H); cam.updateProjectionMatrix(); }
   function poser(o) {
-    const b = new THREE.Box3().setFromObject(o), t = b.getSize(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3()), k = Math.min(1.06 / t.y, 1.14 / Math.max(t.x, t.z, 0.01)), g = new THREE.Group();
+    const b = new THREE.Box3().setFromObject(o, true), t = b.getSize(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3()), k = Math.min(1.06 / t.y, 1.14 / Math.max(t.x, t.z, 0.01)), g = new THREE.Group();
     o.position.set(-c.x, -b.min.y, -c.z); g.add(o); g.userData = { k, large: Math.max(t.x, t.z) * k, haut: t.y * k }; return g;
   }
   function avancer(dt, t) {

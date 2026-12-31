@@ -10,8 +10,8 @@ Un quiz de salon pour 1 à 8 joueurs. La télé affiche un plateau de jeu télé
 
 | À télécharger | Pour l'installer |
 |---|---|
-| **[Le jeu pour Windows](https://github.com/lburdier/guz/releases/latest/download/GUZ-Windows.zip)** (260 Mo) | Décompresse le fichier, ouvre le dossier `GUZ` et double-clique sur `Lancer-GUZ.bat`. Rien d'autre à installer. |
-| **[L'appli Android](https://github.com/lburdier/guz/releases/latest/download/GUZ.apk)** (8 Mo) | Ouvre le fichier sur ton téléphone. C'est la manette, et la collection en 3D à montrer partout. Facultative : on peut jouer avec le navigateur du téléphone. |
+| **[Le jeu pour Windows](https://github.com/lburdier/guz/releases/latest/download/GUZ-Windows.zip)** (390 Mo) | Décompresse le fichier, ouvre le dossier `GUZ` et double-clique sur `Lancer-GUZ.bat`. Rien d'autre à installer. |
+| **[L'appli Android](https://github.com/lburdier/guz/releases/latest/download/GUZ.apk)** (31 Mo) | Ouvre le fichier sur ton téléphone. C'est la manette, et la collection en 3D à montrer partout. Facultative : on peut jouer avec le navigateur du téléphone. |
 
 Toutes les versions, avec leurs nouveautés : [versions publiées](https://github.com/lburdier/guz/releases).
 
@@ -100,7 +100,9 @@ Le gagnant de chaque partie ouvre un cadeau : un objet en 3D parmi 62, du cactus
 
 Parfois, la boîte est vide. L'alarme sonne et l'un des 60 gros lots arrive tout seul sur le plateau : une monoplace sort du tunnel et dérape, un avion de ligne fait le tour de la salle, une cuisine équipée se monte pièce par pièce, un yacht surfe sur une vague. C'est rare, mais la chance monte à chaque partie qui n'en a pas donné.
 
-![L'appli : une couronne sur son socle, un globe, l'album des objets](docs/appli.jpg)
+![Six gros lots sur le plateau : un camion de pompiers, un avion de ligne, un bus londonien, une montgolfière, un canard géant, un jacuzzi](docs/gros-lots.jpg)
+
+![L'appli : un avion de ligne et une couronne sur leur socle, puis l'album des objets](docs/appli.jpg)
 
 Sur iPhone, la collection s'ouvre dans Safari depuis « Ma collection », pendant une partie. « Sur l'écran d'accueil » en fait une icône.
 
