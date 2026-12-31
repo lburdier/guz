@@ -36,7 +36,7 @@ const TAILLES = { petite: 0.62, normale: 0.74, grande: 0.96 };
 let taille = prm.get('taille'); if (!taille) { try { taille = localStorage.getItem('guz-taille'); } catch { taille = null; } } if (!TAILLES[taille]) taille = 'normale';
 const reglerTaille = () => document.documentElement.style.setProperty('--ui', TAILLES[taille]); reglerTaille();
 let qualite = prm.get('qualite');
-if (!qualite) { try { qualite = localStorage.getItem('guz-qualite'); } catch { qualite = null; } }
+if (!qualite) { try { qualite = localStorage.getItem('guz-image'); } catch { qualite = null; } }
 if (!['haute', 'moyenne', 'basse'].includes(qualite)) qualite = 'haute';
 // superposé à Unreal : pas de plateau 3D ici, seulement l'interface et le son
 const superpose = !!prm.get('superpose');
@@ -370,9 +370,9 @@ function vue(e) {
     case 'intro': return '<div class="centre intro"><div class="logo" data-t="GUZ">GUZ</div><p>Le quiz qui fait du boucan</p></div>';
     case 'aide': return `<div class="pas-a-pas" aria-label="Les règles, ${e.aide.n} sur ${e.aide.total}">${Array.from({ length: e.aide.total }, (_, i) => `<i class="${i < e.aide.n ? 'fait' : ''}"></i>`).join('')}<span>Entrée pour passer</span></div>`;
     case 'choixTheme':
-      if (!superpose) return `<div class="bas"><div class="sous-titre"><b>${nomDe(e.choisisseurId)}</b> choisit sur son téléphone</div><div class="barre courte"><i data-fin="${e.finChoixA}" data-duree="${30000 / e.vitesse}"></i></div></div>`;
+      if (!superpose) return `<div class="bas"><div class="sous-titre"><b>${nomDe(e.choisisseurId)}</b> choisit sur son téléphone</div><div class="barre courte"><i data-fin="${e.finChoixA}" data-duree="${(e.dureeChoix || 40000)}"></i></div></div>`;
       return `<div class="haut"><div class="pancarte titre-phase">${nomDe(e.choisisseurId)} choisit le thème de la manche ${e.mancheIndex + 1}${auChoix(e).length < e.themes.length ? `<small>Et ${e.themes.length - auChoix(e).length} autres sur son téléphone</small>` : ''}</div>
-          <div class="barre"><i data-fin="${e.finChoixA}" data-duree="${30000 / e.vitesse}"></i></div></div>
+          <div class="barre"><i data-fin="${e.finChoixA}" data-duree="${(e.dureeChoix || 40000)}"></i></div></div>
         <div class="grille-themes" style="--col:${colonnes(auChoix(e).length)}">${auChoix(e).map((t) => `<button class="carte-theme ${t.joue ? 'jouee' : ''}" data-a="theme" data-id="${esc(t.id)}" style="--c:${t.couleur}">${img(t.image)}${ic(t.emoji)}<span class="legende"><b>${esc(t.nom)}</b><small>${compte(t)}${t.joue ? ', déjà joué' : ''}</small></span></button>`).join('')}</div>`;
     case 'annonceManche':
       if (!superpose) return `<div class="haut">${meta(e)}</div>`;
@@ -712,7 +712,7 @@ document.addEventListener('keydown', (ev) => {
   if (k === 'm') { son.couper(!son.estMuet()); annoncer(son.estMuet() ? 'Son coupé' : 'Son rétabli'); }
   if (k === 'g') {
     const suivante = { haute: 'moyenne', moyenne: 'basse', basse: 'haute' }[qualite];
-    try { localStorage.setItem('guz-qualite', suivante); } catch { /* stockage indisponible */ }
+    try { localStorage.setItem('guz-image', suivante); } catch { /* stockage indisponible */ }
     location.reload();
   }
   if (k === 't') { const L = Object.keys(TAILLES); taille = L[(L.indexOf(taille) + 1) % L.length]; try { localStorage.setItem('guz-taille', taille); } catch { /* stockage indisponible */ } reglerTaille(); annoncer({ petite: 'Petits textes', normale: 'Textes normaux', grande: 'Grands textes' }[taille], 1500); }
@@ -729,18 +729,20 @@ document.addEventListener('keydown', (ev) => {
     else { dernierEchap = Date.now(); annoncer('Appuie encore sur Échap pour arrêter la partie'); }
   }
 });
-// si l'image saccade en qualité haute ou moyenne, on le dit une fois
+// si l'image saccade encore après que le jeu s'est réglé tout seul, on le dit une fois
 let mesures = 0, lentes = 0;
 const veille = setInterval(() => {
   const ips = plateau.compterImages() / 3;
   if (!ouvert || document.hidden) return;
   mesures++;
-  if (ips < 24) lentes++;
-  if (mesures >= 4) {
+  lentes = ips < 24 ? lentes + 1 : 0;
+  if (mesures >= 10) {
     clearInterval(veille);
-    if (lentes >= 3 && qualite !== 'basse') annoncer('Image saccadée ? Appuie sur G pour alléger les graphismes', 7000);
+    if (lentes >= 4 && qualite !== 'basse') annoncer('Image saccadée ? Appuie sur G pour alléger les graphismes', 7000);
   }
 }, 3000);
+// la fluidité mesurée reste sur ce PC (donnees/image.json) : elle dit si l'image est réglée comme il faut
+setInterval(() => { const f = plateau._ && plateau._.finesse, m = f && f.etat; if (ouvert && !document.hidden && m && m.ms) act('mesure', { carte: plateau._.carte, qualite, fenetre: innerWidth + 'x' + innerHeight + (devicePixelRatio === 1 ? '' : ' @' + devicePixelRatio), finesse: m.k, ms: m.ms.image, gpu: m.ms.carte }); }, 20000);
 if (prm.get('auto')) ouvrir();
 window.guz = { plateau, son, voix, ouvrir, etat: () => etat, poser: (e) => { const p = etat; flux.close(); etat = e; decalage = 0; surEtat(p, e); rendre(); } };
 window.guzPret = true;

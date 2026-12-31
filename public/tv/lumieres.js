@@ -3,6 +3,10 @@
 import * as THREE from '/vendor/three.min.js';
 import { DEC, TEINTE_HDR } from '/tv/decor.js';
 
+// les ombres de three.js tirent leurs cinq points au hasard, ce qui sème du grain dans les bords flous : ici neuf points réguliers, donc un dégradé lisse
+{ const C = THREE.ShaderChunk, k = 'shadowmap_pars_fragment', s = C[k], a = s.indexOf('float phi = interleavedGradientNoise'), b = s.indexOf(') * 0.2;', a);
+  if (a > 0 && b > 0) C[k] = s.slice(0, a) + 'shadow = 0.; for (int j_ = -1; j_ <= 1; j_++) for (int i_ = -1; i_ <= 1; i_++) shadow += texture(shadowMap, vec3(shadowCoord.xy + vec2(float(i_), float(j_)) * radius * .62, shadowCoord.z)) * float((2 - abs(i_)) * (2 - abs(j_))); shadow *= .0625;' + s.slice(b + 8); }
+
 const V = (x, y, z) => new THREE.Vector3(x, y, z), S = (p) => V(-p[1], p[2], -p[0]), lin = (r, v, b) => new THREE.Color().setRGB((r / 255) ** 2.2, (v / 255) ** 2.2, (b / 255) ** 2.2);
 // nom, place, visée, candelas, couleur, ouverture
 const CH = [255, 232, 206], BL = [90, 150, 255], RO = [150, 78, 255];

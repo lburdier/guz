@@ -14,11 +14,13 @@ vec3 teinter(vec3 lin){
   vec3 p = (c - a) / max(s, .001);                                     // teinte pure du pixel
   float h = c.b >= b - .0001 ? (4. + (c.r - c.g) / max(s, .001)) : c.r >= b - .0001 ? mod((c.g - c.b) / max(s, .001), 6.) : 2. + (c.b - c.r) / max(s, .001);
   h *= 60.; float w = smoothstep(172., 200., h) * (1. - smoothstep(312., 338., h)) * smoothstep(.025, .11, s) * tK;   // seulement les bleus et les violets
-  vec3 T = pure(mix(tB, tA, smoothstep(208., 270., h))); T = mix(T, mix(tB, tA, smoothstep(208., 270., h)), .22);
-  float g = pow(max(lumi(p), .03) / max(lumi(T), .03), .42);
-  float fond = a * (1. - .42 * smoothstep(.04, .30, s));               // les néons pâles prennent franchement la couleur
-  vec3 o = fond * (.74 + .40 * T) + (s + (a - fond) * .9) * T * clamp(g, .62, 1.35);
-  return pow(mix(c, o, w), vec3(2.2));
+  if (w <= 0.) return lin;
+  float fond = a * (1. - .42 * smoothstep(.04, .30, s)), clair = max(lumi(p), .03);     // les néons pâles prennent franchement la couleur
+  // chaque couleur est calculée à part, puis les deux lumières s'ajoutent comme dans la vraie vie : pas de liseré vif là où elles se croisent
+  vec3 A_ = mix(pure(tA), tA, .22), B_ = mix(pure(tB), tB, .22);
+  vec3 oA = fond * (.74 + .40 * A_) + (s + (a - fond) * .9) * A_ * clamp(pow(clair / max(lumi(A_), .03), .42), .62, 1.35);
+  vec3 oB = fond * (.74 + .40 * B_) + (s + (a - fond) * .9) * B_ * clamp(pow(clair / max(lumi(B_), .03), .42), .62, 1.35);
+  return mix(lin, mix(pow(oB, vec3(2.2)), pow(oA, vec3(2.2)), smoothstep(208., 270., h)), w);
 }`;
 
 const MUR = `
@@ -63,7 +65,7 @@ export const MUR_ = MUR;
 // ce que le mur montre vraiment : le motif animé, assombri quand il y a quelque chose à lire, et par-dessus l'image du moment
 const MONTAGE = `precision highp float; precision highp sampler2D; in vec2 u; out vec4 c_; uniform sampler2D motif, c0, c1; uniform float t, fondu, k0, k1, flou, sombre0, sombre1, pouls, eclat, zoom; uniform int entree; uniform vec3 A, B; uniform vec2 minut;
 float h(vec2 p){ vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
-vec4 lire(sampler2D x, vec2 v, float f){ if (v.x < 0. || v.y < 0. || v.x > 1. || v.y > 1.) return vec4(0.); if (f <= .02) return texture(x, v); vec4 s = vec4(0.); float a = h(gl_FragCoord.xy) * 6.283; for (int i = 0; i < 14; i++) { float g = float(i) * 2.39996 + a, r = sqrt((float(i) + .5) / 14.) * f * .085; s += textureLod(x, v + vec2(cos(g), sin(g) * 2.48) * r, f * 5.2); } return s / 14.; }
+vec4 lire(sampler2D x, vec2 v, float f){ if (v.x < 0. || v.y < 0. || v.x > 1. || v.y > 1.) return vec4(0.); if (f <= .02) return texture(x, v); vec4 s = vec4(0.); for (int i = 0; i < 24; i++) { float g = float(i) * 2.39996, r = sqrt((float(i) + .5) / 24.) * f * .085; s += textureLod(x, v + vec2(cos(g), sin(g) * 2.48) * r, f * 5.2); } return s / 24.; }
 void main(){
   vec3 m = texture(motif, u).rgb; float e = fondu * fondu * (3. - 2. * fondu); vec2 q = u - .5; float s = mix(sombre0 * k0, sombre1 * k1, e); m *= 1. - s * (.80 - .25 * smoothstep(.15, .75, length(q * vec2(1., .8))));
   vec4 a = vec4(0.), b = vec4(0.); float reste = 1. - e;
@@ -76,7 +78,7 @@ void main(){
 /** Le grand mur animé, les écrans du fond, les bandeaux, la neige et les paillettes. `rendu` : WebGLRenderer. */
 export function creerAmbiance(rendu, { saison, qualite, avant, sol }) {
   const V = (x, y, z) => new THREE.Vector3(x, y, z), blanche = new THREE.DataTexture(new Uint8Array([0, 0, 0, 0]), 1, 1); blanche.needsUpdate = true;
-  const plein = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), W = { haute: 2048, moyenne: 1536, basse: 1024 }[qualite] || 1536, Wm = qualite === 'haute' ? 1024 : 640, aniso = Math.min(8, rendu.capabilities.getMaxAnisotropy());
+  const plein = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), W = { haute: 2048, moyenne: 1536, basse: 1024 }[qualite] || 1536, Wm = qualite === 'haute' ? 1536 : 768, aniso = Math.min(8, rendu.capabilities.getMaxAnisotropy());
   const cMotif = new THREE.WebGLRenderTarget(Wm, Math.round(Wm / 2.48), { depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
   const cible = new THREE.WebGLRenderTarget(W, Math.round(W / 2.48), { depthBuffer: false, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, anisotropy: aniso });
   const peintre = new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, toneMapped: false, uniforms: { t: { value: 0 }, sp: { value: [0, 0, 0, 0, 0, 0, 0, 0] }, melange: { value: 1 }, coup: { value: 0 }, A: { value: V(0.64, 0.36, 1) }, B: { value: V(0.31, 0.61, 1) }, A0: { value: V(0.64, 0.36, 1) }, B0: { value: V(0.31, 0.61, 1) }, m0: { value: 0 }, m1: { value: 0 } },
@@ -88,9 +90,9 @@ export function creerAmbiance(rendu, { saison, qualite, avant, sol }) {
   const P = peintre.uniforms, M = monteur.uniforms, tmp = new THREE.Color(), ecran = (v, c) => { (c.isColor ? tmp.copy(c) : tmp.set(c)).convertLinearToSRGB(); return v.set(tmp.r, tmp.g, tmp.b); };   // couleurs telles qu'à l'écran
 
   // flocons, paillettes, braises
-  const N = qualite === 'basse' ? 90 : 220, geo = new THREE.BufferGeometry(), pp = new Float32Array(N * 3), al = new Float32Array(N), graines = []; for (let i = 0; i < N; i++) { graines.push({ x: (Math.random() - 0.5) * 13, y: Math.random() * 6, z: -3 + Math.random() * 9, v: 0.35 + Math.random() * 0.5, p: Math.random() * 6.28 }); al[i] = Math.random(); }
+  const N = qualite === 'basse' ? 90 : saison === 'noel' ? 170 : 220, geo = new THREE.BufferGeometry(), pp = new Float32Array(N * 3), al = new Float32Array(N), graines = []; for (let i = 0; i < N; i++) { graines.push({ x: (Math.random() - 0.5) * 13, y: Math.random() * 6, z: -3 + Math.random() * 9, v: 0.35 + Math.random() * 0.5, p: Math.random() * 6.28 }); al[i] = Math.random(); }
   geo.setAttribute('position', new THREE.BufferAttribute(pp, 3)); geo.setAttribute('al', new THREE.BufferAttribute(al, 1));
-  const mGrains = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, toneMapped: false, uniforms: { c: { value: new THREE.Color('#ffffff') }, k: { value: 0 }, t: { value: 0 }, e: { value: 1 }, sc: { value: 0 } }, vertexShader: 'attribute float al; varying float a; uniform float e, t, sc; void main(){ vec4 p = modelViewMatrix * vec4(position, 1.); gl_Position = projectionMatrix * p; a = mix(.55 + .45 * al, pow(.5 + .5 * sin(t * (2. + al * 4.) + al * 60.), 3.), sc) * smoothstep(.6, 1.8, -p.z); gl_PointSize = min(22., e * (.45 + .75 * al) / -p.z * projectionMatrix[1][1]); }', fragmentShader: 'uniform vec3 c; uniform float k; varying float a; void main(){ float r = length(gl_PointCoord - .5) * 2.; gl_FragColor = vec4(c, k * a * smoothstep(1., .25, r)); }' });
+  const mGrains = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, toneMapped: false, uniforms: { c: { value: new THREE.Color('#ffffff') }, k: { value: 0 }, t: { value: 0 }, e: { value: 1 }, sc: { value: 0 } }, vertexShader: 'attribute float al; varying float a; uniform float e, t, sc; void main(){ vec4 p = modelViewMatrix * vec4(position, 1.); gl_Position = projectionMatrix * p; a = mix(.55 + .45 * al, pow(.5 + .5 * sin(t * (2. + al * 4.) + al * 60.), 3.), sc) * smoothstep(.6, 1.8, -p.z); gl_PointSize = min(e * mix(.30, .72, sc), e * (.45 + .75 * al) * mix(.55, 1., sc) / -p.z * projectionMatrix[1][1]); }', fragmentShader: 'uniform vec3 c; uniform float k; varying float a; void main(){ float r = length(gl_PointCoord - .5) * 2.; gl_FragColor = vec4(c, k * a * exp(-r * r * 3.2) * smoothstep(1., .8, r)); }' });
   const grains = new THREE.Points(geo, mGrains); grains.frustumCulled = false; grains.visible = false; grains.renderOrder = 5; avant.add(grains);
   let genre = saison === 'noel' ? 'neige' : null, kGrains = 0, force = 1;
 
@@ -112,9 +114,9 @@ export function creerAmbiance(rendu, { saison, qualite, avant, sol }) {
       const v = 1 - Math.exp(-dt * 2.2); k += (but - k) * v; if (Math.abs(but - k) < 0.003) k = but; A.lerp(butA, v); B.lerp(butB, v); ecran(api.As, A); ecran(api.Bs, B);
       P.t.value = M.t.value = t; P.coup.value = coup; P.melange.value = Math.min(1, P.melange.value + dt * 0.9); M.fondu.value = Math.min(1, M.fondu.value + dt * vitesse); M.eclat.value = Math.min(1, M.eclat.value + dt * 0.9); M.pouls.value = coup; M.A.value.copy(api.As); M.B.value.copy(api.Bs);
       const s = P.sp.value; for (let i = 0; i < 8; i++) { const b = spectre ? spectre[Math.min(spectre.length - 1, i)] || 0 : pouls * 0.6 + 0.24 * (0.5 + 0.5 * Math.sin(t * (1.7 + i * 0.37) + i * 1.3)); s[i] += (b - s[i]) * Math.min(1, dt * 14); }
-      kGrains += ((genre ? 1 : 0) - kGrains) * Math.min(1, dt * 1.5); grains.visible = kGrains > 0.01;
+      const tombe = genre && !(genre === 'neige' && api.serre); kGrains += ((tombe ? 1 : 0) - kGrains) * Math.min(1, dt * (tombe ? 1.5 : 6));                        // la neige ne tombe que dans les plans larges : de près, elle passerait devant les visages et les textes grains.visible = kGrains > 0.01;
       if (grains.visible) {
-        const mode = genre || api.dernier || 'neige'; api.dernier = mode; const monte = mode === 'braises', U = mGrains.uniforms; U.k.value = kGrains * force * (mode === 'neige' ? 0.55 : 0.95); U.t.value = t; U.sc.value = mode === 'neige' ? 0 : 1; U.c.value.set(mode === 'neige' ? '#c9d6ff' : mode === 'braises' ? '#ff7a1a' : '#ffd27a'); if (mode !== 'neige') U.c.value.multiplyScalar(2.6); mGrains.blending = mode === 'neige' ? THREE.NormalBlending : THREE.AdditiveBlending;
+        const mode = genre || api.dernier || 'neige'; api.dernier = mode; const monte = mode === 'braises', U = mGrains.uniforms; U.k.value = kGrains * force * (mode === 'neige' ? 0.70 : 0.95); U.t.value = t; U.sc.value = mode === 'neige' ? 0 : 1; U.c.value.set(mode === 'neige' ? '#c9d6ff' : mode === 'braises' ? '#ff7a1a' : '#ffd27a'); if (mode !== 'neige') U.c.value.multiplyScalar(2.6); mGrains.blending = mode === 'neige' ? THREE.NormalBlending : THREE.AdditiveBlending;
         graines.forEach((f, i) => { f.y += (monte ? 1 : -1) * f.v * dt * (mode === 'paillettes' ? 0.5 : 1); if (f.y < sol) f.y = 6; if (f.y > 6.01) f.y = sol; pp[i * 3] = f.x + Math.sin(t * 0.6 + f.p) * 0.25; pp[i * 3 + 1] = f.y; pp[i * 3 + 2] = f.z + Math.cos(t * 0.5 + f.p) * 0.2; }); geo.attributes.position.needsUpdate = true;
       }
     },

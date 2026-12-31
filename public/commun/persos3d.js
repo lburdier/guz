@@ -103,7 +103,7 @@ export function chargerModele(id) {
   if (!modeles.has(id)) {
     const p = chargeur.loadAsync(`/persos/${id}.glb`).then((g) => {
       const vues = new Set();
-      g.scene.traverse((o) => { if (o.isMesh && !vues.has(o.material)) { vues.add(o.material); o.material.color.multiplyScalar(reglages.eclat); if (!o.material.name.startsWith('tenue') && !reglages.contact) matiereVivante(o.material); } });
+      g.scene.traverse((o) => { if (o.isMesh && !vues.has(o.material)) { vues.add(o.material); o.material.color.multiplyScalar(reglages.eclat); for (const k of ['map', 'normalMap', 'roughnessMap', 'emissiveMap']) if (o.material[k]) o.material[k].anisotropy = reglages.contact ? 8 : 2; if (!o.material.name.startsWith('tenue') && !reglages.contact) matiereVivante(o.material); } });
       return g;
     });
     p.catch(() => modeles.delete(id));
@@ -142,7 +142,7 @@ export function creerPerso({ perso = 'regis', couleur = '#FF4B3A', saison = 'auc
   const chapeau = new THREE.Group();
   tete.add(chapeau);
   corps.visible = false;                                // rien ne flotte dans le vide pendant le chargement
-  racine.userData = { perso: id, corps, tete, chapeau, couleur, saison: null, mixeur: null, clips: null, enCours: null, demande: 'idle', repos: 'idle', gag: 6 + Math.random() * 16, teinte: null, cadre: f.haut * ECHELLE - (f.chapeau ? 0.92 : 1.02) };
+  racine.userData = { perso: id, corps, tete, chapeau, couleur, saison: null, mixeur: null, clips: null, enCours: null, demande: 'idle', repos: 'idle', gag: 6 + Math.random() * 16, teinte: null, haut: f.haut, oeil: f.oeil, cadre: f.haut * ECHELLE - (f.chapeau ? 0.92 : 1.02) };
   poserChapeau(racine, saison);
   racine.userData.pret = chargerModele(id).then((g) => { installer(racine, g); return racine; }).catch(() => racine);
   return racine;
@@ -158,6 +158,7 @@ function installer(racine, g) {
     if (!o.isMesh) return;
     o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false;
     const n = o.material.name;
+    if (n.startsWith('chaussures') && u.perso === 'eve') o.visible = false;                      // sa robe touche le sol : les souliers passaient au travers
     if (n.startsWith('tenue')) { o.material = o.material.clone(); u.teinte = teindre(o.material, u.couleur); if (!reglages.contact) matiereVivante(o.material); }
     else if (n.startsWith('cheveux')) o.material.alphaToCoverage = true;
     else if (n.startsWith('sourcils') || n.startsWith('cils')) { o.material.depthWrite = false; o.castShadow = false; }
@@ -332,10 +333,12 @@ function vivre(perso, u, t, dt) {
   for (const f of v.faces) { const m = f.o.morphTargetInfluences; m[f.cligne] = Math.max(m[f.cligne] || 0, paupiere); if (f.sourcil != null) m[f.sourcil] = Math.max(m[f.sourcil] || 0, v.sourcil * (0.6 + 0.4 * Math.sin(T * 2.7))); if (f.sourire != null && (u.nom === 'idle' || u.nom === 'neutre')) m[f.sourire] = Math.max(m[f.sourire] || 0, v.sourire); }
 }
 
-// la peau laisse passer un peu de lumière, le tissu accroche les contre-jours, les yeux brillent
+// la peau laisse passer un peu de lumière, le tissu accroche les contre-jours, les yeux brillent ; et les reliefs plus fins qu'un pixel deviennent du satiné au lieu de points qui scintillent
+const SATINE = `#include <lights_physical_fragment>
+      { vec3 nx = dFdx(normal), ny = dFdy(normal); float r2 = material.roughness * material.roughness; material.roughness = min(1., pow(r2 * r2 + min(.5 * (dot(nx, nx) + dot(ny, ny)), PLAFOND), .25)); }`;
 const GRAIN = `#include <roughnessmap_fragment>
       #ifdef USE_MAP
-      { vec2 g = vMapUv * 620.; vec2 i = floor(g), f = fract(g); f = f * f * (3. - 2. * f); vec4 h = fract(sin(vec4(dot(i, vec2(127.1, 311.7)), dot(i + vec2(1., 0.), vec2(127.1, 311.7)), dot(i + vec2(0., 1.), vec2(127.1, 311.7)), dot(i + 1., vec2(127.1, 311.7)))) * 43758.5); roughnessFactor = clamp(roughnessFactor * (.80 + .36 * mix(mix(h.x, h.y, f.x), mix(h.z, h.w, f.x), f.y)), .2, 1.); }
+      { vec2 g = vMapUv * 620.; vec2 i = floor(g), f = fract(g); f = f * f * (3. - 2. * f); vec4 h = fract(sin(vec4(dot(i, vec2(127.1, 311.7)), dot(i + vec2(1., 0.), vec2(127.1, 311.7)), dot(i + vec2(0., 1.), vec2(127.1, 311.7)), dot(i + 1., vec2(127.1, 311.7)))) * 43758.5); float pres = smoothstep(.95, .35, max(length(dFdx(g)), length(dFdy(g)))); roughnessFactor = clamp(roughnessFactor * mix(.98, .80 + .36 * mix(mix(h.x, h.y, f.x), mix(h.z, h.w, f.x), f.y), pres), .2, 1.); }
       #endif`;
 const PEAU = `
       #if NUM_DIR_LIGHTS > 0
@@ -396,6 +399,7 @@ function matiereVivante(m, genre) {
     if (tele) { Object.assign(sh.uniforms, tele); sh.fragmentShader = 'uniform sampler2D tAO; uniform float kAO; uniform vec2 pxAO;\n' + sh.fragmentShader; plus += CONTACT.replace('ROUGE_', genre === 'peau' ? 'pow(vec3(a_), vec3(.72, 1.08, 1.18))' : 'a_'); }
     sh.fragmentShader = sh.fragmentShader.replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n' + plus);
     if (genre === 'peau') sh.fragmentShader = sh.fragmentShader.replace('#include <roughnessmap_fragment>', GRAIN);
+    if (tele) sh.fragmentShader = sh.fragmentShader.replace('#include <lights_physical_fragment>', SATINE.replace('PLAFOND', genre === 'tissu' ? '.030' : '.10'));
   };
   m.customProgramCacheKey = () => cle + '|' + genre + (oeilVif ? '|vif' : '') + (cendre ? '|cendre' : '') + (tele ? '|tele' : ''); m.needsUpdate = true;
 }
