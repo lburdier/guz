@@ -16,6 +16,7 @@ const deezer = require('./lib/deezer');
 const { creerProfils } = require('./lib/profils');
 const { ambianceDe, deTheme } = require('./lib/ambiances');
 const voixEleven = require('./lib/voix-elevenlabs-poser');
+const PHOTOS = require('./lib/photos')(path.join(__dirname, 'public'));
 const { chargerManches } = require('./lib/manches');
 const { creerMaj } = require('./lib/mise-a-jour');
 const unSeul = require('./lib/un-seul');
@@ -42,10 +43,10 @@ const ms = (s) => Math.max(15, Math.round((s * 1000) / VITESSE));
 // ---------------------------------------------------------------- règles
 const R = {
   maxJoueurs: 8,
-  intro: 11, choixTheme: 40,
+  intro: 11, introMax: 80, choixTheme: 40,
   // la présentation d'Ève : durée maximale de chaque page (la télé passe à la suivante dès qu'Ève a fini de parler)
   aide: { bonjour: 11, telephone: 13, vitesse: 13, atouts: 14, programme: 12, danse: 11, fin: 8 },
-  annonce: { chrono: 17, roquette: 19, tomates: 19, battle: 20, vraifaux: 17, image: 17, nombre: 18, mise: 18, ballon: 17, echo: 17, dessin: 19, quidenous: 17 }, scores: 8, lectureAudio: 1.5,
+  annonce: { chrono: 17, roquette: 19, tomates: 19, battle: 20, vraifaux: 17, image: 17, nombre: 18, mise: 18, ballon: 17, echo: 17, dessin: 19, quidenous: 17, feu: 17, pile: 17, defile: 17, vestiaire: 17, derby: 17, baratin: 20, soucoupe: 18 }, scores: 8, lectureAudio: 1.5,
   lecture: (t) => Math.max(2.5, Math.min(5.6, 0.7 + t.length * 0.056)),          // Guz finit de lire la question, puis les réponses s'ouvrent
   chrono: { n: 5, texte: 15, audio: 22, resultat: 6 },
   roquette: { fusees: 2, meche: [24, 38], mecheAudio: [44, 64], texte: 12, audio: 20, bonus: 50, malus: 300, cible: 7, rate: 2.8, boom: 6.5, transfert: 2 },
@@ -61,14 +62,21 @@ const R = {
   echo: { n: 4, texte: 15, resultat: 5.4, longueurs: [4, 5, 6, 7], note: 0.62, juste: 40, complet: 300, rapide: 200 },
   dessin: { n: 4, texte: 46, resultat: 8, avance: 9, gain: 300, vitesse: 400, artiste: 200 },
   quidenous: { n: 5, texte: 14, resultat: 7.5, gain: 300, elu: 150 },
+  feu: { n: 5, texte: 3, attente: [1.7, 6.4], resultat: 5.8, places: [400, 250, 150, 100, 60], eclair: 150, cale: 100, seul: [[0.24, 500], [0.3, 400], [0.38, 300], [0.55, 200], [99, 100]] },
+  pile: { n: 4, texte: 4, resultat: 7.4, visible: 2.4, cibles: [[5, 6], [7, 8], [10], [4, 9, 12]], places: [500, 300, 200, 100, 60], poil: 300 },
+  defile: { n: 4, texte: 14, resultat: 7.4, spectacle: [8.5, 9.5, 10.5, 11.5], places: [500, 300, 200, 100, 60], pile: 300 },
+  vestiaire: { n: 4, texte: 15, resultat: 6.4, montre: [5.5, 6.5, 7.5, 8.5], objets: [6, 8, 10, 12], gain: 300, vitesse: 500 },
+  derby: { n: 2, texte: 26, resultat: 7, but: 70, cadence: 12, places: [500, 350, 250, 150, 100, 60], guz: 10.5 },
+  baratin: { n: 3, ecriture: 50, texte: 26, resultat: 13, vrai: 400, piege: 200 },
+  soucoupe: { n: 2, texte: 17, resultat: 8.4, parSeconde: 30, bonus: 100, rayon: 0.95, grace: 0.30, marge: 0.12 },
   cadeau: { attente: 14, remise: 17, depart: 6.4, vitrine: 9.4 },      // un gros lot : l'alarme, puis l'arrivée (DONNEES.arrivees), puis le temps de l'admirer
   gel: 8, volAtout: 150, trajet: 0.15, duel: 0.06, bancoGain: 300, bancoPerte: 150,
 };
 // les manches où tout le monde répond en même temps
-const COLLECTIVES = new Set(['chrono', 'battle', 'vraifaux', 'image', 'nombre', 'mise', 'ballon', 'echo', 'dessin', 'quidenous']);
-const SANS_THEME = new Set(['battle', 'vraifaux', 'image', 'nombre', 'ballon', 'echo', 'dessin', 'quidenous']);
+const COLLECTIVES = new Set(['chrono', 'battle', 'vraifaux', 'image', 'nombre', 'mise', 'ballon', 'echo', 'dessin', 'quidenous', 'feu', 'pile', 'defile', 'vestiaire', 'derby', 'baratin', 'soucoupe']);
+const SANS_THEME = new Set(['battle', 'vraifaux', 'image', 'nombre', 'ballon', 'echo', 'dessin', 'quidenous', 'feu', 'pile', 'defile', 'vestiaire', 'derby', 'baratin', 'soucoupe']);
 // les épreuves, et le nombre de joueurs qu'il faut pour que ça ait un intérêt
-const EPREUVES = { ballon: 1, echo: 1, dessin: 2, quidenous: 3 };
+const EPREUVES = { ballon: 1, echo: 1, dessin: 2, quidenous: 3, feu: 1, pile: 1, defile: 1, vestiaire: 1, derby: 1, baratin: 2, soucoupe: 1 }, JOUEURS_MIN = { roquette: 2, tomates: 2, battle: 2, ...EPREUVES };
 const PASSABLES = new Set(['cadeau', 'intro', 'aide', 'annonceManche', 'resultat', 'scores', 'boom', 'transfert']);
 const PHASES_ATOUT = new Set(['choixTheme', 'annonceManche', 'mise', 'question', 'reponseBuzz', 'cible', 'transfert', 'resultat', 'boom', 'scores']);
 
@@ -95,7 +103,7 @@ const SAISON = arg('saison') || process.env.GUZ_SAISON || saisonDuJour();
 
 // ---------------------------------------------------------------- thèmes
 let themes = [];
-let SPECIALES = { vraifaux: [], image: [], nombre: [], dessin: [], quidenous: [] };
+let SPECIALES = { vraifaux: [], image: [], nombre: [], dessin: [], quidenous: [], baratin: [] };
 function rechargerThemes() {
   SPECIALES = chargerManches(RACINE);
   themes = chargerThemes(DOSSIER_THEMES);
@@ -173,7 +181,7 @@ function historiquePublic() {
 const etat = {
   phase: 'accueil',
   joueurs: [],
-  reglages: { format: 'complete', nb: 5, aide: true },
+  reglages: { format: 'complete', nb: 5, aide: true, exclus: [] },                // exclus : les mini-jeux dont personne ne veut ce soir
   manches: [], mancheIndex: -1,
   utilisees: new Set(),
   q: null, reponses: {}, verrouilles: new Set(), pertes: {},
@@ -247,7 +255,7 @@ function raconter(texte) { const d = 'event: scene\ndata: ' + texte + '\n\n'; fo
 // un battement par seconde : la télé et les téléphones savent tout de suite que la liaison est coupée, et gardent la même heure que ce PC
 setInterval(() => { if (flux.size) envoyer('pouls', { t: Date.now(), r: revision }); }, POULS).unref();
 // les derniers effets sont numérotés pour Unreal, qui les lit par /api/etat?depuis=N
-const journalFx = [], BAVARDS = new Set(['pompe', 'note', 'trait', 'tele']); let numeroFx = 0;
+const journalFx = [], BAVARDS = new Set(['pompe', 'note', 'trait', 'tele', 'pas', 'ecrit', 'cache']); let numeroFx = 0;
 const fx = (type, d = {}) => {
   if (!BAVARDS.has(type)) { journalFx.push(Object.assign({ n: ++numeroFx, type }, d)); if (journalFx.length > 60) journalFx.shift(); }
   envoyer('fx', Object.assign({ type }, d));
@@ -284,14 +292,15 @@ function reprendre() {
 }
 function decaler(d) {
   const plus = (o, ...L) => { if (o) for (const k of L) if (o[k]) o[k] += d; }, q = etat.q, m = manche();
-  plus(etat, 'finChoixA', 'finMiseA', 'finReponseA'); plus(etat.cible, 'finA'); plus(etat.cadeau, 'finA', 'ouvertA'); plus(m, 'tapisA'); plus(q, 'ouvreA', 'finA', 'finReelle', 'montreA', 'debutA');
+  plus(etat, 'finChoixA', 'finMiseA', 'finReponseA'); plus(etat.cible, 'finA'); plus(etat.cadeau, 'finA', 'ouvertA'); plus(m, 'tapisA'); plus(q, 'ouvreA', 'finA', 'finReelle', 'montreA', 'debutA', 'vertA', 'departA', 'rideauA'); if (q) { plus(q.leurre, 'a'); if (q.pas) for (const p of Object.values(q.pas)) plus(p, 'r', 'fin'); }
   if (q && q.ballons) for (const b of Object.values(q.ballons)) plus(b, 't', 'r'); for (const x of Object.values(etat.reponses)) plus(x, 't'); for (const j of etat.joueurs) plus(j, 'gelJusqua');
 }
 function finPause() {
   const p = etat.pause; if (!p) return; clearTimeout(p.fil); const t = Date.now(), q = etat.q; etat.pause = null; let reste = p.reste;
   if (q && q.epreuve === 'echo' && etat.phase === 'question' && p.depuis < q.ouvreA) {                       // l'écho s'est arrêté au milieu de sa mélodie : on la rejoue du début
     decaler(t - p.depuis); q.montreA = t + ms(0.9); q.ouvreA = q.montreA + q.pas * q.suite.length + ms(0.35); q.finA = q.finReelle = q.ouvreA + q.duree; reste = q.finReelle - t; q.reprise = (q.reprise || 0) + 1;
-  } else decaler(t - p.depuis);
+  } else if (q && E6.a(q.epreuve) && etat.phase === 'question' && E6.aRejouer(q, p.depuis) && !connectes().every((j) => etat.reponses[j.id])) { decaler(t - p.depuis); E6.rejouer(q, t); reste = q.finReelle - t + ms(R.trajet); }      // rien à regarder pendant la pause : on recommence l'épreuve
+  else decaler(t - p.depuis);
   if (reste != null && minuterieFn) armer(reste); diffuser();
 }
 const oublierPause = () => { if (etat.pause) { clearTimeout(etat.pause.fil); etat.pause = null; } };
@@ -302,6 +311,8 @@ function passer() {
   const f = minuterieFn; annuler(); f(); return true;
 }
 
+// ---------------------------------------------------------------- six épreuves dans leur propre fichier
+const E6 = require('./lib/epreuves')({ R, ms, hasard, choisir, melanger, formulation: (id, L) => formulation(id, L), connectes: () => connectes(), joueur: (id) => joueur(id), gagner: (j, p) => gagner(j, p), perdre: (j, p) => perdre(j, p), erreurBanco: (j) => erreurBanco(j), fx, oui: (x) => oui(x), non: (e) => non(e), planifier, planifierMs, diffuser: () => diffuser(), jeu: () => etat, cle, clore: () => cloreSpeciale(), tempsEcoule: () => tempsEcoule() });
 // ---------------------------------------------------------------- questions
 // chaque question a plusieurs formulations et une réserve de mauvaises réponses : elle ne revient jamais tout à fait pareille
 const dernieresFormes = new Map();
@@ -318,7 +329,7 @@ function fabriquer(t, b) {
   if (b.type === 'texte') {
     const choix = melanger([b.bonne, ...melanger(b.fausses).slice(0, 3)]);
     return { uid: ++compteurQ, id: b.id, themeId: t.id, type: 'texte', texte: formulation(b.id, [b.q, ...b.variantes]), choix: choix.map((x) => ({ t: x })), bonne: choix.indexOf(b.bonne), info: b.info, visuel: b.visuel,
-      image: !b.image ? null : b.image.startsWith('/') ? b.image : '/theme-image/' + encodeURIComponent(t.id) + '/' + encodeURIComponent(b.image) };
+      image: PHOTOS.photo(b.photo) ? PHOTOS.photo(b.photo) : !b.image ? null : b.image.startsWith('/') ? b.image : '/theme-image/' + encodeURIComponent(t.id) + '/' + encodeURIComponent(b.image) };
   }
   if (b.deezer) extraitEnLigne(b.deezer).catch(() => {});
   const morceau = { titre: b.titre, artiste: b.artiste, image: imageMorceau(b.titre), source: b.deezer ? 'Deezer' : '' }, graine = Math.round(Math.random() * 1e4) / 1e4;
@@ -350,14 +361,14 @@ function fabriquer(t, b) {
 
 // ce que la télé et les téléphones ont le droit de savoir d'une épreuve en cours
 function epreuvePublique(q) {
-  const fini = etat.phase === 'resultat';
+  const fini = etat.phase === 'resultat'; if (E6.a(q.epreuve)) return E6.publique(q, fini);
   if (q.epreuve === 'ballon') return { type: 'ballon', ballons: Object.fromEntries(Object.entries(q.ballons).map(([k, b]) => [k, { n: b.n, t: b.t, creve: b.creve, c: b.c }])), fuite: R.ballon.fuite * VITESSE, repos: ms(R.ballon.repos), max: R.ballon.limite[1], tendu: q.limite * 0.8, limite: fini ? q.limite : undefined };
   if (q.epreuve === 'echo') return { type: 'echo', suite: q.suite, montreA: q.montreA, pas: q.pas, faits: q.faits, rates: q.rates };
   if (q.epreuve === 'dessin') return { type: 'dessin', artiste: q.artiste, debutA: q.debutA, mot: fini ? q.mot : undefined };
   return { type: q.epreuve, qui: q.qui, votes: fini ? q.votes : undefined, elus: fini ? q.elus : undefined };
 }
 function questionEpreuve(m) {
-  const base = { uid: ++compteurQ, id: m.type + '#' + compteurQ, themeId: null, type: 'texte', info: '', image: null, epreuve: m.type, choix: [], bonne: -1 }, C = connectes();
+  const base = { uid: ++compteurQ, id: m.type + '#' + compteurQ, themeId: null, type: 'texte', info: '', image: null, epreuve: m.type, choix: [], bonne: -1 }, C = connectes(); if (E6.a(m.type)) return E6.creer(m.type, base, m, SPECIALES[m.type]);
   if (m.type === 'ballon') return { ...base, ballons: {}, limite: Math.round(hasard(...R.ballon.limite)), texte: formulation('ballon', ['Gonflez ! Mais pas trop.', 'Le plus gros ballon gagne. Sauf s\'il éclate.', 'Pompez, pompez… et sentez le moment où ça va péter.']) };
   if (m.type === 'echo') {                                                             // quatre notes, jamais trois fois de suite la même
     const l = R.echo.longueurs[Math.min(m.n, R.echo.longueurs.length - 1)], suite = []; while (suite.length < l) { const x = Math.floor(Math.random() * 4); if (suite.length < 2 || x !== suite[suite.length - 1] || x !== suite[suite.length - 2]) suite.push(x); }
@@ -376,8 +387,8 @@ function poserMot(q) {
   const choix = melanger([b.mot, ...melanger(b.proches).slice(0, 3)]); Object.assign(q, { mot: b.mot, choix: choix.map((t) => ({ t })), bonne: choix.indexOf(b.mot) });
 }
 function questionSpeciale(m) {
-  const tous = SPECIALES[m.type] || [], libres = tous.filter((x) => !etat.utilisees.has(x.id)), b = choisir(libres.length ? libres : tous); if (!b) return null;
-  etat.utilisees.add(b.id); const base = { uid: ++compteurQ, id: b.id, themeId: null, type: 'texte', info: b.info || '', image: b.image };
+  const tous = (SPECIALES[m.type] || []).filter((x) => x.image || !x.photo || PHOTOS.photo(x.photo)), libres = tous.filter((x) => !etat.utilisees.has(x.id)), b = choisir(libres.length ? libres : tous); if (!b) return null;
+  etat.utilisees.add(b.id); const base = { uid: ++compteurQ, id: b.id, themeId: null, type: 'texte', info: b.info || '', image: PHOTOS.photo(b.photo) || b.image };
   if (m.type === 'vraifaux') return { ...base, texte: b.q, choix: [{ t: 'Vrai' }, { t: 'Faux' }], bonne: b.vrai ? 0 : 1 };
   if (m.type === 'nombre') return { ...base, texte: b.q, choix: [], bonne: -1, valeur: b.valeur, nombre: { min: b.min, max: b.max, pas: b.pas, unite: b.unite } };
   // image mystère : les mauvaises réponses sont du même genre, sinon la silhouette suffit
@@ -443,7 +454,7 @@ function ouvrirQuestion() {
   if (q.epreuve === 'dessin') { q.debutA = now + ms(2.6); q.ouvreA = now + ms(R.dessin.avance); }                                   // le dessinateur a de l'avance, les propositions arrivent après
   q.duree = ms(R[m.type][q.type]);
   q.finA = q.ouvreA + q.duree;
-  q.finReelle = m.type === 'roquette' ? q.ouvreA + Math.min(q.duree, Math.max(ms(1.5), m.meche)) : q.finA;
+  q.finReelle = m.type === 'roquette' ? q.ouvreA + Math.min(q.duree, Math.max(ms(1.5), m.meche)) : q.finA; if (E6.a(q.epreuve)) E6.caler(q);
   etat.q = q; etat.reponses = {}; etat.verrouilles = new Set(); etat.pertes = {};
   etat.buzzeurId = null; etat.cible = null; etat.transfert = null; etat.resultat = null; etat.boom = null;
   for (const j of etat.joueurs) { j.bazar = false; j.espion = false; j.caches = []; }
@@ -461,6 +472,7 @@ function tempsEcoule() {
   if (!m || !etat.q) return;
   if (m.type === 'chrono') return cloreChrono();
   if (m.type === 'battle') return cloreBattle();
+  if (etat.q.etape === 'ecrire') return E6.ouvrirVote();                                // Le Baratin : on arrête d'inventer, on vote
   if (COLLECTIVES.has(m.type)) return cloreSpeciale();
   if (m.type === 'tomates') return duel && duel.q === etat.q ? planifierMs(ms(R.duel), tempsEcoule) : revelerTomates(null, null, 0);
   if (m.type === 'roquette') { bruler(); return m.meche <= 0 ? boom() : rateRoquette(-1); }
@@ -588,7 +600,7 @@ function motADessiner(j, change) {
   return oui({ mot: q.mot, change: !q.change });
 }
 function cloreEpreuve(q, m, res, L) {
-  const now = Math.min(Date.now(), q.finA), seul = L.length === 1, X = R[m.type];
+  const now = Math.min(Date.now(), q.finA), seul = L.length === 1, X = R[m.type]; if (E6.a(m.type)) { const plus = E6.clore(q, L, res); return reveler(res, X.resultat, ouvrirQuestion, { epreuve: m.type, ...plus }); }
   if (m.type === 'ballon') {
     const T = L.map((j) => ({ j, b: q.ballons[j.id], n: q.ballons[j.id] && !q.ballons[j.id].creve ? Math.round(taille(q.ballons[j.id], now)) : 0 })), max = Math.max(...T.map((x) => x.n), 0);
     for (const { j, b, n } of T) { const gros = n > 0 && n === max && (!seul || n >= q.limite * 0.82), pts = n * X.point + (gros ? (seul ? X.seul : X.gros) : 0); if (b) { b.n = b.creve ? q.limite : n; b.t = now + 1e7; } res[j.id] = { choix: b ? 0 : -1, ok: gros, gain: pts ? gagner(j, pts) : 0, taille: n, creve: !!(b && b.creve), gros }; }
@@ -609,7 +621,7 @@ function cloreEpreuve(q, m, res, L) {
   reveler(res, X.resultat, ouvrirQuestion, { epreuve: 'quidenous' });
 }
 function estimer(j, valeur, quand = Date.now()) {
-  const q = etat.q, m = manche(), now = Date.now(); if (!q || !m || m.type !== 'nombre' || etat.phase !== 'question') return non('Pas maintenant.');
+  const q = etat.q, m = manche(), now = Date.now(); if (!q || !m || !q.nombre || etat.phase !== 'question') return non('Pas maintenant.');
   if (now < q.ouvreA) return non('Trop tôt.'); if (j.gelJusqua > now) return non('Tu es gelé.'); if (etat.reponses[j.id]) return non('Tu as déjà répondu.');
   const v = Number(valeur); if (!Number.isFinite(v) || v < q.nombre.min || v > q.nombre.max) return non('Nombre hors limites.');
   etat.reponses[j.id] = { choix: 0, valeur: v, t: Math.max(q.ouvreA, Math.min(quand, q.finA)) };
@@ -788,12 +800,13 @@ function lancer() {
   if (!connectes().length) return non('Il faut au moins un joueur.');
   etat.utilisees = new Set();
   for (const j of etat.joueurs) reinitJoueur(j);
-  const types = composer(connectes().length, etat.reglages.nb);
+  const types = composer(connectes().length, etat.reglages.nb); if (!types.length) return non(connectes().length < 2 ? 'Seul, aucun des mini-jeux gardés ne peut se jouer. Remets-en un.' : 'Aucun des mini-jeux gardés ne peut se jouer. Remets-en un.');
   etat.manches = types.map((type) => ({ type, themeId: null, n: 0, total: 0 }));
   etat.mancheIndex = -1;
   etat.q = null; etat.resultat = null; etat.final = null; etat.cadeau = null; etat.boom = null; etat.cible = null;
   etat.phase = 'intro'; etat.aide = null;
-  planifier(R.intro, () => (etat.reglages.aide ? pageAide(0) : mancheSuivante()));
+  // la télé mène l'intro et dit quand elle est finie ; sans télé, elle ne dure qu'un instant
+  planifier([...flux].some((f) => f.pid === 'tv') ? R.introMax : R.intro, () => (etat.reglages.aide ? pageAide(0) : mancheSuivante()));
   diffuser();
   return oui();
 }
@@ -811,10 +824,11 @@ const NB_MANCHES = { express: 2, complete: 5, marathon: 8 }, MAX_MANCHES = 15, f
 /** le menu pour n joueurs : le Chrono pour commencer, la Battle pour finir, et entre les deux on alterne attaque, épreuve et savoir */
 function composer(n, nb) {
   if (process.env.GUZ_MANCHES) return process.env.GUZ_MANCHES.split(',');
-  const seul = n < 2, pret = (t) => (!SPECIALES[t] || SPECIALES[t].length >= 6) && (!EPREUVES[t] || n >= EPREUVES[t]), ancien = (t) => recentes.lastIndexOf(t);
-  const F = { attaque: seul ? [] : ['roquette', 'tomates'], jeu: Object.keys(EPREUVES).filter(pret), savoir: ['vraifaux', 'image', 'nombre', 'mise', ...(nb > 8 ? ['chrono'] : [])].filter(pret) };
-  const menu = [], combien = (t) => menu.filter((x) => x === t).length, fin = !seul && nb > 1 ? ['battle'] : [], milieu = () => nb - fin.length - menu.length;
-  if (seul || nb > 2) menu.push('chrono'); else if (nb === 2) menu.push(tirer([...F.jeu, 'chrono', 'vraifaux', 'image'].filter(pret))); else menu.push(tirer([...F.jeu, ...F.savoir, 'chrono']));
+  const seul = n < 2, non_ = new Set(etat.reglages.exclus), pret = (t) => !non_.has(t) && (!SPECIALES[t] || SPECIALES[t].length >= 6) && n >= (JOUEURS_MIN[t] || 1), ancien = (t) => recentes.lastIndexOf(t);
+  const F = { attaque: ['roquette', 'tomates'].filter(pret), jeu: Object.keys(EPREUVES).filter(pret), savoir: ['vraifaux', 'image', 'nombre', 'mise', ...(nb > 8 ? ['chrono'] : [])].filter(pret) };
+  if (!Object.values(F).flat().length) { if (pret('chrono')) F.savoir = ['chrono']; else return pret('battle') ? ['battle'] : []; }
+  const menu = [], combien = (t) => menu.filter((x) => x === t).length, fin = nb > 1 && pret('battle') ? ['battle'] : [], milieu = () => nb - fin.length - menu.length, parmi = (L) => { const K = L.filter(pret); return tirer(K.length ? K : Object.values(F).flat()); };
+  if (seul || nb > 2) menu.push(parmi(['chrono'])); else if (nb === 2) menu.push(parmi([...F.jeu, 'chrono', 'vraifaux', 'image'])); else menu.push(parmi([...F.jeu, ...F.savoir, 'chrono']));
   function tirer(L) { return melanger(L).sort((a, b) => combien(a) - combien(b) || ancien(a) - ancien(b))[0]; }      // jamais jouée ce soir d'abord, puis la plus ancienne
   let tour = [];
   while (milieu() > 0) {
@@ -1084,7 +1098,8 @@ function repondre(j, choix, quand = Date.now()) {
       if (m.type === 'battle' && j.elimine) return non('Tu es éliminé.');
       if (etat.reponses[j.id]) return non('Tu as déjà répondu.');
       if (q.artiste === j.id) return non('C\'est toi qui dessines !');
-      if (q.epreuve && q.epreuve !== 'dessin' && q.epreuve !== 'quidenous') return non('Pas de réponse à donner ici.');
+      if (q.epreuve && !['dessin', 'quidenous', 'vestiaire', 'baratin'].includes(q.epreuve)) return non('Pas de réponse à donner ici.');
+      { const n = E6.refusVote(q, j, choix); if (n) return non(n); }
       if (faux && j.chance && q.bonne >= 0) return rejoue();
       etat.reponses[j.id] = { choix, t: Math.max(q.ouvreA, Math.min(quand, q.finA)) };
       const attendus = etat.joueurs.filter((x) => x.connecte && !(m.type === 'battle' && x.elimine) && x.id !== q.artiste);
@@ -1123,7 +1138,7 @@ function utiliserAtout(j, cibleId) {
   if (!PHASES_ATOUT.has(etat.phase)) return non('Pas maintenant.');
   if (enBattle && !def.battle) return non('Cet atout ne marche pas pendant la battle.');
   if (enBattle && j.elimine) return non('Tu es éliminé.');
-  const INUTILES = { moitie: ['vraifaux', 'nombre', 'ballon', 'echo', 'quidenous'], bazar: ['vraifaux', 'nombre', 'ballon', 'quidenous'], copie: ['roquette', 'tomates', 'ballon', 'echo', 'mise'] };
+  const INUTILES = { moitie: ['vraifaux', 'nombre', 'ballon', 'echo', 'quidenous', 'feu', 'pile', 'defile', 'derby', 'baratin', 'soucoupe'], bazar: ['vraifaux', 'nombre', 'ballon', 'quidenous', 'feu', 'pile', 'defile', 'derby', 'baratin', 'soucoupe'], copie: ['roquette', 'tomates', 'ballon', 'echo', 'mise', 'feu', 'pile', 'derby', 'baratin', 'soucoupe'], gel: ['baratin', 'soucoupe'] };
   if (m && (INUTILES[idAtout] || []).includes(m.type) && !(idAtout === 'copie' && m.type === 'mise' && etat.phase === 'question')) return non('Cet atout ne servirait à rien ici. Garde-le.');
   let c = null;
   if (def.cible) {
@@ -1201,6 +1216,7 @@ function agir(m) {
       if (NB_MANCHES[m.format]) Object.assign(etat.reglages, { format: m.format, nb: NB_MANCHES[m.format] });
       if (Number.isInteger(m.nb)) { const nb = Math.max(1, Math.min(MAX_MANCHES, m.nb)); Object.assign(etat.reglages, { nb, format: formatDe(nb) }); }
       if (typeof m.aide === 'boolean') etat.reglages.aide = m.aide;
+      if (Array.isArray(m.exclus)) { const L = [...new Set(m.exclus)].filter((t) => R.annonce[t]); if (L.length >= Object.keys(R.annonce).length) return non('Garde au moins un mini-jeu.'); etat.reglages.exclus = L; }
       diffuser();
       return oui();
     case 'vitesseEssai':                                  // seulement pour les tests automatiques
@@ -1219,6 +1235,7 @@ function agir(m) {
     case 'miser': return j ? miser(j, m.mise) : non();
     case 'pompe': return j ? pomper(j, m) : non();
     case 'note': return j ? jouerNote(j, m.i) : non();
+    case 'feu': case 'stop': case 'pas': case 'ecrire': case 'cacher': return j ? E6.A[m.a](j, m, auDoigt(m)) : non();
     case 'trait': return j ? tracer(j, m) : non();
     case 'mot': return j ? motADessiner(j, !!m.change) : non();
     case 'buzz': return j ? buzz(j, auDoigt(m)) : non();
@@ -1233,9 +1250,11 @@ function agir(m) {
     // Ève a fini sa phrase : la télé demande la suite (n : le numéro de la page qu'elle vient de montrer, ou de la manche)
     case 'suite':
       if (!tv || !minuterieFn) return non('Pas maintenant.');
+      if (etat.phase === 'intro' && m.n === 'intro') { const f = minuterieFn; annuler(); f(); return oui(); }
       if (etat.phase === 'aide' && etat.aide && m.n === etat.aide.n) { const f = minuterieFn; annuler(); f(); return oui(); }
       if (etat.phase === 'annonceManche' && m.n === etat.mancheIndex) { const f = minuterieFn; annuler(); f(); return oui(); }
       return non('Pas maintenant.');
+    case 'presente': if (!tv || etat.phase !== 'intro') return non('Pas maintenant.'); fx('presente', { id: String(m.id || ''), n: Number(m.n) || 0 }); return oui();      // la caméra arrive sur lui : son téléphone le sent
     case 'passer': return chef && passer() ? oui() : non('Rien à passer.');
     case 'rejouer':
       if (!chef || etat.phase !== 'final') return non('Pas maintenant.');
@@ -1243,7 +1262,7 @@ function agir(m) {
       return oui();
     case 'mesure': {                                      // la fluidité de l'image sur la télé, gardée sur ce PC pour savoir quoi régler (donnees/image.json)
       if (!tv || MODE_TEST && process.env.GUZ_TEST !== 'ecrire') return oui();
-      const nb = (v) => (Number.isFinite(v) ? Math.round(v * 100) / 100 : null), t = { quand: new Date().toISOString(), carte: String(m.carte || '').slice(0, 120), qualite: String(m.qualite || '').slice(0, 10), fenetre: String(m.fenetre || '').slice(0, 20), finesse: nb(m.finesse), msParImage: nb(m.ms), msCarteGraphique: nb(m.gpu), phase: etat.phase, joueurs: etat.joueurs.length };
+      const nb = (v) => (Number.isFinite(v) ? Math.round(v * 100) / 100 : null), t = { quand: new Date().toISOString(), carte: String(m.carte || '').slice(0, 160), qualite: String(m.qualite || '').slice(0, 10), fenetre: String(m.fenetre || '').slice(0, 20), finesse: nb(m.finesse), msParImage: nb(m.ms), msCarteGraphique: nb(m.gpu), phase: etat.phase, joueurs: etat.joueurs.length };
       const f = path.join(DOSSIER_DONNEES, 'image.json'); fs.promises.readFile(f, 'utf8').then(JSON.parse).catch(() => []).then((L) => fs.promises.writeFile(f, JSON.stringify([...(Array.isArray(L) ? L : []), t].slice(-120), null, 1))).catch(() => {});
       return oui(); }
     case 'survol':                                        // celui qui choisit fait défiler les affiches : la télé et les autres téléphones montrent celle qu'il regarde
@@ -1380,6 +1399,13 @@ const serveur = http.createServer((req, res) => {
     if (!i) { res.writeHead(404); return res.end(); }
     res.writeHead(200, { 'Content-Type': i.type, 'Content-Length': i.b.length, 'Cache-Control': 'private, max-age=86400', 'X-Content-Type-Options': 'nosniff' });
     return res.end(i.b);
+  }
+
+  // les photos des questions : un seul paquet, posé par le navigateur de ce PC, et seulement là où le jeu se fabrique
+  if (chemin === '/api/photos') {
+    const o = req.headers.origin || '', ok = chezNous(req) && (o === 'https://commons.wikimedia.org' || /^http:\/\/localhost(:\d+)?$/.test(o)) && fs.existsSync(path.join(RACINE, '..', 'Archives', 'transfert')); if (!ok) { res.writeHead(403); return res.end(); }
+    const H = { 'Access-Control-Allow-Origin': o, 'Access-Control-Allow-Headers': 'x-guz, content-type', 'Access-Control-Allow-Private-Network': 'true', 'Cache-Control': 'no-store' }; if (req.method === 'OPTIONS') { res.writeHead(204, H); return res.end(); } if (req.method !== 'POST') { res.writeHead(405, H); return res.end(); }
+    const L = []; let n = 0; req.on('data', (d) => { n += d.length; if (n > 8e7) req.destroy(); else L.push(d); }); req.on('end', () => { let k = -1; try { k = PHOTOS.deballer(Buffer.concat(L)); } catch (e) { console.log('Photos : paquet illisible', e.message); } res.writeHead(k < 0 ? 400 : 200, { ...H, 'Content-Type': 'application/json' }); res.end(JSON.stringify({ ok: k >= 0, photos: k })); }); return;
   }
 
   if (chemin === '/api/images' && req.method === 'POST') {

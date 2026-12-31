@@ -32,8 +32,9 @@ const info = await fetch('/api/info').then((r) => r.json()).catch(() => ({ saiso
 const sons = creerSons({ mem, info });
 
 const LETTRES = 'ABCD';
-const NOMS = { chrono: 'Le Chrono', roquette: 'La Roquette', tomates: 'Les Tomates', battle: 'La Battle finale', vraifaux: 'Vrai ou Faux', image: 'L\'Image mystère', nombre: 'Le Juste Nombre', mise: 'Les Enchères', ballon: 'Ça va péter', echo: 'L\'Écho', dessin: 'Le Gribouillage', quidenous: 'Qui de nous ?' };
-const COLLECTIF = new Set(['chrono', 'battle', 'vraifaux', 'image', 'mise', 'dessin', 'quidenous']);
+const NOMS = { chrono: 'Le Chrono', roquette: 'La Roquette', tomates: 'Les Tomates', battle: 'La Battle finale', vraifaux: 'Vrai ou Faux', image: 'L\'Image mystère', nombre: 'Le Juste Nombre', mise: 'Les Enchères', ballon: 'Ça va péter', echo: 'L\'Écho', dessin: 'Le Gribouillage', quidenous: 'Qui de nous ?', feu: 'Feu vert', pile: 'Pile poil', defile: 'Le Défilé', vestiaire: 'Le Vestiaire', derby: 'Le Derby', baratin: 'Le Baratin', soucoupe: 'La Soucoupe' };
+const COLLECTIF = new Set(['chrono', 'battle', 'vraifaux', 'image', 'mise', 'dessin', 'quidenous', 'vestiaire', 'baratin']);
+const SANS_BARRE = new Set(['feu', 'pile', 'soucoupe']);                                        // la barre de temps y donnerait la réponse
 const REGLES = {
   chrono: 'Tout le monde répond. Plus tu es rapide, plus tu marques.',
   roquette: 'Si elle est sur toi, réponds juste pour la renvoyer. Quand elle explose, son porteur perd 300 points.',
@@ -47,6 +48,13 @@ const REGLES = {
   echo: 'Regarde les couleurs s\'allumer, retiens l\'ordre, et refais-le ici.',
   dessin: 'Un joueur dessine avec le doigt. Les autres devinent, le plus vite possible.',
   quidenous: 'Vote pour l\'un de vous. Si tu votes comme la majorité, tu gagnes 300 points.',
+  feu: 'Appuie quand le feu passe au vert. Trop tôt, tu cales, et ça coûte 100 points.',
+  pile: 'Arrête le chrono au bon moment, sans le voir. Le plus près marque le plus.',
+  defile: 'Compte les bons objets qui passent à la télé, puis règle ton nombre ici.',
+  vestiaire: 'Retiens l\'étagère. Le rideau tombe, un objet disparaît : lequel ?',
+  derby: 'Tape une patte, puis l\'autre, le plus vite possible. Deux fois la même, tu trébuches.',
+  baratin: 'Invente une fausse réponse, puis trouve la vraie. Piéger quelqu\'un rapporte 200.',
+  soucoupe: 'Dehors, tu marques. Garde le doigt appuyé pour te cacher avant le rayon.',
 };
 const PHASES_ATOUT = new Set(['choixTheme', 'annonceManche', 'mise', 'question', 'reponseBuzz', 'cible', 'transfert', 'resultat', 'boom', 'scores']);
 
@@ -105,6 +113,15 @@ function choisirBuzzer(id, muet) {
   if (!muet) coffre.jouerBuzzer(id); vibrer(25); majBuzzer();
   if (pid && etat) { const moi = etat.joueurs.find((j) => j.id === pid); if (moi) moi.buzzer = id; act('buzzer', { buzzer: id }, true); rendre(); }
 }
+// ---- les mini-jeux qu'on ne veut pas voir : le meneur les retire avant la partie
+const DES = { roquette: 2, tomates: 2, battle: 2, dessin: 2, quidenous: 3, baratin: 2 }, exclusDe = (e) => e.reglages.exclus || [], horsJeu = (e, t) => exclusDe(e).includes(t);
+const resumeJeux = (e) => { const L = exclusDe(e); return !L.length ? 'Tous. Touche pour en retirer' : L.length <= 2 ? 'Sans ' + L.map((t) => NOMS[t]).join(' ni ') : `${Object.keys(NOMS).length - L.length} gardés, ${L.length} retirés`; };
+function feuilleJeux() {
+  const e = etat, n = e.joueurs.filter((j) => j.connecte).length, f = $('#feuille'), L = exclusDe(e), haut = f.querySelector('.carte') ? f.querySelector('.carte').scrollTop : 0;
+  f.innerHTML = `<div class="carte grande"><h2>Mini-jeux</h2><p>Touche ceux que tu ne veux pas dans la partie.</p><div class="grille-jeux">${Object.keys(NOMS).map((t) => `<button data-a="jeu" data-t="${t}" role="switch" aria-checked="${!L.includes(t)}"><img src="${MANCHES[t]}" alt=""><b>${NOMS[t]}</b><small>${L.includes(t) ? 'Retiré' : n < (DES[t] || 1) ? `Dès ${DES[t]} joueurs` : 'Dans la partie'}</small><i>${nu('bon')}</i></button>`).join('')}</div><button class="bouton" data-a="fermer">C'est bon</button>${L.length ? '<button class="bouton discret" data-a="jeux-tous">Tout remettre</button>' : ''}</div>`;
+  f.hidden = false; f.dataset.jeux = '1'; f.querySelector('.carte').scrollTop = haut;
+}
+async function reglerJeux(L) { const avant = exclusDe(etat); if (L.length >= Object.keys(NOMS).length) { toast('Garde au moins un mini-jeu.'); vibrer(30); return; } etat.reglages.exclus = L; feuilleJeux(); rendre(); const r = await act('reglage', { exclus: L }); if (!r.ok) { etat.reglages.exclus = avant; feuilleJeux(); rendre(); } }
 function majBuzzer() { const z = $('#mon-buzzer'); if (z) html(z, `<button class="apercu-buzzer" data-a="essai-buzzer" aria-label="Écouter">${dessinBuzzer(unBuzzer(D, profil.buzzer))}</button>` + coffre.carrousel(profil.buzzer)); }
 const coffre = creerCoffre({ D, info, mem, act: (a, x) => act(a, x), toast: (t) => toast(t), monBuzzer, choisirBuzzer, jouer: (id) => { sons.eveiller(); setTimeout(() => sons.S.buzzer(id), 0); } });
 
@@ -228,7 +245,7 @@ function demanderPrenom() {
   const f = $('#feuille'); f.className = 'haut'; f.innerHTML = '<div class="carte"><h2>C\'est quoi ton prénom ?</h2><input id="nom2" class="champ" type="text" maxlength="12" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Écris ton prénom"><button class="bouton" data-a="prenom">C\'est parti</button></div>';
   f.hidden = false; $('#nom2').focus({ preventScroll: true });
 }
-function fermerFeuille() { const f = $('#feuille'); if (f.contains(document.activeElement)) document.activeElement.blur(); f.hidden = true; f.className = ''; delete f.dataset.places; }
+function fermerFeuille() { const f = $('#feuille'); if (f.contains(document.activeElement)) document.activeElement.blur(); f.hidden = true; f.className = ''; delete f.dataset.places; delete f.dataset.jeux; }
 async function entrer(neuf) {
   const nom = $('#nom').value.replace(/\s+/g, ' ').trim();
   if (!nom) { demanderPrenom(); return; }
@@ -350,7 +367,7 @@ function vue(e, moi) {
   return PEUT_DANSER.has(e.phase) || libre ? h + ALLER + danses(libre ? 'En attendant, danse !' : 'Fais danser ton perso') : h;
 }
 // le Juste Nombre : le curseur garde sa place même quand l'écran se redessine
-let curseur = null, pari = null;
+let curseur = null, pari = null, presente = false;                              // presente : pendant l'intro, la caméra est sur moi
 const milieu = (n) => n.min + Math.round((n.max - n.min) / 2 / n.pas) * n.pas;
 function poserCurseur() { const c = $('#curseur'), o = $('#mon-nombre'); if (!c || !curseur) return; if (document.activeElement !== c || Number(c.value) !== curseur.v) c.value = curseur.v; const t = nombreFr(curseur.v, curseur.n); if (o.textContent !== t) o.textContent = t; }
 document.addEventListener('input', (ev) => { if (ev.target.id === 'curseur' && curseur) { curseur.v = Number(ev.target.value); poserCurseur(); } });
@@ -377,13 +394,14 @@ function scene_(e, moi) {
         <div class="joueurs">${e.joueurs.map((j) => `<span><i style="background:${D.couleurs[j.couleur]}"></i>${esc(j.nom)}</span>`).join('')}</div>
         ${chef ? `<div class="manches vitre"><div class="pas"><button data-a="nb-moins" aria-label="Une manche de moins" ${f > 1 ? '' : 'aria-disabled="true"'}>−</button><p><b>${f}</b> manche${f > 1 ? 's' : ''}<small>environ ${duree(f)}</small></p><button data-a="nb-plus" aria-label="Une manche de plus" ${f < 15 ? '' : 'aria-disabled="true"'}>+</button></div>
             <div class="raccourcis-nb">${[[2, 'Express'], [5, 'Normale'], [8, 'Longue'], [10, 'Dix']].map(([n, t]) => `<button data-a="nb" data-nb="${n}" aria-pressed="${f === n}">${t}</button>`).join('')}</div></div>
+          <button class="bascule jeux" data-a="jeux"><span><b>Mini-jeux</b><small>${resumeJeux(e)}</small></span><em class="piles">${Object.keys(NOMS).filter((t) => !horsJeu(e, t)).slice(0, 4).map((t) => `<img src="${MANCHES[t]}" alt="">`).join('')}</em></button>
           <button class="bascule" data-a="aide" data-v="${e.reglages.aide ? 0 : 1}" role="switch" aria-checked="${!!e.reglages.aide}"><span><b>Ève explique les règles</b><small>Une minute, au début de la partie</small></span><i></i></button>
           <button class="bouton gros rouge" data-a="lancer">Lancer la partie</button>` : ''}
         <div class="raccourcis"><button data-a="collection"><img src="/visuels/r/couronne.webp" alt=""><span><b>Ma collection</b><small>${coffre.combien()} sur ${D.recompenses.length}</small></span></button><button data-a="buzzers">${dessinBuzzer(unBuzzer(D, monBuzzer()), false)}<span><b>Mon buzzer</b><small>${esc(unBuzzer(D, monBuzzer()).nom)}</small></span></button></div>
         <button class="bouton discret" data-a="modifier">Changer de personnage ou de tenue</button><button class="bouton discret" data-a="inviter">Inviter quelqu'un avec un code</button>${coffre.lienAppli()}`;
     }
     case 'intro':
-      return attente('C\'est parti !', 'Regarde la télé.');
+      return (presente ? attente('C\'est toi !', 'Toute la salle te regarde. Souris.') : attente('C\'est parti !', 'Regarde la télé.')) + (chef ? '<button class="bouton discret" data-a="passer">Passer l\'intro</button>' : '');
     case 'aide': {
       const P = { bonjour: ['Ève explique tout', 'Regarde la télé, ça dure une minute.'], telephone: ['Ton téléphone, c\'est ton buzzer', 'La question est à la télé, les réponses sont ici.'], vitesse: ['Réponds vite', 'Plus tu es rapide, plus tu marques.'], atouts: [`Ton atout : ${esc(ficheDe(moi).atoutNom)}`, `${esc(ficheDe(moi).atout.desc)} Une seule fois par partie.`], programme: ['Au programme', 'Ève remontre la règle avant chaque manche.'], danse: ['Rien à faire ? Danse !', 'Les touches sont juste en dessous. Essaie.'], fin: ['À toi de jouer', ''] }[e.aide ? e.aide.page : 'bonjour'] || ['Regarde la télé', ''];
       return `<span class="etiquette">Les règles, ${e.aide ? e.aide.n : 1} sur ${e.aide ? e.aide.total : 7}</span><div class="eve-parle"><img src="/visuels/persos/eve_tete.webp" alt=""></div><p class="grand jaune">${P[0]}</p>${P[1] ? `<p class="note">${P[1]}</p>` : ''}${chef ? '<button class="bouton" data-a="passer">Passer les explications</button>' : ''}`;
@@ -407,9 +425,9 @@ function scene_(e, moi) {
     case 'question': {
       const ouvert = now >= q.ouvreA;
       const entete = `<span class="etiquette">${NOMS[m.type]}${q.total && m.type !== 'battle' ? ', question ' + q.n + ' sur ' + q.total : ''}</span>`;
-      if (q.epreuve) { const mien = envoi && envoi.uid === q.uid ? envoi.choix : -1; return epreuves.question(e, moi, entete + barre(q.finA, q.duree), mien, (actifs) => reponses(q, moi, actifs, mien)); }
-      if (m.type === 'nombre') {
-        const n = q.nombre, fait = !!e.repondu[pid] || (envoi && envoi.uid === q.uid); if (!curseur || curseur.uid !== q.uid) curseur = { uid: q.uid, v: milieu(n), n };
+      if (q.epreuve) { const mien = envoi && envoi.uid === q.uid ? envoi.choix : -1; if (q.epreuve.type !== 'defile' || !ouvert) return epreuves.question(e, moi, entete + (SANS_BARRE.has(q.epreuve.type) || (!ouvert && ['defile', 'vestiaire', 'derby'].includes(q.epreuve.type)) ? '' : barre(q.finA, q.duree)), mien, (actifs) => reponses(q, moi, actifs, mien)); }
+      if (m.type === 'nombre' || m.type === 'defile') {
+        const n = q.nombre, fait = !!e.repondu[pid] || (envoi && envoi.uid === q.uid); if (!curseur || curseur.uid !== q.uid) curseur = { uid: q.uid, v: m.type === 'defile' ? Math.round(n.max * 0.4) : milieu(n), n };
         return entete + barre(q.finA, q.duree) + `<p class="intitule">${esc(q.texte)}</p><output class="mon-nombre" id="mon-nombre"></output><div class="reglette"><button data-a="moins" aria-label="Moins" ${fait ? 'disabled' : ''}>−</button><input type="range" id="curseur" min="${n.min}" max="${n.max}" step="${n.pas}" aria-label="Ton nombre" ${fait ? 'disabled' : ''}><button data-a="plus" aria-label="Plus" ${fait ? 'disabled' : ''}>+</button></div><div class="bornes"><span>${esc(nombreFr(n.min, n))}</span><span>${esc(nombreFr(n.max, n))}</span></div><button class="bouton gros rouge" data-a="estimer" ${ouvert && !fait ? '' : 'aria-disabled="true"'}>${fait ? 'C\'est envoyé' : ouvert ? 'Valider mon nombre' : 'Prépare-toi…'}</button>` + (moi.espion && e.vus ? `<p class="note">Les autres : ${e.joueurs.filter((j) => j.id !== pid && e.vus[j.id] != null).map((j) => `${esc(j.nom)} <b>${esc(nombreFr(e.vus[j.id], { ...n, unite: '' }))}</b>`).join(', ') || 'personne pour l\'instant'}</p>` : '');
       }
       if (COLLECTIF.has(m.type)) {
@@ -633,6 +651,7 @@ function reagir(f) {
     case 'cede': $('#hors-ligne').hidden = true; toast('Le jeu redémarre sur le PC.'); break;
     case 'depart': if (!moi(f.id)) toast(`${nomDe(f.id)} a perdu la connexion.`); break;
     case 'retour': if (!moi(f.id)) toast(`${nomDe(f.id)} est de retour.`); break;
+    case 'presente': if (moi(f.id)) { presente = true; S.entre(); vibrer([60, 50, 160]); confettis(18); rendre(); plus(2600, () => { presente = false; rendre(); }); } break;
     case 'buzz': if (moi(f.id)) S.aToi(); break;
     case 'nouvelAn': S.petards(); toast(`Bonne année ${f.an} !`); confettis(); break;
     case 'cadeau': {
@@ -658,6 +677,7 @@ function reagir(f) {
       if (f.par && moi(f.a)) plus(1950, () => S.approche(0.65 / V)); if (moi(f.a)) plus(f.par ? 2600 : 1250, () => S.attaque()); break;
     case 'boom': sons.arreterMeche(); if (moi(f.id) && f.protege) S.carapace(); else S.boum(moi(f.id)); break;
     case 'elimine': if (moi(f.id)) plus(400, S.elimine); break;
+    case 'enleve': epreuves.enlever(f, moi(f.id)); break;
     case 'chance': if (moi(f.id)) { envoi = null; S.atout(); toast('Deuxième service : rejoue !'); rendre(); } break;
     case 'atout':
       if (moi(f.a)) { if (f.atout === 'gel') S.gel(); else S.attaque(); toast(`${nomDe(f.de)} t'envoie : ${nomAtout(f.atout)}.`); }
@@ -677,7 +697,7 @@ function suivreSons(p, e) {
 let battementA = 0, compteVu = 0;
 function rythme() {
   const e = etat; if (!e || document.hidden) return; if (e.pause) { if (e.pause.finA) { const k = Math.ceil((e.pause.finA - liaison.heure()) / 1000 * (e.vitesse || 1)); if (k > 0 && k <= 3 && k !== compteVu) { compteVu = k; sons.S.compte(k); } } return; } if (compteVu) { compteVu = 0; sons.S.compte(0); }
-  const q = e.phase === 'question' && e.question, m = e.manche; if (!q || !m || maintenant() < q.ouvreA) return; const moi = e.joueurs.find((j) => j.id === pid), reste = (q.finA - maintenant()) * (e.vitesse || 1); if (!moi || moi.elimine || moi.verrou || e.repondu[pid] || (envoi && envoi.uid === q.uid) || m.type === 'roquette' || (q.epreuve && ['ballon', 'dessin'].includes(q.epreuve.type)) || moi.gel > maintenant()) return;
+  const q = e.phase === 'question' && e.question, m = e.manche; if (!q || !m || maintenant() < q.ouvreA) return; const moi = e.joueurs.find((j) => j.id === pid), reste = (q.finA - maintenant()) * (e.vitesse || 1); if (!moi || moi.elimine || moi.verrou || e.repondu[pid] || (envoi && envoi.uid === q.uid) || m.type === 'roquette' || (q.epreuve && ['ballon', 'dessin', 'feu', 'pile', 'derby', 'baratin', 'soucoupe'].includes(q.epreuve.type)) || moi.gel > maintenant()) return;
   if (reste < 5300 && reste > 250) { const n = performance.now(); if (n - battementA > 560 + reste * 0.075) { battementA = n; sons.S.coeur(1 - reste / 5300); } }
 }
 
@@ -732,6 +752,9 @@ async function agir(el, appui) {
     case 'rebrancher': el.disabled = true; setTimeout(() => { el.disabled = false; }, 1500); liaison.brancher(); vibrer(20); break;
     case 'recharger': location.reload(); break;
     case 'aide': act('reglage', { aide: el.dataset.v === '1' }); break;
+    case 'jeux': feuilleJeux(); break;
+    case 'jeu': { const t = el.dataset.t, L = exclusDe(etat); vibrer(16); reglerJeux(L.includes(t) ? L.filter((x) => x !== t) : [...L, t]); break; }
+    case 'jeux-tous': vibrer(16); reglerJeux([]); break;
     case 'passer': act('passer'); break;
     case 'lancer': act('lancer'); break;
     case 'theme': if (!etat || etat.phase !== 'choixTheme') break; sons.S.choisi(); $('#vue').classList.add('theme-pris'); act('theme', { themeId: vise }).then((r) => { if (!r.ok) $('#vue').classList.remove('theme-pris'); }); break;
@@ -747,7 +770,7 @@ async function agir(el, appui) {
     case 'buzzer-prec': choisirBuzzer(coffre.voisin(-1)); break;
     case 'buzzer-suiv': choisirBuzzer(coffre.voisin(1)); break;
     case 'essai-buzzer': coffre.jouerBuzzer(monBuzzer()); vibrer(40); break;
-    case 'danse': act('danse', { danse: el.dataset.id }, true, { patient: false }); sons.S.danse(D.danses.findIndex((x) => x.id === el.dataset.id)); rejouer(el.querySelector('i'), [{ transform: 'scale(.84)' }, { transform: 'scale(1.12)', offset: 0.45 }, { transform: 'none' }], 340); break;
+    case 'danse': act('danse', { danse: el.dataset.id }, true, { patient: false }); sons.S.danse(); rejouer(el.querySelector('i'), [{ transform: 'scale(.84)' }, { transform: 'scale(1.12)', offset: 0.45 }, { transform: 'none' }], 340); break;
     case 'collection': coffre.ouvrir(); break;
     case 'ouvrir-cadeau': vibrer([30, 30, 80]); el.classList.add('ouverte'); act('ouvrirCadeau'); break;
     case 'moins': case 'plus': {                          // on garde le doigt dessus : ça continue, de plus en plus vite
@@ -756,7 +779,7 @@ async function agir(el, appui) {
     case 'miser': { if (el.getAttribute('aria-disabled') === 'true') { nonNon(el); break; } const v = el.dataset.v; pari = { v }; sons.S.jeton(v === 'tapis'); const r = await act('miser', { mise: v === 'tapis' ? v : Number(v) }); if (!r.ok) pari = null; break; }
     case 'estimer': {
       const q = etat && etat.question; if (!q || !curseur || etat.repondu[pid] || (envoi && envoi.uid === q.uid)) break; if (maintenant() < q.ouvreA) { vibrer(12); nonNon(el); break; }
-      envoi = { uid: q.uid, choix: -1 }; const r_ = act('estimer', { valeur: curseur.v }); sons.S.choisi(); rendre(); const r = await r_; if (!r.ok) { envoi = null; rendre(); } break;
+      envoi = { uid: q.uid, choix: -1 }; const r_ = act('estimer', { valeur: curseur.v }); sons.S.choisi(); setTimeout(() => sons.S.buzzer(monBuzzer(), true), 30); rendre(); const r = await r_; if (!r.ok) { envoi = null; rendre(); } break;
     }
     case 'cibler': if (appui && performance.now() - ecranDepuis < 260) break; act('cibler', { cibleId: el.dataset.id }); sons.S.choisi(); break;
     case 'rejouer': act('rejouer'); break;
@@ -766,7 +789,7 @@ async function agir(el, appui) {
       // il vient de buzzer et martèle encore : ce doigt-là ne choisit pas une réponse
       if (etat.phase === 'reponseBuzz' && appui && performance.now() - ecranDepuis < 320) break;
       if (etat.phase === 'question' && maintenant() < q.ouvreA) { sons.S.refus(); nonNon(el); break; }
-      const reponse = act('repondre', { choix }); sons.S.touche(choix); if (collectif) { envoi = { uid: q.uid, choix }; rendre(); }      // la réponse part d'abord, l'écran suit
+      const reponse = act('repondre', { choix }); sons.S.touche(choix); if (collectif) { setTimeout(() => sons.S.buzzer(monBuzzer(), true), 30); envoi = { uid: q.uid, choix }; rendre(); }      // la réponse part d'abord, l'écran suit
       const r = await reponse; if (collectif && (!r.ok || r.rejoue)) { envoi = null; rendre(); }
       break;
     }
@@ -776,7 +799,7 @@ async function agir(el, appui) {
     default: break;
   }
 }
-creerClavier({ vibrer, valider: (c) => { if (c.id === 'nom2') $('[data-a="prenom"]').click(); } });
+creerClavier({ vibrer, valider: (c) => { if (c.id === 'nom2') $('[data-a="prenom"]').click(); if (c.id === 'baratin') $('[data-p="baratiner"]').click(); } });
 $('#feuille').addEventListener('click', (ev) => { if (ev.target.id === 'feuille' && !$('#nom2')) fermerFeuille(); });
 document.addEventListener('keydown', (ev) => { if (ev.key !== 'Enter' || !ev.target.matches('#nom, #nom2')) return; ev.preventDefault(); if (ev.target.id === 'nom2') $('[data-a="prenom"]').click(); else ev.target.blur(); });
 

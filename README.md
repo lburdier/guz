@@ -53,7 +53,7 @@ npm start
 
 ## Une partie
 
-Le premier arrivé lance la partie depuis son téléphone : express (8 minutes), complète (25 minutes) ou marathon (45 minutes). Guz présente, Ève explique les règles avant chaque manche. Celui qui choisit le thème fait défiler les affiches sur son téléphone, et la télé montre celle qu'il regarde.
+Le premier arrivé lance la partie depuis son téléphone : express (8 minutes), complète (25 minutes) ou marathon (45 minutes), ou à la carte, de 1 à 15 manches, sans les mini-jeux qu'on n'aime pas. L'émission s'ouvre sur l'entrée des candidats, chacun à sa façon : en soucoupe, en scooter ou en limousine rose. Guz présente, Ève explique les règles avant chaque manche. Celui qui choisit le thème fait défiler les affiches sur son téléphone, et la télé montre celle qu'il regarde.
 
 | | |
 |---|---|
@@ -73,6 +73,13 @@ Le premier arrivé lance la partie depuis son téléphone : express (8 minutes),
 | Le Gribouillage | Un joueur dessine au doigt, son dessin apparaît sur le mur, les autres devinent. |
 | Qui de nous ? | Un vote sur les joueurs. On marque en votant comme la majorité. |
 | Les Enchères | On mise avant de voir la question. |
+| Feu vert | Le téléphone devient une pédale. Au vert, on appuie. Trop tôt, on cale. |
+| Pile poil | On arrête le chrono au bon moment, sauf qu'il se cache en route. |
+| Le Défilé | Des objets traversent le mur, on n'en compte qu'une sorte. |
+| Le Vestiaire | Un objet disparaît de l'étagère. Lequel ? |
+| Le Derby | Une course de canards : une patte, puis l'autre. |
+| Le Baratin | On invente une fausse réponse, puis on cherche la vraie. |
+| La Soucoupe | Dehors, on marque. Sous le rayon, on disparaît. |
 | La Battle | Les points deviennent de l'énergie. Le dernier debout gagne et ouvre un cadeau. |
 
 ## Regarder le plateau depuis sa place
@@ -87,8 +94,8 @@ Le plus simple reste un câble HDMI entre le PC et la télé. Par le wifi : inst
 
 - 20 personnages, chacun avec sa voix, ses répliques et un atout à jouer une fois par partie. On peut aussi créer le sien sur le téléphone : il est en grand sur son podium, on le tourne et on s'en approche avec les doigts.
 - 34 thèmes : culture générale, cinéma, jeux vidéo, mangas, foot, drapeaux, rébus en émojis, code de la route, recettes, actu, Noël, Nouvel An, blind tests…
-- 713 questions, avec des réponses fausses tirées au hasard à chaque partie, plus 86 vrai ou faux, 132 images mystère, 52 nombres à deviner, 111 mots à dessiner et 74 votes.
-- 1 631 phrases dites par Guz, Ève et les personnages.
+- 713 questions, avec des réponses fausses tirées au hasard à chaque partie, plus 86 vrai ou faux, 298 images mystère, 52 nombres à deviner, 111 mots à dessiner, 74 votes et 50 questions improbables pour Le Baratin.
+- 2 293 phrases dites par Guz, Ève et les personnages.
 - 12 buzzers et 16 danses.
 - Un décor qui change avec le thème et la saison, et un compte à rebours le 31 décembre.
 
@@ -163,4 +170,5 @@ L'appli se reconstruit avec `appli-android/construire.sh` (outils Android d'Ubun
 - Polices : Bagel Fat One et Inter (SIL Open Font).
 - Node.js accompagne la version Windows, avec sa licence.
 - Récompenses et gros lots : modèles 3D publiés sur Sketchfab et ailleurs, sous licence CC BY 4.0 ou CC0, chaque auteur est nommé dans [CREDITS.txt](public/tresors/CREDITS.txt).
-- Décor, images et musiques : créés pour GUZ.
+- Photos : 370 images de Wikimedia Commons, sous licence libre ou dans le domaine public, chaque auteur est nommé dans [credits.html](public/credits.html).
+- Décor, autres images et musiques : créés pour GUZ.

@@ -1,36 +1,466 @@
 {
-  "nom": "À table !",
-  "emoji": "🍳",
-  "couleur": "#FFD23F",
-  "ordre": 55,
-  "description": "Recettes de Noël et recettes tout court. Qui est le vrai chef de la maison ?",
-  "questions": [
-    {"q": "Quels sont les trois ingrédients de base d'une pâte à crêpes ?", "variantes": ["Pour des crêpes, il faut au minimum…"], "bonne": "Farine, œufs, lait", "fausses": ["Farine, eau, levure", "Semoule, œufs, crème", "Farine, beurre, sucre", "Maïzena, eau, sel", "Riz, lait, vanille", "Pomme de terre, huile, œufs"], "image": "/visuels/q/recettes-01.webp"},
-    {"q": "La béchamel, c'est du beurre, de la farine et…", "variantes": ["Pour finir une béchamel, on ajoute au roux…"], "bonne": "Du lait", "fausses": ["De la crème", "Du bouillon", "Du vin blanc", "De l'huile d'olive", "De la bière", "Du jus de citron"], "image": "/visuels/q/recettes-02.webp"},
-    {"q": "Qu'est-ce qui empêche des blancs de monter en neige ?", "variantes": ["Tes blancs ne montent pas ! Le coupable, c'est sans doute…"], "bonne": "Une trace de jaune d'œuf", "fausses": ["Une pincée de sel", "Un saladier trop grand", "Un fouet trop propre", "Un œuf trop blanc", "Une fenêtre ouverte", "Le mauvais bras"], "image": "/visuels/q/recettes-03.webp"},
-    {"q": "Dans la carbonara à l'italienne, il n'y a pas de…", "variantes": ["Un Romain hurle si tu mets ça dans sa carbonara :"], "bonne": "Crème fraîche", "fausses": ["Œufs", "Fromage", "Poivre", "Pâtes", "Guanciale", "Jaune d'œuf"], "image": "/visuels/q/recettes-04.webp"},
-    {"q": "Avec quoi farcit-on traditionnellement la dinde de Noël ?", "variantes": ["La dinde aux… Le grand classique de Noël, c'est :"], "bonne": "Des marrons", "fausses": ["Des olives", "Du riz au lait", "Des pruneaux au chocolat", "Des lentilles froides", "Des bananes", "Du maïs soufflé"], "image": "/visuels/q/recettes-05.webp"},
-    {"q": "La bûche de Noël classique est un biscuit roulé garni de…", "variantes": ["Que cache la bûche pâtissière traditionnelle ?"], "bonne": "Crème au beurre", "fausses": ["Fromage frais", "Compote de pommes", "Pâte d'amande salée", "Gelée de menthe", "Purée de carotte", "Caramel dur"], "image": "/visuels/q/recettes-06.webp"},
-    {"q": "Quel ingrédient sucre le pain d'épices ?", "variantes": ["Sans lui, pas de pain d'épices :"], "bonne": "Le miel", "fausses": ["Le caramel", "Le sirop d'érable", "La confiture", "Le sucre glace", "Le chocolat", "La mélasse de betterave"], "image": "/visuels/q/recettes-07.webp"},
-    {"q": "Que veut dire « blanchir » des légumes ?", "variantes": ["La recette dit : « blanchir les haricots ». Il faut donc…"], "bonne": "Les plonger quelques minutes dans l'eau bouillante", "fausses": ["Les éplucher très finement", "Les rouler dans la farine", "Les laisser une nuit au frigo", "Les couvrir de crème", "Les râper", "Les laver à l'eau froide"], "image": "/visuels/q/recettes-08.webp"},
-    {"q": "En cuisine, un « roux », c'est…", "variantes": ["« Préparez un roux. » On mélange donc…"], "bonne": "Du beurre et de la farine cuits ensemble", "fausses": ["Un caramel trop cuit", "Un bouillon de carottes", "Une sauce au paprika", "Un poisson pané", "Un gâteau brûlé", "Un jaune d'œuf battu"], "image": "/visuels/q/recettes-09.webp"},
-    {"q": "Quel fromage met-on dans la tartiflette ?", "variantes": ["Pommes de terre, lardons, oignons et…"], "bonne": "Le reblochon", "fausses": ["Le camembert", "Le comté", "La mozzarella", "Le roquefort", "La feta", "Le brie", "Le chèvre frais"], "image": "/visuels/q/recettes-10.webp"},
-    {"q": "Dans le vrai gratin dauphinois, il n'y a pas de…", "variantes": ["Un Dauphinois te regarde de travers si tu ajoutes ça :"], "bonne": "Fromage", "fausses": ["Pommes de terre", "Crème", "Ail", "Sel", "Poivre", "Noix de muscade"], "image": "/visuels/q/recettes-11.webp"},
-    {"q": "Combien de temps cuit un œuf à la coque dans l'eau bouillante ?", "variantes": ["Œuf à la coque et mouillettes : on compte…"], "bonne": "3 minutes", "fausses": ["1 minute", "6 minutes", "10 minutes", "15 minutes", "30 secondes", "8 minutes"], "info": "3 minutes à la coque, 6 mollet, 9 dur.", "image": "/visuels/q/recettes-12.webp"},
-    {"q": "Un chapon, c'est…", "variantes": ["On le sert rôti à Noël. Un chapon, c'est…"], "bonne": "Un coq castré, élevé pour les fêtes", "fausses": ["Une grosse dinde", "Un canard sauvage", "Un poisson de rivière", "Un jeune cochon", "Une oie sauvage", "Un champignon géant"], "image": "/visuels/q/recettes-13.webp"},
-    {"q": "Cuire « au bain-marie », c'est cuire…", "variantes": ["Pour faire fondre le chocolat au bain-marie, on le met…"], "bonne": "Dans un récipient posé dans de l'eau chaude", "fausses": ["Directement dans l'eau de mer", "Sous une cloche en verre", "Dans une marinade", "Au soleil", "Dans la baignoire", "Sur un feu de bois"], "image": "/visuels/q/recettes-14.webp"},
-    {"q": "Quelle ville de la Drôme est célèbre pour son nougat ?", "variantes": ["Miel, amandes, pistaches : le nougat drômois vient de…"], "bonne": "Montélimar", "fausses": ["Valence", "Romans-sur-Isère", "Nyons", "Crest", "Die", "Pierrelatte", "Tain-l'Hermitage"], "image": "/visuels/q/recettes-15.webp"},
-    {"q": "De quels oiseaux vient le foie gras ?", "variantes": ["Le foie gras est fait avec le foie…"], "bonne": "L'oie et le canard", "fausses": ["La dinde et la pintade", "Le poulet et la caille", "Le faisan et le pigeon", "Le cygne et le paon", "L'autruche et la poule", "La perdrix et le coq"], "image": "/visuels/q/recettes-16.webp"},
-    {"q": "Quel fruit est la base du guacamole ?", "variantes": ["Écrasé avec du citron et de la coriandre, ça fait un guacamole :"], "bonne": "L'avocat", "fausses": ["Le concombre", "Le kiwi", "Le melon vert", "La courgette", "La poire", "Le citron vert"], "image": "/visuels/q/recettes-17.webp"},
-    {"q": "Que veut dire « al dente » pour des pâtes ?", "variantes": ["Des pâtes « al dente » sont…"], "bonne": "Encore fermes sous la dent", "fausses": ["Très molles", "Sans sauce", "Froides", "Coupées en morceaux", "Frites à l'huile", "Sans sel"], "image": "/visuels/q/recettes-18.webp"},
-    {"q": "Avec quel fruit fait-on une tarte Tatin ?", "variantes": ["La tarte renversée des sœurs Tatin se fait avec des…"], "bonne": "Des pommes", "fausses": ["Des poires", "Des fraises", "Des bananes", "Des abricots", "Des citrons", "Des prunes", "Des cerises"], "image": "/visuels/q/recettes-19.webp"},
-    {"q": "Que faut-il pour une mayonnaise maison ?", "variantes": ["La base d'une mayonnaise, c'est…"], "bonne": "Du jaune d'œuf, de l'huile et de la moutarde", "fausses": ["De la crème et du ketchup", "Du lait et de la farine", "Du beurre et du citron", "Du yaourt et du sel", "Du blanc d'œuf et du sucre", "De l'eau et de la maïzena"], "image": "/visuels/q/recettes-20.webp"},
-    {"q": "Quelle épice donne sa couleur jaune au curry ?", "variantes": ["Elle tache les doigts et colore le curry en jaune :"], "bonne": "Le curcuma", "fausses": ["Le paprika", "Le poivre", "La cannelle", "Le cumin noir", "Le piment", "La muscade", "L'anis"], "image": "/visuels/q/recettes-21.webp"},
-    {"q": "Dans quoi trempe-t-on les biscuits du tiramisu ?", "variantes": ["Le biscuit du tiramisu prend un bain de…"], "bonne": "Café", "fausses": ["Thé à la menthe", "Jus d'orange", "Eau sucrée", "Lait chaud", "Sirop de fraise", "Limonade"], "image": "/visuels/q/recettes-22.webp"},
-    {"q": "À quelle température l'eau bout-elle, au bord de la mer ?", "variantes": ["Les bulles arrivent : l'eau est à…"], "bonne": "100 °C", "fausses": ["80 °C", "90 °C", "120 °C", "150 °C", "60 °C", "200 °C"], "image": "/visuels/q/recettes-23.webp"},
-    {"q": "De quelle région viennent les ravioles ?", "variantes": ["Petits carrés au comté et au persil : les ravioles sont une spécialité…"], "bonne": "Du Dauphiné, dont la Drôme", "fausses": ["De Bretagne", "D'Alsace", "Du Pays basque", "De Corse", "De Normandie", "Des Landes"], "image": "/visuels/q/recettes-24.webp"},
-    {"q": "Qu'est-ce qui fait gonfler la pâte à pain ?", "variantes": ["On laisse la pâte reposer une heure et elle double de volume grâce à…"], "bonne": "La levure", "fausses": ["Le sel", "Le sucre", "L'eau froide", "L'huile", "Le four éteint", "La patience toute seule"], "image": "/visuels/q/recettes-25.webp"},
-    {"q": "De quelle ville vient la ratatouille ?", "variantes": ["Courgettes, aubergines, tomates, poivrons : la ratatouille est née à…"], "bonne": "Nice", "fausses": ["Lille", "Strasbourg", "Brest", "Toulouse", "Paris", "Dijon", "Rennes"], "image": "/visuels/q/recettes-26.webp"},
-    {"q": "Que veut dire « déglacer » une poêle ?", "variantes": ["La viande est cuite, la recette dit « déglacez ». Il faut…"], "bonne": "Verser un liquide pour décoller les sucs", "fausses": ["Enlever la glace", "Mettre la poêle au congélateur", "Couper le feu et partir", "Ajouter des glaçons", "Laver la poêle", "Souffler dessus"], "image": "/visuels/q/recettes-27.webp"}
-  ]
+ "nom": "À table !",
+ "emoji": "🍳",
+ "couleur": "#FFD23F",
+ "ordre": 55,
+ "description": "Recettes de Noël et recettes tout court. Qui est le vrai chef de la maison ?",
+ "questions": [
+  {
+   "q": "Quels sont les trois ingrédients de base d'une pâte à crêpes ?",
+   "variantes": [
+    "Pour des crêpes, il faut au minimum…"
+   ],
+   "bonne": "Farine, œufs, lait",
+   "fausses": [
+    "Farine, eau, levure",
+    "Semoule, œufs, crème",
+    "Farine, beurre, sucre",
+    "Maïzena, eau, sel",
+    "Riz, lait, vanille",
+    "Pomme de terre, huile, œufs"
+   ],
+   "image": "/visuels/q/recettes-01.webp",
+   "photo": "crepe"
+  },
+  {
+   "q": "La béchamel, c'est du beurre, de la farine et…",
+   "variantes": [
+    "Pour finir une béchamel, on ajoute au roux…"
+   ],
+   "bonne": "Du lait",
+   "fausses": [
+    "De la crème",
+    "Du bouillon",
+    "Du vin blanc",
+    "De l'huile d'olive",
+    "De la bière",
+    "Du jus de citron"
+   ],
+   "image": "/visuels/q/recettes-02.webp",
+   "photo": "bechamel"
+  },
+  {
+   "q": "Qu'est-ce qui empêche des blancs de monter en neige ?",
+   "variantes": [
+    "Tes blancs ne montent pas ! Le coupable, c'est sans doute…"
+   ],
+   "bonne": "Une trace de jaune d'œuf",
+   "fausses": [
+    "Une pincée de sel",
+    "Un saladier trop grand",
+    "Un fouet trop propre",
+    "Un œuf trop blanc",
+    "Une fenêtre ouverte",
+    "Le mauvais bras"
+   ],
+   "image": "/visuels/q/recettes-03.webp"
+  },
+  {
+   "q": "Dans la carbonara à l'italienne, il n'y a pas de…",
+   "variantes": [
+    "Un Romain hurle si tu mets ça dans sa carbonara :"
+   ],
+   "bonne": "Crème fraîche",
+   "fausses": [
+    "Œufs",
+    "Fromage",
+    "Poivre",
+    "Pâtes",
+    "Guanciale",
+    "Jaune d'œuf"
+   ],
+   "image": "/visuels/q/recettes-04.webp",
+   "photo": "carbonara"
+  },
+  {
+   "q": "Avec quoi farcit-on traditionnellement la dinde de Noël ?",
+   "variantes": [
+    "La dinde aux… Le grand classique de Noël, c'est :"
+   ],
+   "bonne": "Des marrons",
+   "fausses": [
+    "Des olives",
+    "Du riz au lait",
+    "Des pruneaux au chocolat",
+    "Des lentilles froides",
+    "Des bananes",
+    "Du maïs soufflé"
+   ],
+   "image": "/visuels/q/recettes-05.webp",
+   "photo": "dinde"
+  },
+  {
+   "q": "La bûche de Noël classique est un biscuit roulé garni de…",
+   "variantes": [
+    "Que cache la bûche pâtissière traditionnelle ?"
+   ],
+   "bonne": "Crème au beurre",
+   "fausses": [
+    "Fromage frais",
+    "Compote de pommes",
+    "Pâte d'amande salée",
+    "Gelée de menthe",
+    "Purée de carotte",
+    "Caramel dur"
+   ],
+   "image": "/visuels/q/recettes-06.webp",
+   "photo": "buche"
+  },
+  {
+   "q": "Quel ingrédient sucre le pain d'épices ?",
+   "variantes": [
+    "Sans lui, pas de pain d'épices :"
+   ],
+   "bonne": "Le miel",
+   "fausses": [
+    "Le caramel",
+    "Le sirop d'érable",
+    "La confiture",
+    "Le sucre glace",
+    "Le chocolat",
+    "La mélasse de betterave"
+   ],
+   "image": "/visuels/q/recettes-07.webp",
+   "photo": "pain-epices"
+  },
+  {
+   "q": "Que veut dire « blanchir » des légumes ?",
+   "variantes": [
+    "La recette dit : « blanchir les haricots ». Il faut donc…"
+   ],
+   "bonne": "Les plonger quelques minutes dans l'eau bouillante",
+   "fausses": [
+    "Les éplucher très finement",
+    "Les rouler dans la farine",
+    "Les laisser une nuit au frigo",
+    "Les couvrir de crème",
+    "Les râper",
+    "Les laver à l'eau froide"
+   ],
+   "image": "/visuels/q/recettes-08.webp"
+  },
+  {
+   "q": "En cuisine, un « roux », c'est…",
+   "variantes": [
+    "« Préparez un roux. » On mélange donc…"
+   ],
+   "bonne": "Du beurre et de la farine cuits ensemble",
+   "fausses": [
+    "Un caramel trop cuit",
+    "Un bouillon de carottes",
+    "Une sauce au paprika",
+    "Un poisson pané",
+    "Un gâteau brûlé",
+    "Un jaune d'œuf battu"
+   ],
+   "image": "/visuels/q/recettes-09.webp"
+  },
+  {
+   "q": "Quel fromage met-on dans la tartiflette ?",
+   "variantes": [
+    "Pommes de terre, lardons, oignons et…"
+   ],
+   "bonne": "Le reblochon",
+   "fausses": [
+    "Le camembert",
+    "Le comté",
+    "La mozzarella",
+    "Le roquefort",
+    "La feta",
+    "Le brie",
+    "Le chèvre frais"
+   ],
+   "image": "/visuels/q/recettes-10.webp",
+   "photo": "tartiflette"
+  },
+  {
+   "q": "Dans le vrai gratin dauphinois, il n'y a pas de…",
+   "variantes": [
+    "Un Dauphinois te regarde de travers si tu ajoutes ça :"
+   ],
+   "bonne": "Fromage",
+   "fausses": [
+    "Pommes de terre",
+    "Crème",
+    "Ail",
+    "Sel",
+    "Poivre",
+    "Noix de muscade"
+   ],
+   "image": "/visuels/q/recettes-11.webp",
+   "photo": "gratin"
+  },
+  {
+   "q": "Combien de temps cuit un œuf à la coque dans l'eau bouillante ?",
+   "variantes": [
+    "Œuf à la coque et mouillettes : on compte…"
+   ],
+   "bonne": "3 minutes",
+   "fausses": [
+    "1 minute",
+    "6 minutes",
+    "10 minutes",
+    "15 minutes",
+    "30 secondes",
+    "8 minutes"
+   ],
+   "info": "3 minutes à la coque, 6 mollet, 9 dur.",
+   "image": "/visuels/q/recettes-12.webp",
+   "photo": "oeuf-coque"
+  },
+  {
+   "q": "Un chapon, c'est…",
+   "variantes": [
+    "On le sert rôti à Noël. Un chapon, c'est…"
+   ],
+   "bonne": "Un coq castré, élevé pour les fêtes",
+   "fausses": [
+    "Une grosse dinde",
+    "Un canard sauvage",
+    "Un poisson de rivière",
+    "Un jeune cochon",
+    "Une oie sauvage",
+    "Un champignon géant"
+   ],
+   "image": "/visuels/q/recettes-13.webp"
+  },
+  {
+   "q": "Cuire « au bain-marie », c'est cuire…",
+   "variantes": [
+    "Pour faire fondre le chocolat au bain-marie, on le met…"
+   ],
+   "bonne": "Dans un récipient posé dans de l'eau chaude",
+   "fausses": [
+    "Directement dans l'eau de mer",
+    "Sous une cloche en verre",
+    "Dans une marinade",
+    "Au soleil",
+    "Dans la baignoire",
+    "Sur un feu de bois"
+   ],
+   "image": "/visuels/q/recettes-14.webp"
+  },
+  {
+   "q": "Quelle ville de la Drôme est célèbre pour son nougat ?",
+   "variantes": [
+    "Miel, amandes, pistaches : le nougat drômois vient de…"
+   ],
+   "bonne": "Montélimar",
+   "fausses": [
+    "Valence",
+    "Romans-sur-Isère",
+    "Nyons",
+    "Crest",
+    "Die",
+    "Pierrelatte",
+    "Tain-l'Hermitage"
+   ],
+   "image": "/visuels/q/recettes-15.webp",
+   "photo": "nougat"
+  },
+  {
+   "q": "De quels oiseaux vient le foie gras ?",
+   "variantes": [
+    "Le foie gras est fait avec le foie…"
+   ],
+   "bonne": "L'oie et le canard",
+   "fausses": [
+    "La dinde et la pintade",
+    "Le poulet et la caille",
+    "Le faisan et le pigeon",
+    "Le cygne et le paon",
+    "L'autruche et la poule",
+    "La perdrix et le coq"
+   ],
+   "image": "/visuels/q/recettes-16.webp",
+   "photo": "foie-gras"
+  },
+  {
+   "q": "Quel fruit est la base du guacamole ?",
+   "variantes": [
+    "Écrasé avec du citron et de la coriandre, ça fait un guacamole :"
+   ],
+   "bonne": "L'avocat",
+   "fausses": [
+    "Le concombre",
+    "Le kiwi",
+    "Le melon vert",
+    "La courgette",
+    "La poire",
+    "Le citron vert"
+   ],
+   "image": "/visuels/q/recettes-17.webp",
+   "photo": "guacamole"
+  },
+  {
+   "q": "Que veut dire « al dente » pour des pâtes ?",
+   "variantes": [
+    "Des pâtes « al dente » sont…"
+   ],
+   "bonne": "Encore fermes sous la dent",
+   "fausses": [
+    "Très molles",
+    "Sans sauce",
+    "Froides",
+    "Coupées en morceaux",
+    "Frites à l'huile",
+    "Sans sel"
+   ],
+   "image": "/visuels/q/recettes-18.webp",
+   "photo": "spaghetti"
+  },
+  {
+   "q": "Avec quel fruit fait-on une tarte Tatin ?",
+   "variantes": [
+    "La tarte renversée des sœurs Tatin se fait avec des…"
+   ],
+   "bonne": "Des pommes",
+   "fausses": [
+    "Des poires",
+    "Des fraises",
+    "Des bananes",
+    "Des abricots",
+    "Des citrons",
+    "Des prunes",
+    "Des cerises"
+   ],
+   "image": "/visuels/q/recettes-19.webp",
+   "photo": "tatin"
+  },
+  {
+   "q": "Que faut-il pour une mayonnaise maison ?",
+   "variantes": [
+    "La base d'une mayonnaise, c'est…"
+   ],
+   "bonne": "Du jaune d'œuf, de l'huile et de la moutarde",
+   "fausses": [
+    "De la crème et du ketchup",
+    "Du lait et de la farine",
+    "Du beurre et du citron",
+    "Du yaourt et du sel",
+    "Du blanc d'œuf et du sucre",
+    "De l'eau et de la maïzena"
+   ],
+   "image": "/visuels/q/recettes-20.webp",
+   "photo": "mayonnaise"
+  },
+  {
+   "q": "Quelle épice donne sa couleur jaune au curry ?",
+   "variantes": [
+    "Elle tache les doigts et colore le curry en jaune :"
+   ],
+   "bonne": "Le curcuma",
+   "fausses": [
+    "Le paprika",
+    "Le poivre",
+    "La cannelle",
+    "Le cumin noir",
+    "Le piment",
+    "La muscade",
+    "L'anis"
+   ],
+   "image": "/visuels/q/recettes-21.webp",
+   "photo": "epices"
+  },
+  {
+   "q": "Dans quoi trempe-t-on les biscuits du tiramisu ?",
+   "variantes": [
+    "Le biscuit du tiramisu prend un bain de…"
+   ],
+   "bonne": "Café",
+   "fausses": [
+    "Thé à la menthe",
+    "Jus d'orange",
+    "Eau sucrée",
+    "Lait chaud",
+    "Sirop de fraise",
+    "Limonade"
+   ],
+   "image": "/visuels/q/recettes-22.webp",
+   "photo": "tiramisu"
+  },
+  {
+   "q": "À quelle température l'eau bout-elle, au bord de la mer ?",
+   "variantes": [
+    "Les bulles arrivent : l'eau est à…"
+   ],
+   "bonne": "100 °C",
+   "fausses": [
+    "80 °C",
+    "90 °C",
+    "120 °C",
+    "150 °C",
+    "60 °C",
+    "200 °C"
+   ],
+   "image": "/visuels/q/recettes-23.webp"
+  },
+  {
+   "q": "De quelle région viennent les ravioles ?",
+   "variantes": [
+    "Petits carrés au comté et au persil : les ravioles sont une spécialité…"
+   ],
+   "bonne": "Du Dauphiné, dont la Drôme",
+   "fausses": [
+    "De Bretagne",
+    "D'Alsace",
+    "Du Pays basque",
+    "De Corse",
+    "De Normandie",
+    "Des Landes"
+   ],
+   "image": "/visuels/q/recettes-24.webp"
+  },
+  {
+   "q": "Qu'est-ce qui fait gonfler la pâte à pain ?",
+   "variantes": [
+    "On laisse la pâte reposer une heure et elle double de volume grâce à…"
+   ],
+   "bonne": "La levure",
+   "fausses": [
+    "Le sel",
+    "Le sucre",
+    "L'eau froide",
+    "L'huile",
+    "Le four éteint",
+    "La patience toute seule"
+   ],
+   "image": "/visuels/q/recettes-25.webp",
+   "photo": "pain"
+  },
+  {
+   "q": "De quelle ville vient la ratatouille ?",
+   "variantes": [
+    "Courgettes, aubergines, tomates, poivrons : la ratatouille est née à…"
+   ],
+   "bonne": "Nice",
+   "fausses": [
+    "Lille",
+    "Strasbourg",
+    "Brest",
+    "Toulouse",
+    "Paris",
+    "Dijon",
+    "Rennes"
+   ],
+   "image": "/visuels/q/recettes-26.webp",
+   "photo": "ratatouille"
+  },
+  {
+   "q": "Que veut dire « déglacer » une poêle ?",
+   "variantes": [
+    "La viande est cuite, la recette dit « déglacez ». Il faut…"
+   ],
+   "bonne": "Verser un liquide pour décoller les sucs",
+   "fausses": [
+    "Enlever la glace",
+    "Mettre la poêle au congélateur",
+    "Couper le feu et partir",
+    "Ajouter des glaçons",
+    "Laver la poêle",
+    "Souffler dessus"
+   ],
+   "image": "/visuels/q/recettes-27.webp"
+  }
+ ]
 }

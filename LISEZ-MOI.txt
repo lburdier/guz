@@ -80,7 +80,11 @@ Guz, Ève et les autres joueurs en 3D, avec leurs gestes, leurs danses, les toma
 visage en bas. Avec l'appli GUZ, tourne simplement le téléphone autour de toi. La vue se ferme dès que c'est à toi de répondre,
 et revient après.
 
-Au début, Ève explique le jeu en une minute sur le grand mur : le téléphone, les points, les atouts, le programme.
+L'émission commence par un générique : la salle s'allume, Guz se trompe de côté, et chaque candidat fait son entrée à lui, selon
+son caractère : la soucoupe pour Albert Rant, le scooter pour Mamie Wifi, la limousine rose pour Gloria Gloss… Entrée sur le PC,
+ou « Passer l'intro » sur le téléphone du meneur, saute tout.
+
+Ensuite, Ève explique le jeu en une minute sur le grand mur : le téléphone, les points, les atouts, le programme.
 « Passer les explications » sur un téléphone, ou Entrée sur le PC, saute tout. Elle ne le fait qu'une fois : pour la
 partie suivante, rallume « Ève explique les règles » dans la salle d'attente. Avant chaque nouvelle manche, Guz
 l'annonce et Ève en montre la règle, une seule fois par soirée.
@@ -102,6 +106,17 @@ Le Gribouillage   Un joueur dessine au doigt sur son téléphone, le dessin appa
                   (300 à 700 points). L'artiste gagne 200 points par personne qui trouve. À partir de 2 joueurs.
 Qui de nous ?     Une question sur vous, un vote. Voter comme la majorité rapporte 300 points, être élu 150.
                   À partir de 3 joueurs.
+Feu vert          Le téléphone devient une pédale. Au vert, on appuie : 400 points pour le premier, 150 de plus sous un
+                  quart de seconde. Trop tôt, on cale (−100). Le bleu, le rose et l'orange ne comptent pas.
+Pile poil         On arrête le chrono au bon moment, sauf qu'il se cache en route. Le plus près marque 500, puis 300, 200…
+                  Pile dessus : 300 de plus.
+Le Défilé         Des objets traversent le grand mur. On n'en compte qu'une sorte, puis on règle son nombre.
+Le Vestiaire      On retient l'étagère, le rideau se ferme, un objet disparaît. Lequel ? 300 à 800 points.
+Le Derby          Une course de canards : une patte, puis l'autre. Deux fois la même, on trébuche.
+Le Baratin        On invente une fausse réponse, puis on cherche la vraie. 400 points pour la vraie, 200 par personne
+                  piégée. À partir de 2 joueurs.
+La Soucoupe       Dehors, on marque 30 points par seconde. Quand la soucoupe vise, on garde le doigt appuyé pour se cacher.
+                  Si le rayon t'attrape, tu disparais du plateau et tu gardes la moitié. Jamais attrapé : 100 de plus.
 Les Enchères      On mise avant de voir la question : 100, 250, 500 ou tapis. Bonne réponse, on gagne sa mise ;
                   sinon on la perd. Un seul tapis par manche. À zéro point, la maison prête 100.
 La Battle         Les points deviennent de l'énergie (le premier part avec 100, les autres moins).
@@ -249,6 +264,7 @@ boîte. Elle s'ouvre vide, l'alarme sonne, et l'objet arrive tout seul : il sort
 une vague ou se monte pièce par pièce, puis il klaxonne, siffle ou meugle. Ils sont rares, mais la chance monte à chaque partie qui n'en a pas donné, et ils tombent
 plus souvent le soir du 31 décembre. Pour en voir un sans jouer : touche D dans la salle d'attente.
 Les auteurs des modèles 3D sont dans Serveur/public/tresors/CREDITS.txt.
+Les photos des questions viennent de Wikimedia Commons, recadrées : auteurs et licences sur http://localhost:3000/credits.html
 Chaque cadeau est gardé avec la date et les adversaires, sur le téléphone et sur le PC (donnees/profils.json).
 « Ma collection » les montre ; on touche un objet pour le voir tourner.
 Chaque profil a un code de 8 caractères : tape-le sur un autre téléphone pour y retrouver ta collection.

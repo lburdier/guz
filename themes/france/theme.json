@@ -1,37 +1,443 @@
 {
-  "nom": "Tour de France",
-  "emoji": "🥖",
-  "couleur": "#5C7CFF",
-  "ordre": 35,
-  "description": "Les régions, les plats et la Drôme, évidemment.",
-  "ambiance": {"couleurs": ["#2C5BD0", "#E1243A"], "motif": "route"},
-  "questions": [
-    {"q": "Quel est le numéro du département de la Drôme ?", "variantes": ["Sur la plaque d'immatriculation d'un Drômois, on lit…"], "bonne": "26", "fausses": ["07", "38", "84", "69", "05"], "image": "/visuels/q/france-01.webp"},
-    {"q": "Quelle est la préfecture de la Drôme ?", "variantes": ["La plus grande ville de la Drôme, au bord du Rhône, c'est…"], "bonne": "Valence", "fausses": ["Montélimar", "Romans-sur-Isère", "Privas", "Die", "Crest"], "image": "/visuels/q/france-02.webp"},
-    {"q": "Qui a construit tout seul le Palais idéal, à Hauterives, dans la Drôme ?", "variantes": ["Trente-trois ans à ramasser des cailloux pendant ses tournées. C'est le palais du…"], "bonne": "Facteur Cheval", "fausses": ["Baron Haussmann", "Roi René", "Maçon Lucien", "Comte de Valence", "Curé d'Ars"], "image": "/visuels/q/france-03.webp"},
-    {"q": "Quelle ville drômoise était la capitale de la chaussure ?", "variantes": ["Son musée international est rempli de souliers : c'est…"], "bonne": "Romans-sur-Isère", "fausses": ["Valence", "Nyons", "Livron", "Saint-Vallier", "Loriol"], "image": "/visuels/q/france-04.webp"},
-    {"q": "Quels animaux vivent par centaines dans une ferme sous serre à Pierrelatte ?", "variantes": ["À Pierrelatte, dans la Drôme, on élève des…"], "bonne": "Crocodiles", "fausses": ["Autruches", "Kangourous", "Lamas", "Manchots", "Chameaux"], "image": "/visuels/q/france-05.webp"},
-    {"q": "Le massif du Vercors est à cheval sur la Drôme et…", "variantes": ["D'un côté du Vercors la Drôme, de l'autre…"], "bonne": "L'Isère", "fausses": ["L'Ardèche", "Le Vaucluse", "La Savoie", "Le Rhône", "La Loire"], "image": "/visuels/q/france-06.webp"},
-    {"q": "Quel fleuve traverse Lyon, Valence et Avignon ?", "variantes": ["Il part d'un glacier suisse et finit en Camargue : …"], "bonne": "Le Rhône", "fausses": ["La Loire", "La Saône", "La Durance", "La Seine", "L'Isère"], "image": "/visuels/q/france-07.webp"},
-    {"q": "Depuis 2016, combien de régions compte la France métropolitaine ?", "variantes": ["En comptant la Corse, la métropole a… régions."], "bonne": "13", "fausses": ["22", "18", "27", "10", "95"], "image": "/visuels/q/france-08.webp"},
-    {"q": "Quelle est la plus haute montagne des Alpes ?", "variantes": ["Plus de 4 800 mètres, et un tunnel dessous : c'est…"], "bonne": "Le mont Blanc", "fausses": ["Le Cervin", "La Meije", "Le mont Ventoux", "Le puy de Dôme", "La barre des Écrins"], "image": "/visuels/q/france-09.webp"},
-    {"q": "Quelle ville surnomme-t-on « la ville rose » ?", "variantes": ["Des briques, du soleil et des saucisses : la ville rose, c'est…"], "bonne": "Toulouse", "fausses": ["Montpellier", "Bordeaux", "Nice", "Perpignan", "Albi"], "image": "/visuels/q/france-10.webp"},
-    {"q": "Et « la cité des Papes » ?", "variantes": ["Un pont où l'on danse et un palais immense : la cité des Papes, c'est…"], "bonne": "Avignon", "fausses": ["Arles", "Nîmes", "Orange", "Lourdes", "Reims"], "image": "/visuels/q/france-11.webp"},
-    {"q": "Quelle ville était la capitale des Gaules ?", "variantes": ["Deux fleuves, des bouchons (à table) et la fête des Lumières. C'est…"], "bonne": "Lyon", "fausses": ["Paris", "Marseille", "Vienne", "Strasbourg", "Dijon"], "image": "/visuels/q/france-12.webp"},
-    {"q": "Qui a construit le pont du Gard ?", "variantes": ["Trois étages d'arches pour amener de l'eau à Nîmes. C'est l'œuvre…"], "bonne": "Des Romains", "fausses": ["Des Gaulois", "Des Templiers", "De Vauban", "De Gustave Eiffel", "Des Vikings"], "image": "/visuels/q/france-13.webp"},
-    {"q": "En quelle année la tour Eiffel est-elle terminée ?", "variantes": ["Pour l'Exposition universelle, Paris se paye une tour. C'est en…"], "bonne": "1889", "fausses": ["1789", "1914", "1900", "1850", "1925"], "image": "/visuels/q/france-14.webp"},
-    {"q": "Dans quelle région est le Mont-Saint-Michel ?", "variantes": ["Les Bretons râlent, mais le Mont-Saint-Michel est en…"], "bonne": "Normandie", "fausses": ["Bretagne", "Vendée", "Picardie", "Aquitaine", "Bourgogne"], "image": "/visuels/q/france-15.webp"},
-    {"q": "Quelle soupe de poisson vient de Marseille ?", "variantes": ["Du poisson, de la rouille, des croûtons : à Marseille, on mange une…"], "bonne": "Bouillabaisse", "fausses": ["Garbure", "Cotriade", "Vichyssoise", "Soupe au pistou", "Potée"], "image": "/visuels/q/france-16.webp"},
-    {"q": "Le kouign-amann, c'est un gâteau…", "variantes": ["Du beurre, du sucre, encore du beurre. Le kouign-amann est…"], "bonne": "Breton", "fausses": ["Alsacien", "Normand", "Savoyard", "Basque", "Corse"], "image": "/visuels/q/france-17.webp"},
-    {"q": "La quiche aux lardons, c'est la quiche…", "variantes": ["Œufs, crème, lardons : la quiche est…"], "bonne": "Lorraine", "fausses": ["Bretonne", "Provençale", "Auvergnate", "Picarde", "Corse"], "image": "/visuels/q/france-18.webp"},
-    {"q": "De quelle région vient le camembert ?", "variantes": ["Il sent fort et il coule. Le camembert est né en…"], "bonne": "Normandie", "fausses": ["Savoie", "Auvergne", "Bourgogne", "Corse", "Lorraine"], "image": "/visuels/q/france-19.webp"},
-    {"q": "Au bout de la galerie des Glaces, on est au château de…", "variantes": ["357 miroirs et un roi qui s'aime beaucoup : c'est à…"], "bonne": "Versailles", "fausses": ["Chambord", "Fontainebleau", "Chenonceau", "Vaux-le-Vicomte", "Amboise"], "image": "/visuels/q/france-20.webp"},
-    {"q": "Quel empereur est né à Ajaccio, en Corse ?", "variantes": ["Il est né en Corse et il a fini sur une île : …"], "bonne": "Napoléon", "fausses": ["Jules César", "Charlemagne", "Louis-Philippe", "Clovis", "Néron"], "image": "/visuels/q/france-21.webp"},
-    {"q": "« Liberté, Égalité… » et ensuite ?", "variantes": ["Sur le fronton des mairies, il manque un mot : Liberté, Égalité, …"], "bonne": "Fraternité", "fausses": ["Sécurité", "Solidarité", "Laïcité", "Unité", "Dignité"], "image": "/visuels/q/france-22.webp"},
-    {"q": "Comment s'appelle la femme au bonnet phrygien, symbole de la République ?", "variantes": ["Son buste est dans toutes les mairies : c'est…"], "bonne": "Marianne", "fausses": ["Jeanne", "Joséphine", "Lutèce", "Victoire", "Colombe"], "image": "/visuels/q/france-23.webp"},
-    {"q": "Comment s'appelle l'hymne national français ?", "variantes": ["Écrit à Strasbourg, il porte le nom d'une autre ville : …"], "bonne": "La Marseillaise", "fausses": ["La Parisienne", "Le Chant du départ", "La Madelon", "L'Internationale", "La Brabançonne"], "image": "/visuels/q/france-24.webp"},
-    {"q": "Biarritz est au bord de…", "variantes": ["À Biarritz, on surfe sur…"], "bonne": "L'océan Atlantique", "fausses": ["La Méditerranée", "La Manche", "La mer du Nord", "Un lac", "La Garonne"], "image": "/visuels/q/france-25.webp"},
-    {"q": "La plus haute dune d'Europe, c'est la dune du…", "variantes": ["Cent mètres de sable avec vue sur l'océan : la dune du…"], "bonne": "Pilat", "fausses": ["Touquet", "Marquenterre", "Cap Ferret", "Grau-du-Roi", "Mont-Dore"], "image": "/visuels/q/france-26.webp"},
-    {"q": "Quel viaduc passe très haut au-dessus du Tarn ?", "variantes": ["Plus haut que la tour Eiffel, au-dessus du Tarn, c'est le viaduc de…"], "bonne": "Millau", "fausses": ["Garabit", "Morlaix", "Chaumont", "Barentin", "Viaur"], "image": "/visuels/q/france-27.webp"}
-  ]
+ "nom": "Tour de France",
+ "emoji": "🥖",
+ "couleur": "#5C7CFF",
+ "ordre": 35,
+ "description": "Les régions, les plats et la Drôme, évidemment.",
+ "ambiance": {
+  "couleurs": [
+   "#2C5BD0",
+   "#E1243A"
+  ],
+  "motif": "route"
+ },
+ "questions": [
+  {
+   "q": "Quel est le numéro du département de la Drôme ?",
+   "variantes": [
+    "Sur la plaque d'immatriculation d'un Drômois, on lit…"
+   ],
+   "bonne": "26",
+   "fausses": [
+    "07",
+    "38",
+    "84",
+    "69",
+    "05"
+   ],
+   "image": "/visuels/q/france-01.webp",
+   "photo": "grignan"
+  },
+  {
+   "q": "Quelle est la préfecture de la Drôme ?",
+   "variantes": [
+    "La plus grande ville de la Drôme, au bord du Rhône, c'est…"
+   ],
+   "bonne": "Valence",
+   "fausses": [
+    "Montélimar",
+    "Romans-sur-Isère",
+    "Privas",
+    "Die",
+    "Crest"
+   ],
+   "image": "/visuels/q/france-02.webp",
+   "photo": "valence"
+  },
+  {
+   "q": "Qui a construit tout seul le Palais idéal, à Hauterives, dans la Drôme ?",
+   "variantes": [
+    "Trente-trois ans à ramasser des cailloux pendant ses tournées. C'est le palais du…"
+   ],
+   "bonne": "Facteur Cheval",
+   "fausses": [
+    "Baron Haussmann",
+    "Roi René",
+    "Maçon Lucien",
+    "Comte de Valence",
+    "Curé d'Ars"
+   ],
+   "image": "/visuels/q/france-03.webp",
+   "photo": "palais-ideal"
+  },
+  {
+   "q": "Quelle ville drômoise était la capitale de la chaussure ?",
+   "variantes": [
+    "Son musée international est rempli de souliers : c'est…"
+   ],
+   "bonne": "Romans-sur-Isère",
+   "fausses": [
+    "Valence",
+    "Nyons",
+    "Livron",
+    "Saint-Vallier",
+    "Loriol"
+   ],
+   "image": "/visuels/q/france-04.webp",
+   "photo": "romans"
+  },
+  {
+   "q": "Quels animaux vivent par centaines dans une ferme sous serre à Pierrelatte ?",
+   "variantes": [
+    "À Pierrelatte, dans la Drôme, on élève des…"
+   ],
+   "bonne": "Crocodiles",
+   "fausses": [
+    "Autruches",
+    "Kangourous",
+    "Lamas",
+    "Manchots",
+    "Chameaux"
+   ],
+   "image": "/visuels/q/france-05.webp"
+  },
+  {
+   "q": "Le massif du Vercors est à cheval sur la Drôme et…",
+   "variantes": [
+    "D'un côté du Vercors la Drôme, de l'autre…"
+   ],
+   "bonne": "L'Isère",
+   "fausses": [
+    "L'Ardèche",
+    "Le Vaucluse",
+    "La Savoie",
+    "Le Rhône",
+    "La Loire"
+   ],
+   "image": "/visuels/q/france-06.webp",
+   "photo": "mont-aiguille"
+  },
+  {
+   "q": "Quel fleuve traverse Lyon, Valence et Avignon ?",
+   "variantes": [
+    "Il part d'un glacier suisse et finit en Camargue : …"
+   ],
+   "bonne": "Le Rhône",
+   "fausses": [
+    "La Loire",
+    "La Saône",
+    "La Durance",
+    "La Seine",
+    "L'Isère"
+   ],
+   "image": "/visuels/q/france-07.webp",
+   "photo": "avignon-pont"
+  },
+  {
+   "q": "Depuis 2016, combien de régions compte la France métropolitaine ?",
+   "variantes": [
+    "En comptant la Corse, la métropole a… régions."
+   ],
+   "bonne": "13",
+   "fausses": [
+    "22",
+    "18",
+    "27",
+    "10",
+    "95"
+   ],
+   "image": "/visuels/q/france-08.webp"
+  },
+  {
+   "q": "Quelle est la plus haute montagne des Alpes ?",
+   "variantes": [
+    "Plus de 4 800 mètres, et un tunnel dessous : c'est…"
+   ],
+   "bonne": "Le mont Blanc",
+   "fausses": [
+    "Le Cervin",
+    "La Meije",
+    "Le mont Ventoux",
+    "Le puy de Dôme",
+    "La barre des Écrins"
+   ],
+   "image": "/visuels/q/france-09.webp",
+   "photo": "mont-blanc"
+  },
+  {
+   "q": "Quelle ville surnomme-t-on « la ville rose » ?",
+   "variantes": [
+    "Des briques, du soleil et des saucisses : la ville rose, c'est…"
+   ],
+   "bonne": "Toulouse",
+   "fausses": [
+    "Montpellier",
+    "Bordeaux",
+    "Nice",
+    "Perpignan",
+    "Albi"
+   ],
+   "image": "/visuels/q/france-10.webp",
+   "photo": "capitole"
+  },
+  {
+   "q": "Et « la cité des Papes » ?",
+   "variantes": [
+    "Un pont où l'on danse et un palais immense : la cité des Papes, c'est…"
+   ],
+   "bonne": "Avignon",
+   "fausses": [
+    "Arles",
+    "Nîmes",
+    "Orange",
+    "Lourdes",
+    "Reims"
+   ],
+   "image": "/visuels/q/france-11.webp",
+   "photo": "palais-papes"
+  },
+  {
+   "q": "Quelle ville était la capitale des Gaules ?",
+   "variantes": [
+    "Deux fleuves, des bouchons (à table) et la fête des Lumières. C'est…"
+   ],
+   "bonne": "Lyon",
+   "fausses": [
+    "Paris",
+    "Marseille",
+    "Vienne",
+    "Strasbourg",
+    "Dijon"
+   ],
+   "image": "/visuels/q/france-12.webp",
+   "photo": "fourviere"
+  },
+  {
+   "q": "Qui a construit le pont du Gard ?",
+   "variantes": [
+    "Trois étages d'arches pour amener de l'eau à Nîmes. C'est l'œuvre…"
+   ],
+   "bonne": "Des Romains",
+   "fausses": [
+    "Des Gaulois",
+    "Des Templiers",
+    "De Vauban",
+    "De Gustave Eiffel",
+    "Des Vikings"
+   ],
+   "image": "/visuels/q/france-13.webp",
+   "photo": "pont-gard"
+  },
+  {
+   "q": "En quelle année la tour Eiffel est-elle terminée ?",
+   "variantes": [
+    "Pour l'Exposition universelle, Paris se paye une tour. C'est en…"
+   ],
+   "bonne": "1889",
+   "fausses": [
+    "1789",
+    "1914",
+    "1900",
+    "1850",
+    "1925"
+   ],
+   "image": "/visuels/q/france-14.webp",
+   "photo": "eiffel"
+  },
+  {
+   "q": "Dans quelle région est le Mont-Saint-Michel ?",
+   "variantes": [
+    "Les Bretons râlent, mais le Mont-Saint-Michel est en…"
+   ],
+   "bonne": "Normandie",
+   "fausses": [
+    "Bretagne",
+    "Vendée",
+    "Picardie",
+    "Aquitaine",
+    "Bourgogne"
+   ],
+   "image": "/visuels/q/france-15.webp",
+   "photo": "mont-saint-michel"
+  },
+  {
+   "q": "Quelle soupe de poisson vient de Marseille ?",
+   "variantes": [
+    "Du poisson, de la rouille, des croûtons : à Marseille, on mange une…"
+   ],
+   "bonne": "Bouillabaisse",
+   "fausses": [
+    "Garbure",
+    "Cotriade",
+    "Vichyssoise",
+    "Soupe au pistou",
+    "Potée"
+   ],
+   "image": "/visuels/q/france-16.webp",
+   "photo": "vieux-port"
+  },
+  {
+   "q": "Le kouign-amann, c'est un gâteau…",
+   "variantes": [
+    "Du beurre, du sucre, encore du beurre. Le kouign-amann est…"
+   ],
+   "bonne": "Breton",
+   "fausses": [
+    "Alsacien",
+    "Normand",
+    "Savoyard",
+    "Basque",
+    "Corse"
+   ],
+   "image": "/visuels/q/france-17.webp",
+   "photo": "kouign-amann"
+  },
+  {
+   "q": "La quiche aux lardons, c'est la quiche…",
+   "variantes": [
+    "Œufs, crème, lardons : la quiche est…"
+   ],
+   "bonne": "Lorraine",
+   "fausses": [
+    "Bretonne",
+    "Provençale",
+    "Auvergnate",
+    "Picarde",
+    "Corse"
+   ],
+   "image": "/visuels/q/france-18.webp",
+   "photo": "quiche"
+  },
+  {
+   "q": "De quelle région vient le camembert ?",
+   "variantes": [
+    "Il sent fort et il coule. Le camembert est né en…"
+   ],
+   "bonne": "Normandie",
+   "fausses": [
+    "Savoie",
+    "Auvergne",
+    "Bourgogne",
+    "Corse",
+    "Lorraine"
+   ],
+   "image": "/visuels/q/france-19.webp",
+   "photo": "camembert"
+  },
+  {
+   "q": "Au bout de la galerie des Glaces, on est au château de…",
+   "variantes": [
+    "357 miroirs et un roi qui s'aime beaucoup : c'est à…"
+   ],
+   "bonne": "Versailles",
+   "fausses": [
+    "Chambord",
+    "Fontainebleau",
+    "Chenonceau",
+    "Vaux-le-Vicomte",
+    "Amboise"
+   ],
+   "image": "/visuels/q/france-20.webp",
+   "photo": "glaces"
+  },
+  {
+   "q": "Quel empereur est né à Ajaccio, en Corse ?",
+   "variantes": [
+    "Il est né en Corse et il a fini sur une île : …"
+   ],
+   "bonne": "Napoléon",
+   "fausses": [
+    "Jules César",
+    "Charlemagne",
+    "Louis-Philippe",
+    "Clovis",
+    "Néron"
+   ],
+   "image": "/visuels/q/france-21.webp",
+   "photo": "ajaccio"
+  },
+  {
+   "q": "« Liberté, Égalité… » et ensuite ?",
+   "variantes": [
+    "Sur le fronton des mairies, il manque un mot : Liberté, Égalité, …"
+   ],
+   "bonne": "Fraternité",
+   "fausses": [
+    "Sécurité",
+    "Solidarité",
+    "Laïcité",
+    "Unité",
+    "Dignité"
+   ],
+   "image": "/visuels/q/france-22.webp"
+  },
+  {
+   "q": "Comment s'appelle la femme au bonnet phrygien, symbole de la République ?",
+   "variantes": [
+    "Son buste est dans toutes les mairies : c'est…"
+   ],
+   "bonne": "Marianne",
+   "fausses": [
+    "Jeanne",
+    "Joséphine",
+    "Lutèce",
+    "Victoire",
+    "Colombe"
+   ],
+   "image": "/visuels/q/france-23.webp",
+   "photo": "liberte-guide"
+  },
+  {
+   "q": "Comment s'appelle l'hymne national français ?",
+   "variantes": [
+    "Écrit à Strasbourg, il porte le nom d'une autre ville : …"
+   ],
+   "bonne": "La Marseillaise",
+   "fausses": [
+    "La Parisienne",
+    "Le Chant du départ",
+    "La Madelon",
+    "L'Internationale",
+    "La Brabançonne"
+   ],
+   "image": "/visuels/q/france-24.webp"
+  },
+  {
+   "q": "Biarritz est au bord de…",
+   "variantes": [
+    "À Biarritz, on surfe sur…"
+   ],
+   "bonne": "L'océan Atlantique",
+   "fausses": [
+    "La Méditerranée",
+    "La Manche",
+    "La mer du Nord",
+    "Un lac",
+    "La Garonne"
+   ],
+   "image": "/visuels/q/france-25.webp",
+   "photo": "biarritz"
+  },
+  {
+   "q": "La plus haute dune d'Europe, c'est la dune du…",
+   "variantes": [
+    "Cent mètres de sable avec vue sur l'océan : la dune du…"
+   ],
+   "bonne": "Pilat",
+   "fausses": [
+    "Touquet",
+    "Marquenterre",
+    "Cap Ferret",
+    "Grau-du-Roi",
+    "Mont-Dore"
+   ],
+   "image": "/visuels/q/france-26.webp",
+   "photo": "pilat"
+  },
+  {
+   "q": "Quel viaduc passe très haut au-dessus du Tarn ?",
+   "variantes": [
+    "Plus haut que la tour Eiffel, au-dessus du Tarn, c'est le viaduc de…"
+   ],
+   "bonne": "Millau",
+   "fausses": [
+    "Garabit",
+    "Morlaix",
+    "Chaumont",
+    "Barentin",
+    "Viaur"
+   ],
+   "image": "/visuels/q/france-27.webp"
+  }
+ ]
 }

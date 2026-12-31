@@ -1,37 +1,445 @@
 {
-  "nom": "Drôles de bêtes",
-  "emoji": "🦉",
-  "couleur": "#6CC24A",
-  "ordre": 33,
-  "description": "Des cris, des pattes et des records.",
-  "ambiance": {"couleurs": ["#3E9B5A", "#F2B430"], "motif": "bulles"},
-  "questions": [
-    {"q": "Combien de pattes a une araignée ?", "variantes": ["Elle est au plafond, juste au-dessus de toi. Combien de pattes ?"], "bonne": "8", "fausses": ["6", "10", "4", "12", "100"], "image": "/visuels/q/animaux-01.webp"},
-    {"q": "Comment s'appelle le cri du cerf ?", "variantes": ["En automne, dans la forêt, le cerf…"], "bonne": "Le brame", "fausses": ["Le hennissement", "Le barrissement", "Le glapissement", "Le braiment", "Le feulement"], "image": "/visuels/q/animaux-02.webp"},
-    {"q": "Comment s'appelle le petit du sanglier ?", "variantes": ["Rayé et mignon, mais sa mère est derrière toi : c'est un…"], "bonne": "Marcassin", "fausses": ["Faon", "Ourson", "Levraut", "Porcelet", "Louveteau"], "image": "/visuels/q/animaux-03.webp"},
-    {"q": "Quel oiseau peut voler en arrière ?", "variantes": ["Il pèse trois fois rien et fait marche arrière en vol : …"], "bonne": "Le colibri", "fausses": ["L'aigle", "Le pigeon", "L'hirondelle", "La mouette", "Le moineau"], "image": "/visuels/q/animaux-04.webp"},
-    {"q": "Quel mammifère pond des œufs ?", "variantes": ["Bec de canard, queue de castor, et il pond. C'est…"], "bonne": "L'ornithorynque", "fausses": ["Le koala", "La chauve-souris", "Le dauphin", "Le hérisson", "Le castor"], "image": "/visuels/q/animaux-05.webp"},
-    {"q": "Combien de bosses a un dromadaire ?", "variantes": ["Le chameau en a deux. Et le dromadaire ?"], "bonne": "Une", "fausses": ["Deux", "Trois", "Aucune", "Quatre", "Cinq"], "image": "/visuels/q/animaux-06.webp"},
-    {"q": "Quel animal ne vit pas du tout en Antarctique ?", "variantes": ["Cherche l'intrus : lequel n'habite pas au pôle Sud ?"], "bonne": "L'ours polaire", "fausses": ["Le manchot empereur", "Le phoque de Weddell", "L'orque", "Le krill", "Le pétrel"], "info": "Lui, il vit au pôle Nord.", "image": "/visuels/q/animaux-07.webp"},
-    {"q": "Quel animal dort la tête en bas ?", "variantes": ["Accrochée au plafond, elle dort toute la journée : c'est la…"], "bonne": "Chauve-souris", "fausses": ["Chouette", "Girafe", "Marmotte", "Fouine", "Taupe"], "image": "/visuels/q/animaux-08.webp"},
-    {"q": "De quoi est fait le squelette du requin ?", "variantes": ["Pas un seul os dans le corps du requin. Tout est en…"], "bonne": "Cartilage", "fausses": ["Ivoire", "Corne", "Os creux", "Écailles", "Corail"], "image": "/visuels/q/animaux-09.webp"},
-    {"q": "Quel est l'oiseau le plus rapide en piqué ?", "variantes": ["Plus de 300 km/h quand il fond sur sa proie : …"], "bonne": "Le faucon pèlerin", "fausses": ["L'aigle royal", "Le martinet", "L'autruche", "Le condor", "La buse"], "image": "/visuels/q/animaux-10.webp"},
-    {"q": "Combien de temps dure la grossesse d'une éléphante ?", "variantes": ["Une maman éléphant attend son petit pendant environ…"], "bonne": "22 mois", "fausses": ["9 mois", "12 mois", "6 mois", "36 mois", "4 mois"], "image": "/visuels/q/animaux-11.webp"},
-    {"q": "Chez l'hippocampe, qui porte les petits ?", "variantes": ["Chez les hippocampes, celui qui a le gros ventre, c'est…"], "bonne": "Le père", "fausses": ["La mère", "La grand-mère", "Le plus vieux", "Personne", "Tout le groupe"], "image": "/visuels/q/animaux-12.webp"},
-    {"q": "Que mange presque uniquement le panda ?", "variantes": ["Il y passe douze heures par jour. Le panda mange…"], "bonne": "Du bambou", "fausses": ["De l'eucalyptus", "Des pommes", "Du miel", "Du poisson", "Des noix"], "image": "/visuels/q/animaux-13.webp"},
-    {"q": "Et le koala, de quoi se nourrit-il ?", "variantes": ["Le koala dort vingt heures par jour et se nourrit de feuilles…"], "bonne": "D'eucalyptus", "fausses": ["De bambou", "De chêne", "De vigne", "De palmier", "De salade"], "image": "/visuels/q/animaux-14.webp"},
-    {"q": "Un groupe de loups, ça s'appelle…", "variantes": ["Les loups vivent et chassent en…"], "bonne": "Meute", "fausses": ["Troupeau", "Essaim", "Banc", "Horde", "Nuée"], "image": "/visuels/q/animaux-15.webp"},
-    {"q": "Combien de vertèbres a le cou d'une girafe ?", "variantes": ["Le cou de la girafe a autant de vertèbres que le tien, soit…"], "bonne": "7", "fausses": ["14", "21", "33", "50", "3"], "image": "/visuels/q/animaux-16.webp"},
-    {"q": "Quel animal construit des barrages ?", "variantes": ["Il coupe des arbres avec ses dents et inonde la rivière : …"], "bonne": "Le castor", "fausses": ["La loutre", "Le ragondin", "Le blaireau", "L'écureuil", "La marmotte"], "image": "/visuels/q/animaux-17.webp"},
-    {"q": "Pourquoi le flamant rose est-il rose ?", "variantes": ["Sa couleur vient de…"], "bonne": "Ce qu'il mange", "fausses": ["Coups de soleil", "Son âge", "Sa timidité", "Sel de mer", "Son sang"], "info": "Des petites crevettes et des algues pleines de pigments.", "image": "/visuels/q/animaux-18.webp"},
-    {"q": "Quel est le plus gros oiseau du monde ?", "variantes": ["Il ne vole pas, mais il court à 70 km/h : …"], "bonne": "L'autruche", "fausses": ["L'aigle", "Le condor", "Le casoar", "Le cygne", "Le pélican"], "image": "/visuels/q/animaux-19.webp"},
-    {"q": "Combien d'ailes a une abeille ?", "variantes": ["Regarde bien une abeille : elle a… ailes."], "bonne": "4", "fausses": ["2", "6", "8", "1", "3"], "image": "/visuels/q/animaux-20.webp"},
-    {"q": "Environ combien de dents a un escargot de jardin ?", "variantes": ["L'escargot râpe ta salade avec environ… dents."], "bonne": "14 000", "fausses": ["Aucune", "4", "32", "120", "500"], "info": "Elles sont minuscules et rangées sur sa langue.", "image": "/visuels/q/animaux-21.webp"},
-    {"q": "Comment s'appelle la femelle du sanglier ?", "variantes": ["Le sanglier, le marcassin et…"], "bonne": "La laie", "fausses": ["La biche", "La truie", "La hase", "La chevrette", "La renarde"], "image": "/visuels/q/animaux-22.webp"},
-    {"q": "La femelle du cheval, c'est…", "variantes": ["L'étalon, le poulain et…"], "bonne": "La jument", "fausses": ["La pouliche", "L'ânesse", "La mule", "La vache", "La brebis"], "image": "/visuels/q/animaux-23.webp"},
-    {"q": "Grâce à ses plumes toutes douces, le hibou peut…", "variantes": ["Le hibou a des plumes très douces pour…"], "bonne": "Voler sans bruit", "fausses": ["Avoir chaud l'été", "Flotter sur l'eau", "Briller dans le noir", "Attirer les souris", "Dormir debout"], "image": "/visuels/q/animaux-24.webp"},
-    {"q": "Combien de temps un chat dort-il par jour, environ ?", "variantes": ["Ton chat est crevé. Normal, il dort environ… par jour."], "bonne": "15 heures", "fausses": ["5 heures", "8 heures", "3 heures", "23 heures", "1 heure"], "image": "/visuels/q/animaux-25.webp"},
-    {"q": "Comment appelle-t-on un lapin femelle ?", "variantes": ["Le lapin, les lapereaux et…"], "bonne": "La lapine", "fausses": ["La hase", "La laponne", "La lapinelle", "La garenne", "La belette"], "info": "La hase, c'est la femelle du lièvre.", "image": "/visuels/q/animaux-26.webp"},
-    {"q": "Quel animal vit le plus vieux ?", "variantes": ["Une de ces bêtes a dépassé 190 ans. Laquelle ?"], "bonne": "La tortue géante", "fausses": ["L'éléphant", "Le perroquet", "Le cheval", "Le crocodile", "Le gorille"], "info": "Jonathan, une tortue des Seychelles, est né vers 1832.", "image": "/visuels/q/animaux-27.webp"}
-  ]
+ "nom": "Drôles de bêtes",
+ "emoji": "🦉",
+ "couleur": "#6CC24A",
+ "ordre": 33,
+ "description": "Des cris, des pattes et des records.",
+ "ambiance": {
+  "couleurs": [
+   "#3E9B5A",
+   "#F2B430"
+  ],
+  "motif": "bulles"
+ },
+ "questions": [
+  {
+   "q": "Combien de pattes a une araignée ?",
+   "variantes": [
+    "Elle est au plafond, juste au-dessus de toi. Combien de pattes ?"
+   ],
+   "bonne": "8",
+   "fausses": [
+    "6",
+    "10",
+    "4",
+    "12",
+    "100"
+   ],
+   "image": "/visuels/q/animaux-01.webp",
+   "photo": "toile"
+  },
+  {
+   "q": "Comment s'appelle le cri du cerf ?",
+   "variantes": [
+    "En automne, dans la forêt, le cerf…"
+   ],
+   "bonne": "Le brame",
+   "fausses": [
+    "Le hennissement",
+    "Le barrissement",
+    "Le glapissement",
+    "Le braiment",
+    "Le feulement"
+   ],
+   "image": "/visuels/q/animaux-02.webp",
+   "photo": "cerf"
+  },
+  {
+   "q": "Comment s'appelle le petit du sanglier ?",
+   "variantes": [
+    "Rayé et mignon, mais sa mère est derrière toi : c'est un…"
+   ],
+   "bonne": "Marcassin",
+   "fausses": [
+    "Faon",
+    "Ourson",
+    "Levraut",
+    "Porcelet",
+    "Louveteau"
+   ],
+   "image": "/visuels/q/animaux-03.webp",
+   "photo": "sanglier"
+  },
+  {
+   "q": "Quel oiseau peut voler en arrière ?",
+   "variantes": [
+    "Il pèse trois fois rien et fait marche arrière en vol : …"
+   ],
+   "bonne": "Le colibri",
+   "fausses": [
+    "L'aigle",
+    "Le pigeon",
+    "L'hirondelle",
+    "La mouette",
+    "Le moineau"
+   ],
+   "image": "/visuels/q/animaux-04.webp"
+  },
+  {
+   "q": "Quel mammifère pond des œufs ?",
+   "variantes": [
+    "Bec de canard, queue de castor, et il pond. C'est…"
+   ],
+   "bonne": "L'ornithorynque",
+   "fausses": [
+    "Le koala",
+    "La chauve-souris",
+    "Le dauphin",
+    "Le hérisson",
+    "Le castor"
+   ],
+   "image": "/visuels/q/animaux-05.webp"
+  },
+  {
+   "q": "Combien de bosses a un dromadaire ?",
+   "variantes": [
+    "Le chameau en a deux. Et le dromadaire ?"
+   ],
+   "bonne": "Une",
+   "fausses": [
+    "Deux",
+    "Trois",
+    "Aucune",
+    "Quatre",
+    "Cinq"
+   ],
+   "image": "/visuels/q/animaux-06.webp"
+  },
+  {
+   "q": "Quel animal ne vit pas du tout en Antarctique ?",
+   "variantes": [
+    "Cherche l'intrus : lequel n'habite pas au pôle Sud ?"
+   ],
+   "bonne": "L'ours polaire",
+   "fausses": [
+    "Le manchot empereur",
+    "Le phoque de Weddell",
+    "L'orque",
+    "Le krill",
+    "Le pétrel"
+   ],
+   "info": "Lui, il vit au pôle Nord.",
+   "image": "/visuels/q/animaux-07.webp",
+   "photo": "iceberg"
+  },
+  {
+   "q": "Quel animal dort la tête en bas ?",
+   "variantes": [
+    "Accrochée au plafond, elle dort toute la journée : c'est la…"
+   ],
+   "bonne": "Chauve-souris",
+   "fausses": [
+    "Chouette",
+    "Girafe",
+    "Marmotte",
+    "Fouine",
+    "Taupe"
+   ],
+   "image": "/visuels/q/animaux-08.webp"
+  },
+  {
+   "q": "De quoi est fait le squelette du requin ?",
+   "variantes": [
+    "Pas un seul os dans le corps du requin. Tout est en…"
+   ],
+   "bonne": "Cartilage",
+   "fausses": [
+    "Ivoire",
+    "Corne",
+    "Os creux",
+    "Écailles",
+    "Corail"
+   ],
+   "image": "/visuels/q/animaux-09.webp",
+   "photo": "requin"
+  },
+  {
+   "q": "Quel est l'oiseau le plus rapide en piqué ?",
+   "variantes": [
+    "Plus de 300 km/h quand il fond sur sa proie : …"
+   ],
+   "bonne": "Le faucon pèlerin",
+   "fausses": [
+    "L'aigle royal",
+    "Le martinet",
+    "L'autruche",
+    "Le condor",
+    "La buse"
+   ],
+   "image": "/visuels/q/animaux-10.webp"
+  },
+  {
+   "q": "Combien de temps dure la grossesse d'une éléphante ?",
+   "variantes": [
+    "Une maman éléphant attend son petit pendant environ…"
+   ],
+   "bonne": "22 mois",
+   "fausses": [
+    "9 mois",
+    "12 mois",
+    "6 mois",
+    "36 mois",
+    "4 mois"
+   ],
+   "image": "/visuels/q/animaux-11.webp",
+   "photo": "elephant"
+  },
+  {
+   "q": "Chez l'hippocampe, qui porte les petits ?",
+   "variantes": [
+    "Chez les hippocampes, celui qui a le gros ventre, c'est…"
+   ],
+   "bonne": "Le père",
+   "fausses": [
+    "La mère",
+    "La grand-mère",
+    "Le plus vieux",
+    "Personne",
+    "Tout le groupe"
+   ],
+   "image": "/visuels/q/animaux-12.webp",
+   "photo": "hippocampe"
+  },
+  {
+   "q": "Que mange presque uniquement le panda ?",
+   "variantes": [
+    "Il y passe douze heures par jour. Le panda mange…"
+   ],
+   "bonne": "Du bambou",
+   "fausses": [
+    "De l'eucalyptus",
+    "Des pommes",
+    "Du miel",
+    "Du poisson",
+    "Des noix"
+   ],
+   "image": "/visuels/q/animaux-13.webp",
+   "photo": "panda"
+  },
+  {
+   "q": "Et le koala, de quoi se nourrit-il ?",
+   "variantes": [
+    "Le koala dort vingt heures par jour et se nourrit de feuilles…"
+   ],
+   "bonne": "D'eucalyptus",
+   "fausses": [
+    "De bambou",
+    "De chêne",
+    "De vigne",
+    "De palmier",
+    "De salade"
+   ],
+   "image": "/visuels/q/animaux-14.webp",
+   "photo": "koala"
+  },
+  {
+   "q": "Un groupe de loups, ça s'appelle…",
+   "variantes": [
+    "Les loups vivent et chassent en…"
+   ],
+   "bonne": "Meute",
+   "fausses": [
+    "Troupeau",
+    "Essaim",
+    "Banc",
+    "Horde",
+    "Nuée"
+   ],
+   "image": "/visuels/q/animaux-15.webp",
+   "photo": "loup"
+  },
+  {
+   "q": "Combien de vertèbres a le cou d'une girafe ?",
+   "variantes": [
+    "Le cou de la girafe a autant de vertèbres que le tien, soit…"
+   ],
+   "bonne": "7",
+   "fausses": [
+    "14",
+    "21",
+    "33",
+    "50",
+    "3"
+   ],
+   "image": "/visuels/q/animaux-16.webp",
+   "photo": "girafe"
+  },
+  {
+   "q": "Quel animal construit des barrages ?",
+   "variantes": [
+    "Il coupe des arbres avec ses dents et inonde la rivière : …"
+   ],
+   "bonne": "Le castor",
+   "fausses": [
+    "La loutre",
+    "Le ragondin",
+    "Le blaireau",
+    "L'écureuil",
+    "La marmotte"
+   ],
+   "image": "/visuels/q/animaux-17.webp",
+   "photo": "barrage-castor"
+  },
+  {
+   "q": "Pourquoi le flamant rose est-il rose ?",
+   "variantes": [
+    "Sa couleur vient de…"
+   ],
+   "bonne": "Ce qu'il mange",
+   "fausses": [
+    "Coups de soleil",
+    "Son âge",
+    "Sa timidité",
+    "Sel de mer",
+    "Son sang"
+   ],
+   "info": "Des petites crevettes et des algues pleines de pigments.",
+   "image": "/visuels/q/animaux-18.webp",
+   "photo": "flamant"
+  },
+  {
+   "q": "Quel est le plus gros oiseau du monde ?",
+   "variantes": [
+    "Il ne vole pas, mais il court à 70 km/h : …"
+   ],
+   "bonne": "L'autruche",
+   "fausses": [
+    "L'aigle",
+    "Le condor",
+    "Le casoar",
+    "Le cygne",
+    "Le pélican"
+   ],
+   "image": "/visuels/q/animaux-19.webp"
+  },
+  {
+   "q": "Combien d'ailes a une abeille ?",
+   "variantes": [
+    "Regarde bien une abeille : elle a… ailes."
+   ],
+   "bonne": "4",
+   "fausses": [
+    "2",
+    "6",
+    "8",
+    "1",
+    "3"
+   ],
+   "image": "/visuels/q/animaux-20.webp",
+   "photo": "abeille"
+  },
+  {
+   "q": "Environ combien de dents a un escargot de jardin ?",
+   "variantes": [
+    "L'escargot râpe ta salade avec environ… dents."
+   ],
+   "bonne": "14 000",
+   "fausses": [
+    "Aucune",
+    "4",
+    "32",
+    "120",
+    "500"
+   ],
+   "info": "Elles sont minuscules et rangées sur sa langue.",
+   "image": "/visuels/q/animaux-21.webp",
+   "photo": "escargot"
+  },
+  {
+   "q": "Comment s'appelle la femelle du sanglier ?",
+   "variantes": [
+    "Le sanglier, le marcassin et…"
+   ],
+   "bonne": "La laie",
+   "fausses": [
+    "La biche",
+    "La truie",
+    "La hase",
+    "La chevrette",
+    "La renarde"
+   ],
+   "image": "/visuels/q/animaux-22.webp"
+  },
+  {
+   "q": "La femelle du cheval, c'est…",
+   "variantes": [
+    "L'étalon, le poulain et…"
+   ],
+   "bonne": "La jument",
+   "fausses": [
+    "La pouliche",
+    "L'ânesse",
+    "La mule",
+    "La vache",
+    "La brebis"
+   ],
+   "image": "/visuels/q/animaux-23.webp",
+   "photo": "cheval"
+  },
+  {
+   "q": "Grâce à ses plumes toutes douces, le hibou peut…",
+   "variantes": [
+    "Le hibou a des plumes très douces pour…"
+   ],
+   "bonne": "Voler sans bruit",
+   "fausses": [
+    "Avoir chaud l'été",
+    "Flotter sur l'eau",
+    "Briller dans le noir",
+    "Attirer les souris",
+    "Dormir debout"
+   ],
+   "image": "/visuels/q/animaux-24.webp",
+   "photo": "hibou"
+  },
+  {
+   "q": "Combien de temps un chat dort-il par jour, environ ?",
+   "variantes": [
+    "Ton chat est crevé. Normal, il dort environ… par jour."
+   ],
+   "bonne": "15 heures",
+   "fausses": [
+    "5 heures",
+    "8 heures",
+    "3 heures",
+    "23 heures",
+    "1 heure"
+   ],
+   "image": "/visuels/q/animaux-25.webp",
+   "photo": "chat-dort"
+  },
+  {
+   "q": "Comment appelle-t-on un lapin femelle ?",
+   "variantes": [
+    "Le lapin, les lapereaux et…"
+   ],
+   "bonne": "La lapine",
+   "fausses": [
+    "La hase",
+    "La laponne",
+    "La lapinelle",
+    "La garenne",
+    "La belette"
+   ],
+   "info": "La hase, c'est la femelle du lièvre.",
+   "image": "/visuels/q/animaux-26.webp",
+   "photo": "lapin"
+  },
+  {
+   "q": "Quel animal vit le plus vieux ?",
+   "variantes": [
+    "Une de ces bêtes a dépassé 190 ans. Laquelle ?"
+   ],
+   "bonne": "La tortue géante",
+   "fausses": [
+    "L'éléphant",
+    "Le perroquet",
+    "Le cheval",
+    "Le crocodile",
+    "Le gorille"
+   ],
+   "info": "Jonathan, une tortue des Seychelles, est né vers 1832.",
+   "image": "/visuels/q/animaux-27.webp"
+  }
+ ]
 }

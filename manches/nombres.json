@@ -7,7 +7,8 @@
   "pas": 5,
   "unite": "marches",
   "info": "Mais le public s'arrête au deuxième étage : 674 marches.",
-  "image": "/visuels/q/nb-01.webp"
+  "image": "/visuels/q/nb-01.webp",
+  "photo": "eiffel"
  },
  {
   "q": "Combien d'années a duré la guerre de Cent Ans ?",
@@ -37,7 +38,8 @@
   "pas": 5,
   "unite": "kg",
   "info": "À peu près le poids de deux personnes et demie.",
-  "image": "/visuels/q/nb-04.webp"
+  "image": "/visuels/q/nb-04.webp",
+  "photo": "baleine"
  },
  {
   "q": "Quelle est la hauteur de l'Everest, en mètres ?",
@@ -47,7 +49,8 @@
   "pas": 10,
   "unite": "m",
   "info": "",
-  "image": "/visuels/q/nb-05.webp"
+  "image": "/visuels/q/nb-05.webp",
+  "photo": "everest"
  },
  {
   "q": "Combien de kilomètres séparent Valence de Marseille par la route, à peu près ?",
@@ -77,7 +80,8 @@
   "pas": 1,
   "unite": "touches",
   "info": "52 blanches et 36 noires.",
-  "image": "/visuels/q/nb-08.webp"
+  "image": "/visuels/q/nb-08.webp",
+  "photo": "piano"
  },
  {
   "q": "Combien de litres d'eau faut-il pour une chasse d'eau classique ?",
@@ -97,7 +101,8 @@
   "pas": 5000,
   "unite": "km",
   "info": "Trente Terres mises côte à côte.",
-  "image": "/visuels/q/nb-10.webp"
+  "image": "/visuels/q/nb-10.webp",
+  "photo": "lever-terre"
  },
  {
   "q": "Combien de cases a un plateau d'échecs ?",
@@ -107,7 +112,8 @@
   "pas": 1,
   "unite": "cases",
   "info": "",
-  "image": "/visuels/q/nb-11.webp"
+  "image": "/visuels/q/nb-11.webp",
+  "photo": "echecs"
  },
  {
   "q": "Combien de dents peut avoir un grand requin blanc, en tout ?",
@@ -117,7 +123,8 @@
   "pas": 10,
   "unite": "dents",
   "info": "Rangées sur plusieurs lignes, en réserve.",
-  "image": "/visuels/q/nb-12.webp"
+  "image": "/visuels/q/nb-12.webp",
+  "photo": "requin"
  },
  {
   "q": "À quelle vitesse court Usain Bolt au plus vite, en km/h ?",
@@ -147,7 +154,8 @@
   "pas": 1,
   "unite": "heures",
   "info": "",
-  "image": "/visuels/q/nb-15.webp"
+  "image": "/visuels/q/nb-15.webp",
+  "photo": "koala"
  },
  {
   "q": "Combien de temps dure « Titanic », en minutes ?",
@@ -167,7 +175,8 @@
   "pas": 1,
   "unite": "kg",
   "info": "Environ. On est très forts.",
-  "image": "/visuels/q/nb-17.webp"
+  "image": "/visuels/q/nb-17.webp",
+  "photo": "fromage"
  },
  {
   "q": "Combien de points a un permis après trois ans sans faute ?",
@@ -197,7 +206,8 @@
   "pas": 1,
   "unite": "jours",
   "info": "",
-  "image": "/visuels/q/nb-20.webp"
+  "image": "/visuels/q/nb-20.webp",
+  "photo": "terre"
  },
  {
   "q": "Combien de muscles a le corps humain, environ ?",
@@ -217,7 +227,8 @@
   "pas": 100,
   "unite": "°C",
   "info": "",
-  "image": "/visuels/q/nb-22.webp"
+  "image": "/visuels/q/nb-22.webp",
+  "photo": "soleil"
  },
  {
   "q": "Combien de francs fallait-il pour faire 100 euros ?",
@@ -237,7 +248,8 @@
   "pas": 10,
   "unite": "km",
   "info": "Du glacier, en Suisse, jusqu'à la mer.",
-  "image": "/visuels/q/nb-24.webp"
+  "image": "/visuels/q/nb-24.webp",
+  "photo": "avignon-pont"
  },
  {
   "q": "Quel âge avait Louis XIV quand il est devenu roi ?",
@@ -247,7 +259,8 @@
   "pas": 1,
   "unite": "ans",
   "info": "Quatre ans et huit mois.",
-  "image": "/visuels/q/nb-25.webp"
+  "image": "/visuels/q/nb-25.webp",
+  "photo": "louis-xiv"
  },
  {
   "q": "Combien de temps cuit une dinde de 3 kilos au four, en minutes ?",
@@ -257,7 +270,8 @@
   "pas": 5,
   "unite": "minutes",
   "info": "Environ 25 minutes par livre.",
-  "image": "/visuels/q/nb-26.webp"
+  "image": "/visuels/q/nb-26.webp",
+  "photo": "dinde"
  },
  {
   "q": "Combien de rennes tirent le traîneau, Rudolph compris ?",
@@ -267,7 +281,8 @@
   "pas": 1,
   "unite": "rennes",
   "info": "",
-  "image": "/visuels/q/nb-27.webp"
+  "image": "/visuels/q/nb-27.webp",
+  "photo": "renne"
  },
  {
   "q": "En quelle année est sorti le premier GTA ?",
@@ -297,7 +312,8 @@
   "pas": 1,
   "unite": "cm",
   "info": "Forest, en Australie : presque deux étages.",
-  "image": "/visuels/q/nb-30.webp"
+  "image": "/visuels/q/nb-30.webp",
+  "photo": "girafe"
  },
  {
   "q": "Combien de battements par minute fait le cœur d'une souris ?",
@@ -307,7 +323,8 @@
   "pas": 10,
   "unite": "battements",
   "info": "",
-  "image": "/visuels/q/nb-31.webp"
+  "image": "/visuels/q/nb-31.webp",
+  "photo": "souris"
  },
  {
   "q": "Combien d'éléments compte le tableau périodique ?",
@@ -327,7 +344,8 @@
   "pas": 500,
   "unite": "km",
   "info": "",
-  "image": "/visuels/q/nb-33.webp"
+  "image": "/visuels/q/nb-33.webp",
+  "photo": "terre"
  },
  {
   "q": "Combien de satellites naturels, donc de lunes, a Mars ?",
@@ -337,7 +355,8 @@
   "pas": 1,
   "unite": "lunes",
   "info": "Phobos et Déimos.",
-  "image": "/visuels/q/nb-34.webp"
+  "image": "/visuels/q/nb-34.webp",
+  "photo": "mars"
  },
  {
   "q": "Combien de secondes y a-t-il dans une heure ?",
@@ -357,7 +376,8 @@
   "pas": 1,
   "unite": "m",
   "info": "",
-  "image": "/visuels/q/nb-36.webp"
+  "image": "/visuels/q/nb-36.webp",
+  "photo": "statue-liberte"
  },
  {
   "q": "Combien de touches de piano faut-il pour faire une octave, du do au si, noires comprises ?",
@@ -367,7 +387,8 @@
   "pas": 1,
   "unite": "touches",
   "info": "Sept blanches et cinq noires.",
-  "image": "/visuels/q/nb-37.webp"
+  "image": "/visuels/q/nb-37.webp",
+  "photo": "piano"
  },
  {
   "q": "Combien de communes y a-t-il en France, environ ?",
@@ -387,7 +408,8 @@
   "pas": 100,
   "unite": "langues",
   "info": "Et la moitié risque de disparaître.",
-  "image": "/visuels/q/nb-39.webp"
+  "image": "/visuels/q/nb-39.webp",
+  "photo": "babel"
  },
  {
   "q": "Combien de mètres de haut fait la tour Eiffel, antennes comprises ?",
@@ -397,7 +419,8 @@
   "pas": 5,
   "unite": "m",
   "info": "Six de plus qu'avant 2022, grâce à sa nouvelle antenne.",
-  "image": "/visuels/q/nb-40.webp"
+  "image": "/visuels/q/nb-40.webp",
+  "photo": "eiffel"
  },
  {
   "q": "Combien d'œufs pond une bonne poule en un an, environ ?",
@@ -407,7 +430,8 @@
   "pas": 10,
   "unite": "œufs",
   "info": "Presque un par jour. Respect.",
-  "image": "/visuels/q/nb-41.webp"
+  "image": "/visuels/q/nb-41.webp",
+  "photo": "poule"
  },
  {
   "q": "Combien de lettres a le mot « anticonstitutionnellement » ?",
@@ -427,7 +451,8 @@
   "pas": 1,
   "unite": "",
   "info": "Neil Armstrong, le 21 juillet, heure française.",
-  "image": "/visuels/q/nb-43.webp"
+  "image": "/visuels/q/nb-43.webp",
+  "photo": "empreinte-lune"
  },
  {
   "q": "En quelle année est tombé le mur de Berlin ?",
@@ -447,7 +472,8 @@
   "pas": 1,
   "unite": "minutes",
   "info": "Huit minutes et vingt secondes.",
-  "image": "/visuels/q/nb-45.webp"
+  "image": "/visuels/q/nb-45.webp",
+  "photo": "lever-soleil"
  },
  {
   "q": "Combien de cartes y a-t-il dans un jeu de tarot ?",
@@ -457,7 +483,8 @@
   "pas": 1,
   "unite": "cartes",
   "info": "L'excuse est comprise.",
-  "image": "/visuels/q/nb-46.webp"
+  "image": "/visuels/q/nb-46.webp",
+  "photo": "tarot"
  },
  {
   "q": "À quelle vitesse tombe un parachutiste avant d'ouvrir, en km/h ?",
@@ -467,7 +494,8 @@
   "pas": 10,
   "unite": "km/h",
   "info": "À plat ventre. Tête en bas, c'est encore plus.",
-  "image": "/visuels/q/nb-47.webp"
+  "image": "/visuels/q/nb-47.webp",
+  "photo": "parachute"
  },
  {
   "q": "Jusqu'à quel âge a vécu Jeanne Calment, la doyenne de l'humanité ?",
@@ -487,7 +515,8 @@
   "pas": 1,
   "unite": "heures",
   "info": "Et le reste du temps, il réclame.",
-  "image": "/visuels/q/nb-49.webp"
+  "image": "/visuels/q/nb-49.webp",
+  "photo": "chat-dort"
  },
  {
   "q": "Combien de places y a-t-il au Stade de France, environ ?",
@@ -517,6 +546,7 @@
   "pas": 1,
   "unite": "heures",
   "info": "Des îles Kiribati aux îles tout à l'est du Pacifique.",
-  "image": "/visuels/q/nb-52.webp"
+  "image": "/visuels/q/nb-52.webp",
+  "photo": "feux"
  }
 ]

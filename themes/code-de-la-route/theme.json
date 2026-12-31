@@ -1,36 +1,455 @@
 {
-  "nom": "Code de la route",
-  "emoji": "🚗",
-  "couleur": "#FF9F1C",
-  "ordre": 50,
-  "description": "Les bases du code, version détente. Attention aux réponses pièges.",
-  "questions": [
-    {"q": "Sur autoroute, par temps sec, on roule au maximum à…", "variantes": ["Il fait beau, l'autoroute est vide. Vitesse maximale ?"], "bonne": "130 km/h", "fausses": ["110 km/h", "150 km/h", "Aussi vite que la voiture veut bien", "120 km/h", "140 km/h", "100 km/h"], "image": "/visuels/q/code-de-la-route-01.webp"},
-    {"q": "Et quand il pleut, toujours sur autoroute ?", "variantes": ["Il pleut sur l'autoroute. On lève le pied jusqu'à…"], "bonne": "110 km/h", "fausses": ["130 km/h", "90 km/h", "On s'arrête et on attend le soleil", "120 km/h", "80 km/h", "50 km/h"], "image": "/visuels/q/code-de-la-route-02.webp"},
-    {"q": "À quoi sert la bande d'arrêt d'urgence ?", "variantes": ["Quand a-t-on le droit de s'arrêter sur la bande d'arrêt d'urgence ?"], "bonne": "À s'arrêter en cas de panne ou d'urgence", "fausses": ["À doubler les bouchons", "À pique-niquer", "À faire une petite sieste", "À téléphoner tranquille", "À attendre un ami", "À regarder le paysage"], "image": "/visuels/q/code-de-la-route-03.webp"},
-    {"q": "Le feu passe à l'orange. Que fais-tu ?", "variantes": ["Feu orange devant toi. Bonne réaction ?"], "bonne": "Je m'arrête, sauf si freiner serait dangereux", "fausses": ["J'accélère à fond", "Je klaxonne", "Je ferme les yeux et je passe", "Je change de file", "Je fais un appel de phares", "Je demande à mon passager"], "image": "/visuels/q/code-de-la-route-04.webp"},
-    {"q": "Dans un rond-point, qui a la priorité ?", "variantes": ["Tu arrives à un carrefour à sens giratoire. Tu laisses passer…"], "bonne": "Ceux qui sont déjà dedans", "fausses": ["Ceux qui arrivent", "Le plus gros véhicule", "Celui qui klaxonne le plus fort", "Les voitures rouges", "Les plus pressés", "Personne, c'est chacun pour soi"], "image": "/visuels/q/code-de-la-route-05.webp"},
-    {"q": "Quel taux d'alcool maximum pour un jeune conducteur ?", "variantes": ["Permis probatoire : combien d'alcool dans le sang au maximum ?"], "bonne": "0,2 g par litre de sang", "fausses": ["0,5 g par litre", "0,8 g par litre", "Un verre par passager", "1 g par litre", "0,4 g par litre", "Deux bières, pas plus"], "info": "Autant dire zéro verre.", "image": "/visuels/q/code-de-la-route-06.webp"},
-    {"q": "Et pour un conducteur confirmé, le taux d'alcool maximum est de…", "variantes": ["Permis depuis dix ans. Limite d'alcool dans le sang ?"], "bonne": "0,5 g par litre de sang", "fausses": ["0,2 g par litre", "0,8 g par litre", "1,2 g par litre", "1 g par litre", "Ça dépend du poids de la voiture", "Il n'y a pas de limite"], "image": "/visuels/q/code-de-la-route-07.webp"},
-    {"q": "Combien de points sur un permis tout neuf ?", "variantes": ["Tu viens d'avoir ton permis. Combien de points dessus ?"], "bonne": "6", "fausses": ["12", "10", "3", "8", "20", "0"], "info": "On monte à 12 à la fin de la période probatoire.", "image": "/visuels/q/code-de-la-route-08.webp"},
-    {"q": "Combien de points compte un permis au maximum ?", "variantes": ["Un conducteur modèle garde combien de points ?"], "bonne": "12", "fausses": ["6", "10", "20", "15", "8", "100"], "image": "/visuels/q/code-de-la-route-09.webp"},
-    {"q": "Téléphone tenu en main au volant : que risques-tu ?", "variantes": ["Un SMS au volant, téléphone à la main. L'addition ?"], "bonne": "135 € d'amende et 3 points en moins", "fausses": ["Rien si l'appel est court", "Un simple avertissement", "10 € d'amende", "35 € d'amende seulement", "1 point en moins", "Une photo souvenir"], "image": "/visuels/q/code-de-la-route-10.webp"},
-    {"q": "Un panneau triangulaire bordé de rouge, pointe en bas, signifie…", "variantes": ["Ce panneau pointe vers le bas. Que faire ?"], "bonne": "Cédez le passage", "fausses": ["Stop", "Sens interdit", "Parking gratuit", "Route prioritaire", "Chute de pierres", "Fin d'interdiction"], "image": "/visuels/q/code-de-la-route-11.webp"},
-    {"q": "Un panneau rond à fond bleu annonce…", "variantes": ["Rond et bleu : ce type de panneau donne…"], "bonne": "Une obligation", "fausses": ["Un danger", "Une interdiction", "Une aire de repos", "Un parking", "Une piscine", "Une fin de zone"], "image": "/visuels/q/code-de-la-route-12.webp"},
-    {"q": "Un panneau triangulaire pointe en haut, bordé de rouge, annonce…", "variantes": ["Un triangle rouge pointe en haut prévient d'…"], "bonne": "Un danger", "fausses": ["Une obligation", "Une autoroute", "Un hôpital", "Une interdiction de doubler", "Une zone gratuite", "Un restaurant"], "image": "/visuels/q/code-de-la-route-13.webp"},
-    {"q": "Rond rouge avec une barre blanche horizontale : c'est…", "variantes": ["Tu vois ce rond rouge barré de blanc. Tu ne dois pas…"], "bonne": "Sens interdit", "fausses": ["Stationnement interdit", "Fin de chantier", "Demi-tour conseillé", "Passage piéton", "Voie sans issue", "Péage"], "image": "/visuels/q/code-de-la-route-14.webp"},
-    {"q": "Qu'est-il obligatoire d'avoir dans sa voiture ?", "variantes": ["La police contrôle ton coffre. Que dois-tu avoir ?"], "bonne": "Un gilet jaune et un triangle", "fausses": ["Un extincteur et une pelle", "Une roue de secours et des chaînes", "Un sapin qui sent bon", "Un parapluie et une lampe", "Une couverture et un thermos", "Un cric et des gants"], "image": "/visuels/q/code-de-la-route-15.webp"},
-    {"q": "En ville, la vitesse est limitée en général à…", "variantes": ["Panneau d'entrée d'agglomération, rien d'autre. Vitesse maximale ?"], "bonne": "50 km/h", "fausses": ["30 km/h partout", "70 km/h", "90 km/h", "60 km/h", "45 km/h", "80 km/h"], "image": "/visuels/q/code-de-la-route-16.webp"},
-    {"q": "Sur une route à double sens sans séparateur, la vitesse maximale est en général de…", "variantes": ["Petite route de campagne à double sens. En général, on roule au maximum à…"], "bonne": "80 km/h", "fausses": ["110 km/h", "130 km/h", "50 km/h", "100 km/h", "70 km/h", "120 km/h"], "info": "Certains départements ont remis 90 km/h sur une partie de leurs routes.", "image": "/visuels/q/code-de-la-route-17.webp"},
-    {"q": "Quelle distance garder avec la voiture de devant sur autoroute ?", "variantes": ["Combien d'espace laisses-tu devant toi sur l'autoroute ?"], "bonne": "Au moins deux secondes, soit deux traits", "fausses": ["Une longueur de voiture", "Assez près pour lire sa plaque", "Pare-chocs contre pare-chocs", "Dix centimètres", "Un kilomètre", "Ça dépend de la musique"], "image": "/visuels/q/code-de-la-route-18.webp"},
-    {"q": "Sur autoroute, sur quelle voie roule-t-on normalement ?", "variantes": ["L'autoroute est vide et compte trois voies. Tu te places sur…"], "bonne": "Celle de droite", "fausses": ["Celle du milieu", "Celle de gauche", "Celle qu'on préfère", "La bande d'arrêt d'urgence", "N'importe laquelle", "À cheval sur deux"], "image": "/visuels/q/code-de-la-route-19.webp"},
-    {"q": "Tu as raté ta sortie d'autoroute. Que fais-tu ?", "variantes": ["« Zut, c'était là ! » La bonne réaction :"], "bonne": "Je continue jusqu'à la sortie suivante", "fausses": ["Une marche arrière discrète", "Un demi-tour rapide", "Je m'arrête pour réfléchir", "Je coupe par le zébra", "Je roule sur l'herbe", "Je recule avec les warnings"], "image": "/visuels/q/code-de-la-route-20.webp"},
-    {"q": "En ville, quand a-t-on le droit de klaxonner ?", "variantes": ["Le klaxon en ville, c'est autorisé…"], "bonne": "Seulement en cas de danger immédiat", "fausses": ["Pour dire bonjour", "Dès que le feu passe au vert", "Quand la chanson est bonne", "Le samedi soir", "Pour appeler un copain", "Quand on est en retard"], "image": "/visuels/q/code-de-la-route-21.webp"},
-    {"q": "Qui doit attacher sa ceinture ?", "variantes": ["Dans la voiture, la ceinture est obligatoire pour…"], "bonne": "Tout le monde, à l'avant comme à l'arrière", "fausses": ["Seulement le conducteur", "Seulement à l'avant", "Seulement sur autoroute", "Seulement les enfants", "Ceux qui ont peur", "Personne en ville"], "image": "/visuels/q/code-de-la-route-22.webp"},
-    {"q": "En France, à partir de quel âge peut-on passer le permis et conduire seul ?", "variantes": ["Depuis 2024, on peut conduire seul en France dès…"], "bonne": "17 ans", "fausses": ["16 ans", "18 ans", "21 ans", "15 ans", "14 ans", "20 ans"], "image": "/visuels/q/code-de-la-route-23.webp"},
-    {"q": "Quel numéro d'urgence marche partout en Europe ?", "variantes": ["Accident en Espagne ou en Allemagne : tu appelles le…"], "bonne": "112", "fausses": ["911", "118", "36 30", "999", "100", "007"], "image": "/visuels/q/code-de-la-route-24.webp"},
-    {"q": "Le feu orange clignote. Que fais-tu ?", "variantes": ["Feu orange clignotant au carrefour :"], "bonne": "Je passe avec prudence, en respectant les priorités", "fausses": ["Je m'arrête et j'attends le vert", "J'accélère", "Je fais demi-tour", "J'appelle la mairie", "J'éteins mes phares", "Je klaxonne en rythme"], "image": "/visuels/q/code-de-la-route-25.webp"},
-    {"q": "Que remplit-on ensemble après un accrochage sans blessé ?", "variantes": ["Deux voitures se touchent, personne n'est blessé. On remplit…"], "bonne": "Un constat amiable", "fausses": ["Un chèque en blanc", "Un arrêt maladie", "Une grille de mots croisés", "Un permis de construire", "Une carte postale", "Un ticket de caisse"], "image": "/visuels/q/code-de-la-route-26.webp"},
-    {"q": "Une ligne blanche continue au milieu de la route, c'est…", "variantes": ["Ligne continue : on peut la franchir ?"], "bonne": "Interdit de la franchir", "fausses": ["Autorisé pour doubler un tracteur", "Une décoration", "Une piste pour vélos", "Autorisé la nuit", "La fin de la route", "Une place de parking"], "image": "/visuels/q/code-de-la-route-27.webp"}
-  ]
+ "nom": "Code de la route",
+ "emoji": "🚗",
+ "couleur": "#FF9F1C",
+ "ordre": 50,
+ "description": "Les bases du code, version détente. Attention aux réponses pièges.",
+ "questions": [
+  {
+   "q": "Sur autoroute, par temps sec, on roule au maximum à…",
+   "variantes": [
+    "Il fait beau, l'autoroute est vide. Vitesse maximale ?"
+   ],
+   "bonne": "130 km/h",
+   "fausses": [
+    "110 km/h",
+    "150 km/h",
+    "Aussi vite que la voiture veut bien",
+    "120 km/h",
+    "140 km/h",
+    "100 km/h"
+   ],
+   "image": "/visuels/q/code-de-la-route-01.webp",
+   "photo": "autoroute"
+  },
+  {
+   "q": "Et quand il pleut, toujours sur autoroute ?",
+   "variantes": [
+    "Il pleut sur l'autoroute. On lève le pied jusqu'à…"
+   ],
+   "bonne": "110 km/h",
+   "fausses": [
+    "130 km/h",
+    "90 km/h",
+    "On s'arrête et on attend le soleil",
+    "120 km/h",
+    "80 km/h",
+    "50 km/h"
+   ],
+   "image": "/visuels/q/code-de-la-route-02.webp"
+  },
+  {
+   "q": "À quoi sert la bande d'arrêt d'urgence ?",
+   "variantes": [
+    "Quand a-t-on le droit de s'arrêter sur la bande d'arrêt d'urgence ?"
+   ],
+   "bonne": "À s'arrêter en cas de panne ou d'urgence",
+   "fausses": [
+    "À doubler les bouchons",
+    "À pique-niquer",
+    "À faire une petite sieste",
+    "À téléphoner tranquille",
+    "À attendre un ami",
+    "À regarder le paysage"
+   ],
+   "image": "/visuels/q/code-de-la-route-03.webp",
+   "photo": "bau"
+  },
+  {
+   "q": "Le feu passe à l'orange. Que fais-tu ?",
+   "variantes": [
+    "Feu orange devant toi. Bonne réaction ?"
+   ],
+   "bonne": "Je m'arrête, sauf si freiner serait dangereux",
+   "fausses": [
+    "J'accélère à fond",
+    "Je klaxonne",
+    "Je ferme les yeux et je passe",
+    "Je change de file",
+    "Je fais un appel de phares",
+    "Je demande à mon passager"
+   ],
+   "image": "/visuels/q/code-de-la-route-04.webp",
+   "photo": "feu"
+  },
+  {
+   "q": "Dans un rond-point, qui a la priorité ?",
+   "variantes": [
+    "Tu arrives à un carrefour à sens giratoire. Tu laisses passer…"
+   ],
+   "bonne": "Ceux qui sont déjà dedans",
+   "fausses": [
+    "Ceux qui arrivent",
+    "Le plus gros véhicule",
+    "Celui qui klaxonne le plus fort",
+    "Les voitures rouges",
+    "Les plus pressés",
+    "Personne, c'est chacun pour soi"
+   ],
+   "image": "/visuels/q/code-de-la-route-05.webp",
+   "photo": "rond-point"
+  },
+  {
+   "q": "Quel taux d'alcool maximum pour un jeune conducteur ?",
+   "variantes": [
+    "Permis probatoire : combien d'alcool dans le sang au maximum ?"
+   ],
+   "bonne": "0,2 g par litre de sang",
+   "fausses": [
+    "0,5 g par litre",
+    "0,8 g par litre",
+    "Un verre par passager",
+    "1 g par litre",
+    "0,4 g par litre",
+    "Deux bières, pas plus"
+   ],
+   "info": "Autant dire zéro verre.",
+   "image": "/visuels/q/code-de-la-route-06.webp",
+   "photo": "ethylotest"
+  },
+  {
+   "q": "Et pour un conducteur confirmé, le taux d'alcool maximum est de…",
+   "variantes": [
+    "Permis depuis dix ans. Limite d'alcool dans le sang ?"
+   ],
+   "bonne": "0,5 g par litre de sang",
+   "fausses": [
+    "0,2 g par litre",
+    "0,8 g par litre",
+    "1,2 g par litre",
+    "1 g par litre",
+    "Ça dépend du poids de la voiture",
+    "Il n'y a pas de limite"
+   ],
+   "image": "/visuels/q/code-de-la-route-07.webp",
+   "photo": "ethylotest"
+  },
+  {
+   "q": "Combien de points sur un permis tout neuf ?",
+   "variantes": [
+    "Tu viens d'avoir ton permis. Combien de points dessus ?"
+   ],
+   "bonne": "6",
+   "fausses": [
+    "12",
+    "10",
+    "3",
+    "8",
+    "20",
+    "0"
+   ],
+   "info": "On monte à 12 à la fin de la période probatoire.",
+   "image": "/visuels/q/code-de-la-route-08.webp"
+  },
+  {
+   "q": "Combien de points compte un permis au maximum ?",
+   "variantes": [
+    "Un conducteur modèle garde combien de points ?"
+   ],
+   "bonne": "12",
+   "fausses": [
+    "6",
+    "10",
+    "20",
+    "15",
+    "8",
+    "100"
+   ],
+   "image": "/visuels/q/code-de-la-route-09.webp"
+  },
+  {
+   "q": "Téléphone tenu en main au volant : que risques-tu ?",
+   "variantes": [
+    "Un SMS au volant, téléphone à la main. L'addition ?"
+   ],
+   "bonne": "135 € d'amende et 3 points en moins",
+   "fausses": [
+    "Rien si l'appel est court",
+    "Un simple avertissement",
+    "10 € d'amende",
+    "35 € d'amende seulement",
+    "1 point en moins",
+    "Une photo souvenir"
+   ],
+   "image": "/visuels/q/code-de-la-route-10.webp"
+  },
+  {
+   "q": "Un panneau triangulaire bordé de rouge, pointe en bas, signifie…",
+   "variantes": [
+    "Ce panneau pointe vers le bas. Que faire ?"
+   ],
+   "bonne": "Cédez le passage",
+   "fausses": [
+    "Stop",
+    "Sens interdit",
+    "Parking gratuit",
+    "Route prioritaire",
+    "Chute de pierres",
+    "Fin d'interdiction"
+   ],
+   "image": "/visuels/q/code-de-la-route-11.webp",
+   "photo": "cedez"
+  },
+  {
+   "q": "Un panneau rond à fond bleu annonce…",
+   "variantes": [
+    "Rond et bleu : ce type de panneau donne…"
+   ],
+   "bonne": "Une obligation",
+   "fausses": [
+    "Un danger",
+    "Une interdiction",
+    "Une aire de repos",
+    "Un parking",
+    "Une piscine",
+    "Une fin de zone"
+   ],
+   "image": "/visuels/q/code-de-la-route-12.webp",
+   "photo": "obligation"
+  },
+  {
+   "q": "Un panneau triangulaire pointe en haut, bordé de rouge, annonce…",
+   "variantes": [
+    "Un triangle rouge pointe en haut prévient d'…"
+   ],
+   "bonne": "Un danger",
+   "fausses": [
+    "Une obligation",
+    "Une autoroute",
+    "Un hôpital",
+    "Une interdiction de doubler",
+    "Une zone gratuite",
+    "Un restaurant"
+   ],
+   "image": "/visuels/q/code-de-la-route-13.webp",
+   "photo": "danger"
+  },
+  {
+   "q": "Rond rouge avec une barre blanche horizontale : c'est…",
+   "variantes": [
+    "Tu vois ce rond rouge barré de blanc. Tu ne dois pas…"
+   ],
+   "bonne": "Sens interdit",
+   "fausses": [
+    "Stationnement interdit",
+    "Fin de chantier",
+    "Demi-tour conseillé",
+    "Passage piéton",
+    "Voie sans issue",
+    "Péage"
+   ],
+   "image": "/visuels/q/code-de-la-route-14.webp",
+   "photo": "sens-interdit"
+  },
+  {
+   "q": "Qu'est-il obligatoire d'avoir dans sa voiture ?",
+   "variantes": [
+    "La police contrôle ton coffre. Que dois-tu avoir ?"
+   ],
+   "bonne": "Un gilet jaune et un triangle",
+   "fausses": [
+    "Un extincteur et une pelle",
+    "Une roue de secours et des chaînes",
+    "Un sapin qui sent bon",
+    "Un parapluie et une lampe",
+    "Une couverture et un thermos",
+    "Un cric et des gants"
+   ],
+   "image": "/visuels/q/code-de-la-route-15.webp"
+  },
+  {
+   "q": "En ville, la vitesse est limitée en général à…",
+   "variantes": [
+    "Panneau d'entrée d'agglomération, rien d'autre. Vitesse maximale ?"
+   ],
+   "bonne": "50 km/h",
+   "fausses": [
+    "30 km/h partout",
+    "70 km/h",
+    "90 km/h",
+    "60 km/h",
+    "45 km/h",
+    "80 km/h"
+   ],
+   "image": "/visuels/q/code-de-la-route-16.webp"
+  },
+  {
+   "q": "Sur une route à double sens sans séparateur, la vitesse maximale est en général de…",
+   "variantes": [
+    "Petite route de campagne à double sens. En général, on roule au maximum à…"
+   ],
+   "bonne": "80 km/h",
+   "fausses": [
+    "110 km/h",
+    "130 km/h",
+    "50 km/h",
+    "100 km/h",
+    "70 km/h",
+    "120 km/h"
+   ],
+   "info": "Certains départements ont remis 90 km/h sur une partie de leurs routes.",
+   "image": "/visuels/q/code-de-la-route-17.webp"
+  },
+  {
+   "q": "Quelle distance garder avec la voiture de devant sur autoroute ?",
+   "variantes": [
+    "Combien d'espace laisses-tu devant toi sur l'autoroute ?"
+   ],
+   "bonne": "Au moins deux secondes, soit deux traits",
+   "fausses": [
+    "Une longueur de voiture",
+    "Assez près pour lire sa plaque",
+    "Pare-chocs contre pare-chocs",
+    "Dix centimètres",
+    "Un kilomètre",
+    "Ça dépend de la musique"
+   ],
+   "image": "/visuels/q/code-de-la-route-18.webp"
+  },
+  {
+   "q": "Sur autoroute, sur quelle voie roule-t-on normalement ?",
+   "variantes": [
+    "L'autoroute est vide et compte trois voies. Tu te places sur…"
+   ],
+   "bonne": "Celle de droite",
+   "fausses": [
+    "Celle du milieu",
+    "Celle de gauche",
+    "Celle qu'on préfère",
+    "La bande d'arrêt d'urgence",
+    "N'importe laquelle",
+    "À cheval sur deux"
+   ],
+   "image": "/visuels/q/code-de-la-route-19.webp"
+  },
+  {
+   "q": "Tu as raté ta sortie d'autoroute. Que fais-tu ?",
+   "variantes": [
+    "« Zut, c'était là ! » La bonne réaction :"
+   ],
+   "bonne": "Je continue jusqu'à la sortie suivante",
+   "fausses": [
+    "Une marche arrière discrète",
+    "Un demi-tour rapide",
+    "Je m'arrête pour réfléchir",
+    "Je coupe par le zébra",
+    "Je roule sur l'herbe",
+    "Je recule avec les warnings"
+   ],
+   "image": "/visuels/q/code-de-la-route-20.webp"
+  },
+  {
+   "q": "En ville, quand a-t-on le droit de klaxonner ?",
+   "variantes": [
+    "Le klaxon en ville, c'est autorisé…"
+   ],
+   "bonne": "Seulement en cas de danger immédiat",
+   "fausses": [
+    "Pour dire bonjour",
+    "Dès que le feu passe au vert",
+    "Quand la chanson est bonne",
+    "Le samedi soir",
+    "Pour appeler un copain",
+    "Quand on est en retard"
+   ],
+   "image": "/visuels/q/code-de-la-route-21.webp"
+  },
+  {
+   "q": "Qui doit attacher sa ceinture ?",
+   "variantes": [
+    "Dans la voiture, la ceinture est obligatoire pour…"
+   ],
+   "bonne": "Tout le monde, à l'avant comme à l'arrière",
+   "fausses": [
+    "Seulement le conducteur",
+    "Seulement à l'avant",
+    "Seulement sur autoroute",
+    "Seulement les enfants",
+    "Ceux qui ont peur",
+    "Personne en ville"
+   ],
+   "image": "/visuels/q/code-de-la-route-22.webp"
+  },
+  {
+   "q": "En France, à partir de quel âge peut-on passer le permis et conduire seul ?",
+   "variantes": [
+    "Depuis 2024, on peut conduire seul en France dès…"
+   ],
+   "bonne": "17 ans",
+   "fausses": [
+    "16 ans",
+    "18 ans",
+    "21 ans",
+    "15 ans",
+    "14 ans",
+    "20 ans"
+   ],
+   "image": "/visuels/q/code-de-la-route-23.webp"
+  },
+  {
+   "q": "Quel numéro d'urgence marche partout en Europe ?",
+   "variantes": [
+    "Accident en Espagne ou en Allemagne : tu appelles le…"
+   ],
+   "bonne": "112",
+   "fausses": [
+    "911",
+    "118",
+    "36 30",
+    "999",
+    "100",
+    "007"
+   ],
+   "image": "/visuels/q/code-de-la-route-24.webp",
+   "photo": "ambulance"
+  },
+  {
+   "q": "Le feu orange clignote. Que fais-tu ?",
+   "variantes": [
+    "Feu orange clignotant au carrefour :"
+   ],
+   "bonne": "Je passe avec prudence, en respectant les priorités",
+   "fausses": [
+    "Je m'arrête et j'attends le vert",
+    "J'accélère",
+    "Je fais demi-tour",
+    "J'appelle la mairie",
+    "J'éteins mes phares",
+    "Je klaxonne en rythme"
+   ],
+   "image": "/visuels/q/code-de-la-route-25.webp"
+  },
+  {
+   "q": "Que remplit-on ensemble après un accrochage sans blessé ?",
+   "variantes": [
+    "Deux voitures se touchent, personne n'est blessé. On remplit…"
+   ],
+   "bonne": "Un constat amiable",
+   "fausses": [
+    "Un chèque en blanc",
+    "Un arrêt maladie",
+    "Une grille de mots croisés",
+    "Un permis de construire",
+    "Une carte postale",
+    "Un ticket de caisse"
+   ],
+   "image": "/visuels/q/code-de-la-route-26.webp"
+  },
+  {
+   "q": "Une ligne blanche continue au milieu de la route, c'est…",
+   "variantes": [
+    "Ligne continue : on peut la franchir ?"
+   ],
+   "bonne": "Interdit de la franchir",
+   "fausses": [
+    "Autorisé pour doubler un tracteur",
+    "Une décoration",
+    "Une piste pour vélos",
+    "Autorisé la nuit",
+    "La fin de la route",
+    "Une place de parking"
+   ],
+   "image": "/visuels/q/code-de-la-route-27.webp"
+  }
+ ]
 }

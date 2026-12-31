@@ -23,11 +23,11 @@ export function creerSons({ mem, info = {} }) {
   // ---------------------------------------------------------------- deux briques : une note, un souffle
   function n(f, debut, duree, o = {}) {
     if (!pret()) return; const t = ctx.currentTime + debut, s = ctx.createOscillator(), g = ctx.createGain(); s.type = o.type || 'triangle'; s.frequency.setValueAtTime(f, t); if (o.vers) s.frequency.exponentialRampToValueAtTime(o.vers, t + duree);
-    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(o.vol == null ? 0.2 : o.vol, t + (o.attaque || 0.006)); g.gain.exponentialRampToValueAtTime(0.0001, t + duree); let z = g; if (o.filtre) { z = ctx.createBiquadFilter(); z.type = 'lowpass'; z.frequency.value = o.filtre; g.connect(z); } s.connect(g); z.connect(sortie); s.start(t); s.stop(t + duree + 0.04);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(o.vol == null ? 0.2 : o.vol, t + (o.attaque || 0.006)); g.gain.exponentialRampToValueAtTime(0.0001, t + duree); let z = g; if (o.filtre) { z = ctx.createBiquadFilter(); z.type = 'lowpass'; z.frequency.value = o.filtre; g.connect(z); } s.connect(g); z.connect(o.vers_ || sortie); s.start(t); s.stop(t + duree + 0.04);
   }
   function b(debut, duree, o = {}) {
     if (!pret()) return; const t = ctx.currentTime + debut, s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = bruitBlanc; s.loop = true; f.type = o.type || 'lowpass'; f.frequency.setValueAtTime(o.freq || 1000, t); if (o.vers) f.frequency.exponentialRampToValueAtTime(o.vers, t + duree); f.Q.value = o.q || 0.8;
-    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(o.vol || 0.25, t + (o.attaque || 0.008)); g.gain.exponentialRampToValueAtTime(0.0001, t + duree); s.connect(f); f.connect(g); g.connect(sortie); s.start(t, Math.random() * 0.9); s.stop(t + duree + 0.04);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(o.vol || 0.25, t + (o.attaque || 0.008)); g.gain.exponentialRampToValueAtTime(0.0001, t + duree); s.connect(f); f.connect(g); g.connect(o.vers_ || sortie); s.start(t, Math.random() * 0.9); s.stop(t + duree + 0.04);
   }
 
   // ---------------------------------------------------------------- les vibrations
@@ -46,11 +46,15 @@ export function creerSons({ mem, info = {} }) {
     touche(i = 0) { n([520, 620, 740, 880][i % 4], 0, 0.08, { type: 'sine', vol: 0.42 }); b(0, 0.03, { type: 'highpass', freq: 3200, vol: 0.14 }); sentir([[13, 0.7]]); },
     refus() { n(210, 0, 0.10, { type: 'square', vol: 0.19, filtre: 1300 }); sentir([[10, 0.6], [30, 0], [10, 0.6]]); },
     enfonce() { b(0, 0.06, { type: 'bandpass', freq: 1900, vers: 700, q: 1.2, vol: 0.85 }); n(230, 0, 0.10, { type: 'square', vers: 120, vol: 0.32, filtre: 1700 }); sentir([[34, 1], [16, 0.35], [26, 0.75]]); },
-    buzzer(id) { (BRUITS[id] || BRUITS.classique)(n, b); },
+    buzzer(id, court) {
+      if (!pret()) return; if (!court) { (BRUITS[id] || BRUITS.classique)(n, b); return; }
+      const g = ctx.createGain(), t = ctx.currentTime; g.connect(sortie); g.gain.setValueAtTime(0.8, t); g.gain.setValueAtTime(0.8, t + 0.34); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.58); (BRUITS[id] || BRUITS.classique)((f, d, l, x) => n(f, d, l, { ...x, vers_: g }), (d, l, x) => b(d, l, { ...x, vers_: g })); setTimeout(() => g.disconnect(), 3000);
+    },
     glisse() { n(1500, 0, 0.026, { type: 'square', vol: 0.10, filtre: 4200 }); },
     choisi() { [660, 880, 1320].forEach((f, i) => n(f, i * 0.06, 0.2, { type: 'triangle', vol: 0.16 })); sentir([[18, 0.7], [34, 0], [30, 1]]); },
     jeton(tapis) { [2093, 2637].forEach((f, i) => n(f, i * 0.05, 0.16, { type: 'sine', vol: 0.13 })); if (tapis) { b(0.08, 0.5, { type: 'highpass', freq: 2600, vol: 0.10 }); for (let i = 0; i < 9; i++) n(1800 + Math.random() * 1400, 0.08 + i * 0.045, 0.09, { type: 'sine', vol: 0.09 }); sentir([[40, 0.8], [40, 0], [150, 1]]); } else sentir([[24, 0.8]]); },
-    danse(k = 0) { const T = 0.254; for (let i = 0; i < 4; i++) { n(150, i * T, 0.12, { type: 'sine', vers: 90, vol: 0.34 }); b((i + 0.5) * T, 0.04, { type: 'highpass', freq: 6500, vol: 0.09 }); } [0, 3, 7, 10].forEach((d, i) => n(330 * 2 ** ((d + (k % 5) * 2) / 12), i * T, 0.13, { type: 'square', vol: 0.06, filtre: 2600 })); sentir([[26, 0.9], [228, 0], [26, 0.9], [228, 0], [26, 0.9], [228, 0], [26, 0.9]]); },
+    /** les danses : le téléphone vibre en rythme, sans bruit (la musique est à la télé) */
+    danse() { sentir([[26, 0.9], [228, 0], [26, 0.9], [228, 0], [26, 0.9], [228, 0], [26, 0.9]]); },
     // la question
     ouvre() { n(988, 0, 0.11, { type: 'sine', vol: 0.28 }); sentir([[14, 0.6]]); },
     coeur(k = 0) { for (const [t, v] of [[0, 1], [0.17, 0.7]]) { n(118, t, 0.13, { type: 'sine', vers: 62, vol: 0.55 * v }); n(236, t, 0.08, { type: 'triangle', vers: 124, vol: 0.20 * v }); } sentir([[28, 0.75 + 0.25 * k], [142, 0], [44, 0.45 + 0.25 * k]]); },

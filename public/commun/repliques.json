@@ -11,7 +11,14 @@
   "ballon": "Tapotez votre téléphone pour gonfler. Le plus gros ballon gagne. S'il éclate, vous repartez avec rien.",
   "echo": "Les couleurs s'allument, vous retenez l'ordre, et vous le refaites. À chaque fois, c'est un peu plus long.",
   "dessin": "Un joueur dessine avec le doigt, les autres devinent. Plus on trouve vite, plus ça rapporte.",
-  "quidenous": "Une question, un vote. Si vous votez comme la majorité, c'est 300 points."
+  "quidenous": "Une question, un vote. Si vous votez comme la majorité, c'est 300 points.",
+  "feu": "Au vert, vous appuyez. Le plus rapide marque le plus. Trop tôt, vous calez : moins 100 points.",
+  "pile": "Arrêtez le chrono au bon moment, sans le voir. Le plus près du but marque le plus.",
+  "defile": "Ça défile sur le grand écran. Comptez le bon objet, et seulement lui.",
+  "vestiaire": "Regardez bien l'étagère. Le rideau se ferme, et un objet disparaît. Lequel ?",
+  "derby": "Un pied, l'autre pied, un pied. Deux fois le même, et vous trébuchez.",
+  "baratin": "Inventez une fausse réponse. Trouver la vraie rapporte 400 points, piéger quelqu'un 200.",
+  "soucoupe": "Dehors, vous marquez. Sous le rayon, vous disparaissez. Gardez le doigt appuyé pour vous cacher."
  },
  "repliques": {
   "accueil": [
@@ -210,9 +217,9 @@
    "Vos points contre votre cerveau. Moi, je mise sur personne."
   ],
   "pile": [
-   "Pile ! Mais… comment ? Vide tes poches.",
-   "Exactement le bon nombre. Ça me fait presque peur.",
-   "En plein dans le mille ! De la chance, ou du talent ? De la chance."
+   "Pile poil ! Vous allez compter dans votre tête. Enfin, ceux qui ont de la place.",
+   "Un chrono, un bouton, et plus d'horloge. C'est simple, c'est cruel, j'adore.",
+   "Ma grand-mère fait ça avec les œufs. Elle se plante jamais."
   ],
   "tapis": [
    "Tapis ! Il est fou. J'adore.",
@@ -344,6 +351,150 @@
    "Voilà, c'est cadeau. L'assurance, c'est pas nous.",
    "On a réussi à le faire rentrer. Pour le sortir, on verra.",
    "Magnifique ! Et ça passe pas dans l'ascenseur, j'ai vérifié."
+  ],
+  "feu": [
+   "Feu vert ! Ici, le code de la route, c'est moi.",
+   "Vous avez déjà vu un feu bleu ? Moi non plus. Alors on ne démarre pas.",
+   "Attention au départ. Et pas de klaxon, hein, on n'est pas sur le périph'."
+  ],
+  "defile": [
+   "Le Défilé ! Ils vont passer un par un. Enfin, un par un… ça va être le bazar.",
+   "Ouvrez l'œil, comptez bien, et gardez votre chiffre pour vous.",
+   "Moi, quand je compte des moutons, je m'endors. Vous, vous avez pas le droit."
+  ],
+  "vestiaire": [
+   "Le Vestiaire. Quelqu'un va se servir dans l'étagère. Comme chez ma sœur.",
+   "On va voir si vous avez de la mémoire. Et si vous retrouvez vos affaires.",
+   "Regardez bien tout. Après, je tire le rideau, et il manquera un truc."
+  ],
+  "derby": [
+   "Le Derby ! Des canards, une ligne d'arrivée, et aucune dignité.",
+   "C'est l'heure du sport. Enfin, du pouce.",
+   "J'ai parié dix balles sur un canard. Je dirai pas lequel, mais il me regarde bizarrement."
+  ],
+  "baratin": [
+   "Le Baratin ! La manche où mentir, c'est bien. Profitez-en.",
+   "Vous allez inventer n'importe quoi, avec un air très sérieux. Comme à un entretien d'embauche.",
+   "Une seule réponse est vraie. Les autres, c'est vous. Et ça va se voir."
+  ],
+  "feuBon": [
+   "Quel réflexe ! On dirait moi quand le buffet ouvre.",
+   "Parti comme une fusée. Les autres cherchent encore la clé de contact.",
+   "Ça, c'est un démarrage ! Derrière, vous avez oublié le frein à main ?"
+  ],
+  "feuCale": [
+   "Et ça cale ! Au feu rouge ! Devant tout le monde !",
+   "Bleu, c'est pas vert. Je sais, c'est compliqué.",
+   "Trop tôt ! Moins cent, et un petit tour de honte."
+  ],
+  "feuRien": [
+   "Personne ne démarre ? Vous attendez quoi, que je pousse ?"
+  ],
+  "pilePoil": [
+   "Pile poil ! Vous avez avalé une pendule, ou quoi ?",
+   "À un cheveu près ! Chapeau.",
+   "Alors ça, c'est de l'horlogerie suisse."
+  ],
+  "pileLoin": [
+   "Vous comptez bizarre, quand même.",
+   "Ah oui, là, on est plus dans le calendrier que dans le chrono.",
+   "Le temps, c'est relatif. Chez vous, surtout."
+  ],
+  "defileBon": [
+   "Le compte est bon ! Il a même pas cligné des yeux.",
+   "Pile le bon nombre ! Embauchez-le à la douane."
+  ],
+  "defileFaux": [
+   "Personne n'a le bon compte. Vous avez compté les pattes, ou quoi ?",
+   "Alors non. Mais c'était un joli nombre."
+  ],
+  "vestiaireBon": [
+   "Bien vu ! Rien ne vous échappe. Sauf vos clés.",
+   "Voilà des gens à qui on peut confier un vestiaire."
+  ],
+  "vestiaireFaux": [
+   "Personne n'a rien vu ! On pourrait voler le plateau, vous applaudiriez.",
+   "C'était sous votre nez. Enfin, plus maintenant, du coup."
+  ],
+  "derbyBon": [
+   "Quel sprint ! Quelles pattes ! Et quelle dignité perdue !",
+   "Gagné d'un bec ! Rangez les canards, ils sont fatigués.",
+   "Voilà le plus rapide des canards. C'est pas beaucoup, mais c'est pas rien."
+  ],
+  "derbyGuz": [
+   "J'ai gagné ! Contre un humain ! Appelez ma mère !"
+  ],
+  "derbyMoi": [
+   "Battu. Bon. Mon canard était mal réveillé."
+  ],
+  "baratinVote": [
+   "Voilà vos œuvres. Il y en a une seule de vraie, là-dedans. Cherchez.",
+   "Allez, on vote. Et on évite de regarder l'auteur en rigolant."
+  ],
+  "baratinBon": [
+   "Vous ne vous laissez pas faire. Dommage, c'était drôle.",
+   "La vérité gagne. C'est rare, à cette heure-ci."
+  ],
+  "baratinPiege": [
+   "Oh, le beau mensonge ! Je suis presque fier.",
+   "Quel baratineur ! Il devrait vendre des cuisines.",
+   "Et ils sont tombés dedans ! Avec les deux pieds !"
+  ],
+  "introGuz": [
+   "Merci, merci ! Asseyez-vous. Ah, vous êtes déjà assis. Depuis ce matin, j'imagine.",
+   "Bonsoir ! Mais quelle ambiance ! On se croirait… chez vous.",
+   "Merci ! J'ai rien fait pour mériter ça. Vraiment rien."
+  ],
+  "introCandidats": [
+   "Et voici nos candidats ! On a pris ceux qui étaient sur le canapé.",
+   "Voyons qui a osé venir. Candidats, montrez-vous !",
+   "Et maintenant, les candidats. Ils n'ont pas été choisis. Ils étaient là."
+  ],
+  "introSeul": [
+   "Et voici notre candidat ! Oui, y en a qu'un. Mais il est motivé."
+  ],
+  "introFin": [
+   "Tout le monde a son téléphone ? Alors c'est parti !",
+   "Voilà, tout le monde est là. On ne recule plus. C'est parti !"
+  ],
+  "eveIntro": [
+   "En direct de votre salon, avec deux caméras et aucun budget… voici GUZ !",
+   "Bonsoir, et bienvenue dans la seule émission où le public n'a pas le droit de partir. Voici GUZ !",
+   "Ce soir, des questions, des tomates, et des gens qu'on aimait bien jusqu'ici. Voici GUZ !"
+  ],
+  "eveAnnonce": [
+   "Faites du bruit pour votre animateur… Guz !",
+   "Applaudissez-le, il écoute derrière la porte… Guz !",
+   "Et le voilà, il a même mis une chemise propre… Guz !"
+  ],
+  "soucoupe": [
+   "La Soucoupe ! On n'est pas seuls dans l'univers. Et ce soir, ils sont en avance.",
+   "Ne paniquez pas, ils viennent en paix. Enfin, ils viennent surtout avec un rayon.",
+   "Ma belle-sœur en a vu une, de soucoupe. Elle nous en parle à chaque Noël."
+  ],
+  "soucoupeTous": [
+   "Tout le monde à l'abri !",
+   "Planquez-vous, elle prend tout le monde !",
+   "Aux abris ! Même moi !"
+  ],
+  "soucoupePris": [
+   "Et hop ! Emporté !",
+   "Oh ben il est plus là.",
+   "Faites coucou !",
+   "Attention au départ !"
+  ],
+  "soucoupeBon": [
+   "Même les extraterrestres n'en ont pas voulu !",
+   "Jamais attrapé ! Il a dû faire ça toute sa vie, se cacher.",
+   "Belle esquive ! On voit qu'il a l'habitude des factures."
+  ],
+  "soucoupeFaux": [
+   "Tous enlevés ! Je vous signale que j'ai une émission à finir, moi.",
+   "Ils ont pris tout le monde. Et ils les ont rendus. C'est dire."
+  ],
+  "soucoupeVide": [
+   "Elle repart à vide. Mauvaise soirée pour la galaxie.",
+   "Personne ! Ils vont se faire disputer en rentrant."
   ]
  },
  "aide": {
@@ -388,7 +539,14 @@
   "ballon": "Vous tapotez l'écran, et votre ballon gonfle. Le plus gros gagne. Personne ne sait quand il éclate, même pas moi. Et si vous vous arrêtez, il fuit.",
   "echo": "Quatre couleurs s'allument sur le grand mur. Vous retenez l'ordre, et vous le refaites sur votre téléphone. À chaque tour, c'est un peu plus long.",
   "dessin": "L'un de vous reçoit un mot, et le dessine avec le doigt. Les autres regardent le mur et choisissent la bonne réponse. Et on se moque gentiment.",
-  "quidenous": "On vous pose une question sur vous. Chacun vote pour quelqu'un. Si vous avez voté comme la majorité, vous gagnez 300 points. Et oui, vous pouvez voter pour vous."
+  "quidenous": "On vous pose une question sur vous. Chacun vote pour quelqu'un. Si vous avez voté comme la majorité, vous gagnez 300 points. Et oui, vous pouvez voter pour vous.",
+  "feu": "Gardez le pouce près du bouton, et regardez le feu. Quand il passe au vert, appuyez. Si vous partez trop tôt, vous calez, et ça coûte 100 points. Et le bleu, ça ne compte pas.",
+  "pile": "On vous donne un temps, par exemple sept secondes. Le chrono part, et puis il se cache. À vous d'appuyer au bon moment. Le plus près marque le plus.",
+  "defile": "On vous montre un objet à compter. Après, tout défile en même temps, et c'est un peu le chaos. À la fin, vous réglez votre nombre sur le téléphone.",
+  "vestiaire": "Vous avez quelques secondes pour retenir l'étagère. Le rideau tombe, et un objet s'en va. Retrouvez lequel. Et à la fin, ils changent même de place.",
+  "derby": "Votre téléphone a deux pattes. Vous tapez l'une, puis l'autre, le plus vite possible. Si vous tapez deux fois la même, votre canard trébuche.",
+  "baratin": "On vous pose une question très bizarre. Chacun invente une réponse. Ensuite, vous votez pour celle que vous croyez vraie. 400 points si vous la trouvez, et 200 par personne que vous piégez.",
+  "soucoupe": "Une soucoupe se promène au-dessus de vous. Tant que vous restez dehors, vous marquez des points. Quand elle vise, gardez le doigt appuyé pour vous cacher derrière le pupitre. Si le rayon vous attrape, vous partez avec elle, et vous perdez la moitié."
  },
  "aPlusieurs": [
   "Allez, c'est parti ! Que le meilleur gagne, et que les autres arrêtent de râler.",
@@ -407,6 +565,13 @@
   "Vous avez une chance sur deux. Et certains vont quand même tout rater.",
   "Le Juste Nombre. Personne ne sait, tout le monde va dire un truc. J'adore.",
   "Le plus proche gagne. Le plus loin, on en reparle au dessert.",
-  "Bonsoir tout le monde, bienvenue dans GUZ ! Le seul jeu où on perd ses points et ses amis."
+  "Bonsoir tout le monde, bienvenue dans GUZ ! Le seul jeu où on perd ses points et ses amis.",
+  "Parti comme une fusée. Les autres cherchent encore la clé de contact.",
+  "Ça, c'est un démarrage ! Derrière, vous avez oublié le frein à main ?",
+  "Ouvrez l'œil, comptez bien, et gardez votre chiffre pour vous.",
+  "Tout le monde à l'abri !",
+  "Planquez-vous, elle prend tout le monde !",
+  "Tous enlevés ! Je vous signale que j'ai une émission à finir, moi.",
+  "Ils ont pris tout le monde. Et ils les ont rendus. C'est dire."
  ]
 }

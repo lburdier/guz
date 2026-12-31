@@ -1,37 +1,424 @@
 {
-  "nom": "Manette en main",
-  "emoji": "🎮",
-  "couleur": "#7C5CFF",
-  "ordre": 32,
-  "description": "De Pac-Man à GTA 6, sans pause.",
-  "ambiance": {"couleurs": ["#7C5CFF", "#23E0C8"], "motif": "egaliseur"},
-  "questions": [
-    {"q": "Comment s'appelle le frère de Mario ?", "variantes": ["Casquette verte, un peu peureux : le frère de Mario, c'est…"], "bonne": "Luigi", "fausses": ["Wario", "Toad", "Yoshi", "Bowser", "Waluigi"], "image": "/visuels/q/jeux-video-01.webp"},
-    {"q": "Quel animal est Sonic ?", "variantes": ["Il est bleu, il court vite et il collectionne les anneaux. Sonic est un…"], "bonne": "Hérisson", "fausses": ["Renard", "Chat", "Écureuil", "Lapin", "Kangourou"], "image": "/visuels/q/jeux-video-02.webp"},
-    {"q": "Quel monstre vert de Minecraft explose à côté de toi ?", "variantes": ["« Ssssss… » Dans Minecraft, ce bruit annonce un…"], "bonne": "Creeper", "fausses": ["Zombie", "Enderman", "Slime", "Squelette", "Ghast"], "image": "/visuels/q/jeux-video-03.webp"},
-    {"q": "Dans GTA, quelle ville est inspirée de Miami ?", "variantes": ["Néons roses et palmiers : la Miami de GTA, c'est…"], "bonne": "Vice City", "fausses": ["Los Santos", "Liberty City", "San Fierro", "Las Venturas", "North Yankton"], "image": "/visuels/q/jeux-video-04.webp"},
-    {"q": "Qui sont les deux héros de GTA 6 ?", "variantes": ["En Leonida, on joue un couple de braqueurs : …"], "bonne": "Jason et Lucia", "fausses": ["Franklin et Lamar", "Michael et Trevor", "Tommy et Lance", "Niko et Roman", "Bonnie et Clyde"], "image": "/visuels/q/jeux-video-05.webp"},
-    {"q": "Qui est le héros de GTA San Andreas ?", "variantes": ["Il revient à Grove Street pour l'enterrement de sa mère. C'est…"], "bonne": "CJ", "fausses": ["Tommy Vercetti", "Niko Bellic", "Trevor", "Claude", "Franklin"], "image": "/visuels/q/jeux-video-06.webp"},
-    {"q": "Quel Pokémon jaune lance des éclairs ?", "variantes": ["Le compagnon de Sacha qui refuse d'entrer dans sa balle : …"], "bonne": "Pikachu", "fausses": ["Salamèche", "Évoli", "Psykokwak", "Bulbizarre", "Miaouss"], "image": "/visuels/q/jeux-video-07.webp"},
-    {"q": "Combien de Pokémon compte la première génération ?", "variantes": ["Pour finir le tout premier Pokédex, il en faut…"], "bonne": "151", "fausses": ["100", "251", "99", "200", "386"], "image": "/visuels/q/jeux-video-08.webp"},
-    {"q": "Qui poursuit Pac-Man dans son labyrinthe ?", "variantes": ["Pac-Man mange des pastilles et fuit…"], "bonne": "Des fantômes", "fausses": ["Des zombies", "Des robots", "Des serpents", "Des policiers", "Des araignées"], "image": "/visuels/q/jeux-video-09.webp"},
-    {"q": "Dans quel pays Tetris a-t-il été inventé ?", "variantes": ["Alekseï Pajitnov invente Tetris en 1984, en…"], "bonne": "URSS", "fausses": ["Japon", "États-Unis", "Corée du Sud", "Allemagne", "Finlande"], "image": "/visuels/q/jeux-video-10.webp"},
-    {"q": "Dans Fortnite, d'où saute-t-on pour atterrir sur l'île ?", "variantes": ["Au début d'une partie de Fortnite, tout le monde est dans…"], "bonne": "Un bus volant", "fausses": ["Un hélicoptère", "Une fusée", "Un dragon", "Un sous-marin", "Un dirigeable"], "image": "/visuels/q/jeux-video-11.webp"},
-    {"q": "Dans un jeu, que veut dire « PNJ » ?", "variantes": ["Le marchand qui répète toujours la même phrase est un PNJ : …"], "bonne": "Personnage non-joueur", "fausses": ["Pas de nouveau joueur", "Point négatif du jeu", "Petit niveau de jeu", "Partie non jouable", "Pause du nouveau joueur"], "image": "/visuels/q/jeux-video-12.webp"},
-    {"q": "Écrire « GG » à la fin d'une partie, c'est dire…", "variantes": ["Ton adversaire écrit « GG ». Il te dit…"], "bonne": "Bien joué", "fausses": ["Je m'en vais", "Tu triches", "On recommence", "Attends-moi", "Gros nul"], "info": "De l'anglais « good game ».", "image": "/visuels/q/jeux-video-13.webp"},
-    {"q": "Un personnage « nerfé », il est…", "variantes": ["« Ils ont nerfé mon perso ! » Son personnage vient d'être…"], "bonne": "Affaibli", "fausses": ["Renforcé", "Supprimé", "Déguisé", "Vendu", "Dessiné"], "image": "/visuels/q/jeux-video-14.webp"},
-    {"q": "Un « rage quit », c'est…", "variantes": ["Il a perdu trois fois et il a débranché la console. C'est un…"], "bonne": "Quitter le jeu de colère", "fausses": ["Gagner sans mourir", "Jouer toute la nuit", "Tricher en ligne", "Jouer sans le son", "Finir premier"], "image": "/visuels/q/jeux-video-15.webp"},
-    {"q": "Dans Among Us, qui faut-il démasquer ?", "variantes": ["« C'est rouge, il était dans les conduits ! » On cherche…"], "bonne": "L'imposteur", "fausses": ["Le capitaine", "Le fantôme", "Le voleur", "Le robot", "Le médecin"], "image": "/visuels/q/jeux-video-16.webp"},
-    {"q": "Comment s'appelle le héros de « Zelda » ?", "variantes": ["Tunique verte, épée, et on l'appelle toujours Zelda par erreur. C'est…"], "bonne": "Link", "fausses": ["Zelda", "Ganon", "Epona", "Navi", "Kirby"], "image": "/visuels/q/jeux-video-17.webp"},
-    {"q": "Quelle princesse Bowser enlève-t-il tout le temps ?", "variantes": ["Mario traverse huit mondes pour sauver la princesse…"], "bonne": "Peach", "fausses": ["Daisy", "Zelda", "Harmonie", "Fiona", "Leia"], "image": "/visuels/q/jeux-video-18.webp"},
-    {"q": "Dans Mario Kart, quel objet vise le joueur en tête ?", "variantes": ["Tu es premier, la ligne est là… et arrive…"], "bonne": "La carapace bleue", "fausses": ["La carapace verte", "La banane", "L'étoile", "Le champignon", "Le Boo"], "image": "/visuels/q/jeux-video-19.webp"},
-    {"q": "Quel studio crée la série GTA ?", "variantes": ["GTA, Red Dead Redemption : c'est signé…"], "bonne": "Rockstar Games", "fausses": ["Ubisoft", "Electronic Arts", "Activision", "Epic Games", "Valve"], "image": "/visuels/q/jeux-video-20.webp"},
-    {"q": "Quelle société française a créé Assassin's Creed ?", "variantes": ["Capuche, lame cachée et saut dans le foin : une série d'…"], "bonne": "Ubisoft", "fausses": ["Ankama", "Quantic Dream", "Dontnod", "Arkane", "Asobo"], "image": "/visuels/q/jeux-video-21.webp"},
-    {"q": "Dans quel jeu crie-t-on « Hadoken » ?", "variantes": ["Une boule d'énergie entre les mains, « Hadoken ! ». On joue à…"], "bonne": "Street Fighter", "fausses": ["Mortal Kombat", "Tekken", "Super Smash Bros.", "Dragon Ball FighterZ", "Soulcalibur"], "image": "/visuels/q/jeux-video-22.webp"},
-    {"q": "Qui est l'aventurière de « Tomb Raider » ?", "variantes": ["Deux pistolets, une tresse et des tombeaux : c'est…"], "bonne": "Lara Croft", "fausses": ["Jill Valentine", "Samus Aran", "Ellie", "Aloy", "Bayonetta"], "image": "/visuels/q/jeux-video-23.webp"},
-    {"q": "Qu'est-ce qui flotte au-dessus de la tête d'un Sims ?", "variantes": ["On reconnaît un Sims à son…"], "bonne": "Cristal vert", "fausses": ["Halo doré", "Point rouge", "Nuage gris", "Cœur rose", "Chapeau"], "image": "/visuels/q/jeux-video-24.webp"},
-    {"q": "À League of Legends, combien de joueurs par équipe ?", "variantes": ["Sur la Faille de l'invocateur, une équipe compte… joueurs."], "bonne": "5", "fausses": ["3", "4", "6", "10", "8"], "image": "/visuels/q/jeux-video-25.webp"},
-    {"q": "Quand on parle de « 60 FPS », on compte…", "variantes": ["« Ça tourne à 60 FPS. » C'est le nombre d'…"], "bonne": "Images par seconde", "fausses": ["Joueurs par serveur", "Pixels par écran", "Parties par semaine", "Points par seconde", "Ennemis par niveau"], "image": "/visuels/q/jeux-video-26.webp"},
-    {"q": "Un « speedrun », c'est…", "variantes": ["Un « speedrunner » essaie de…"], "bonne": "Finir un jeu le plus vite possible", "fausses": ["Courir en jouant", "Jouer à deux", "Tout ramasser", "Jouer les yeux fermés", "Ne jamais sauter"], "image": "/visuels/q/jeux-video-27.webp"}
-  ]
+ "nom": "Manette en main",
+ "emoji": "🎮",
+ "couleur": "#7C5CFF",
+ "ordre": 32,
+ "description": "De Pac-Man à GTA 6, sans pause.",
+ "ambiance": {
+  "couleurs": [
+   "#7C5CFF",
+   "#23E0C8"
+  ],
+  "motif": "egaliseur"
+ },
+ "questions": [
+  {
+   "q": "Comment s'appelle le frère de Mario ?",
+   "variantes": [
+    "Casquette verte, un peu peureux : le frère de Mario, c'est…"
+   ],
+   "bonne": "Luigi",
+   "fausses": [
+    "Wario",
+    "Toad",
+    "Yoshi",
+    "Bowser",
+    "Waluigi"
+   ],
+   "image": "/visuels/q/jeux-video-01.webp"
+  },
+  {
+   "q": "Quel animal est Sonic ?",
+   "variantes": [
+    "Il est bleu, il court vite et il collectionne les anneaux. Sonic est un…"
+   ],
+   "bonne": "Hérisson",
+   "fausses": [
+    "Renard",
+    "Chat",
+    "Écureuil",
+    "Lapin",
+    "Kangourou"
+   ],
+   "image": "/visuels/q/jeux-video-02.webp"
+  },
+  {
+   "q": "Quel monstre vert de Minecraft explose à côté de toi ?",
+   "variantes": [
+    "« Ssssss… » Dans Minecraft, ce bruit annonce un…"
+   ],
+   "bonne": "Creeper",
+   "fausses": [
+    "Zombie",
+    "Enderman",
+    "Slime",
+    "Squelette",
+    "Ghast"
+   ],
+   "image": "/visuels/q/jeux-video-03.webp"
+  },
+  {
+   "q": "Dans GTA, quelle ville est inspirée de Miami ?",
+   "variantes": [
+    "Néons roses et palmiers : la Miami de GTA, c'est…"
+   ],
+   "bonne": "Vice City",
+   "fausses": [
+    "Los Santos",
+    "Liberty City",
+    "San Fierro",
+    "Las Venturas",
+    "North Yankton"
+   ],
+   "image": "/visuels/q/jeux-video-04.webp",
+   "photo": "miami"
+  },
+  {
+   "q": "Qui sont les deux héros de GTA 6 ?",
+   "variantes": [
+    "En Leonida, on joue un couple de braqueurs : …"
+   ],
+   "bonne": "Jason et Lucia",
+   "fausses": [
+    "Franklin et Lamar",
+    "Michael et Trevor",
+    "Tommy et Lance",
+    "Niko et Roman",
+    "Bonnie et Clyde"
+   ],
+   "image": "/visuels/q/jeux-video-05.webp"
+  },
+  {
+   "q": "Qui est le héros de GTA San Andreas ?",
+   "variantes": [
+    "Il revient à Grove Street pour l'enterrement de sa mère. C'est…"
+   ],
+   "bonne": "CJ",
+   "fausses": [
+    "Tommy Vercetti",
+    "Niko Bellic",
+    "Trevor",
+    "Claude",
+    "Franklin"
+   ],
+   "image": "/visuels/q/jeux-video-06.webp"
+  },
+  {
+   "q": "Quel Pokémon jaune lance des éclairs ?",
+   "variantes": [
+    "Le compagnon de Sacha qui refuse d'entrer dans sa balle : …"
+   ],
+   "bonne": "Pikachu",
+   "fausses": [
+    "Salamèche",
+    "Évoli",
+    "Psykokwak",
+    "Bulbizarre",
+    "Miaouss"
+   ],
+   "image": "/visuels/q/jeux-video-07.webp"
+  },
+  {
+   "q": "Combien de Pokémon compte la première génération ?",
+   "variantes": [
+    "Pour finir le tout premier Pokédex, il en faut…"
+   ],
+   "bonne": "151",
+   "fausses": [
+    "100",
+    "251",
+    "99",
+    "200",
+    "386"
+   ],
+   "image": "/visuels/q/jeux-video-08.webp"
+  },
+  {
+   "q": "Qui poursuit Pac-Man dans son labyrinthe ?",
+   "variantes": [
+    "Pac-Man mange des pastilles et fuit…"
+   ],
+   "bonne": "Des fantômes",
+   "fausses": [
+    "Des zombies",
+    "Des robots",
+    "Des serpents",
+    "Des policiers",
+    "Des araignées"
+   ],
+   "image": "/visuels/q/jeux-video-09.webp"
+  },
+  {
+   "q": "Dans quel pays Tetris a-t-il été inventé ?",
+   "variantes": [
+    "Alekseï Pajitnov invente Tetris en 1984, en…"
+   ],
+   "bonne": "URSS",
+   "fausses": [
+    "Japon",
+    "États-Unis",
+    "Corée du Sud",
+    "Allemagne",
+    "Finlande"
+   ],
+   "image": "/visuels/q/jeux-video-10.webp",
+   "photo": "game-boy"
+  },
+  {
+   "q": "Dans Fortnite, d'où saute-t-on pour atterrir sur l'île ?",
+   "variantes": [
+    "Au début d'une partie de Fortnite, tout le monde est dans…"
+   ],
+   "bonne": "Un bus volant",
+   "fausses": [
+    "Un hélicoptère",
+    "Une fusée",
+    "Un dragon",
+    "Un sous-marin",
+    "Un dirigeable"
+   ],
+   "image": "/visuels/q/jeux-video-11.webp"
+  },
+  {
+   "q": "Dans un jeu, que veut dire « PNJ » ?",
+   "variantes": [
+    "Le marchand qui répète toujours la même phrase est un PNJ : …"
+   ],
+   "bonne": "Personnage non-joueur",
+   "fausses": [
+    "Pas de nouveau joueur",
+    "Point négatif du jeu",
+    "Petit niveau de jeu",
+    "Partie non jouable",
+    "Pause du nouveau joueur"
+   ],
+   "image": "/visuels/q/jeux-video-12.webp"
+  },
+  {
+   "q": "Écrire « GG » à la fin d'une partie, c'est dire…",
+   "variantes": [
+    "Ton adversaire écrit « GG ». Il te dit…"
+   ],
+   "bonne": "Bien joué",
+   "fausses": [
+    "Je m'en vais",
+    "Tu triches",
+    "On recommence",
+    "Attends-moi",
+    "Gros nul"
+   ],
+   "info": "De l'anglais « good game ».",
+   "image": "/visuels/q/jeux-video-13.webp"
+  },
+  {
+   "q": "Un personnage « nerfé », il est…",
+   "variantes": [
+    "« Ils ont nerfé mon perso ! » Son personnage vient d'être…"
+   ],
+   "bonne": "Affaibli",
+   "fausses": [
+    "Renforcé",
+    "Supprimé",
+    "Déguisé",
+    "Vendu",
+    "Dessiné"
+   ],
+   "image": "/visuels/q/jeux-video-14.webp"
+  },
+  {
+   "q": "Un « rage quit », c'est…",
+   "variantes": [
+    "Il a perdu trois fois et il a débranché la console. C'est un…"
+   ],
+   "bonne": "Quitter le jeu de colère",
+   "fausses": [
+    "Gagner sans mourir",
+    "Jouer toute la nuit",
+    "Tricher en ligne",
+    "Jouer sans le son",
+    "Finir premier"
+   ],
+   "image": "/visuels/q/jeux-video-15.webp"
+  },
+  {
+   "q": "Dans Among Us, qui faut-il démasquer ?",
+   "variantes": [
+    "« C'est rouge, il était dans les conduits ! » On cherche…"
+   ],
+   "bonne": "L'imposteur",
+   "fausses": [
+    "Le capitaine",
+    "Le fantôme",
+    "Le voleur",
+    "Le robot",
+    "Le médecin"
+   ],
+   "image": "/visuels/q/jeux-video-16.webp"
+  },
+  {
+   "q": "Comment s'appelle le héros de « Zelda » ?",
+   "variantes": [
+    "Tunique verte, épée, et on l'appelle toujours Zelda par erreur. C'est…"
+   ],
+   "bonne": "Link",
+   "fausses": [
+    "Zelda",
+    "Ganon",
+    "Epona",
+    "Navi",
+    "Kirby"
+   ],
+   "image": "/visuels/q/jeux-video-17.webp"
+  },
+  {
+   "q": "Quelle princesse Bowser enlève-t-il tout le temps ?",
+   "variantes": [
+    "Mario traverse huit mondes pour sauver la princesse…"
+   ],
+   "bonne": "Peach",
+   "fausses": [
+    "Daisy",
+    "Zelda",
+    "Harmonie",
+    "Fiona",
+    "Leia"
+   ],
+   "image": "/visuels/q/jeux-video-18.webp"
+  },
+  {
+   "q": "Dans Mario Kart, quel objet vise le joueur en tête ?",
+   "variantes": [
+    "Tu es premier, la ligne est là… et arrive…"
+   ],
+   "bonne": "La carapace bleue",
+   "fausses": [
+    "La carapace verte",
+    "La banane",
+    "L'étoile",
+    "Le champignon",
+    "Le Boo"
+   ],
+   "image": "/visuels/q/jeux-video-19.webp"
+  },
+  {
+   "q": "Quel studio crée la série GTA ?",
+   "variantes": [
+    "GTA, Red Dead Redemption : c'est signé…"
+   ],
+   "bonne": "Rockstar Games",
+   "fausses": [
+    "Ubisoft",
+    "Electronic Arts",
+    "Activision",
+    "Epic Games",
+    "Valve"
+   ],
+   "image": "/visuels/q/jeux-video-20.webp"
+  },
+  {
+   "q": "Quelle société française a créé Assassin's Creed ?",
+   "variantes": [
+    "Capuche, lame cachée et saut dans le foin : une série d'…"
+   ],
+   "bonne": "Ubisoft",
+   "fausses": [
+    "Ankama",
+    "Quantic Dream",
+    "Dontnod",
+    "Arkane",
+    "Asobo"
+   ],
+   "image": "/visuels/q/jeux-video-21.webp"
+  },
+  {
+   "q": "Dans quel jeu crie-t-on « Hadoken » ?",
+   "variantes": [
+    "Une boule d'énergie entre les mains, « Hadoken ! ». On joue à…"
+   ],
+   "bonne": "Street Fighter",
+   "fausses": [
+    "Mortal Kombat",
+    "Tekken",
+    "Super Smash Bros.",
+    "Dragon Ball FighterZ",
+    "Soulcalibur"
+   ],
+   "image": "/visuels/q/jeux-video-22.webp"
+  },
+  {
+   "q": "Qui est l'aventurière de « Tomb Raider » ?",
+   "variantes": [
+    "Deux pistolets, une tresse et des tombeaux : c'est…"
+   ],
+   "bonne": "Lara Croft",
+   "fausses": [
+    "Jill Valentine",
+    "Samus Aran",
+    "Ellie",
+    "Aloy",
+    "Bayonetta"
+   ],
+   "image": "/visuels/q/jeux-video-23.webp"
+  },
+  {
+   "q": "Qu'est-ce qui flotte au-dessus de la tête d'un Sims ?",
+   "variantes": [
+    "On reconnaît un Sims à son…"
+   ],
+   "bonne": "Cristal vert",
+   "fausses": [
+    "Halo doré",
+    "Point rouge",
+    "Nuage gris",
+    "Cœur rose",
+    "Chapeau"
+   ],
+   "image": "/visuels/q/jeux-video-24.webp"
+  },
+  {
+   "q": "À League of Legends, combien de joueurs par équipe ?",
+   "variantes": [
+    "Sur la Faille de l'invocateur, une équipe compte… joueurs."
+   ],
+   "bonne": "5",
+   "fausses": [
+    "3",
+    "4",
+    "6",
+    "10",
+    "8"
+   ],
+   "image": "/visuels/q/jeux-video-25.webp"
+  },
+  {
+   "q": "Quand on parle de « 60 FPS », on compte…",
+   "variantes": [
+    "« Ça tourne à 60 FPS. » C'est le nombre d'…"
+   ],
+   "bonne": "Images par seconde",
+   "fausses": [
+    "Joueurs par serveur",
+    "Pixels par écran",
+    "Parties par semaine",
+    "Points par seconde",
+    "Ennemis par niveau"
+   ],
+   "image": "/visuels/q/jeux-video-26.webp"
+  },
+  {
+   "q": "Un « speedrun », c'est…",
+   "variantes": [
+    "Un « speedrunner » essaie de…"
+   ],
+   "bonne": "Finir un jeu le plus vite possible",
+   "fausses": [
+    "Courir en jouant",
+    "Jouer à deux",
+    "Tout ramasser",
+    "Jouer les yeux fermés",
+    "Ne jamais sauter"
+   ],
+   "image": "/visuels/q/jeux-video-27.webp"
+  }
+ ]
 }

@@ -1,40 +1,440 @@
 {
-  "nom": "Capitales du monde",
-  "emoji": "📍",
-  "couleur": "#35B8FF",
-  "ordre": 42,
-  "description": "Et non, ce n'est pas Sydney.",
-  "ambiance": {"couleurs": ["#35B8FF", "#46C05A"], "motif": "globe"},
-  "questions": [
-    {"q": "Quelle est la capitale de l'Australie ?", "bonne": "Canberra", "fausses": ["Sydney", "Melbourne", "Brisbane", "Perth", "Adélaïde", "Wellington"], "info": "Sydney et Melbourne se disputaient, on a construit une ville au milieu.", "image": "/visuels/q/capitales-01.webp"},
-    {"q": "Quelle est la capitale du Canada ?", "bonne": "Ottawa", "fausses": ["Toronto", "Montréal", "Vancouver", "Québec", "Calgary", "Halifax"], "image": "/visuels/q/capitales-02.webp"},
-    {"q": "Quelle est la capitale du Brésil ?", "bonne": "Brasilia", "fausses": ["Rio de Janeiro", "São Paulo", "Buenos Aires", "Salvador", "Lisbonne", "Lima"], "info": "Construite en moins de quatre ans, elle a la forme d'un avion.", "image": "/visuels/q/capitales-03.webp"},
-    {"q": "Quelle est la capitale de la Turquie ?", "bonne": "Ankara", "fausses": ["Istanbul", "Izmir", "Antalya", "Athènes", "Bakou", "Damas"], "image": "/visuels/q/capitales-04.webp"},
-    {"q": "Quelle est la capitale de la Suisse ?", "bonne": "Berne", "fausses": ["Genève", "Zurich", "Lausanne", "Bâle", "Lucerne", "Vienne"], "image": "/visuels/q/capitales-05.webp"},
-    {"q": "Quelle est la capitale du Maroc ?", "bonne": "Rabat", "fausses": ["Casablanca", "Marrakech", "Fès", "Tanger", "Agadir", "Alger"], "image": "/visuels/q/capitales-06.webp"},
-    {"q": "Quelle est la capitale des États-Unis ?", "bonne": "Washington", "fausses": ["New York", "Los Angeles", "Chicago", "Boston", "Miami", "Philadelphie"], "image": "/visuels/q/capitales-07.webp"},
-    {"q": "Quelle est la capitale de la Nouvelle-Zélande ?", "bonne": "Wellington", "fausses": ["Auckland", "Canberra", "Christchurch", "Sydney", "Suva", "Queenstown"], "image": "/visuels/q/capitales-08.webp"},
-    {"q": "Quelle est la capitale de la Côte d'Ivoire ?", "bonne": "Yamoussoukro", "fausses": ["Abidjan", "Dakar", "Bamako", "Accra", "Lomé", "Bouaké"], "image": "/visuels/q/capitales-09.webp"},
-    {"q": "Quelle est la capitale du Nigéria ?", "bonne": "Abuja", "fausses": ["Lagos", "Accra", "Kano", "Nairobi", "Niamey", "Cotonou"], "image": "/visuels/q/capitales-10.webp"},
-    {"q": "Quelle est la capitale de la Chine ?", "bonne": "Pékin", "fausses": ["Shanghai", "Hong Kong", "Canton", "Tokyo", "Séoul", "Wuhan"], "image": "/visuels/q/capitales-11.webp"},
-    {"q": "Quelle est la capitale du Vietnam ?", "bonne": "Hanoï", "fausses": ["Hô Chi Minh-Ville", "Bangkok", "Hué", "Vientiane", "Manille", "Phnom Penh"], "image": "/visuels/q/capitales-12.webp"},
-    {"q": "Quelle est la capitale de la Norvège ?", "bonne": "Oslo", "fausses": ["Bergen", "Stockholm", "Helsinki", "Copenhague", "Reykjavik", "Tromsø"], "image": "/visuels/q/capitales-13.webp"},
-    {"q": "Quelle est la capitale de l'Islande ?", "bonne": "Reykjavik", "fausses": ["Oslo", "Dublin", "Helsinki", "Tallinn", "Nuuk", "Bergen"], "info": "La capitale d'État la plus au nord du monde.", "image": "/visuels/q/capitales-14.webp"},
-    {"q": "Quelle est la capitale de la Pologne ?", "bonne": "Varsovie", "fausses": ["Cracovie", "Prague", "Budapest", "Gdansk", "Vilnius", "Minsk"], "image": "/visuels/q/capitales-15.webp"},
-    {"q": "Quelle est la capitale de la Hongrie ?", "bonne": "Budapest", "fausses": ["Bucarest", "Prague", "Vienne", "Belgrade", "Sofia", "Bratislava"], "image": "/visuels/q/capitales-16.webp"},
-    {"q": "Quelle est la capitale de la Roumanie ?", "bonne": "Bucarest", "fausses": ["Budapest", "Sofia", "Belgrade", "Chisinau", "Tirana", "Zagreb"], "image": "/visuels/q/capitales-17.webp"},
-    {"q": "Quelle est la capitale de la Croatie ?", "bonne": "Zagreb", "fausses": ["Split", "Dubrovnik", "Belgrade", "Ljubljana", "Sarajevo", "Skopje"], "image": "/visuels/q/capitales-18.webp"},
-    {"q": "Quelle est la capitale de l'Égypte ?", "bonne": "Le Caire", "fausses": ["Alexandrie", "Louxor", "Tunis", "Khartoum", "Tripoli", "Amman"], "image": "/visuels/q/capitales-19.webp"},
-    {"q": "Quelle est la capitale du Sénégal ?", "bonne": "Dakar", "fausses": ["Bamako", "Saint-Louis", "Conakry", "Abidjan", "Banjul", "Thiès"], "image": "/visuels/q/capitales-20.webp"},
-    {"q": "Quelle est la capitale du Kenya ?", "bonne": "Nairobi", "fausses": ["Mombasa", "Kampala", "Addis-Abeba", "Kigali", "Dodoma", "Lusaka"], "image": "/visuels/q/capitales-21.webp"},
-    {"q": "Quelle est la capitale du Pérou ?", "bonne": "Lima", "fausses": ["Cuzco", "Quito", "La Paz", "Bogota", "Santiago", "Caracas"], "image": "/visuels/q/capitales-22.webp"},
-    {"q": "Quelle est la capitale de la Colombie ?", "bonne": "Bogota", "fausses": ["Medellín", "Caracas", "Carthagène", "Quito", "Lima", "Cali"], "image": "/visuels/q/capitales-23.webp"},
-    {"q": "Quelle est la capitale de Cuba ?", "bonne": "La Havane", "fausses": ["Santiago", "Kingston", "Saint-Domingue", "Panama", "San Juan", "Varadero"], "image": "/visuels/q/capitales-24.webp"},
-    {"q": "Quelle est la capitale de la Mongolie ?", "bonne": "Oulan-Bator", "fausses": ["Astana", "Pékin", "Tachkent", "Bichkek", "Lhassa", "Katmandou"], "info": "La capitale la plus froide du monde.", "image": "/visuels/q/capitales-25.webp"},
-    {"q": "Quelle est la capitale de la Thaïlande ?", "bonne": "Bangkok", "fausses": ["Phuket", "Hanoï", "Kuala Lumpur", "Manille", "Vientiane", "Chiang Mai"], "image": "/visuels/q/capitales-26.webp"},
-    {"q": "Quelle est la capitale de l'Inde ?", "bonne": "New Delhi", "fausses": ["Bombay", "Calcutta", "Islamabad", "Bangalore", "Colombo", "Jaipur"], "image": "/visuels/q/capitales-27.webp"},
-    {"q": "Quelle est la capitale de l'Irlande ?", "bonne": "Dublin", "fausses": ["Belfast", "Cork", "Londres", "Galway", "Cardiff", "Édimbourg"], "image": "/visuels/q/capitales-28.webp"},
-    {"q": "Quelle est la capitale du Danemark ?", "bonne": "Copenhague", "fausses": ["Stockholm", "Oslo", "Hambourg", "Amsterdam", "Aarhus", "Helsinki"], "image": "/visuels/q/capitales-29.webp"},
-    {"q": "Quelle est la capitale du Portugal ?", "bonne": "Lisbonne", "fausses": ["Porto", "Madrid", "Faro", "Séville", "Coimbra", "Funchal"], "image": "/visuels/q/capitales-30.webp"}
-  ]
+ "nom": "Capitales du monde",
+ "emoji": "📍",
+ "couleur": "#35B8FF",
+ "ordre": 42,
+ "description": "Et non, ce n'est pas Sydney.",
+ "ambiance": {
+  "couleurs": [
+   "#35B8FF",
+   "#46C05A"
+  ],
+  "motif": "globe"
+ },
+ "questions": [
+  {
+   "q": "Quelle est la capitale de l'Australie ?",
+   "bonne": "Canberra",
+   "fausses": [
+    "Sydney",
+    "Melbourne",
+    "Brisbane",
+    "Perth",
+    "Adélaïde",
+    "Wellington"
+   ],
+   "info": "Sydney et Melbourne se disputaient, on a construit une ville au milieu.",
+   "image": "/visuels/q/capitales-01.webp",
+   "photo": "opera-sydney"
+  },
+  {
+   "q": "Quelle est la capitale du Canada ?",
+   "bonne": "Ottawa",
+   "fausses": [
+    "Toronto",
+    "Montréal",
+    "Vancouver",
+    "Québec",
+    "Calgary",
+    "Halifax"
+   ],
+   "image": "/visuels/q/capitales-02.webp",
+   "photo": "niagara"
+  },
+  {
+   "q": "Quelle est la capitale du Brésil ?",
+   "bonne": "Brasilia",
+   "fausses": [
+    "Rio de Janeiro",
+    "São Paulo",
+    "Buenos Aires",
+    "Salvador",
+    "Lisbonne",
+    "Lima"
+   ],
+   "info": "Construite en moins de quatre ans, elle a la forme d'un avion.",
+   "image": "/visuels/q/capitales-03.webp",
+   "photo": "christ-redempteur"
+  },
+  {
+   "q": "Quelle est la capitale de la Turquie ?",
+   "bonne": "Ankara",
+   "fausses": [
+    "Istanbul",
+    "Izmir",
+    "Antalya",
+    "Athènes",
+    "Bakou",
+    "Damas"
+   ],
+   "image": "/visuels/q/capitales-04.webp",
+   "photo": "mosquee-bleue"
+  },
+  {
+   "q": "Quelle est la capitale de la Suisse ?",
+   "bonne": "Berne",
+   "fausses": [
+    "Genève",
+    "Zurich",
+    "Lausanne",
+    "Bâle",
+    "Lucerne",
+    "Vienne"
+   ],
+   "image": "/visuels/q/capitales-05.webp",
+   "photo": "cervin"
+  },
+  {
+   "q": "Quelle est la capitale du Maroc ?",
+   "bonne": "Rabat",
+   "fausses": [
+    "Casablanca",
+    "Marrakech",
+    "Fès",
+    "Tanger",
+    "Agadir",
+    "Alger"
+   ],
+   "image": "/visuels/q/capitales-06.webp",
+   "photo": "marrakech"
+  },
+  {
+   "q": "Quelle est la capitale des États-Unis ?",
+   "bonne": "Washington",
+   "fausses": [
+    "New York",
+    "Los Angeles",
+    "Chicago",
+    "Boston",
+    "Miami",
+    "Philadelphie"
+   ],
+   "image": "/visuels/q/capitales-07.webp",
+   "photo": "brooklyn"
+  },
+  {
+   "q": "Quelle est la capitale de la Nouvelle-Zélande ?",
+   "bonne": "Wellington",
+   "fausses": [
+    "Auckland",
+    "Canberra",
+    "Christchurch",
+    "Sydney",
+    "Suva",
+    "Queenstown"
+   ],
+   "image": "/visuels/q/capitales-08.webp",
+   "photo": "milford"
+  },
+  {
+   "q": "Quelle est la capitale de la Côte d'Ivoire ?",
+   "bonne": "Yamoussoukro",
+   "fausses": [
+    "Abidjan",
+    "Dakar",
+    "Bamako",
+    "Accra",
+    "Lomé",
+    "Bouaké"
+   ],
+   "image": "/visuels/q/capitales-09.webp",
+   "photo": "abidjan"
+  },
+  {
+   "q": "Quelle est la capitale du Nigéria ?",
+   "bonne": "Abuja",
+   "fausses": [
+    "Lagos",
+    "Accra",
+    "Kano",
+    "Nairobi",
+    "Niamey",
+    "Cotonou"
+   ],
+   "image": "/visuels/q/capitales-10.webp",
+   "photo": "lagos"
+  },
+  {
+   "q": "Quelle est la capitale de la Chine ?",
+   "bonne": "Pékin",
+   "fausses": [
+    "Shanghai",
+    "Hong Kong",
+    "Canton",
+    "Tokyo",
+    "Séoul",
+    "Wuhan"
+   ],
+   "image": "/visuels/q/capitales-11.webp",
+   "photo": "grande-muraille"
+  },
+  {
+   "q": "Quelle est la capitale du Vietnam ?",
+   "bonne": "Hanoï",
+   "fausses": [
+    "Hô Chi Minh-Ville",
+    "Bangkok",
+    "Hué",
+    "Vientiane",
+    "Manille",
+    "Phnom Penh"
+   ],
+   "image": "/visuels/q/capitales-12.webp",
+   "photo": "ha-long"
+  },
+  {
+   "q": "Quelle est la capitale de la Norvège ?",
+   "bonne": "Oslo",
+   "fausses": [
+    "Bergen",
+    "Stockholm",
+    "Helsinki",
+    "Copenhague",
+    "Reykjavik",
+    "Tromsø"
+   ],
+   "image": "/visuels/q/capitales-13.webp",
+   "photo": "geiranger"
+  },
+  {
+   "q": "Quelle est la capitale de l'Islande ?",
+   "bonne": "Reykjavik",
+   "fausses": [
+    "Oslo",
+    "Dublin",
+    "Helsinki",
+    "Tallinn",
+    "Nuuk",
+    "Bergen"
+   ],
+   "info": "La capitale d'État la plus au nord du monde.",
+   "image": "/visuels/q/capitales-14.webp",
+   "photo": "islande"
+  },
+  {
+   "q": "Quelle est la capitale de la Pologne ?",
+   "bonne": "Varsovie",
+   "fausses": [
+    "Cracovie",
+    "Prague",
+    "Budapest",
+    "Gdansk",
+    "Vilnius",
+    "Minsk"
+   ],
+   "image": "/visuels/q/capitales-15.webp",
+   "photo": "wawel"
+  },
+  {
+   "q": "Quelle est la capitale de la Hongrie ?",
+   "bonne": "Budapest",
+   "fausses": [
+    "Bucarest",
+    "Prague",
+    "Vienne",
+    "Belgrade",
+    "Sofia",
+    "Bratislava"
+   ],
+   "image": "/visuels/q/capitales-16.webp",
+   "photo": "parlement-hongrois"
+  },
+  {
+   "q": "Quelle est la capitale de la Roumanie ?",
+   "bonne": "Bucarest",
+   "fausses": [
+    "Budapest",
+    "Sofia",
+    "Belgrade",
+    "Chisinau",
+    "Tirana",
+    "Zagreb"
+   ],
+   "image": "/visuels/q/capitales-17.webp",
+   "photo": "bran"
+  },
+  {
+   "q": "Quelle est la capitale de la Croatie ?",
+   "bonne": "Zagreb",
+   "fausses": [
+    "Split",
+    "Dubrovnik",
+    "Belgrade",
+    "Ljubljana",
+    "Sarajevo",
+    "Skopje"
+   ],
+   "image": "/visuels/q/capitales-18.webp",
+   "photo": "dubrovnik"
+  },
+  {
+   "q": "Quelle est la capitale de l'Égypte ?",
+   "bonne": "Le Caire",
+   "fausses": [
+    "Alexandrie",
+    "Louxor",
+    "Tunis",
+    "Khartoum",
+    "Tripoli",
+    "Amman"
+   ],
+   "image": "/visuels/q/capitales-19.webp",
+   "photo": "sphinx"
+  },
+  {
+   "q": "Quelle est la capitale du Sénégal ?",
+   "bonne": "Dakar",
+   "fausses": [
+    "Bamako",
+    "Saint-Louis",
+    "Conakry",
+    "Abidjan",
+    "Banjul",
+    "Thiès"
+   ],
+   "image": "/visuels/q/capitales-20.webp",
+   "photo": "goree"
+  },
+  {
+   "q": "Quelle est la capitale du Kenya ?",
+   "bonne": "Nairobi",
+   "fausses": [
+    "Mombasa",
+    "Kampala",
+    "Addis-Abeba",
+    "Kigali",
+    "Dodoma",
+    "Lusaka"
+   ],
+   "image": "/visuels/q/capitales-21.webp",
+   "photo": "kilimandjaro"
+  },
+  {
+   "q": "Quelle est la capitale du Pérou ?",
+   "bonne": "Lima",
+   "fausses": [
+    "Cuzco",
+    "Quito",
+    "La Paz",
+    "Bogota",
+    "Santiago",
+    "Caracas"
+   ],
+   "image": "/visuels/q/capitales-22.webp",
+   "photo": "machu-picchu"
+  },
+  {
+   "q": "Quelle est la capitale de la Colombie ?",
+   "bonne": "Bogota",
+   "fausses": [
+    "Medellín",
+    "Caracas",
+    "Carthagène",
+    "Quito",
+    "Lima",
+    "Cali"
+   ],
+   "image": "/visuels/q/capitales-23.webp",
+   "photo": "carthagene"
+  },
+  {
+   "q": "Quelle est la capitale de Cuba ?",
+   "bonne": "La Havane",
+   "fausses": [
+    "Santiago",
+    "Kingston",
+    "Saint-Domingue",
+    "Panama",
+    "San Juan",
+    "Varadero"
+   ],
+   "image": "/visuels/q/capitales-24.webp",
+   "photo": "la-havane"
+  },
+  {
+   "q": "Quelle est la capitale de la Mongolie ?",
+   "bonne": "Oulan-Bator",
+   "fausses": [
+    "Astana",
+    "Pékin",
+    "Tachkent",
+    "Bichkek",
+    "Lhassa",
+    "Katmandou"
+   ],
+   "info": "La capitale la plus froide du monde.",
+   "image": "/visuels/q/capitales-25.webp",
+   "photo": "yourte"
+  },
+  {
+   "q": "Quelle est la capitale de la Thaïlande ?",
+   "bonne": "Bangkok",
+   "fausses": [
+    "Phuket",
+    "Hanoï",
+    "Kuala Lumpur",
+    "Manille",
+    "Vientiane",
+    "Chiang Mai"
+   ],
+   "image": "/visuels/q/capitales-26.webp",
+   "photo": "wat-arun"
+  },
+  {
+   "q": "Quelle est la capitale de l'Inde ?",
+   "bonne": "New Delhi",
+   "fausses": [
+    "Bombay",
+    "Calcutta",
+    "Islamabad",
+    "Bangalore",
+    "Colombo",
+    "Jaipur"
+   ],
+   "image": "/visuels/q/capitales-27.webp",
+   "photo": "taj-mahal"
+  },
+  {
+   "q": "Quelle est la capitale de l'Irlande ?",
+   "bonne": "Dublin",
+   "fausses": [
+    "Belfast",
+    "Cork",
+    "Londres",
+    "Galway",
+    "Cardiff",
+    "Édimbourg"
+   ],
+   "image": "/visuels/q/capitales-28.webp",
+   "photo": "moher"
+  },
+  {
+   "q": "Quelle est la capitale du Danemark ?",
+   "bonne": "Copenhague",
+   "fausses": [
+    "Stockholm",
+    "Oslo",
+    "Hambourg",
+    "Amsterdam",
+    "Aarhus",
+    "Helsinki"
+   ],
+   "image": "/visuels/q/capitales-29.webp",
+   "photo": "nyhavn"
+  },
+  {
+   "q": "Quelle est la capitale du Portugal ?",
+   "bonne": "Lisbonne",
+   "fausses": [
+    "Porto",
+    "Madrid",
+    "Faro",
+    "Séville",
+    "Coimbra",
+    "Funchal"
+   ],
+   "image": "/visuels/q/capitales-30.webp",
+   "photo": "belem"
+  }
+ ]
 }

@@ -1,37 +1,434 @@
 {
-  "nom": "Silence, ça tourne",
-  "emoji": "🎬",
-  "couleur": "#E9A23B",
-  "ordre": 31,
-  "description": "Films cultes, séries et dessins animés.",
-  "ambiance": {"couleurs": ["#E3261C", "#F2B430"], "motif": "rayons"},
-  "questions": [
-    {"q": "Dans « Titanic », qui joue Jack ?", "variantes": ["Jack dessine Rose sur le Titanic. L'acteur, c'est…"], "bonne": "Leonardo DiCaprio", "fausses": ["Brad Pitt", "Tom Cruise", "Johnny Depp", "Matt Damon", "Keanu Reeves", "Ben Affleck"], "image": "/visuels/q/cinema-series-01.webp"},
-    {"q": "Qui a réalisé le premier « Jurassic Park » ?", "variantes": ["Des dinosaures, une clôture électrique, une très mauvaise idée. Le réalisateur ?"], "bonne": "Steven Spielberg", "fausses": ["James Cameron", "George Lucas", "Ridley Scott", "Tim Burton", "Peter Jackson"], "image": "/visuels/q/cinema-series-02.webp"},
-    {"q": "« Que la Force soit avec toi », ça vient de…", "variantes": ["Sabres laser et respiration bizarre : on est dans…"], "bonne": "Star Wars", "fausses": ["Star Trek", "Avatar", "Matrix", "Dune", "Alien", "Interstellar"], "image": "/visuels/q/cinema-series-03.webp"},
-    {"q": "Dans quelle maison de Poudlard est Harry Potter ?", "variantes": ["Le Choixpeau hésite, puis envoie Harry à…"], "bonne": "Gryffondor", "fausses": ["Serpentard", "Serdaigle", "Poufsouffle", "Beauxbâtons", "Durmstrang"], "image": "/visuels/q/cinema-series-04.webp"},
-    {"q": "Dans « Le Roi lion », comment s'appelle le père de Simba ?", "variantes": ["Le père de Simba tombe dans le ravin. Il s'appelle…"], "bonne": "Mufasa", "fausses": ["Scar", "Rafiki", "Timon", "Zazu", "Pumbaa", "Kovu"], "info": "Scar, c'est l'oncle.", "image": "/visuels/q/cinema-series-05.webp"},
-    {"q": "Quelle sorte de poisson est Nemo ?", "variantes": ["Orange, blanc, perdu dans l'océan. Nemo est un…"], "bonne": "Poisson-clown", "fausses": ["Poisson-chat", "Poisson-globe", "Poisson rouge", "Hippocampe", "Mérou"], "image": "/visuels/q/cinema-series-06.webp"},
-    {"q": "Dans quel film un rat devient-il chef cuisinier à Paris ?", "variantes": ["Rémy cuisine caché sous une toque. Le film ?"], "bonne": "Ratatouille", "fausses": ["Souris City", "Chicken Run", "Zootopie", "Les Aristochats", "Stuart Little"], "image": "/visuels/q/cinema-series-07.webp"},
-    {"q": "Dans « Matrix », quelle pilule Neo avale-t-il ?", "variantes": ["Morpheus tend deux pilules. Neo prend…"], "bonne": "La rouge", "fausses": ["La bleue", "La verte", "La blanche", "La jaune", "La noire"], "image": "/visuels/q/cinema-series-08.webp"},
-    {"q": "Qui joue Jack Sparrow dans « Pirates des Caraïbes » ?", "variantes": ["Du rhum, un bateau, une démarche étrange. L'acteur de Jack Sparrow ?"], "bonne": "Johnny Depp", "fausses": ["Orlando Bloom", "Will Smith", "Russell Crowe", "Hugh Jackman", "Robert Downey Jr."], "image": "/visuels/q/cinema-series-09.webp"},
-    {"q": "Dans quelle série se bat-on pour le Trône de fer ?", "variantes": ["« L'hiver vient. » C'est la devise des Stark dans…"], "bonne": "Game of Thrones", "fausses": ["Vikings", "The Witcher", "The Last Kingdom", "Peaky Blinders", "Merlin"], "image": "/visuels/q/cinema-series-10.webp"},
-    {"q": "De quel pays vient la série « La Casa de Papel » ?", "variantes": ["Masques de Dalí et combinaisons rouges : une série née en…"], "bonne": "Espagne", "fausses": ["Mexique", "Argentine", "Italie", "Portugal", "Colombie"], "image": "/visuels/q/cinema-series-11.webp"},
-    {"q": "Dans « Squid Game », à quoi fait jouer la poupée géante ?", "variantes": ["Elle se retourne, tu bouges, c'est fini. Le jeu ?"], "bonne": "Un, deux, trois, soleil", "fausses": ["Cache-cache", "La marelle", "Chat perché", "La corde à sauter", "Les billes"], "image": "/visuels/q/cinema-series-12.webp"},
-    {"q": "Qui joue avec François Cluzet dans « Intouchables » ?", "variantes": ["Dans « Intouchables », Driss est joué par…"], "bonne": "Omar Sy", "fausses": ["Jamel Debbouze", "Kad Merad", "Dany Boon", "Gad Elmaleh", "Jean Dujardin"], "image": "/visuels/q/cinema-series-13.webp"},
-    {"q": "Dans « Bienvenue chez les Ch'tis », dans quelle région est muté le héros ?", "variantes": ["Kad Merad pleure deux fois : en arrivant et en repartant. Il est muté dans…"], "bonne": "Le Nord", "fausses": ["La Bretagne", "La Corse", "L'Alsace", "La Normandie", "L'Auvergne"], "image": "/visuels/q/cinema-series-14.webp"},
-    {"q": "La série « Kaamelott » raconte la vie de quel roi ?", "variantes": ["Autour d'une table ronde, entouré de bras cassés, règne le roi…"], "bonne": "Arthur", "fausses": ["Louis XIV", "Dagobert", "Charlemagne", "Clovis", "Henri IV"], "image": "/visuels/q/cinema-series-15.webp"},
-    {"q": "Dans « Mission Cléopâtre », comment s'appelle l'architecte joué par Jamel Debbouze ?", "variantes": ["Trois mois pour bâtir un palais à Cléopâtre. L'architecte ?"], "bonne": "Numérobis", "fausses": ["Amonbofis", "Otis", "Panoramix", "Itinéris", "Nexusis"], "image": "/visuels/q/cinema-series-16.webp"},
-    {"q": "Quel super-héros se cache derrière Bruce Wayne ?", "variantes": ["Milliardaire le jour, chauve-souris la nuit. C'est…"], "bonne": "Batman", "fausses": ["Superman", "Iron Man", "Spider-Man", "Daredevil", "Green Lantern"], "image": "/visuels/q/cinema-series-17.webp"},
-    {"q": "Quel métal recouvre les griffes de Wolverine ?", "variantes": ["Les griffes de Wolverine sont en…"], "bonne": "Adamantium", "fausses": ["Vibranium", "Titane", "Mithril", "Kryptonite", "Tungstène"], "image": "/visuels/q/cinema-series-18.webp"},
-    {"q": "Où travaille Homer Simpson ?", "variantes": ["Entre deux donuts, Homer Simpson travaille…"], "bonne": "À la centrale nucléaire", "fausses": ["À la mairie", "À l'école", "Au commissariat", "À la télévision", "Au supermarché"], "image": "/visuels/q/cinema-series-19.webp"},
-    {"q": "Quel festival remet la Palme d'or ?", "variantes": ["Le tapis rouge, la Croisette et la Palme d'or : c'est le festival de…"], "bonne": "Cannes", "fausses": ["Deauville", "Venise", "Berlin", "Annecy", "Gérardmer"], "image": "/visuels/q/cinema-series-20.webp"},
-    {"q": "Comment s'appelle la récompense du cinéma français ?", "variantes": ["En France, les acteurs rêvent d'un…"], "bonne": "César", "fausses": ["Oscar", "Molière", "Goya", "Emmy", "Grammy"], "image": "/visuels/q/cinema-series-21.webp"},
-    {"q": "Combien d'Oscars « Titanic » a-t-il gagnés ?", "variantes": ["Avec « Titanic », James Cameron repart avec combien d'Oscars ?"], "bonne": "11", "fausses": ["3", "5", "8", "14", "7"], "info": "Record partagé avec « Ben-Hur » et « Le Retour du roi ».", "image": "/visuels/q/cinema-series-22.webp"},
-    {"q": "Que veut faire E.T. ?", "variantes": ["Un doigt qui brille et un gros mal du pays. E.T. veut…"], "bonne": "Téléphoner maison", "fausses": ["Manger des frites", "Piloter un avion", "Apprendre le français", "Devenir président", "Adopter un chat"], "image": "/visuels/q/cinema-series-23.webp"},
-    {"q": "En 1895, à Paris, qui organise la première séance de cinéma payante ?", "variantes": ["Un train entre en gare et le cinéma démarre. Merci à…"], "bonne": "Les frères Lumière", "fausses": ["Georges Méliès", "Charlie Chaplin", "Thomas Edison", "Louis Daguerre", "Les frères Montgolfier"], "image": "/visuels/q/cinema-series-24.webp"},
-    {"q": "Au cinéma, combien d'images défilent en général par seconde ?", "variantes": ["Pour que l'œil croie au mouvement, le cinéma montre… images par seconde."], "bonne": "24", "fausses": ["12", "60", "48", "100", "8"], "image": "/visuels/q/cinema-series-25.webp"},
-    {"q": "« Spoiler » quelqu'un, c'est lui…", "variantes": ["« Arrête, tu me spoiles ! » Il vient de…"], "bonne": "Raconter la fin", "fausses": ["Payer sa place", "Couper le son", "Changer de chaîne", "Voler son pop-corn", "Prêter son compte"], "image": "/visuels/q/cinema-series-26.webp"},
-    {"q": "Dans « Friends », comment s'appelle le café de la bande ?", "variantes": ["Un canapé orange et six amis : ils se retrouvent au…"], "bonne": "Central Perk", "fausses": ["Starbucks", "MacLaren's", "Café des Amis", "Monk's Café", "Moe's"], "image": "/visuels/q/cinema-series-27.webp"}
-  ]
+ "nom": "Silence, ça tourne",
+ "emoji": "🎬",
+ "couleur": "#E9A23B",
+ "ordre": 31,
+ "description": "Films cultes, séries et dessins animés.",
+ "ambiance": {
+  "couleurs": [
+   "#E3261C",
+   "#F2B430"
+  ],
+  "motif": "rayons"
+ },
+ "questions": [
+  {
+   "q": "Dans « Titanic », qui joue Jack ?",
+   "variantes": [
+    "Jack dessine Rose sur le Titanic. L'acteur, c'est…"
+   ],
+   "bonne": "Leonardo DiCaprio",
+   "fausses": [
+    "Brad Pitt",
+    "Tom Cruise",
+    "Johnny Depp",
+    "Matt Damon",
+    "Keanu Reeves",
+    "Ben Affleck"
+   ],
+   "image": "/visuels/q/cinema-series-01.webp"
+  },
+  {
+   "q": "Qui a réalisé le premier « Jurassic Park » ?",
+   "variantes": [
+    "Des dinosaures, une clôture électrique, une très mauvaise idée. Le réalisateur ?"
+   ],
+   "bonne": "Steven Spielberg",
+   "fausses": [
+    "James Cameron",
+    "George Lucas",
+    "Ridley Scott",
+    "Tim Burton",
+    "Peter Jackson"
+   ],
+   "image": "/visuels/q/cinema-series-02.webp"
+  },
+  {
+   "q": "« Que la Force soit avec toi », ça vient de…",
+   "variantes": [
+    "Sabres laser et respiration bizarre : on est dans…"
+   ],
+   "bonne": "Star Wars",
+   "fausses": [
+    "Star Trek",
+    "Avatar",
+    "Matrix",
+    "Dune",
+    "Alien",
+    "Interstellar"
+   ],
+   "image": "/visuels/q/cinema-series-03.webp"
+  },
+  {
+   "q": "Dans quelle maison de Poudlard est Harry Potter ?",
+   "variantes": [
+    "Le Choixpeau hésite, puis envoie Harry à…"
+   ],
+   "bonne": "Gryffondor",
+   "fausses": [
+    "Serpentard",
+    "Serdaigle",
+    "Poufsouffle",
+    "Beauxbâtons",
+    "Durmstrang"
+   ],
+   "image": "/visuels/q/cinema-series-04.webp",
+   "photo": "alnwick"
+  },
+  {
+   "q": "Dans « Le Roi lion », comment s'appelle le père de Simba ?",
+   "variantes": [
+    "Le père de Simba tombe dans le ravin. Il s'appelle…"
+   ],
+   "bonne": "Mufasa",
+   "fausses": [
+    "Scar",
+    "Rafiki",
+    "Timon",
+    "Zazu",
+    "Pumbaa",
+    "Kovu"
+   ],
+   "info": "Scar, c'est l'oncle.",
+   "image": "/visuels/q/cinema-series-05.webp"
+  },
+  {
+   "q": "Quelle sorte de poisson est Nemo ?",
+   "variantes": [
+    "Orange, blanc, perdu dans l'océan. Nemo est un…"
+   ],
+   "bonne": "Poisson-clown",
+   "fausses": [
+    "Poisson-chat",
+    "Poisson-globe",
+    "Poisson rouge",
+    "Hippocampe",
+    "Mérou"
+   ],
+   "image": "/visuels/q/cinema-series-06.webp"
+  },
+  {
+   "q": "Dans quel film un rat devient-il chef cuisinier à Paris ?",
+   "variantes": [
+    "Rémy cuisine caché sous une toque. Le film ?"
+   ],
+   "bonne": "Ratatouille",
+   "fausses": [
+    "Souris City",
+    "Chicken Run",
+    "Zootopie",
+    "Les Aristochats",
+    "Stuart Little"
+   ],
+   "image": "/visuels/q/cinema-series-07.webp",
+   "photo": "paris-toits"
+  },
+  {
+   "q": "Dans « Matrix », quelle pilule Neo avale-t-il ?",
+   "variantes": [
+    "Morpheus tend deux pilules. Neo prend…"
+   ],
+   "bonne": "La rouge",
+   "fausses": [
+    "La bleue",
+    "La verte",
+    "La blanche",
+    "La jaune",
+    "La noire"
+   ],
+   "image": "/visuels/q/cinema-series-08.webp"
+  },
+  {
+   "q": "Qui joue Jack Sparrow dans « Pirates des Caraïbes » ?",
+   "variantes": [
+    "Du rhum, un bateau, une démarche étrange. L'acteur de Jack Sparrow ?"
+   ],
+   "bonne": "Johnny Depp",
+   "fausses": [
+    "Orlando Bloom",
+    "Will Smith",
+    "Russell Crowe",
+    "Hugh Jackman",
+    "Robert Downey Jr."
+   ],
+   "image": "/visuels/q/cinema-series-09.webp"
+  },
+  {
+   "q": "Dans quelle série se bat-on pour le Trône de fer ?",
+   "variantes": [
+    "« L'hiver vient. » C'est la devise des Stark dans…"
+   ],
+   "bonne": "Game of Thrones",
+   "fausses": [
+    "Vikings",
+    "The Witcher",
+    "The Last Kingdom",
+    "Peaky Blinders",
+    "Merlin"
+   ],
+   "image": "/visuels/q/cinema-series-10.webp",
+   "photo": "dubrovnik"
+  },
+  {
+   "q": "De quel pays vient la série « La Casa de Papel » ?",
+   "variantes": [
+    "Masques de Dalí et combinaisons rouges : une série née en…"
+   ],
+   "bonne": "Espagne",
+   "fausses": [
+    "Mexique",
+    "Argentine",
+    "Italie",
+    "Portugal",
+    "Colombie"
+   ],
+   "image": "/visuels/q/cinema-series-11.webp"
+  },
+  {
+   "q": "Dans « Squid Game », à quoi fait jouer la poupée géante ?",
+   "variantes": [
+    "Elle se retourne, tu bouges, c'est fini. Le jeu ?"
+   ],
+   "bonne": "Un, deux, trois, soleil",
+   "fausses": [
+    "Cache-cache",
+    "La marelle",
+    "Chat perché",
+    "La corde à sauter",
+    "Les billes"
+   ],
+   "image": "/visuels/q/cinema-series-12.webp"
+  },
+  {
+   "q": "Qui joue avec François Cluzet dans « Intouchables » ?",
+   "variantes": [
+    "Dans « Intouchables », Driss est joué par…"
+   ],
+   "bonne": "Omar Sy",
+   "fausses": [
+    "Jamel Debbouze",
+    "Kad Merad",
+    "Dany Boon",
+    "Gad Elmaleh",
+    "Jean Dujardin"
+   ],
+   "image": "/visuels/q/cinema-series-13.webp"
+  },
+  {
+   "q": "Dans « Bienvenue chez les Ch'tis », dans quelle région est muté le héros ?",
+   "variantes": [
+    "Kad Merad pleure deux fois : en arrivant et en repartant. Il est muté dans…"
+   ],
+   "bonne": "Le Nord",
+   "fausses": [
+    "La Bretagne",
+    "La Corse",
+    "L'Alsace",
+    "La Normandie",
+    "L'Auvergne"
+   ],
+   "image": "/visuels/q/cinema-series-14.webp",
+   "photo": "bergues"
+  },
+  {
+   "q": "La série « Kaamelott » raconte la vie de quel roi ?",
+   "variantes": [
+    "Autour d'une table ronde, entouré de bras cassés, règne le roi…"
+   ],
+   "bonne": "Arthur",
+   "fausses": [
+    "Louis XIV",
+    "Dagobert",
+    "Charlemagne",
+    "Clovis",
+    "Henri IV"
+   ],
+   "image": "/visuels/q/cinema-series-15.webp"
+  },
+  {
+   "q": "Dans « Mission Cléopâtre », comment s'appelle l'architecte joué par Jamel Debbouze ?",
+   "variantes": [
+    "Trois mois pour bâtir un palais à Cléopâtre. L'architecte ?"
+   ],
+   "bonne": "Numérobis",
+   "fausses": [
+    "Amonbofis",
+    "Otis",
+    "Panoramix",
+    "Itinéris",
+    "Nexusis"
+   ],
+   "image": "/visuels/q/cinema-series-16.webp"
+  },
+  {
+   "q": "Quel super-héros se cache derrière Bruce Wayne ?",
+   "variantes": [
+    "Milliardaire le jour, chauve-souris la nuit. C'est…"
+   ],
+   "bonne": "Batman",
+   "fausses": [
+    "Superman",
+    "Iron Man",
+    "Spider-Man",
+    "Daredevil",
+    "Green Lantern"
+   ],
+   "image": "/visuels/q/cinema-series-17.webp"
+  },
+  {
+   "q": "Quel métal recouvre les griffes de Wolverine ?",
+   "variantes": [
+    "Les griffes de Wolverine sont en…"
+   ],
+   "bonne": "Adamantium",
+   "fausses": [
+    "Vibranium",
+    "Titane",
+    "Mithril",
+    "Kryptonite",
+    "Tungstène"
+   ],
+   "image": "/visuels/q/cinema-series-18.webp"
+  },
+  {
+   "q": "Où travaille Homer Simpson ?",
+   "variantes": [
+    "Entre deux donuts, Homer Simpson travaille…"
+   ],
+   "bonne": "À la centrale nucléaire",
+   "fausses": [
+    "À la mairie",
+    "À l'école",
+    "Au commissariat",
+    "À la télévision",
+    "Au supermarché"
+   ],
+   "image": "/visuels/q/cinema-series-19.webp"
+  },
+  {
+   "q": "Quel festival remet la Palme d'or ?",
+   "variantes": [
+    "Le tapis rouge, la Croisette et la Palme d'or : c'est le festival de…"
+   ],
+   "bonne": "Cannes",
+   "fausses": [
+    "Deauville",
+    "Venise",
+    "Berlin",
+    "Annecy",
+    "Gérardmer"
+   ],
+   "image": "/visuels/q/cinema-series-20.webp",
+   "photo": "cannes"
+  },
+  {
+   "q": "Comment s'appelle la récompense du cinéma français ?",
+   "variantes": [
+    "En France, les acteurs rêvent d'un…"
+   ],
+   "bonne": "César",
+   "fausses": [
+    "Oscar",
+    "Molière",
+    "Goya",
+    "Emmy",
+    "Grammy"
+   ],
+   "image": "/visuels/q/cinema-series-21.webp",
+   "photo": "bobine"
+  },
+  {
+   "q": "Combien d'Oscars « Titanic » a-t-il gagnés ?",
+   "variantes": [
+    "Avec « Titanic », James Cameron repart avec combien d'Oscars ?"
+   ],
+   "bonne": "11",
+   "fausses": [
+    "3",
+    "5",
+    "8",
+    "14",
+    "7"
+   ],
+   "info": "Record partagé avec « Ben-Hur » et « Le Retour du roi ».",
+   "image": "/visuels/q/cinema-series-22.webp"
+  },
+  {
+   "q": "Que veut faire E.T. ?",
+   "variantes": [
+    "Un doigt qui brille et un gros mal du pays. E.T. veut…"
+   ],
+   "bonne": "Téléphoner maison",
+   "fausses": [
+    "Manger des frites",
+    "Piloter un avion",
+    "Apprendre le français",
+    "Devenir président",
+    "Adopter un chat"
+   ],
+   "image": "/visuels/q/cinema-series-23.webp"
+  },
+  {
+   "q": "En 1895, à Paris, qui organise la première séance de cinéma payante ?",
+   "variantes": [
+    "Un train entre en gare et le cinéma démarre. Merci à…"
+   ],
+   "bonne": "Les frères Lumière",
+   "fausses": [
+    "Georges Méliès",
+    "Charlie Chaplin",
+    "Thomas Edison",
+    "Louis Daguerre",
+    "Les frères Montgolfier"
+   ],
+   "image": "/visuels/q/cinema-series-24.webp",
+   "photo": "cinematographe"
+  },
+  {
+   "q": "Au cinéma, combien d'images défilent en général par seconde ?",
+   "variantes": [
+    "Pour que l'œil croie au mouvement, le cinéma montre… images par seconde."
+   ],
+   "bonne": "24",
+   "fausses": [
+    "12",
+    "60",
+    "48",
+    "100",
+    "8"
+   ],
+   "image": "/visuels/q/cinema-series-25.webp",
+   "photo": "bobine"
+  },
+  {
+   "q": "« Spoiler » quelqu'un, c'est lui…",
+   "variantes": [
+    "« Arrête, tu me spoiles ! » Il vient de…"
+   ],
+   "bonne": "Raconter la fin",
+   "fausses": [
+    "Payer sa place",
+    "Couper le son",
+    "Changer de chaîne",
+    "Voler son pop-corn",
+    "Prêter son compte"
+   ],
+   "image": "/visuels/q/cinema-series-26.webp"
+  },
+  {
+   "q": "Dans « Friends », comment s'appelle le café de la bande ?",
+   "variantes": [
+    "Un canapé orange et six amis : ils se retrouvent au…"
+   ],
+   "bonne": "Central Perk",
+   "fausses": [
+    "Starbucks",
+    "MacLaren's",
+    "Café des Amis",
+    "Monk's Café",
+    "Moe's"
+   ],
+   "image": "/visuels/q/cinema-series-27.webp"
+  }
+ ]
 }

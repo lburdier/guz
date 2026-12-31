@@ -225,5 +225,247 @@
  },
  "cri-arcade": {
   "duree": 1.9
+ },
+ "t-heros": {
+  "boucle": true,
+  "duree": 28.656712,
+  "tempo": 134
+ },
+ "t-stade": {
+  "boucle": true,
+  "duree": 30.0,
+  "tempo": 128
+ },
+ "coffre": {
+  "boucle": true,
+  "duree": 20.869569,
+  "tempo": 92
+ },
+ "t-fumee": {
+  "boucle": true,
+  "duree": 23.414626,
+  "tempo": 82
+ },
+ "q-quidenous": {
+  "boucle": true,
+  "duree": 34.285714,
+  "tempo": 112
+ },
+ "t-manga": {
+  "boucle": true,
+  "duree": 22.325578,
+  "tempo": 172
+ },
+ "t-route": {
+  "boucle": true,
+  "duree": 24.40678,
+  "tempo": 118
+ },
+ "t-reveillon": {
+  "boucle": true,
+  "duree": 32.0,
+  "tempo": 120
+ },
+ "q-ballon": {
+  "boucle": true,
+  "duree": 25.945941,
+  "tempo": 148
+ },
+ "t-rap": {
+  "boucle": true,
+  "duree": 42.666667,
+  "tempo": 90
+ },
+ "q-image": {
+  "boucle": true,
+  "duree": 22.857143,
+  "tempo": 84
+ },
+ "t-jeux": {
+  "boucle": true,
+  "duree": 25.6,
+  "tempo": 150
+ },
+ "q-chrono": {
+  "boucle": true,
+  "duree": 30.967732,
+  "tempo": 124
+ },
+ "t-voyage": {
+  "boucle": true,
+  "duree": 35.555556,
+  "tempo": 108
+ },
+ "q-nombre": {
+  "boucle": true,
+  "duree": 35.555556,
+  "tempo": 108
+ },
+ "t-jungle": {
+  "boucle": true,
+  "duree": 34.285714,
+  "tempo": 112
+ },
+ "salon-latin": {
+  "boucle": true,
+  "duree": 42.1978,
+  "tempo": 182
+ },
+ "salon-bossa": {
+  "boucle": true,
+  "duree": 42.985079,
+  "tempo": 134
+ },
+ "salon-soul": {
+  "boucle": true,
+  "duree": 45.714286,
+  "tempo": 126
+ },
+ "q-roquette": {
+  "boucle": true,
+  "duree": 27.042245,
+  "tempo": 142
+ },
+ "q-mise": {
+  "boucle": true,
+  "duree": 43.636372,
+  "tempo": 132
+ },
+ "t-roi": {
+  "boucle": true,
+  "duree": 39.183673,
+  "tempo": 98
+ },
+ "salon-reveillon": {
+  "boucle": true,
+  "duree": 61.935488,
+  "tempo": 124
+ },
+ "salon-neon": {
+  "boucle": true,
+  "duree": 53.333333,
+  "tempo": 108
+ },
+ "t-80": {
+  "boucle": true,
+  "duree": 33.103447,
+  "tempo": 116
+ },
+ "minuit": {
+  "duree": 75.748,
+  "tempo": 124
+ },
+ "classement": {
+  "boucle": true,
+  "duree": 27.692313,
+  "tempo": 104
+ },
+ "podium": {
+  "boucle": true,
+  "duree": 45.714286,
+  "tempo": 126
+ },
+ "salon-noel": {
+  "boucle": true,
+  "duree": 50.526327,
+  "tempo": 152
+ },
+ "salon-disco": {
+  "boucle": true,
+  "duree": 48.81356,
+  "tempo": 118
+ },
+ "battle-2": {
+  "boucle": true,
+  "duree": 24.615374,
+  "tempo": 156
+ },
+ "t-espace": {
+  "boucle": true,
+  "duree": 28.8,
+  "tempo": 100
+ },
+ "t-cinema": {
+  "boucle": true,
+  "duree": 25.714286,
+  "tempo": 112
+ },
+ "t-noel": {
+  "boucle": true,
+  "duree": 32.542381,
+  "tempo": 118
+ },
+ "t-fable": {
+  "boucle": true,
+  "duree": 36.923084,
+  "tempo": 104
+ },
+ "pause": {
+  "boucle": true,
+  "duree": 40.0,
+  "tempo": 96
+ },
+ "t-paname": {
+  "boucle": true,
+  "duree": 36.923084,
+  "tempo": 208
+ },
+ "choix": {
+  "boucle": true,
+  "duree": 34.285714,
+  "tempo": 112
+ },
+ "t-labo": {
+  "boucle": true,
+  "duree": 33.103447,
+  "tempo": 116
+ },
+ "t-net": {
+  "boucle": true,
+  "duree": 37.647052,
+  "tempo": 102
+ },
+ "t-miami": {
+  "boucle": true,
+  "duree": 36.226417,
+  "tempo": 106
+ },
+ "q-tomates": {
+  "boucle": true,
+  "duree": 32.542381,
+  "tempo": 118
+ },
+ "t-2000": {
+  "boucle": true,
+  "duree": 28.656712,
+  "tempo": 134
+ },
+ "t-cuisine": {
+  "boucle": true,
+  "duree": 30.47619,
+  "tempo": 126
+ },
+ "q-dessin": {
+  "boucle": true,
+  "duree": 33.103447,
+  "tempo": 174
+ },
+ "intro-plateau": {
+  "boucle": true,
+  "duree": 30.47619,
+  "tempo": 126
+ },
+ "q-soucoupe": {
+  "boucle": true,
+  "duree": 34.285714,
+  "tempo": 112
+ },
+ "intro-fin": {
+  "duree": 6.914,
+  "tempo": 126
+ },
+ "intro-vol": {
+  "duree": 10.6,
+  "tempo": 120
  }
 }

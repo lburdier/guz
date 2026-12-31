@@ -1,37 +1,428 @@
 {
-  "nom": "Nostalgie 2000",
-  "emoji": "📟",
-  "couleur": "#FF7AC6",
-  "ordre": 40,
-  "description": "Wizz, sonneries et cassettes : tu as connu ça ?",
-  "ambiance": {"couleurs": ["#FF7AC6", "#4DA3FF"], "motif": "disco"},
-  "questions": [
-    {"q": "Sur MSN Messenger, que faisait un « wizz » ?", "variantes": ["Ton pote ne répond pas ? Un wizz, et…"], "bonne": "Sa fenêtre tremble", "fausses": ["Il est bloqué", "Il reçoit une chanson", "Son PC s'éteint", "Il reçoit un virus", "Son pseudo change"], "image": "/visuels/q/annees-2000-01.webp"},
-    {"q": "Qu'est-ce qu'un Tamagotchi ?", "variantes": ["Il faut le nourrir, le laver, et il meurt pendant le cours de maths : c'est un…"], "bonne": "Animal virtuel", "fausses": ["Dessin animé", "Bonbon japonais", "Jeu de cartes", "Robot aspirateur", "Téléphone"], "image": "/visuels/q/annees-2000-02.webp"},
-    {"q": "À quel jeu jouait-on sur le Nokia 3310 ?", "variantes": ["Sur un petit écran vert, on faisait grandir un…"], "bonne": "Serpent", "fausses": ["Ver de terre", "Mille-pattes", "Train", "Dragon", "Ruban"], "info": "« Snake », bien sûr.", "image": "/visuels/q/annees-2000-03.webp"},
-    {"q": "Skyblog, c'était…", "variantes": ["« Lâche tes comm's ! » On écrivait ça sur son…"], "bonne": "Blog", "fausses": ["Jeu vidéo", "Scooter", "Lecteur MP3", "Forfait mobile", "Agenda"], "image": "/visuels/q/annees-2000-04.webp"},
-    {"q": "Comment s'appelle le baladeur lancé par Apple en 2001 ?", "variantes": ["« Mille chansons dans ta poche » : c'était…"], "bonne": "iPod", "fausses": ["Walkman", "Zune", "Discman", "iMac", "iPad"], "image": "/visuels/q/annees-2000-05.webp"},
-    {"q": "En quelle année sort le premier iPhone ?", "variantes": ["Steve Jobs sort un téléphone sans touches de sa poche. On est en…"], "bonne": "2007", "fausses": ["2001", "2004", "2010", "1999", "2012"], "image": "/visuels/q/annees-2000-06.webp"},
-    {"q": "En quelle année est créé YouTube ?", "variantes": ["La première vidéo montre un homme au zoo, devant des éléphants. C'était en…"], "bonne": "2005", "fausses": ["1998", "2001", "2010", "2008", "2013"], "image": "/visuels/q/annees-2000-07.webp"},
-    {"q": "Qui a créé Facebook ?", "variantes": ["En 2004, dans sa chambre d'étudiant, il lance Facebook : …"], "bonne": "Mark Zuckerberg", "fausses": ["Bill Gates", "Elon Musk", "Steve Jobs", "Jeff Bezos", "Jack Dorsey"], "image": "/visuels/q/annees-2000-08.webp"},
-    {"q": "Les pogs, c'était…", "variantes": ["Tu tapes la pile avec un kini, tu gardes ceux qui se retournent : les pogs sont des…"], "bonne": "Jetons en carton", "fausses": ["Bonbons", "Billes", "Figurines", "Gommes", "Toupies"], "image": "/visuels/q/annees-2000-09.webp"},
-    {"q": "Quelle grenouille à moto chantait « Axel F » en 2005 ?", "variantes": ["« Ring ding ding ding ! » La sonnerie la plus énervante du monde, c'était…"], "bonne": "Crazy Frog", "fausses": ["Kermit", "Pepe", "Gummibär", "Frogger", "Rainette"], "image": "/visuels/q/annees-2000-10.webp"},
-    {"q": "Qui chante « Toxic » en 2003 ?", "variantes": ["Une hôtesse de l'air en bleu et des violons qui rendent fou : c'est…"], "bonne": "Britney Spears", "fausses": ["Christina Aguilera", "Madonna", "Shakira", "Beyoncé", "Kylie Minogue"], "image": "/visuels/q/annees-2000-11.webp"},
-    {"q": "Qui gagne la première saison de la Star Academy en France ?", "variantes": ["Hiver 2002, le château, les larmes, et la gagnante est…"], "bonne": "Jenifer", "fausses": ["Nolwenn Leroy", "Élodie Frégé", "Magalie Vaé", "Quentin Mosimann", "Grégory Lemarchal"], "image": "/visuels/q/annees-2000-12.webp"},
-    {"q": "Quelle émission lance la télé-réalité en France, en 2001 ?", "variantes": ["Une piscine, onze célibataires et Loana : c'était…"], "bonne": "Loft Story", "fausses": ["Koh-Lanta", "Secret Story", "Star Academy", "Les Anges", "La Ferme Célébrités"], "image": "/visuels/q/annees-2000-13.webp"},
-    {"q": "Combien de francs valait un euro ?", "variantes": ["En 2002, on divise tout de tête par…"], "bonne": "6,56", "fausses": ["5,00", "7,20", "10,00", "6,00", "4,95"], "image": "/visuels/q/annees-2000-14.webp"},
-    {"q": "Que craignait-on dans la nuit du 31 décembre 1999 ?", "variantes": ["Minuit, l'an 2000 arrive, et tout le monde a peur…"], "bonne": "Du bug informatique", "fausses": ["De la pluie", "D'une éclipse", "D'une grève", "D'un séisme", "De la fin du franc"], "image": "/visuels/q/annees-2000-15.webp"},
-    {"q": "Quel animal accompagne Shrek ?", "variantes": ["Shrek voudrait être tranquille, mais il est suivi partout par…"], "bonne": "Un âne", "fausses": ["Un dragon", "Un cochon", "Un loup", "Un cheval", "Un canard"], "image": "/visuels/q/annees-2000-16.webp"},
-    {"q": "À qui Zidane donne-t-il un coup de tête en finale de 2006 ?", "variantes": ["Finale de Berlin, carton rouge pour Zidane. En face, il y avait…"], "bonne": "Materazzi", "fausses": ["Cannavaro", "Buffon", "Pirlo", "Totti", "Gattuso"], "image": "/visuels/q/annees-2000-17.webp"},
-    {"q": "Quel personnage de BD dit « Tchô ! » ?", "variantes": ["Une grande mèche blonde et des questions sur les filles : c'est…"], "bonne": "Titeuf", "fausses": ["Boule", "Cédric", "Gaston", "Kid Paddle", "Ducobu"], "image": "/visuels/q/annees-2000-18.webp"},
-    {"q": "Dans « Totally Spies! », combien d'espionnes partent en mission ?", "variantes": ["Sam, Clover, Alex : à la sortie du lycée, elles sont…"], "bonne": "3", "fausses": ["2", "4", "5", "6", "1"], "image": "/visuels/q/annees-2000-19.webp"},
-    {"q": "Dans « Code Lyoko », qui est l'ennemi ?", "variantes": ["Dans l'usine abandonnée, un ordinateur cache un virus très méchant : …"], "bonne": "XANA", "fausses": ["Skynet", "HAL", "Ultron", "GLaDOS", "Méchabot"], "image": "/visuels/q/annees-2000-20.webp"},
-    {"q": "Qu'est-ce que le DVD a remplacé ?", "variantes": ["Avant le DVD, on rembobinait…"], "bonne": "La cassette VHS", "fausses": ["La clé USB", "Le vinyle", "La disquette", "Le CD audio", "Le minitel"], "image": "/visuels/q/annees-2000-21.webp"},
-    {"q": "En quelle année naît Wikipédia ?", "variantes": ["L'ami des exposés faits à la dernière minute est né en…"], "bonne": "2001", "fausses": ["1995", "2008", "2012", "1989", "2005"], "image": "/visuels/q/annees-2000-22.webp"},
-    {"q": "Que veut dire « mdr » ?", "variantes": ["Dans un SMS, « mdr », c'est…"], "bonne": "Mort de rire", "fausses": ["Merci de répondre", "Mets du rouge", "Moment de repos", "Mère de Romain", "Message de retour"], "image": "/visuels/q/annees-2000-23.webp"},
-    {"q": "Avant l'ADSL, aller sur Internet bloquait…", "variantes": ["« Raccroche, je suis sur Internet ! » Le modem occupait…"], "bonne": "La ligne de téléphone", "fausses": ["La télé", "Le four", "La radio", "L'imprimante", "La porte du garage"], "image": "/visuels/q/annees-2000-24.webp"},
-    {"q": "Quel petit engin pliable tout le monde avait en l'an 2000 ?", "variantes": ["En métal, avec deux petites roues qui cognaient les chevilles : la…"], "bonne": "Trottinette", "fausses": ["Mobylette", "Draisienne", "Planche à voile", "Brouette", "Luge"], "image": "/visuels/q/annees-2000-25.webp"},
-    {"q": "Le « T9 » sur les téléphones servait à…", "variantes": ["Neuf touches, vingt-six lettres. Le T9 aidait à…"], "bonne": "Écrire plus vite", "fausses": ["Prendre des photos", "Trouver du réseau", "Baisser le son", "Télécharger des jeux", "Économiser la batterie"], "image": "/visuels/q/annees-2000-26.webp"},
-    {"q": "Quel animal, avec de très grands pieds, était partout sur les classeurs Diddl ?", "variantes": ["Diddl, sur les feuilles de collection de la cour de récré, était…"], "bonne": "Une souris", "fausses": ["Un lapin", "Un ours", "Un chat", "Un kangourou", "Un écureuil"], "image": "/visuels/q/annees-2000-27.webp"}
-  ]
+ "nom": "Nostalgie 2000",
+ "emoji": "📟",
+ "couleur": "#FF7AC6",
+ "ordre": 40,
+ "description": "Wizz, sonneries et cassettes : tu as connu ça ?",
+ "ambiance": {
+  "couleurs": [
+   "#FF7AC6",
+   "#4DA3FF"
+  ],
+  "motif": "disco"
+ },
+ "questions": [
+  {
+   "q": "Sur MSN Messenger, que faisait un « wizz » ?",
+   "variantes": [
+    "Ton pote ne répond pas ? Un wizz, et…"
+   ],
+   "bonne": "Sa fenêtre tremble",
+   "fausses": [
+    "Il est bloqué",
+    "Il reçoit une chanson",
+    "Son PC s'éteint",
+    "Il reçoit un virus",
+    "Son pseudo change"
+   ],
+   "image": "/visuels/q/annees-2000-01.webp"
+  },
+  {
+   "q": "Qu'est-ce qu'un Tamagotchi ?",
+   "variantes": [
+    "Il faut le nourrir, le laver, et il meurt pendant le cours de maths : c'est un…"
+   ],
+   "bonne": "Animal virtuel",
+   "fausses": [
+    "Dessin animé",
+    "Bonbon japonais",
+    "Jeu de cartes",
+    "Robot aspirateur",
+    "Téléphone"
+   ],
+   "image": "/visuels/q/annees-2000-02.webp",
+   "photo": "tamagotchi"
+  },
+  {
+   "q": "À quel jeu jouait-on sur le Nokia 3310 ?",
+   "variantes": [
+    "Sur un petit écran vert, on faisait grandir un…"
+   ],
+   "bonne": "Serpent",
+   "fausses": [
+    "Ver de terre",
+    "Mille-pattes",
+    "Train",
+    "Dragon",
+    "Ruban"
+   ],
+   "info": "« Snake », bien sûr.",
+   "image": "/visuels/q/annees-2000-03.webp",
+   "photo": "nokia-3310"
+  },
+  {
+   "q": "Skyblog, c'était…",
+   "variantes": [
+    "« Lâche tes comm's ! » On écrivait ça sur son…"
+   ],
+   "bonne": "Blog",
+   "fausses": [
+    "Jeu vidéo",
+    "Scooter",
+    "Lecteur MP3",
+    "Forfait mobile",
+    "Agenda"
+   ],
+   "image": "/visuels/q/annees-2000-04.webp"
+  },
+  {
+   "q": "Comment s'appelle le baladeur lancé par Apple en 2001 ?",
+   "variantes": [
+    "« Mille chansons dans ta poche » : c'était…"
+   ],
+   "bonne": "iPod",
+   "fausses": [
+    "Walkman",
+    "Zune",
+    "Discman",
+    "iMac",
+    "iPad"
+   ],
+   "image": "/visuels/q/annees-2000-05.webp",
+   "photo": "ipod"
+  },
+  {
+   "q": "En quelle année sort le premier iPhone ?",
+   "variantes": [
+    "Steve Jobs sort un téléphone sans touches de sa poche. On est en…"
+   ],
+   "bonne": "2007",
+   "fausses": [
+    "2001",
+    "2004",
+    "2010",
+    "1999",
+    "2012"
+   ],
+   "image": "/visuels/q/annees-2000-06.webp"
+  },
+  {
+   "q": "En quelle année est créé YouTube ?",
+   "variantes": [
+    "La première vidéo montre un homme au zoo, devant des éléphants. C'était en…"
+   ],
+   "bonne": "2005",
+   "fausses": [
+    "1998",
+    "2001",
+    "2010",
+    "2008",
+    "2013"
+   ],
+   "image": "/visuels/q/annees-2000-07.webp"
+  },
+  {
+   "q": "Qui a créé Facebook ?",
+   "variantes": [
+    "En 2004, dans sa chambre d'étudiant, il lance Facebook : …"
+   ],
+   "bonne": "Mark Zuckerberg",
+   "fausses": [
+    "Bill Gates",
+    "Elon Musk",
+    "Steve Jobs",
+    "Jeff Bezos",
+    "Jack Dorsey"
+   ],
+   "image": "/visuels/q/annees-2000-08.webp"
+  },
+  {
+   "q": "Les pogs, c'était…",
+   "variantes": [
+    "Tu tapes la pile avec un kini, tu gardes ceux qui se retournent : les pogs sont des…"
+   ],
+   "bonne": "Jetons en carton",
+   "fausses": [
+    "Bonbons",
+    "Billes",
+    "Figurines",
+    "Gommes",
+    "Toupies"
+   ],
+   "image": "/visuels/q/annees-2000-09.webp"
+  },
+  {
+   "q": "Quelle grenouille à moto chantait « Axel F » en 2005 ?",
+   "variantes": [
+    "« Ring ding ding ding ! » La sonnerie la plus énervante du monde, c'était…"
+   ],
+   "bonne": "Crazy Frog",
+   "fausses": [
+    "Kermit",
+    "Pepe",
+    "Gummibär",
+    "Frogger",
+    "Rainette"
+   ],
+   "image": "/visuels/q/annees-2000-10.webp"
+  },
+  {
+   "q": "Qui chante « Toxic » en 2003 ?",
+   "variantes": [
+    "Une hôtesse de l'air en bleu et des violons qui rendent fou : c'est…"
+   ],
+   "bonne": "Britney Spears",
+   "fausses": [
+    "Christina Aguilera",
+    "Madonna",
+    "Shakira",
+    "Beyoncé",
+    "Kylie Minogue"
+   ],
+   "image": "/visuels/q/annees-2000-11.webp"
+  },
+  {
+   "q": "Qui gagne la première saison de la Star Academy en France ?",
+   "variantes": [
+    "Hiver 2002, le château, les larmes, et la gagnante est…"
+   ],
+   "bonne": "Jenifer",
+   "fausses": [
+    "Nolwenn Leroy",
+    "Élodie Frégé",
+    "Magalie Vaé",
+    "Quentin Mosimann",
+    "Grégory Lemarchal"
+   ],
+   "image": "/visuels/q/annees-2000-12.webp"
+  },
+  {
+   "q": "Quelle émission lance la télé-réalité en France, en 2001 ?",
+   "variantes": [
+    "Une piscine, onze célibataires et Loana : c'était…"
+   ],
+   "bonne": "Loft Story",
+   "fausses": [
+    "Koh-Lanta",
+    "Secret Story",
+    "Star Academy",
+    "Les Anges",
+    "La Ferme Célébrités"
+   ],
+   "image": "/visuels/q/annees-2000-13.webp"
+  },
+  {
+   "q": "Combien de francs valait un euro ?",
+   "variantes": [
+    "En 2002, on divise tout de tête par…"
+   ],
+   "bonne": "6,56",
+   "fausses": [
+    "5,00",
+    "7,20",
+    "10,00",
+    "6,00",
+    "4,95"
+   ],
+   "image": "/visuels/q/annees-2000-14.webp",
+   "photo": "franc"
+  },
+  {
+   "q": "Que craignait-on dans la nuit du 31 décembre 1999 ?",
+   "variantes": [
+    "Minuit, l'an 2000 arrive, et tout le monde a peur…"
+   ],
+   "bonne": "Du bug informatique",
+   "fausses": [
+    "De la pluie",
+    "D'une éclipse",
+    "D'une grève",
+    "D'un séisme",
+    "De la fin du franc"
+   ],
+   "image": "/visuels/q/annees-2000-15.webp"
+  },
+  {
+   "q": "Quel animal accompagne Shrek ?",
+   "variantes": [
+    "Shrek voudrait être tranquille, mais il est suivi partout par…"
+   ],
+   "bonne": "Un âne",
+   "fausses": [
+    "Un dragon",
+    "Un cochon",
+    "Un loup",
+    "Un cheval",
+    "Un canard"
+   ],
+   "image": "/visuels/q/annees-2000-16.webp"
+  },
+  {
+   "q": "À qui Zidane donne-t-il un coup de tête en finale de 2006 ?",
+   "variantes": [
+    "Finale de Berlin, carton rouge pour Zidane. En face, il y avait…"
+   ],
+   "bonne": "Materazzi",
+   "fausses": [
+    "Cannavaro",
+    "Buffon",
+    "Pirlo",
+    "Totti",
+    "Gattuso"
+   ],
+   "image": "/visuels/q/annees-2000-17.webp"
+  },
+  {
+   "q": "Quel personnage de BD dit « Tchô ! » ?",
+   "variantes": [
+    "Une grande mèche blonde et des questions sur les filles : c'est…"
+   ],
+   "bonne": "Titeuf",
+   "fausses": [
+    "Boule",
+    "Cédric",
+    "Gaston",
+    "Kid Paddle",
+    "Ducobu"
+   ],
+   "image": "/visuels/q/annees-2000-18.webp"
+  },
+  {
+   "q": "Dans « Totally Spies! », combien d'espionnes partent en mission ?",
+   "variantes": [
+    "Sam, Clover, Alex : à la sortie du lycée, elles sont…"
+   ],
+   "bonne": "3",
+   "fausses": [
+    "2",
+    "4",
+    "5",
+    "6",
+    "1"
+   ],
+   "image": "/visuels/q/annees-2000-19.webp"
+  },
+  {
+   "q": "Dans « Code Lyoko », qui est l'ennemi ?",
+   "variantes": [
+    "Dans l'usine abandonnée, un ordinateur cache un virus très méchant : …"
+   ],
+   "bonne": "XANA",
+   "fausses": [
+    "Skynet",
+    "HAL",
+    "Ultron",
+    "GLaDOS",
+    "Méchabot"
+   ],
+   "image": "/visuels/q/annees-2000-20.webp"
+  },
+  {
+   "q": "Qu'est-ce que le DVD a remplacé ?",
+   "variantes": [
+    "Avant le DVD, on rembobinait…"
+   ],
+   "bonne": "La cassette VHS",
+   "fausses": [
+    "La clé USB",
+    "Le vinyle",
+    "La disquette",
+    "Le CD audio",
+    "Le minitel"
+   ],
+   "image": "/visuels/q/annees-2000-21.webp",
+   "photo": "dvd"
+  },
+  {
+   "q": "En quelle année naît Wikipédia ?",
+   "variantes": [
+    "L'ami des exposés faits à la dernière minute est né en…"
+   ],
+   "bonne": "2001",
+   "fausses": [
+    "1995",
+    "2008",
+    "2012",
+    "1989",
+    "2005"
+   ],
+   "image": "/visuels/q/annees-2000-22.webp"
+  },
+  {
+   "q": "Que veut dire « mdr » ?",
+   "variantes": [
+    "Dans un SMS, « mdr », c'est…"
+   ],
+   "bonne": "Mort de rire",
+   "fausses": [
+    "Merci de répondre",
+    "Mets du rouge",
+    "Moment de repos",
+    "Mère de Romain",
+    "Message de retour"
+   ],
+   "image": "/visuels/q/annees-2000-23.webp"
+  },
+  {
+   "q": "Avant l'ADSL, aller sur Internet bloquait…",
+   "variantes": [
+    "« Raccroche, je suis sur Internet ! » Le modem occupait…"
+   ],
+   "bonne": "La ligne de téléphone",
+   "fausses": [
+    "La télé",
+    "Le four",
+    "La radio",
+    "L'imprimante",
+    "La porte du garage"
+   ],
+   "image": "/visuels/q/annees-2000-24.webp",
+   "photo": "modem"
+  },
+  {
+   "q": "Quel petit engin pliable tout le monde avait en l'an 2000 ?",
+   "variantes": [
+    "En métal, avec deux petites roues qui cognaient les chevilles : la…"
+   ],
+   "bonne": "Trottinette",
+   "fausses": [
+    "Mobylette",
+    "Draisienne",
+    "Planche à voile",
+    "Brouette",
+    "Luge"
+   ],
+   "image": "/visuels/q/annees-2000-25.webp"
+  },
+  {
+   "q": "Le « T9 » sur les téléphones servait à…",
+   "variantes": [
+    "Neuf touches, vingt-six lettres. Le T9 aidait à…"
+   ],
+   "bonne": "Écrire plus vite",
+   "fausses": [
+    "Prendre des photos",
+    "Trouver du réseau",
+    "Baisser le son",
+    "Télécharger des jeux",
+    "Économiser la batterie"
+   ],
+   "image": "/visuels/q/annees-2000-26.webp"
+  },
+  {
+   "q": "Quel animal, avec de très grands pieds, était partout sur les classeurs Diddl ?",
+   "variantes": [
+    "Diddl, sur les feuilles de collection de la cour de récré, était…"
+   ],
+   "bonne": "Une souris",
+   "fausses": [
+    "Un lapin",
+    "Un ours",
+    "Un chat",
+    "Un kangourou",
+    "Un écureuil"
+   ],
+   "image": "/visuels/q/annees-2000-27.webp"
+  }
+ ]
 }

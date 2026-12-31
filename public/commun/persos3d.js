@@ -161,8 +161,39 @@ function reposer0(u) {
   u.modele.traverse((o) => { if (!o.isSkinnedMesh || o.userData.repos0) return; const i = Math.max(0, o.skeleton.bones.findIndex((b) => b.name === 'head')); o.userData.repos0 = inv.clone().multiply(o.skeleton.bones[i].matrixWorld).multiply(o.skeleton.boneInverses[i]).multiply(o.bindMatrix); });
 }
 const AILLEURS = new THREE.Matrix4().makeTranslation(0, 99, 0);
+/** la copie donne à chaque morceau son propre squelette : vingt fois les mêmes os à recalculer et à renvoyer à la carte graphique, à chaque passe. On les remet en commun */
+function partagerOs(modele, copie) {
+  const A = [], vus = new Map(); let i = 0; modele.traverse((o) => A.push(o));
+  copie.traverse((o) => { const s = A[i++]; if (!o.isSkinnedMesh || !s || !s.isSkinnedMesh) return; const k = vus.get(s.skeleton); if (k) o.skeleton = k; else vus.set(s.skeleton, o.skeleton); });
+}
+// pour ses ombres, un personnage n'a pas besoin de ses vingt matières : ses morceaux pleins sont soudés en un ou deux, qui ne se dessinent que dans les cartes d'ombre et de contact
+const SOUDURES = new WeakMap(), VIDES = new Map(), vide = (cote) => { let m = VIDES.get(cote); if (!m) VIDES.set(cote, m = new THREE.MeshBasicMaterial({ name: 'ombre', colorWrite: false, depthWrite: false, side: cote })); return m; };
+function coudre(L) {
+  let n = 0, ni = 0; for (const o of L) { const g = o.geometry; n += g.attributes.position.count; ni += g.index ? g.index.count : g.attributes.position.count; }
+  const p = new Float32Array(n * 3), os = new Uint16Array(n * 4), w = new Float32Array(n * 4), I = n > 65535 ? new Uint32Array(ni) : new Uint16Array(ni); let a = 0, b = 0;
+  for (const o of L) {
+    const g = o.geometry, P = g.attributes.position, S = g.attributes.skinIndex, W = g.attributes.skinWeight, X = g.index;
+    for (let i = 0; i < P.count; i++) { const k = a + i; p[k * 3] = P.getX(i); p[k * 3 + 1] = P.getY(i); p[k * 3 + 2] = P.getZ(i); os[k * 4] = S.getX(i); os[k * 4 + 1] = S.getY(i); os[k * 4 + 2] = S.getZ(i); os[k * 4 + 3] = S.getW(i); w[k * 4] = W.getX(i); w[k * 4 + 1] = W.getY(i); w[k * 4 + 2] = W.getZ(i); w[k * 4 + 3] = W.getW(i); }
+    if (X) for (let i = 0; i < X.count; i++) I[b++] = a + X.getX(i); else for (let i = 0; i < P.count; i++) I[b++] = a + i;
+    a += P.count;
+  }
+  const G_ = new THREE.BufferGeometry(); G_.setAttribute('position', new THREE.BufferAttribute(p, 3)); G_.setAttribute('skinIndex', new THREE.BufferAttribute(os, 4)); G_.setAttribute('skinWeight', new THREE.BufferAttribute(w, 4)); G_.setIndex(new THREE.BufferAttribute(I, 1)); return G_;
+}
+const SANS_CONTACT = /^(cheveux|cils|sourcils|meches|poils)/;
+function souder(m) {
+  const L = new Map(); m.traverse((o) => {
+    if (!o.isSkinnedMesh || Array.isArray(o.material) || !o.visible || !o.castShadow) return; const x = o.material; if (x.alphaTest > 0 || x.transparent || x.alphaToCoverage) return;
+    const seul = SANS_CONTACT.test(x.name), k = [o.parent.uuid, o.skeleton.uuid, x.side, seul].join(); if (!L.has(k)) L.set(k, { seul, cote: x.side, l: [] }); L.get(k).l.push(o);
+  });
+  for (const { seul, cote, l } of L.values()) {
+    if (l.length < 2) continue; const o = l[0]; let geo = SOUDURES.get(o.geometry); if (!geo) SOUDURES.set(o.geometry, geo = coudre(l)); const v = vide(cote), s = new THREE.SkinnedMesh(geo, v);
+    s.name = 'ombre'; s.castShadow = true; s.frustumCulled = false; s.position.copy(o.position); s.quaternion.copy(o.quaternion); s.scale.copy(o.scale); if (!seul) s.layers.enable(1); s.userData.soude = true;
+    s.onBeforeRender = (r_, sc, c, g, mat_) => { if (mat_ === v) g.setDrawRange(0, 0); }; s.onAfterRender = (r_, sc, c, g) => g.setDrawRange(0, Infinity);      // rien à montrer à l'image
+    o.parent.add(s); s.bind(o.skeleton, o.bindMatrix); for (const x of l) { x.castShadow = false; x.userData.soude = true; x.layers.disable(1); }
+  }
+}
 function installer(racine, g) {
-  const u = racine.userData, m = THREE.clonerSquelette(g.scene);
+  const u = racine.userData, m = THREE.clonerSquelette(g.scene); partagerOs(g.scene, m);
   m.traverse((o) => {
     if (!o.isMesh) return;
     o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false;
@@ -172,6 +203,7 @@ function installer(racine, g) {
     else if (n.startsWith('cheveux')) o.material.alphaToCoverage = true;
     else if (n.startsWith('sourcils') || n.startsWith('cils')) { o.material.depthWrite = false; o.castShadow = false; }
   });
+  if (reglages.souder) souder(m);
   u.corps.add(m);
   m.updateWorldMatrix(true, true);
   const os = m.getObjectByName('head');
@@ -433,7 +465,7 @@ export function eclairerPerso(perso, env, force = 1) {
       if (m.envMap !== env) { m.envMap = env; n++; } if (m.userData.e0 == null) m.userData.e0 = m.envMapIntensity; m.envMapIntensity = m.userData.e0 * force; return m;
     };
     if (Array.isArray(o.material)) { const N = o.material.map(une); if (N.some((m, i) => m !== o.material[i])) o.material = N; } else { const m = une(o.material); if (m !== o.material) o.material = m; }
-    if (!(o.layers.mask & 2) && !/^(cheveux|cils|sourcils|meches|poils)/.test((Array.isArray(o.material) ? o.material[0] : o.material).name) && !/cheveux|cils|sourcils|barbe/.test(o.name)) o.layers.enable(1);
+    if (!(o.layers.mask & 2) && !o.userData.soude && !/^(cheveux|cils|sourcils|meches|poils)/.test((Array.isArray(o.material) ? o.material[0] : o.material).name) && !/cheveux|cils|sourcils|barbe/.test(o.name)) o.layers.enable(1);
   });
   return n;
 }

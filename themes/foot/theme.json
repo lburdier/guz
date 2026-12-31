@@ -1,35 +1,360 @@
 {
-  "nom": "Ballon rond",
-  "emoji": "🥅",
-  "couleur": "#2FA84F",
-  "ordre": 47,
-  "description": "Coupes du monde, clubs et cartons rouges.",
-  "ambiance": {"couleurs": ["#2FA84F", "#FFFFFF"], "motif": "vitesse"},
-  "questions": [
-    {"q": "Combien de joueurs une équipe de foot aligne-t-elle sur le terrain ?", "bonne": "Onze", "fausses": ["Neuf", "Dix", "Douze", "Quinze", "Sept", "Treize"], "image": "/visuels/q/foot-01.webp"},
-    {"q": "Quel pays a gagné la Coupe du monde 2026 ?", "bonne": "L'Espagne", "fausses": ["L'Argentine", "La France", "L'Angleterre", "Le Brésil", "Le Portugal", "Le Maroc"], "info": "Un à zéro contre l'Argentine, en prolongation.", "image": "/visuels/q/foot-02.webp"},
-    {"q": "Quel pays a gagné le plus de Coupes du monde masculines ?", "bonne": "Le Brésil", "fausses": ["L'Allemagne", "L'Italie", "L'Argentine", "La France", "L'Espagne", "L'Uruguay"], "info": "Cinq fois.", "image": "/visuels/q/foot-03.webp"},
-    {"q": "Qui la France a-t-elle battu en finale de la Coupe du monde 2018 ?", "bonne": "La Croatie", "fausses": ["La Belgique", "L'Angleterre", "Le Brésil", "L'Allemagne", "L'Argentine", "La Russie"], "info": "Quatre à deux, sous l'orage.", "image": "/visuels/q/foot-04.webp"},
-    {"q": "En quelle année la France a-t-elle gagné sa toute première Coupe du monde ?", "bonne": "1998", "fausses": ["1984", "1986", "1994", "2000", "2002", "1978"], "image": "/visuels/q/foot-05.webp"},
-    {"q": "Qui a gagné la Coupe du monde 2022 ?", "bonne": "L'Argentine", "fausses": ["La France", "Le Brésil", "L'Allemagne", "La Croatie", "Le Maroc", "L'Espagne"], "info": "Aux tirs au but, et on n'en parle plus.", "image": "/visuels/q/foot-06.webp"},
-    {"q": "Quel joueur a gagné le plus de Ballons d'or ?", "bonne": "Lionel Messi", "fausses": ["Cristiano Ronaldo", "Michel Platini", "Zinédine Zidane", "Karim Benzema", "Ronaldinho", "Kylian Mbappé"], "info": "Huit, bien rangés sur une étagère.", "image": "/visuels/q/foot-07.webp"},
-    {"q": "Quel geste Zidane fait-il en finale de la Coupe du monde 2006 ?", "bonne": "Un coup de tête", "fausses": ["Une danse", "Une révérence", "Un bras d'honneur", "Un salto", "Un clin d'œil", "Une passe à l'arbitre"], "info": "Contre Materazzi. Carton rouge.", "image": "/visuels/q/foot-08.webp"},
-    {"q": "De quelle couleur est le maillot de l'équipe d'Italie ?", "bonne": "Bleu", "fausses": ["Vert", "Rouge", "Blanc", "Noir", "Jaune", "Orange"], "info": "Le bleu de l'ancienne famille royale.", "image": "/visuels/q/foot-09.webp"},
-    {"q": "Comment s'appelle le stade de Marseille ?", "bonne": "Le Vélodrome", "fausses": ["Le Parc des Princes", "Geoffroy-Guichard", "Le Camp Nou", "Bollaert", "Le Roazhon Park", "Gerland"], "info": "Au départ, on y faisait vraiment du vélo.", "image": "/visuels/q/foot-10.webp"},
-    {"q": "Dans quel club Kylian Mbappé a-t-il débuté chez les pros ?", "bonne": "Monaco", "fausses": ["Le PSG", "Lyon", "Bondy", "Marseille", "Lille", "Nice"], "info": "À seize ans.", "image": "/visuels/q/foot-11.webp"},
-    {"q": "Quel carton renvoie un joueur au vestiaire ?", "bonne": "Le rouge", "fausses": ["Le jaune", "Le vert", "Le bleu", "Le noir", "Le blanc", "Celui des pizzas"], "image": "/visuels/q/foot-12.webp"},
-    {"q": "À combien de mètres tire-t-on un penalty ?", "bonne": "Onze", "fausses": ["Neuf", "Dix", "Sept", "Douze", "Quinze", "Vingt"], "info": "Onze mètres, et le but paraît minuscule.", "image": "/visuels/q/foot-13.webp"},
-    {"q": "Quel joueur a le droit d'utiliser ses mains ?", "bonne": "Le gardien", "fausses": ["Le capitaine", "L'avant-centre", "Le numéro dix", "Le remplaçant", "L'entraîneur", "Le plus grand"], "image": "/visuels/q/foot-14.webp"},
-    {"q": "Comment appelle-t-on trois buts d'un même joueur dans un match ?", "bonne": "Un triplé", "fausses": ["Un tiercé", "Un trio", "Une triplette", "Un trident", "Un triangle", "Un tricot"], "image": "/visuels/q/foot-15.webp"},
-    {"q": "À quoi sert la VAR ?", "bonne": "À revoir l'action en vidéo", "fausses": ["À arroser la pelouse", "À compter les supporters", "À gonfler le ballon", "À traduire l'arbitre", "À chauffer le stade", "À choisir la musique"], "image": "/visuels/q/foot-16.webp"},
-    {"q": "Sur quelle île est né Cristiano Ronaldo ?", "bonne": "Madère", "fausses": ["La Corse", "Ibiza", "La Sicile", "Malte", "Tenerife", "Les Açores"], "info": "L'aéroport porte même son nom.", "image": "/visuels/q/foot-17.webp"},
-    {"q": "Quelle ville anglaise a deux grands clubs, United et City ?", "bonne": "Manchester", "fausses": ["Liverpool", "Londres", "Leeds", "Birmingham", "Newcastle", "Bristol"], "image": "/visuels/q/foot-18.webp"},
-    {"q": "Quel club français surnomme-t-on « les Verts » ?", "bonne": "Saint-Étienne", "fausses": ["Nantes", "Lens", "Bordeaux", "Rennes", "Metz", "Sedan"], "image": "/visuels/q/foot-19.webp"},
-    {"q": "Qu'est-ce qu'un petit pont ?", "bonne": "Passer le ballon entre les jambes", "fausses": ["Sauter par-dessus un joueur", "Tirer très haut", "Un but contre son camp", "Une passe en arrière", "Un tacle", "Un pont pour lutins"], "image": "/visuels/q/foot-20.webp"},
-    {"q": "Combien de minutes dure un match, sans les arrêts de jeu ?", "bonne": "90", "fausses": ["60", "80", "100", "45", "120", "75"], "image": "/visuels/q/foot-21.webp"},
-    {"q": "Contre quel club le PSG gagne-t-il la finale de la Ligue des champions 2025 ?", "bonne": "L'Inter Milan", "fausses": ["Le Real Madrid", "Arsenal", "Liverpool", "Le Bayern Munich", "Barcelone", "La Juventus"], "info": "Cinq à zéro. Jamais une finale n'avait été aussi large.", "image": "/visuels/q/foot-22.webp"},
-    {"q": "Quel surnom porte l'équipe du Brésil ?", "bonne": "La Seleção", "fausses": ["La Squadra", "La Mannschaft", "La Roja", "Les Lions", "La Samba", "Les Diables rouges"], "image": "/visuels/q/foot-23.webp"},
-    {"q": "Et l'équipe de Belgique, c'est…", "bonne": "Les Diables rouges", "fausses": ["Les Gaufres", "Les Aiglons", "Les Lions noirs", "Les Ours", "Les Moules", "Les Géants bleus"], "image": "/visuels/q/foot-24.webp"},
-    {"q": "Que crie le public quand une équipe fait tourner le ballon et que l'autre court après ?", "bonne": "Olé", "fausses": ["Hourra", "Aïe", "Bingo", "Coupez", "Santé", "Timbre"], "image": "/visuels/q/foot-25.webp"}
-  ]
+ "nom": "Ballon rond",
+ "emoji": "🥅",
+ "couleur": "#2FA84F",
+ "ordre": 47,
+ "description": "Coupes du monde, clubs et cartons rouges.",
+ "ambiance": {
+  "couleurs": [
+   "#2FA84F",
+   "#FFFFFF"
+  ],
+  "motif": "vitesse"
+ },
+ "questions": [
+  {
+   "q": "Combien de joueurs une équipe de foot aligne-t-elle sur le terrain ?",
+   "bonne": "Onze",
+   "fausses": [
+    "Neuf",
+    "Dix",
+    "Douze",
+    "Quinze",
+    "Sept",
+    "Treize"
+   ],
+   "image": "/visuels/q/foot-01.webp",
+   "photo": "ballon-foot"
+  },
+  {
+   "q": "Quel pays a gagné la Coupe du monde 2026 ?",
+   "bonne": "L'Espagne",
+   "fausses": [
+    "L'Argentine",
+    "La France",
+    "L'Angleterre",
+    "Le Brésil",
+    "Le Portugal",
+    "Le Maroc"
+   ],
+   "info": "Un à zéro contre l'Argentine, en prolongation.",
+   "image": "/visuels/q/foot-02.webp"
+  },
+  {
+   "q": "Quel pays a gagné le plus de Coupes du monde masculines ?",
+   "bonne": "Le Brésil",
+   "fausses": [
+    "L'Allemagne",
+    "L'Italie",
+    "L'Argentine",
+    "La France",
+    "L'Espagne",
+    "L'Uruguay"
+   ],
+   "info": "Cinq fois.",
+   "image": "/visuels/q/foot-03.webp"
+  },
+  {
+   "q": "Qui la France a-t-elle battu en finale de la Coupe du monde 2018 ?",
+   "bonne": "La Croatie",
+   "fausses": [
+    "La Belgique",
+    "L'Angleterre",
+    "Le Brésil",
+    "L'Allemagne",
+    "L'Argentine",
+    "La Russie"
+   ],
+   "info": "Quatre à deux, sous l'orage.",
+   "image": "/visuels/q/foot-04.webp"
+  },
+  {
+   "q": "En quelle année la France a-t-elle gagné sa toute première Coupe du monde ?",
+   "bonne": "1998",
+   "fausses": [
+    "1984",
+    "1986",
+    "1994",
+    "2000",
+    "2002",
+    "1978"
+   ],
+   "image": "/visuels/q/foot-05.webp"
+  },
+  {
+   "q": "Qui a gagné la Coupe du monde 2022 ?",
+   "bonne": "L'Argentine",
+   "fausses": [
+    "La France",
+    "Le Brésil",
+    "L'Allemagne",
+    "La Croatie",
+    "Le Maroc",
+    "L'Espagne"
+   ],
+   "info": "Aux tirs au but, et on n'en parle plus.",
+   "image": "/visuels/q/foot-06.webp"
+  },
+  {
+   "q": "Quel joueur a gagné le plus de Ballons d'or ?",
+   "bonne": "Lionel Messi",
+   "fausses": [
+    "Cristiano Ronaldo",
+    "Michel Platini",
+    "Zinédine Zidane",
+    "Karim Benzema",
+    "Ronaldinho",
+    "Kylian Mbappé"
+   ],
+   "info": "Huit, bien rangés sur une étagère.",
+   "image": "/visuels/q/foot-07.webp"
+  },
+  {
+   "q": "Quel geste Zidane fait-il en finale de la Coupe du monde 2006 ?",
+   "bonne": "Un coup de tête",
+   "fausses": [
+    "Une danse",
+    "Une révérence",
+    "Un bras d'honneur",
+    "Un salto",
+    "Un clin d'œil",
+    "Une passe à l'arbitre"
+   ],
+   "info": "Contre Materazzi. Carton rouge.",
+   "image": "/visuels/q/foot-08.webp"
+  },
+  {
+   "q": "De quelle couleur est le maillot de l'équipe d'Italie ?",
+   "bonne": "Bleu",
+   "fausses": [
+    "Vert",
+    "Rouge",
+    "Blanc",
+    "Noir",
+    "Jaune",
+    "Orange"
+   ],
+   "info": "Le bleu de l'ancienne famille royale.",
+   "image": "/visuels/q/foot-09.webp"
+  },
+  {
+   "q": "Comment s'appelle le stade de Marseille ?",
+   "bonne": "Le Vélodrome",
+   "fausses": [
+    "Le Parc des Princes",
+    "Geoffroy-Guichard",
+    "Le Camp Nou",
+    "Bollaert",
+    "Le Roazhon Park",
+    "Gerland"
+   ],
+   "info": "Au départ, on y faisait vraiment du vélo.",
+   "image": "/visuels/q/foot-10.webp"
+  },
+  {
+   "q": "Dans quel club Kylian Mbappé a-t-il débuté chez les pros ?",
+   "bonne": "Monaco",
+   "fausses": [
+    "Le PSG",
+    "Lyon",
+    "Bondy",
+    "Marseille",
+    "Lille",
+    "Nice"
+   ],
+   "info": "À seize ans.",
+   "image": "/visuels/q/foot-11.webp"
+  },
+  {
+   "q": "Quel carton renvoie un joueur au vestiaire ?",
+   "bonne": "Le rouge",
+   "fausses": [
+    "Le jaune",
+    "Le vert",
+    "Le bleu",
+    "Le noir",
+    "Le blanc",
+    "Celui des pizzas"
+   ],
+   "image": "/visuels/q/foot-12.webp"
+  },
+  {
+   "q": "À combien de mètres tire-t-on un penalty ?",
+   "bonne": "Onze",
+   "fausses": [
+    "Neuf",
+    "Dix",
+    "Sept",
+    "Douze",
+    "Quinze",
+    "Vingt"
+   ],
+   "info": "Onze mètres, et le but paraît minuscule.",
+   "image": "/visuels/q/foot-13.webp",
+   "photo": "maracana"
+  },
+  {
+   "q": "Quel joueur a le droit d'utiliser ses mains ?",
+   "bonne": "Le gardien",
+   "fausses": [
+    "Le capitaine",
+    "L'avant-centre",
+    "Le numéro dix",
+    "Le remplaçant",
+    "L'entraîneur",
+    "Le plus grand"
+   ],
+   "image": "/visuels/q/foot-14.webp"
+  },
+  {
+   "q": "Comment appelle-t-on trois buts d'un même joueur dans un match ?",
+   "bonne": "Un triplé",
+   "fausses": [
+    "Un tiercé",
+    "Un trio",
+    "Une triplette",
+    "Un trident",
+    "Un triangle",
+    "Un tricot"
+   ],
+   "image": "/visuels/q/foot-15.webp"
+  },
+  {
+   "q": "À quoi sert la VAR ?",
+   "bonne": "À revoir l'action en vidéo",
+   "fausses": [
+    "À arroser la pelouse",
+    "À compter les supporters",
+    "À gonfler le ballon",
+    "À traduire l'arbitre",
+    "À chauffer le stade",
+    "À choisir la musique"
+   ],
+   "image": "/visuels/q/foot-16.webp"
+  },
+  {
+   "q": "Sur quelle île est né Cristiano Ronaldo ?",
+   "bonne": "Madère",
+   "fausses": [
+    "La Corse",
+    "Ibiza",
+    "La Sicile",
+    "Malte",
+    "Tenerife",
+    "Les Açores"
+   ],
+   "info": "L'aéroport porte même son nom.",
+   "image": "/visuels/q/foot-17.webp",
+   "photo": "madere"
+  },
+  {
+   "q": "Quelle ville anglaise a deux grands clubs, United et City ?",
+   "bonne": "Manchester",
+   "fausses": [
+    "Liverpool",
+    "Londres",
+    "Leeds",
+    "Birmingham",
+    "Newcastle",
+    "Bristol"
+   ],
+   "image": "/visuels/q/foot-18.webp",
+   "photo": "old-trafford"
+  },
+  {
+   "q": "Quel club français surnomme-t-on « les Verts » ?",
+   "bonne": "Saint-Étienne",
+   "fausses": [
+    "Nantes",
+    "Lens",
+    "Bordeaux",
+    "Rennes",
+    "Metz",
+    "Sedan"
+   ],
+   "image": "/visuels/q/foot-19.webp"
+  },
+  {
+   "q": "Qu'est-ce qu'un petit pont ?",
+   "bonne": "Passer le ballon entre les jambes",
+   "fausses": [
+    "Sauter par-dessus un joueur",
+    "Tirer très haut",
+    "Un but contre son camp",
+    "Une passe en arrière",
+    "Un tacle",
+    "Un pont pour lutins"
+   ],
+   "image": "/visuels/q/foot-20.webp"
+  },
+  {
+   "q": "Combien de minutes dure un match, sans les arrêts de jeu ?",
+   "bonne": "90",
+   "fausses": [
+    "60",
+    "80",
+    "100",
+    "45",
+    "120",
+    "75"
+   ],
+   "image": "/visuels/q/foot-21.webp",
+   "photo": "ballon-foot"
+  },
+  {
+   "q": "Contre quel club le PSG gagne-t-il la finale de la Ligue des champions 2025 ?",
+   "bonne": "L'Inter Milan",
+   "fausses": [
+    "Le Real Madrid",
+    "Arsenal",
+    "Liverpool",
+    "Le Bayern Munich",
+    "Barcelone",
+    "La Juventus"
+   ],
+   "info": "Cinq à zéro. Jamais une finale n'avait été aussi large.",
+   "image": "/visuels/q/foot-22.webp"
+  },
+  {
+   "q": "Quel surnom porte l'équipe du Brésil ?",
+   "bonne": "La Seleção",
+   "fausses": [
+    "La Squadra",
+    "La Mannschaft",
+    "La Roja",
+    "Les Lions",
+    "La Samba",
+    "Les Diables rouges"
+   ],
+   "image": "/visuels/q/foot-23.webp",
+   "photo": "maracana"
+  },
+  {
+   "q": "Et l'équipe de Belgique, c'est…",
+   "bonne": "Les Diables rouges",
+   "fausses": [
+    "Les Gaufres",
+    "Les Aiglons",
+    "Les Lions noirs",
+    "Les Ours",
+    "Les Moules",
+    "Les Géants bleus"
+   ],
+   "image": "/visuels/q/foot-24.webp",
+   "photo": "grand-place"
+  },
+  {
+   "q": "Que crie le public quand une équipe fait tourner le ballon et que l'autre court après ?",
+   "bonne": "Olé",
+   "fausses": [
+    "Hourra",
+    "Aïe",
+    "Bingo",
+    "Coupez",
+    "Santé",
+    "Timbre"
+   ],
+   "image": "/visuels/q/foot-25.webp"
+  }
+ ]
 }

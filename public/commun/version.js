@@ -1,5 +1,5 @@
 // GUZ — la version des pages. La même que dans package.json (les essais le vérifient).
-export const VERSION = '2.6.0';
+export const VERSION = '2.9.0';
 /** Les fichiers viennent d'être mis à jour, mais le PC fait encore tourner le jeu d'avant : on le dit clairement, et la page repart toute seule dès qu'il est relancé. */
 export function aJour(info, tele) {
   if (!info || !info.adresses || info.version === VERSION) return true;

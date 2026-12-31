@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><title>GUZ, crédits des photos</title><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" type="image/png" href="/appli/icone-192.png"><link rel="stylesheet" href="/commun/base.css">
+<style>
+body { margin: 0; min-height: 100vh; overflow: auto; color: #fff; background: #150c3a linear-gradient(#3a1f9c, #150c3a 60rem) no-repeat; font: 450 17px/1.45 Inter, system-ui, sans-serif; } main { max-width: 76rem; margin: 0 auto; padding: 3rem 1.4rem 5rem; } h1 { font: 400 3rem/1.1 'Bagel Fat One', sans-serif; margin: 0 0 .6rem; } main > p { max-width: 46rem; margin: 0 0 2.2rem; }
+ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1.1rem; } li { background: rgba(255,255,255,.09); border-radius: 18px; overflow: hidden; } img { display: block; width: 100%; aspect-ratio: 3/2; object-fit: cover; background: #0d0726; } li div { padding: .8rem 1rem 1rem; font-size: .92rem; } b { display: block; font-weight: 620; overflow-wrap: anywhere; } a { color: #A6D5FC; }
+</style>
+</head>
+<body><main><h1>Les photos de GUZ</h1><p>Elles viennent de Wikimedia Commons. Merci à celles et ceux qui les ont prises et partagées. Elles sont recadrées pour le jeu ; l'original est derrière chaque titre.</p><ul></ul></main>
+<script type="module">
+const L = await fetch('/visuels/photos/credits.json').then((r) => (r.ok ? r.json() : [])).catch(() => []), ul = document.querySelector('ul'); if (!L.length) ul.outerHTML = '<p>Les photos ne sont pas encore installées sur ce PC.</p>';
+for (const x of L) { const li = document.createElement('li'), i = new Image(), d = document.createElement('div'), b = document.createElement('b'), a = document.createElement('a'), s = document.createElement('span'); i.loading = 'lazy'; i.alt = ''; i.src = `/visuels/photos/${x.id}.webp`; a.href = x.page; a.textContent = x.fichier.replace(/\.\w+$/, ''); b.append(a); s.textContent = `${x.auteur}, `; d.append(b, s); const l = document.createElement(x.lienLicence ? 'a' : 'span'); if (x.lienLicence) l.href = x.lienLicence; l.textContent = x.licence; d.append(l); li.append(i, d); ul.append(li); }
+</script></body></html>

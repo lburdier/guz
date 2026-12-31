@@ -1,35 +1,435 @@
 {
-  "nom": "Spécial Noël",
-  "emoji": "🎄",
-  "couleur": "#2EE6C5",
-  "ordre": 11,
-  "saison": "noel",
-  "description": "Rennes, traditions et films de Noël.",
-  "questions": [
-    {"q": "Combien de rennes tirent le traîneau du Père Noël, Rudolph compris ?", "variantes": ["Avec Rudolph en tête, l'attelage du Père Noël compte combien de rennes ?"], "bonne": "9", "fausses": ["6", "8", "12", "7", "10", "5", "24"], "image": "/visuels/q/noel-01.webp"},
-    {"q": "De quelle couleur est le nez de Rudolph ?", "variantes": ["Le nez de Rudolph brille dans la nuit. Il est…"], "bonne": "Rouge", "fausses": ["Bleu", "Doré", "Vert", "Blanc", "Violet", "Orange", "Rose"], "image": "/visuels/q/noel-02.webp"},
-    {"q": "Dans quel pays se trouve le village du Père Noël, à Rovaniemi ?", "variantes": ["Rovaniemi, le village officiel du Père Noël, est en…"], "bonne": "La Finlande", "fausses": ["La Norvège", "Le Canada", "L'Islande", "La Suède", "Le Groenland", "La Russie", "Le Danemark"], "image": "/visuels/q/noel-03.webp"},
-    {"q": "Quelle fête, fixée traditionnellement au 6 janvier, se célèbre avec une galette ?", "variantes": ["Le 6 janvier, on tire les rois. C'est…"], "bonne": "L'Épiphanie", "fausses": ["La Chandeleur", "Mardi gras", "La Saint-Nicolas", "Pâques", "La Toussaint", "La Saint-Sylvestre"], "image": "/visuels/q/noel-04.webp"},
-    {"q": "En Provence, combien de desserts sert-on au repas de Noël ?", "variantes": ["Noël en Provence se termine par les fameux… desserts."], "bonne": "13", "fausses": ["3", "7", "24", "12", "10", "5", "9"], "image": "/visuels/q/noel-05.webp"},
-    {"q": "Quel pays offre chaque année un grand sapin à la ville de Londres ?", "variantes": ["Le grand sapin de Trafalgar Square vient chaque année de…"], "bonne": "La Norvège", "fausses": ["La Suède", "L'Allemagne", "Le Canada", "La Finlande", "L'Écosse", "L'Autriche", "La Suisse"], "info": "Un cadeau de remerciement qui dure depuis 1947.", "image": "/visuels/q/noel-06.webp"},
-    {"q": "Dans « Maman, j'ai raté l'avion », comment s'appelle le garçon oublié ?", "variantes": ["Oublié chez lui à Noël, il piège deux cambrioleurs. Son prénom ?"], "bonne": "Kevin", "fausses": ["Jason", "Dylan", "Brandon", "Peter", "Matt", "Tommy", "Billy"], "image": "/visuels/q/noel-07.webp"},
-    {"q": "Quelle ville alsacienne se surnomme « capitale de Noël » ?", "variantes": ["Son marché de Noël est l'un des plus anciens d'Europe. C'est celui de…"], "bonne": "Strasbourg", "fausses": ["Colmar", "Mulhouse", "Metz", "Nancy", "Reims", "Haguenau", "Sélestat"], "image": "/visuels/q/noel-08.webp"},
-    {"q": "Qu'ouvre-t-on chaque jour du 1er au 24 décembre ?", "variantes": ["Du 1er au 24 décembre, chaque matin, on ouvre…"], "bonne": "Une case du calendrier de l'Avent", "fausses": ["Un cadeau du sapin", "Une papillote", "La boîte aux lettres du Père Noël", "Une bouteille", "Une fenêtre en grand", "Un livre de recettes"], "image": "/visuels/q/noel-09.webp"},
-    {"q": "Sous quelle plante s'embrasse-t-on au réveillon ?", "variantes": ["Un bisou porte-bonheur, oui, mais sous…"], "bonne": "Le gui", "fausses": ["Le houx", "Le lierre", "Le sapin", "Le laurier", "La fougère", "Le buis", "Le trèfle"], "image": "/visuels/q/noel-10.webp"},
-    {"q": "Qui a écrit « Un chant de Noël », l'histoire de l'avare Scrooge ?", "variantes": ["Scrooge et ses trois fantômes ont été inventés par…"], "bonne": "Charles Dickens", "fausses": ["Jules Verne", "Hans Christian Andersen", "Victor Hugo", "Les frères Grimm", "Agatha Christie", "Roald Dahl", "Lewis Carroll"], "image": "/visuels/q/noel-11.webp"},
-    {"q": "À l'origine, la bûche de Noël était…", "variantes": ["Avant d'être un gâteau, la bûche était…"], "bonne": "Une vraie bûche brûlée dans la cheminée", "fausses": ["Un pain en forme de tronc", "Un fromage roulé", "Une bougie géante", "Un jeu de quilles", "Un coussin", "Un jambon fumé"], "image": "/visuels/q/noel-12.webp"},
-    {"q": "Quel jour fête-t-on la Saint-Nicolas ?", "variantes": ["Dans l'Est de la France, saint Nicolas passe…"], "bonne": "Le 6 décembre", "fausses": ["Le 1er décembre", "Le 24 décembre", "Le 31 décembre", "Le 13 décembre", "Le 6 janvier", "Le 11 novembre"], "image": "/visuels/q/noel-13.webp"},
-    {"q": "En Espagne, qui apporte traditionnellement les cadeaux aux enfants ?", "variantes": ["Les petits Espagnols écrivent leur lettre…"], "bonne": "Les Rois mages", "fausses": ["Le Père Fouettard", "Les lutins", "La Befana", "Le Grinch", "Don Quichotte", "Le facteur"], "info": "Ils passent dans la nuit du 5 au 6 janvier.", "image": "/visuels/q/noel-14.webp"},
-    {"q": "Dans une papillote, que trouve-t-on avec le chocolat ?", "variantes": ["On déballe une papillote. En plus du chocolat, il y a…"], "bonne": "Un petit mot à lire", "fausses": ["Une pièce en or", "Une fève", "Un grelot", "Un timbre", "Une bille", "Un sifflet"], "image": "/visuels/q/noel-15.webp"},
-    {"q": "Que cache-t-on dans la galette des rois ?", "variantes": ["Attention aux dents ! Dans la galette, il y a…"], "bonne": "Une fève", "fausses": ["Une noix", "Une pièce de deux euros", "Un petit mot", "Une bague", "Un bouton", "Une olive"], "image": "/visuels/q/noel-16.webp"},
-    {"q": "Combien de bougies porte une couronne de l'Avent ?", "variantes": ["On en allume une chaque dimanche avant Noël. La couronne de l'Avent en compte…"], "bonne": "4", "fausses": ["3", "5", "7", "12", "24", "2", "6"], "image": "/visuels/q/noel-17.webp"},
-    {"q": "De quelle couleur est le Grinch ?", "variantes": ["Il voulait voler Noël et il n'est pas commode. Le Grinch est tout…"], "bonne": "Vert", "fausses": ["Rouge", "Bleu", "Gris", "Jaune", "Violet", "Marron", "Blanc"], "image": "/visuels/q/noel-18.webp"},
-    {"q": "En quelle langue dit-on « Feliz Navidad » ?", "variantes": ["« Feliz Navidad ! » C'est joyeux Noël en…"], "bonne": "Espagnol", "fausses": ["Italien", "Portugais", "Grec", "Roumain", "Catalan ancien", "Polonais"], "image": "/visuels/q/noel-19.webp"},
-    {"q": "Et « Frohe Weihnachten », c'est joyeux Noël en…", "variantes": ["On te souhaite « Frohe Weihnachten ». Tu es sans doute en…"], "bonne": "Allemand", "fausses": ["Suédois", "Russe", "Hongrois", "Norvégien", "Anglais", "Néerlandais"], "image": "/visuels/q/noel-20.webp"},
-    {"q": "De quel pays vient le panettone ?", "variantes": ["Cette grosse brioche aux fruits confits de Noël est née à Milan, donc en…"], "bonne": "Italie", "fausses": ["Espagne", "Grèce", "Autriche", "Portugal", "Pologne", "Suisse", "Croatie"], "image": "/visuels/q/noel-21.webp"},
-    {"q": "Qui a composé la musique du ballet « Casse-Noisette » ?", "variantes": ["La fée Dragée danse sur la musique de…"], "bonne": "Tchaïkovski", "fausses": ["Mozart", "Beethoven", "Chopin", "Vivaldi", "Ravel", "Bach", "Verdi"], "image": "/visuels/q/noel-22.webp"},
-    {"q": "Quelle épice parfume le vin chaud et les biscuits de Noël ?", "variantes": ["En bâton ou en poudre, l'épice star de Noël, c'est…"], "bonne": "La cannelle", "fausses": ["Le safran", "Le curry", "Le paprika", "Le piment", "Le cumin", "Le curcuma"], "image": "/visuels/q/noel-23.webp"},
-    {"q": "À Noël, en Australie, c'est quelle saison ?", "variantes": ["Le Père Noël australien peut venir en tongs, car là-bas c'est…"], "bonne": "L'été", "fausses": ["L'hiver", "L'automne", "Le printemps", "La saison des neiges", "La mousson toute l'année"], "image": "/visuels/q/noel-24.webp"},
-    {"q": "Vers quelle date tombe le jour le plus court de l'année en France ?", "variantes": ["Le solstice d'hiver, la plus longue nuit, c'est vers le…"], "bonne": "21 décembre", "fausses": ["1er janvier", "1er novembre", "31 janvier", "21 septembre", "6 décembre", "2 février"], "image": "/visuels/q/noel-25.webp"}
-  ]
+ "nom": "Spécial Noël",
+ "emoji": "🎄",
+ "couleur": "#2EE6C5",
+ "ordre": 11,
+ "saison": "noel",
+ "description": "Rennes, traditions et films de Noël.",
+ "questions": [
+  {
+   "q": "Combien de rennes tirent le traîneau du Père Noël, Rudolph compris ?",
+   "variantes": [
+    "Avec Rudolph en tête, l'attelage du Père Noël compte combien de rennes ?"
+   ],
+   "bonne": "9",
+   "fausses": [
+    "6",
+    "8",
+    "12",
+    "7",
+    "10",
+    "5",
+    "24"
+   ],
+   "image": "/visuels/q/noel-01.webp",
+   "photo": "renne"
+  },
+  {
+   "q": "De quelle couleur est le nez de Rudolph ?",
+   "variantes": [
+    "Le nez de Rudolph brille dans la nuit. Il est…"
+   ],
+   "bonne": "Rouge",
+   "fausses": [
+    "Bleu",
+    "Doré",
+    "Vert",
+    "Blanc",
+    "Violet",
+    "Orange",
+    "Rose"
+   ],
+   "image": "/visuels/q/noel-02.webp"
+  },
+  {
+   "q": "Dans quel pays se trouve le village du Père Noël, à Rovaniemi ?",
+   "variantes": [
+    "Rovaniemi, le village officiel du Père Noël, est en…"
+   ],
+   "bonne": "La Finlande",
+   "fausses": [
+    "La Norvège",
+    "Le Canada",
+    "L'Islande",
+    "La Suède",
+    "Le Groenland",
+    "La Russie",
+    "Le Danemark"
+   ],
+   "image": "/visuels/q/noel-03.webp",
+   "photo": "village-pere-noel"
+  },
+  {
+   "q": "Quelle fête, fixée traditionnellement au 6 janvier, se célèbre avec une galette ?",
+   "variantes": [
+    "Le 6 janvier, on tire les rois. C'est…"
+   ],
+   "bonne": "L'Épiphanie",
+   "fausses": [
+    "La Chandeleur",
+    "Mardi gras",
+    "La Saint-Nicolas",
+    "Pâques",
+    "La Toussaint",
+    "La Saint-Sylvestre"
+   ],
+   "image": "/visuels/q/noel-04.webp",
+   "photo": "galette"
+  },
+  {
+   "q": "En Provence, combien de desserts sert-on au repas de Noël ?",
+   "variantes": [
+    "Noël en Provence se termine par les fameux… desserts."
+   ],
+   "bonne": "13",
+   "fausses": [
+    "3",
+    "7",
+    "24",
+    "12",
+    "10",
+    "5",
+    "9"
+   ],
+   "image": "/visuels/q/noel-05.webp"
+  },
+  {
+   "q": "Quel pays offre chaque année un grand sapin à la ville de Londres ?",
+   "variantes": [
+    "Le grand sapin de Trafalgar Square vient chaque année de…"
+   ],
+   "bonne": "La Norvège",
+   "fausses": [
+    "La Suède",
+    "L'Allemagne",
+    "Le Canada",
+    "La Finlande",
+    "L'Écosse",
+    "L'Autriche",
+    "La Suisse"
+   ],
+   "info": "Un cadeau de remerciement qui dure depuis 1947.",
+   "image": "/visuels/q/noel-06.webp",
+   "photo": "trafalgar"
+  },
+  {
+   "q": "Dans « Maman, j'ai raté l'avion », comment s'appelle le garçon oublié ?",
+   "variantes": [
+    "Oublié chez lui à Noël, il piège deux cambrioleurs. Son prénom ?"
+   ],
+   "bonne": "Kevin",
+   "fausses": [
+    "Jason",
+    "Dylan",
+    "Brandon",
+    "Peter",
+    "Matt",
+    "Tommy",
+    "Billy"
+   ],
+   "image": "/visuels/q/noel-07.webp"
+  },
+  {
+   "q": "Quelle ville alsacienne se surnomme « capitale de Noël » ?",
+   "variantes": [
+    "Son marché de Noël est l'un des plus anciens d'Europe. C'est celui de…"
+   ],
+   "bonne": "Strasbourg",
+   "fausses": [
+    "Colmar",
+    "Mulhouse",
+    "Metz",
+    "Nancy",
+    "Reims",
+    "Haguenau",
+    "Sélestat"
+   ],
+   "image": "/visuels/q/noel-08.webp",
+   "photo": "colmar"
+  },
+  {
+   "q": "Qu'ouvre-t-on chaque jour du 1er au 24 décembre ?",
+   "variantes": [
+    "Du 1er au 24 décembre, chaque matin, on ouvre…"
+   ],
+   "bonne": "Une case du calendrier de l'Avent",
+   "fausses": [
+    "Un cadeau du sapin",
+    "Une papillote",
+    "La boîte aux lettres du Père Noël",
+    "Une bouteille",
+    "Une fenêtre en grand",
+    "Un livre de recettes"
+   ],
+   "image": "/visuels/q/noel-09.webp"
+  },
+  {
+   "q": "Sous quelle plante s'embrasse-t-on au réveillon ?",
+   "variantes": [
+    "Un bisou porte-bonheur, oui, mais sous…"
+   ],
+   "bonne": "Le gui",
+   "fausses": [
+    "Le houx",
+    "Le lierre",
+    "Le sapin",
+    "Le laurier",
+    "La fougère",
+    "Le buis",
+    "Le trèfle"
+   ],
+   "image": "/visuels/q/noel-10.webp"
+  },
+  {
+   "q": "Qui a écrit « Un chant de Noël », l'histoire de l'avare Scrooge ?",
+   "variantes": [
+    "Scrooge et ses trois fantômes ont été inventés par…"
+   ],
+   "bonne": "Charles Dickens",
+   "fausses": [
+    "Jules Verne",
+    "Hans Christian Andersen",
+    "Victor Hugo",
+    "Les frères Grimm",
+    "Agatha Christie",
+    "Roald Dahl",
+    "Lewis Carroll"
+   ],
+   "image": "/visuels/q/noel-11.webp"
+  },
+  {
+   "q": "À l'origine, la bûche de Noël était…",
+   "variantes": [
+    "Avant d'être un gâteau, la bûche était…"
+   ],
+   "bonne": "Une vraie bûche brûlée dans la cheminée",
+   "fausses": [
+    "Un pain en forme de tronc",
+    "Un fromage roulé",
+    "Une bougie géante",
+    "Un jeu de quilles",
+    "Un coussin",
+    "Un jambon fumé"
+   ],
+   "image": "/visuels/q/noel-12.webp"
+  },
+  {
+   "q": "Quel jour fête-t-on la Saint-Nicolas ?",
+   "variantes": [
+    "Dans l'Est de la France, saint Nicolas passe…"
+   ],
+   "bonne": "Le 6 décembre",
+   "fausses": [
+    "Le 1er décembre",
+    "Le 24 décembre",
+    "Le 31 décembre",
+    "Le 13 décembre",
+    "Le 6 janvier",
+    "Le 11 novembre"
+   ],
+   "image": "/visuels/q/noel-13.webp"
+  },
+  {
+   "q": "En Espagne, qui apporte traditionnellement les cadeaux aux enfants ?",
+   "variantes": [
+    "Les petits Espagnols écrivent leur lettre…"
+   ],
+   "bonne": "Les Rois mages",
+   "fausses": [
+    "Le Père Fouettard",
+    "Les lutins",
+    "La Befana",
+    "Le Grinch",
+    "Don Quichotte",
+    "Le facteur"
+   ],
+   "info": "Ils passent dans la nuit du 5 au 6 janvier.",
+   "image": "/visuels/q/noel-14.webp"
+  },
+  {
+   "q": "Dans une papillote, que trouve-t-on avec le chocolat ?",
+   "variantes": [
+    "On déballe une papillote. En plus du chocolat, il y a…"
+   ],
+   "bonne": "Un petit mot à lire",
+   "fausses": [
+    "Une pièce en or",
+    "Une fève",
+    "Un grelot",
+    "Un timbre",
+    "Une bille",
+    "Un sifflet"
+   ],
+   "image": "/visuels/q/noel-15.webp"
+  },
+  {
+   "q": "Que cache-t-on dans la galette des rois ?",
+   "variantes": [
+    "Attention aux dents ! Dans la galette, il y a…"
+   ],
+   "bonne": "Une fève",
+   "fausses": [
+    "Une noix",
+    "Une pièce de deux euros",
+    "Un petit mot",
+    "Une bague",
+    "Un bouton",
+    "Une olive"
+   ],
+   "image": "/visuels/q/noel-16.webp",
+   "photo": "galette"
+  },
+  {
+   "q": "Combien de bougies porte une couronne de l'Avent ?",
+   "variantes": [
+    "On en allume une chaque dimanche avant Noël. La couronne de l'Avent en compte…"
+   ],
+   "bonne": "4",
+   "fausses": [
+    "3",
+    "5",
+    "7",
+    "12",
+    "24",
+    "2",
+    "6"
+   ],
+   "image": "/visuels/q/noel-17.webp"
+  },
+  {
+   "q": "De quelle couleur est le Grinch ?",
+   "variantes": [
+    "Il voulait voler Noël et il n'est pas commode. Le Grinch est tout…"
+   ],
+   "bonne": "Vert",
+   "fausses": [
+    "Rouge",
+    "Bleu",
+    "Gris",
+    "Jaune",
+    "Violet",
+    "Marron",
+    "Blanc"
+   ],
+   "image": "/visuels/q/noel-18.webp"
+  },
+  {
+   "q": "En quelle langue dit-on « Feliz Navidad » ?",
+   "variantes": [
+    "« Feliz Navidad ! » C'est joyeux Noël en…"
+   ],
+   "bonne": "Espagnol",
+   "fausses": [
+    "Italien",
+    "Portugais",
+    "Grec",
+    "Roumain",
+    "Catalan ancien",
+    "Polonais"
+   ],
+   "image": "/visuels/q/noel-19.webp"
+  },
+  {
+   "q": "Et « Frohe Weihnachten », c'est joyeux Noël en…",
+   "variantes": [
+    "On te souhaite « Frohe Weihnachten ». Tu es sans doute en…"
+   ],
+   "bonne": "Allemand",
+   "fausses": [
+    "Suédois",
+    "Russe",
+    "Hongrois",
+    "Norvégien",
+    "Anglais",
+    "Néerlandais"
+   ],
+   "image": "/visuels/q/noel-20.webp"
+  },
+  {
+   "q": "De quel pays vient le panettone ?",
+   "variantes": [
+    "Cette grosse brioche aux fruits confits de Noël est née à Milan, donc en…"
+   ],
+   "bonne": "Italie",
+   "fausses": [
+    "Espagne",
+    "Grèce",
+    "Autriche",
+    "Portugal",
+    "Pologne",
+    "Suisse",
+    "Croatie"
+   ],
+   "image": "/visuels/q/noel-21.webp",
+   "photo": "panettone"
+  },
+  {
+   "q": "Qui a composé la musique du ballet « Casse-Noisette » ?",
+   "variantes": [
+    "La fée Dragée danse sur la musique de…"
+   ],
+   "bonne": "Tchaïkovski",
+   "fausses": [
+    "Mozart",
+    "Beethoven",
+    "Chopin",
+    "Vivaldi",
+    "Ravel",
+    "Bach",
+    "Verdi"
+   ],
+   "image": "/visuels/q/noel-22.webp",
+   "photo": "casse-noisette"
+  },
+  {
+   "q": "Quelle épice parfume le vin chaud et les biscuits de Noël ?",
+   "variantes": [
+    "En bâton ou en poudre, l'épice star de Noël, c'est…"
+   ],
+   "bonne": "La cannelle",
+   "fausses": [
+    "Le safran",
+    "Le curry",
+    "Le paprika",
+    "Le piment",
+    "Le cumin",
+    "Le curcuma"
+   ],
+   "image": "/visuels/q/noel-23.webp",
+   "photo": "vin-chaud"
+  },
+  {
+   "q": "À Noël, en Australie, c'est quelle saison ?",
+   "variantes": [
+    "Le Père Noël australien peut venir en tongs, car là-bas c'est…"
+   ],
+   "bonne": "L'été",
+   "fausses": [
+    "L'hiver",
+    "L'automne",
+    "Le printemps",
+    "La saison des neiges",
+    "La mousson toute l'année"
+   ],
+   "image": "/visuels/q/noel-24.webp",
+   "photo": "bondi"
+  },
+  {
+   "q": "Vers quelle date tombe le jour le plus court de l'année en France ?",
+   "variantes": [
+    "Le solstice d'hiver, la plus longue nuit, c'est vers le…"
+   ],
+   "bonne": "21 décembre",
+   "fausses": [
+    "1er janvier",
+    "1er novembre",
+    "31 janvier",
+    "21 septembre",
+    "6 décembre",
+    "2 février"
+   ],
+   "image": "/visuels/q/noel-25.webp",
+   "photo": "stonehenge"
+  }
+ ]
 }

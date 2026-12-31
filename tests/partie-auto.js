@@ -8,6 +8,9 @@ const path = require('path');
 const PORT = 3900 + Math.floor(Math.random() * 80);
 const BASE = 'http://127.0.0.1:' + PORT;
 const VITESSE = Number(process.env.VITESSE_TEST || 25);
+// une musique livrée sans sa ligne dans index.json ne se joue jamais, et rien ne le signale : on le vérifie avant de lancer les robots
+{ const fs = require('fs'), M = path.join(__dirname, '..', 'public', 'musique'), I = JSON.parse(fs.readFileSync(path.join(M, 'index.json'), 'utf8')), F = fs.readdirSync(M).filter((x) => x.endsWith('.ogg')).map((x) => x.slice(0, -4));
+  const perdues = F.filter((x) => !I[x]), vides = Object.keys(I).filter((x) => !F.includes(x)); if (perdues.length || vides.length) { console.error('Musiques : absentes de index.json :', perdues, '; sans fichier :', vides); process.exit(1); } }
 const pause = (ms) => new Promise((r) => setTimeout(r, ms));
 const alea = (t) => t[Math.floor(Math.random() * t.length)];
 
@@ -54,7 +57,7 @@ async function partie(nb, format, bilan) {
       if (j.energie != null && (j.energie < 0 || j.energie > 100)) stats.anomalies.push('énergie hors bornes ' + j.nom);
     }
     if (d.question) {
-      const T = d.manche && d.manche.type, c = d.question.choix.length, juste = T === 'nombre' ? !!d.question.nombre && !c : T === 'ballon' || T === 'echo' ? !c : T === 'quidenous' ? c >= 2 && c <= 8 : c >= 2 && c <= 4; if (!juste) stats.anomalies.push('nombre de choix ' + c + ' en ' + T);
+      const T = d.manche && d.manche.type, c = d.question.choix.length, juste = T === 'nombre' || T === 'defile' ? !!d.question.nombre && !c : ['ballon', 'echo', 'feu', 'pile', 'derby', 'soucoupe'].includes(T) ? !c : T === 'baratin' ? (d.question.epreuve.etape === 'ecrire' ? !c : c >= 4 && c <= 10) : T === 'quidenous' ? c >= 2 && c <= 8 : c >= 2 && c <= 4; if (!juste) stats.anomalies.push('nombre de choix ' + c + ' en ' + T);
       if (d.question.type === 'audio' && !d.question.audio) stats.anomalies.push('question audio sans fichier');
       if (new Set(d.question.choix.map((c) => c.t)).size !== d.question.choix.length) stats.anomalies.push('choix en double');
       if (d.question.morceau && ['question', 'reponseBuzz', 'cible'].includes(d.phase)) stats.anomalies.push('le titre du morceau fuit avant la réponse');
@@ -102,6 +105,15 @@ async function partie(nb, format, bilan) {
         if (T === 'ballon') { if (Math.random() < 0.5) { const k = bot.n + 1 < bot.but; if (!k) { bot.fini = true; continue; } bot.occupe = true; try { const x = await action({ pid: bot.pid, a: 'pompe', n: 1 }); if (x.creve || !x.ok) bot.fini = true; else bot.n = x.n; stats.fx.gonfle = (stats.fx.gonfle || 0) + 1; } finally { bot.occupe = false; } } continue; }
         if (T === 'echo') { if (Math.random() < 0.3) { bot.occupe = true; try { const v = q._suite[bot.n], x = await action({ pid: bot.pid, a: 'note', i: Math.random() < 0.94 ? v : (v + 1) % 4 }); bot.n++; if (!x.ok || x.fini) bot.fini = true; stats.fx.notes = (stats.fx.notes || 0) + 1; } finally { bot.occupe = false; } } continue; }
         if (T === 'dessin' && q.epreuve.artiste === bot.pid) { if (bot.trait < 6 && now >= (q.epreuve.debutA || 0)) { bot.trait++; bot.occupe = true; try { if (bot.trait === 1) { const x = await action({ pid: bot.pid, a: 'mot' }); if (!x.mot && x.e !== 'Pas maintenant.') stats.anomalies.push('le dessinateur ne reçoit pas son mot'); } const x = await action({ pid: bot.pid, a: 'trait', s: bot.trait, c: 0, e: 1, p: [100 * bot.trait, 200, 100 * bot.trait + 60, 500] }); if (x.ok) stats.fx.traits = (stats.fx.traits || 0) + 1; } finally { bot.occupe = false; } } continue; }
+        // les six dernières : démarrer au vert, arrêter le chrono, compter, se souvenir, courir, baratiner
+        if (T === 'feu') { const E = q.epreuve, avant = Math.random() < 0.004; if (avant || now > E.vertA + Math.random() * 200) { bot.fini = true; stats.fx.demarrages = (stats.fx.demarrages || 0) + 1; await envoyer({ a: 'feu', t: now }); } continue; }
+        if (T === 'pile') { const E = q.epreuve; if (now > E.departA + E.cible * 1000 / VITESSE + (Math.random() - 0.5) * 60) { bot.fini = true; stats.fx.arrets = (stats.fx.arrets || 0) + 1; await envoyer({ a: 'stop', t: now }); } continue; }
+        if (T === 'soucoupe') { const E = q.epreuve, moiS = E.j[bot.pid]; if (moiS && moiS.pris) { bot.fini = true; stats.fx.enlevements = (stats.fx.enlevements || 0) + 1; continue; } const v = E.tirs.some((x) => now > x.a - 70 && now < x.a + x.d + 25 && (x.tous || x.qui.includes(bot.pid))) && Math.random() < 0.93; if (v !== !!bot.cache) { bot.cache = v; bot.occupe = true; try { await action({ pid: bot.pid, a: 'cacher', v, t: now }); } finally { bot.occupe = false; } stats.fx.cachettes = (stats.fx.cachettes || 0) + 1; } continue; }
+        if (T === 'defile') { if (Math.random() < 0.2) { bot.fini = true; stats.fx.comptes = (stats.fx.comptes || 0) + 1; await envoyer({ a: 'estimer', valeur: Math.max(q.nombre.min, Math.min(q.nombre.max, q._valeur + Math.round((Math.random() - 0.5) * 5))) }); } continue; }
+        if (T === 'derby') { bot.n += Math.round(1 + Math.random() * 3); bot.occupe = true; try { const x = await action({ pid: bot.pid, a: 'pas', c: bot.n }); if (x.fini) { bot.fini = true; stats.fx.arrivees = (stats.fx.arrivees || 0) + 1; } } finally { bot.occupe = false; } continue; }
+        if (T === 'baratin' && q.epreuve.etape === 'ecrire') { if (Math.random() < 0.2 && bot.ecrit !== q.uid) { bot.ecrit = q.uid; const x = await action({ pid: bot.pid, a: 'ecrire', x: alea(['un radis', 'des chaussettes', 'la tour de Pise', 'mon oncle', 'du gravier', 'un trombone', 'des moufles']) + ' ' + alea(['bleu', 'mou', 'géant', 'de Lyon', 'qui parle']) }); if (!x.ok) stats.anomalies.push('baratin refusé : ' + x.e); else stats.fx.baratins = (stats.fx.baratins || 0) + 1; } continue; }
+        if (T === 'baratin') { if (Math.random() < 0.15) { const x = await action({ pid: bot.pid, a: 'repondre', choix: alea(q.choix.map((_, i) => i)) }); if (x.ok) bot.fini = true; } continue; }
+        if (T === 'vestiaire') { if (Math.random() < 0.15) { bot.fini = true; await envoyer({ a: 'repondre', choix: Math.random() < 0.6 ? q._bonne : alea([0, 1, 2, 3]) }); } continue; }
         if (Math.random() < 0.12) { bot.fini = true; await envoyer({ a: 'repondre', choix: T === 'dessin' && Math.random() < 0.6 ? q._bonne : alea(q.choix.map((_, i) => i)) }); } continue;
       }
       const reponse = () => {

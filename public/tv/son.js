@@ -1,4 +1,5 @@
 import { BRUITS } from '/commun/buzzers.js';
+import { programme, TITRES } from '/tv/musiques.js';
 // GUZ — le son : extraits musicaux des thèmes, bruitages et ambiance, tous fabriqués au synthé (rien d'enregistré).
 export function creerSon(saison = 'aucune') {
   let fond = null, etouffe = null, jingles = null, sortieFinale = null, salle = null, parole = null;
@@ -35,11 +36,17 @@ export function creerSon(saison = 'aucune') {
     let s = null, g = null, fini = false; morceau('ouverture').then((m) => { if (!m || fini || !ctx) return; s = ctx.createBufferSource(); g = ctx.createGain(); s.buffer = m.b; g.gain.value = muet ? 0 : 0.95; s.connect(g); g.connect(jingles); s.start(); });
     const b = setTimeout(() => { if (!fini) public_('bravo', 0.9); }, 7650); return () => { fini = true; clearTimeout(b); if (s) { g.gain.setTargetAtTime(0, ctx.currentTime, 0.12); try { s.stop(ctx.currentTime + 0.6); } catch { /* déjà finie */ } } };
   }
+  /** la musique d'ascenseur de la pause : le reste du son est à l'arrêt, elle a donc son propre lecteur */
+  let ascenseur = null, monteeA = 0;
+  function patienter(oui) {
+    clearInterval(monteeA); if (oui) { if (muet) return; if (!ascenseur) { ascenseur = new Audio('/musique/pause.ogg'); ascenseur.loop = true; } ascenseur.volume = 0; const t0 = performance.now(); monteeA = setInterval(() => { const k = (performance.now() - t0 - 900) / 1600; if (k < 0) return; if (ascenseur.paused) { ascenseur.currentTime = 0; ascenseur.play().catch(() => {}); } ascenseur.volume = Math.min(0.42, Math.max(0, k) * 0.42); if (k >= 1) clearInterval(monteeA); }, 60); }
+    else if (ascenseur && !ascenseur.paused) monteeA = setInterval(() => { const v = ascenseur.volume - 0.06; if (v > 0) ascenseur.volume = v; else { ascenseur.pause(); clearInterval(monteeA); } }, 50);
+  }
   /** la pause : tout s'arrête net, et repart exactement là où ça s'était arrêté */
   let jouaitExtrait = false;
   function geler(oui) {
-    if (oui === gele) return; gele = oui; if (oui) { jouaitExtrait = extraitActif && !audio.paused; audio.pause(); if (ctx) { note(440, 0, 0.42, { type: 'sawtooth', vers: 60, vol: 0.14, filtre: 1500 }); setTimeout(() => { if (gele && ctx) ctx.suspend(); }, 460); } }
-    else { if (ctx) ctx.resume(); if (jouaitExtrait && extraitActif && !extraitFini) audio.play().catch(() => {}); jouaitExtrait = false; }
+    if (oui === gele) return; gele = oui; if (oui) { jouaitExtrait = extraitActif && !audio.paused; audio.pause(); if (ctx) { note(440, 0, 0.42, { type: 'sawtooth', vers: 60, vol: 0.14, filtre: 1500 }); setTimeout(() => { if (gele && ctx) ctx.suspend(); }, 460); } patienter(true); }
+    else { patienter(false); if (ctx) ctx.resume(); if (jouaitExtrait && extraitActif && !extraitFini) audio.play().catch(() => {}); jouaitExtrait = false; }
   }
 
   // ---- briques de synthé
@@ -84,7 +91,12 @@ export function creerSon(saison = 'aucune') {
     petard() { bruit(0, 0.85, { type: 'lowpass', freq: 950, vers: 85, q: 0.6, vol: 0.20, attaque: 0.004 }); bruit(0.10, 1.0, { type: 'highpass', freq: 5400, vers: 7200, vol: 0.035, attaque: 0.06 }); },
     volet() { bruit(0, 0.42, { type: 'bandpass', freq: 420, vers: 3800, q: 0.9, vol: 0.20, attaque: 0.20 }); bruit(0.50, 0.50, { type: 'bandpass', freq: 3600, vers: 320, q: 0.9, vol: 0.17, attaque: 0.06 }); note(70, 0.40, 0.35, { type: 'sine', vers: 42, vol: 0.30 }); },
     page() { bruit(0, 0.18, { type: 'bandpass', freq: 1400, vers: 4200, q: 1, vol: 0.06, attaque: 0.05 }); note(880, 0.05, 0.16, { type: 'sine', vol: 0.06 }); note(1319, 0.12, 0.24, { type: 'sine', vol: 0.05 }); },
-    buzzer(id) { (BRUITS[id] || BRUITS.classique)(note, bruit); },
+    /** le bruit choisi par le joueur. « court » : il vient juste de répondre, on n'entend que l'attaque. « cote » : là où il est sur le plateau, de -1 à 1 */
+    buzzer(id, { court = false, cote = 0, vol = 1.7 } = {}) {
+      if (!ctx || muet) return; const t = ctx.currentTime, g = ctx.createGain(), p = ctx.createStereoPanner ? ctx.createStereoPanner() : ctx.createGain(); if (p.pan) p.pan.value = Math.max(-1, Math.min(1, cote)); g.connect(p); p.connect(maitre); p.connect(salle);
+      g.gain.setValueAtTime(vol, t); if (court) { g.gain.setValueAtTime(vol, t + 0.36); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.62); } else creux(0.75);
+      (BRUITS[id] || BRUITS.classique)((f, d, l, x) => note(f, d, l, { ...x, dest: g }), (d, l, x) => bruit(d, l, { ...x, dest: g })); setTimeout(() => p.disconnect(), 4000);
+    },
     ouverture() { bruit(0, 0.7, { freq: 300, vers: 5200, vol: 0.4 }); [523, 659, 784, 1047, 1319].forEach((f, i) => note(f, 0.08 + i * 0.07, 0.5, { vol: 0.17 })); },
     danse() {                                            // quatre temps de disco, une fois à la fois
       if (!ctx || ctx.currentTime < (fx.finDanse || 0)) return; const T = 60 / 118; fx.finDanse = ctx.currentTime + T * 8;
@@ -108,6 +120,15 @@ export function creerSon(saison = 'aucune') {
     atout() { note(660, 0, 0.12, { vol: 0.18 }); note(990, 0.09, 0.2, { vol: 0.18 }); },
     bouclier() { note(300, 0, 0.3, { type: 'square', vol: 0.12, filtre: 1200 }); note(450, 0.05, 0.3, { type: 'square', vol: 0.1, filtre: 1200 }); },
     carte() { note(740, 0, 0.09, { vol: 0.14 }); },
+    feu(q) {
+      if (q === 'rouge') { note(392, 0, 0.26, { type: 'square', vol: 0.12, filtre: 1500 }); note(196, 0, 0.26, { type: 'triangle', vol: 0.2 }); }
+      else if (q === 'leurre') { note(620, 0, 0.30, { type: 'sine', vers: 330, vol: 0.2 }); note(934, 0.02, 0.26, { type: 'triangle', vers: 470, vol: 0.09 }); }
+      else { const h = q === 'depart' ? 0.75 : 1; [784, 1175].forEach((f) => note(f * h, 0, 0.55, { type: 'square', vol: 0.12, filtre: 3400 })); note(392 * h, 0, 0.6, { type: 'triangle', vol: 0.26 }); }
+    },
+    moteur() { note(78, 0, 0.6, { type: 'sawtooth', vers: 205, vol: 0.20, filtre: 900 }); note(81, 0.02, 0.6, { type: 'sawtooth', vers: 214, vol: 0.16, filtre: 800 }); bruit(0, 0.34, { type: 'bandpass', freq: 900, vers: 2600, q: 1.4, vol: 0.10, attaque: 0.02 }); },
+    cale() { [0, 0.15, 0.31].forEach((d, i) => { note(120 - 24 * i, d, 0.12, { type: 'sawtooth', vers: 62 - 12 * i, vol: 0.24, filtre: 700 }); bruit(d, 0.09, { type: 'lowpass', freq: 420, vol: 0.16 }); }); bruit(0.46, 0.5, { type: 'bandpass', freq: 1500, vers: 420, q: 0.8, vol: 0.09, attaque: 0.05 }); },
+    rideau(ouvre) { bruit(0, 0.55, { type: 'bandpass', freq: ouvre ? 2600 : 900, vers: ouvre ? 800 : 2800, q: 0.8, vol: 0.18, attaque: 0.10 }); for (let i = 0; i < 7; i++) note(1900 + 130 * i, i * 0.055, 0.05, { type: 'sine', vol: 0.03 }); },
+    clapot() { const f = 420 + Math.random() * 260; note(f, 0, 0.09, { type: 'sine', vers: f * 1.9, vol: 0.10 }); bruit(0, 0.07, { type: 'bandpass', freq: 1300, vers: 500, q: 1, vol: 0.05 }); },
     roulement() { for (let i = 0; i < 14; i++) bruit(i * 0.05, 0.05, { type: 'highpass', freq: 2500, vol: 0.12 + i * 0.012 }); },
   };
 
@@ -128,8 +149,10 @@ export function creerSon(saison = 'aucune') {
     H.sort((x, y) => x - y); return Math.max(0.3, Math.min(9, 10 ** (cible / 20) / Math.max(1e-4, H[Math.floor(H.length * 0.9)] || 0), 1.1 / pic));
   }
   const morceau = (nom) => { if (!morceaux.has(nom)) morceaux.set(nom, catalogue.then((C) => (C[nom] ? fetch(C[nom].url).then((r) => r.arrayBuffer()).then((b) => ctx.decodeAudioData(b)).then((b) => ({ b: C[nom].boucle && C[nom].fondu ? raccord(b, C[nom].fondu) : b, i: C[nom], k: justesse(nom, b) })) : null)).catch(() => null)); return morceaux.get(nom); };
-  function prechargerMusiques() { [accueil(), 'brouhaha', 'generique', 'annonce', 'bon', 'faux', 'applaudir', 'bravo', 'deception', 'suspense', 'danse', 'battle', 'cadeau', 'victoire', 'surprise', 'rire', 'boum', 'splash', 'sifflement', 'pompe1', 'pompe2', 'pompe3', 'ballon-couine', 'ballon-paf', 'ballon-pfrout', 'echo1', 'echo2', 'echo3', 'echo4', 'miroir', 'vote'].reduce((p, n) => p.then(() => morceau(n)), Promise.resolve()); }
-  const accueil = () => (saison === 'noel' ? 'accueil-noel' : 'accueil');
+  function prechargerMusiques() { [accueil(), 'brouhaha', 'generique', 'annonce', 'bon', 'faux', 'applaudir', 'bravo', 'deception', 'choix', 'danse', 'cadeau', 'victoire', 'surprise', 'rire', 'boum', 'splash', 'sifflement', 'pompe1', 'pompe2', 'pompe3', 'ballon-couine', 'ballon-paf', 'ballon-pfrout', 'echo1', 'echo2', 'echo3', 'echo4', 'miroir', 'vote'].reduce((p, n) => p.then(() => morceau(n)), Promise.resolve()); }
+  // la salle d'attente : la première musique ouvre la soirée, les autres suivent dans le désordre, sans se répéter
+  const liste = programme(saison); let piste = liste[0], file = [], depuis = 0; const accueil = () => piste;
+  const tirerPiste = () => { if (!file.length) { file = liste.slice(); for (let i = file.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [file[i], file[j]] = [file[j], file[i]]; } if (file[0] === piste) file.push(file.shift()); } return file.shift(); };
   // une boucle entre et sort en fondu ; elle tourne à l'échantillon près
   function boucle(nom, oui, vol = 1, t = 0.7) {
     let L = boucles.get(nom); if (!L) boucles.set(nom, L = { veut: false, src: null, g: null }); L.veut = oui; if (!ctx) return;
@@ -139,6 +162,22 @@ export function creerSon(saison = 'aucune') {
   }
   // un son joué une fois ; `sinon` : le petit synthé, tant que le fichier n'est pas là
   function coup(nom, vol = 1, sinon = null, dest = null) { if (!ctx || muet) return; let pret_ = false; const p = morceau(nom); p.then((m) => { if (pret_) return; pret_ = true; if (!m) { if (sinon) sinon(); return; } const src = ctx.createBufferSource(), g = ctx.createGain(); src.buffer = m.b; g.gain.value = vol * (m.k || 1); src.connect(g); g.connect(dest || maitre); src.start(); }); setTimeout(() => { if (!pret_ && sinon) { pret_ = true; sinon(); } }, 160); }
+  // la soucoupe : un bourdon qui ondule tant qu'elle est là, un sifflement qui monte quand elle vise, un accord de scie musicale quand elle tire
+  let bourdon = null;
+  fx.ovni = (oui) => {
+    if (!oui) { const o = bourdon; bourdon = null; if (o && ctx) { o.g.gain.cancelScheduledValues(ctx.currentTime); o.g.gain.setTargetAtTime(0, ctx.currentTime, 0.16); for (const x of o.L) x.stop(ctx.currentTime + 1.2); } return; }
+    if (!ctx || muet || bourdon) return; const t = ctx.currentTime, g = ctx.createGain(), f = ctx.createBiquadFilter(), L = []; g.gain.value = 0.0001; g.gain.setTargetAtTime(0.13, t, 0.5); f.type = 'lowpass'; f.frequency.value = 900; f.Q.value = 4; g.connect(f); f.connect(maitre);
+    const o = (type, fr, v) => { const x = ctx.createOscillator(), k = ctx.createGain(); x.type = type; x.frequency.value = fr; k.gain.value = v; x.connect(k); k.connect(g); x.start(t); L.push(x); return x; }, a = o('sawtooth', 92, 0.32), b = o('triangle', 138.5, 0.55), c = o('sine', 277, 0.30), l1 = ctx.createOscillator(), p1 = ctx.createGain(), l2 = ctx.createOscillator(), p2 = ctx.createGain();
+    l1.frequency.value = 6.4; p1.gain.value = 16; l1.connect(p1); for (const x of [b, c]) p1.connect(x.frequency); l2.frequency.value = 0.42; p2.gain.value = 420; l2.connect(p2); p2.connect(f.frequency); l1.start(t); l2.start(t); L.push(l1, l2); void a; bourdon = { g, L };
+  };
+  fx.ovniPasse = () => { note(170, 0, 1.3, { type: 'sine', vers: 620, vol: 0.20, attaque: 0.15 }); note(174, 0.02, 1.3, { type: 'triangle', vers: 655, vol: 0.10, attaque: 0.2 }); bruit(0, 1.25, { type: 'bandpass', freq: 380, vers: 1900, q: 0.8, vol: 0.13, attaque: 0.35 }); };
+  fx.ovniVise = (s = 1) => { const n = Math.max(3, Math.round(s * 7)); for (let i = 0; i < n; i++) note(520 * 2 ** (i / n), s * (i / n) ** 0.82, 0.075, { type: 'square', vol: 0.05 + 0.05 * i / n, filtre: 2600 }); note(130, 0, s, { type: 'sawtooth', vers: 260, vol: 0.10, filtre: 700, attaque: s * 0.6 }); };
+  fx.ovniRayon = (s = 0.9) => { coup('boum', 0.28); note(96, 0, 0.5, { type: 'sine', vers: 40, vol: 0.42 }); for (const [f, d] of [[523.25, 0], [659.26, 0.01], [783.99, 0.02], [1046.5, 0.03]]) { note(f, d, s, { type: 'sine', vers: f * 1.012, vol: 0.085, attaque: 0.03 }); note(f * 1.007, d, s, { type: 'triangle', vers: f * 0.994, vol: 0.05, attaque: 0.05 }); } bruit(0, s, { type: 'bandpass', freq: 2400, vers: 5200, q: 2.2, vol: 0.08, attaque: 0.02 }); };
+  fx.ovniRate = () => { note(300, 0, 0.20, { type: 'square', vers: 210, vol: 0.12, filtre: 1500 }); note(210, 0.20, 0.42, { type: 'square', vers: 96, vol: 0.12, filtre: 1200 }); };
+  fx.ovniEnleve = () => { note(210, 0, 0.92, { type: 'sine', vers: 1850, vol: 0.24, attaque: 0.02 }); note(214, 0.03, 0.9, { type: 'triangle', vers: 1890, vol: 0.10 }); for (let i = 0; i < 9; i++) note(420 * 1.17 ** i, 0.05 + i * 0.085, 0.07, { type: 'sine', vers: 640 * 1.17 ** i, vol: 0.07 }); };
+  fx.ovniAvale = () => { note(260, 0, 0.16, { type: 'sine', vers: 90, vol: 0.34 }); note(150, 0.17, 0.20, { type: 'sawtooth', vers: 74, vol: 0.10, filtre: 500 }); };
+  fx.ovniRend = () => { note(720, 0, 0.18, { type: 'sine', vers: 150, vol: 0.20 }); note(92, 0.05, 0.28, { type: 'sine', vers: 44, vol: 0.36 }); bruit(0.03, 0.22, { type: 'lowpass', freq: 900, vers: 200, vol: 0.16 }); };
+  fx.planque = (v) => { if (v) { note(330, 0, 0.09, { type: 'sine', vers: 170, vol: 0.12 }); bruit(0, 0.07, { type: 'lowpass', freq: 700, vol: 0.07 }); } else note(210, 0, 0.09, { type: 'sine', vers: 380, vol: 0.09 }); };
   const synth = { bon: fx.bon, faux: fx.faux, fanfare: fx.fanfare, ouverture: fx.ouverture, roulement: fx.roulement };
   fx.bon = () => coup('bon', 0.8, synth.bon, jingles); fx.faux = () => coup('faux', 0.7, synth.faux, jingles); fx.generique = () => { coup('generique', 0.95, synth.fanfare, jingles); setTimeout(() => public_('bravo', 0.8), 7200); }; fx.annonce = () => coup('annonce', 0.85, synth.roulement, jingles);
   fx.victoire = () => { coup('victoire', 0.95, synth.fanfare, jingles); setTimeout(() => public_('bravo', 1), 900); }; fx.ouverture = () => { coup('cadeau', 0.9, synth.ouverture, jingles); public_('surprise', 0.7); }; fx.gagne = () => { public_('bravo', 1); coup('bon', 0.7, synth.fanfare, jingles); };
@@ -154,6 +193,7 @@ export function creerSon(saison = 'aucune') {
   }
   fx.pompe = (plein = 0) => bref('pompe' + (1 + Math.floor(Math.random() * 3)), 0.42, 0.88 + 0.5 * plein, 0.045); fx.couine = () => bref('ballon-couine', 0.34, 0.9 + Math.random() * 0.35, 0.28);
   fx.paf = () => { bref('ballon-paf', 1); note(70, 0, 0.35, { type: 'sine', vers: 34, vol: 0.4 }); setTimeout(() => public_('rire', 0.6), 520); }; fx.pfrout = () => { for (let i = 0; i < 2; i++) setTimeout(() => bref('ballon-pfrout', 0.55 - 0.18 * i, 0.9 + Math.random() * 0.4), i * 230); };
+  fx.introVol = () => coup('intro-vol', 0.95, synth.fanfare, jingles); fx.introFin = () => coup('intro-fin', 0.95, synth.fanfare, jingles); fx.trappe = () => { coup('lot-trappe', 0.85); note(58, 0, 0.8, { type: 'sine', vers: 30, vol: 0.45 }); bruit(0.05, 1.3, { type: 'highpass', freq: 3200, vers: 6500, vol: 0.10, attaque: 0.05 }); };
   fx.echo = (i, vol = 0.9) => bref('echo' + (i + 1), vol); fx.miroir = () => bref('miroir', 0.9); fx.vote = (k = 0) => bref('vote', 0.7, 1 + k * 0.06);
   // les gros lots : l'alarme, l'engin qui arrive, l'atterrissage, les pièces du kit
   const FORT = { alarme: 0.8, moteur: 0.95, avion: 0.95, helico: 0.9, impact: 1, pose: 0.9, fusee: 0.95, train: 0.9 };
@@ -161,11 +201,30 @@ export function creerSon(saison = 'aucune') {
   fx.lot = (nom) => { if (nom === 'piece') return bref('lot-piece' + (1 + Math.floor(Math.random() * 3)), 0.75, 0.88 + Math.random() * 0.3, 0.045); coup('lot-' + nom, FORT[nom] || 0.85); }; fx.preparerLot = () => ['alarme', 'impact', 'pose', 'moteur', 'avion', 'helico', 'fusee', 'train', 'treuil', 'vague', 'trappe', 'chute', 'piece1', 'piece2', 'piece3'].reduce((p, n) => p.then(() => morceau('lot-' + n)), Promise.resolve());
   /** le public : bravo, applaudir, deception, surprise, rire */
   function public_(quoi, vol = 1) { coup(quoi, 0.8 * vol, null, etouffe); }
-  function suspense(oui, nom = 'suspense') { for (const n of ['suspense', 'battle']) boucle(n, !!oui && n === nom, n === 'battle' ? 0.55 : 0.62, 0.9); }
-  function baisser(oui) { if (!ctx) return; for (const [g, v] of [[fond, 0.32], [etouffe, 0.30], [jingles, 0.38]]) { g.gain.cancelScheduledValues(ctx.currentTime); g.gain.setTargetAtTime(oui ? v : 1, ctx.currentTime, oui ? 0.06 : 0.25); } }
+  // ---- le chef d'orchestre : une seule musique à la fois, et elles se fondent l'une dans l'autre
+  let joue = null, force = 0.6, enFete = false, attente = null; const gardees = new Set(['brouhaha', 'suspense', 'battle', 'choix', 'classement', 'accueil', 'accueil-noel']);
+  /** « vol » : 0.6 pendant une question, 0.2 quand il se passe autre chose ; nom nul : silence */
+  function fondSonore(nom, vol = 0.6, t = 0.9) {
+    if (enFete) { attente = nom && [nom, vol]; return; }                           // à minuit, le reste attend son tour
+    if (nom !== joue) { for (const [n, L] of boucles) if (n !== 'brouhaha' && n !== nom && (L.veut || L.src)) { boucle(n, false, 1, t); if (!gardees.has(n)) setTimeout(() => { const M = boucles.get(n); if (M && !M.veut && !M.src) { morceaux.delete(n); boucles.delete(n); } }, t * 2000 + 1500); } joue = nom; }      // un morceau décodé pèse lourd : on ne garde que les plus courants
+    if (nom) { force = vol; boucle(nom, true, vol, t); }
+  }
+  /** la même musique, plus bas ou plus fort */
+  const niveau = (vol, t = 0.5) => { if (enFete) { if (attente) attente[1] = vol; } else if (joue) { force = vol; boucle(joue, true, vol, t); } };
+  /** elle accélère peu à peu, jusqu'à « vite », en « s » secondes */
+  function presser(vite, s) { const L = joue && boucles.get(joue); if (!L || !ctx) return; const aller = () => { if (!L.src) return; const p = L.src.playbackRate; p.cancelScheduledValues(ctx.currentTime); p.setValueAtTime(p.value, ctx.currentTime); p.linearRampToValueAtTime(vite, ctx.currentTime + s); }; if (L.src) aller(); else setTimeout(aller, 700); }
+  const preparerFond = (nom) => { if (nom && ctx) morceau(nom); };
+  /** un creux dans la musique, le temps d'un bruit important */
+  let enParole = false, finCreux = 0;
+  function creux(s) { if (!ctx) return; for (const g of [fond, etouffe]) { g.gain.cancelScheduledValues(ctx.currentTime); g.gain.setTargetAtTime(0.22, ctx.currentTime, 0.02); } clearTimeout(finCreux); finCreux = setTimeout(() => baisser(enParole), s * 1000); }
+  function baisser(oui) { enParole = !!oui; if (!ctx) return; for (const [g, v] of [[fond, 0.32], [etouffe, 0.30], [jingles, 0.38]]) { g.gain.cancelScheduledValues(ctx.currentTime); g.gain.setTargetAtTime(oui ? v : 1, ctx.currentTime, oui ? 0.06 : 0.25); } }
   // la salle n'est jamais muette : un murmure de public, plus bas pendant la partie, presque rien pendant un extrait de musique
   function murmure() { boucle('brouhaha', true, extraitActif ? 0.10 : ambianceActive ? 0.8 : 0.42, 1.6); }
-  function ambiance(oui) { ambianceActive = !!oui; boucle(accueil(), ambianceActive, 0.72); murmure(); if (oui) suspense(false); }
+  function ambiance(oui, nom = null, vol = 0.72) { ambianceActive = !!oui; murmure(); if (!oui) { salon = false; fondSonore(null); return; } if (!nom && !salon && ouvertures++) piste = tirerPiste(); salon = !nom; if (salon && joue !== piste) depuis = ctx ? ctx.currentTime : 0; fondSonore(nom || piste, vol); }
+  // une musique d'attente laisse sa place après deux tours, ou tout de suite avec la touche N
+  let salon = false, ouvertures = 0;
+  function suivante() { if (!salon) return ''; piste = tirerPiste(); depuis = ctx ? ctx.currentTime : 0; fondSonore(piste, 0.72, 1.6); return TITRES[piste] || ''; }
+  setInterval(() => { if (!salon || !ctx || ctx.state !== 'running') return; const L = boucles.get(piste); if (L && L.src && ctx.currentTime - depuis > Math.max(64, L.src.buffer.duration * 2 - 2)) suivante(); }, 1500);
 
   // ---- extraits musicaux
   // jamais le morceau entier : « duree » secondes au plus, avec une entrée et une sortie en douceur
@@ -202,7 +261,9 @@ export function creerSon(saison = 'aucune') {
     }
     return bandes;
   }
-  function couper(oui) { muet = oui; if (maitre) maitre.gain.value = oui ? 0 : 0.9; audio.volume = oui ? 0 : 1; }
+  /** minuit : l'air qu'on chante en se prenant par la main ; rend de quoi l'arrêter en douceur */
+  function minuit() { let s = null, g = null, fini = false; const avant = joue && [joue, force]; fondSonore(null, 0, 0.4); enFete = true; attente = avant; morceau('minuit').then((m) => { if (!m || fini || !ctx || muet) return; s = ctx.createBufferSource(); g = ctx.createGain(); s.buffer = m.b; g.gain.value = 0.95; s.connect(g); g.connect(etouffe); s.start(); }); return (t = 2) => { if (fini) return; fini = true; enFete = false; if (attente) fondSonore(attente[0], attente[1], 1.8); attente = null; if (s) { g.gain.setTargetAtTime(0, ctx.currentTime, t / 3); try { s.stop(ctx.currentTime + t * 2); } catch { /* déjà finie */ } } }; }
+  function couper(oui) { if (oui) patienter(false); muet = oui; if (maitre) maitre.gain.value = oui ? 0 : 0.9; audio.volume = oui ? 0 : 1; }
 
-  return { recharger() { catalogue = lireCatalogue(); catalogue.then((C) => { for (const [n, m] of [...morceaux]) m.then((x) => { if (C[n] && (!x || x.i.url !== C[n].url)) { morceaux.delete(n); if (boucles.has(n)) { const L = boucles.get(n); if (L.src) { boucle(n, false); boucle(n, true, 0.8); } } } }); }); }, ctx: () => ctx, sortie: () => parole || maitre, public: public_, suspense, finale: () => sortieFinale, baisser, debloquer, preparer, ouvertureTv, geler, pret, fx, ambiance, preparerExtrait, jouerExtrait, pauseExtrait, reprendreExtrait, arreterExtrait, volumeExtrait, spectre, couper, estMuet: () => muet, relancerAmbiance() { if (ambianceActive && ctx) ambiance(true); } };
+  return { recharger() { catalogue = lireCatalogue(); catalogue.then((C) => { for (const [n, m] of [...morceaux]) m.then((x) => { if (C[n] && (!x || x.i.url !== C[n].url)) { morceaux.delete(n); if (boucles.has(n)) { const L = boucles.get(n); if (L.src) { boucle(n, false); boucle(n, true, 0.8); } } } }); }); }, ctx: () => ctx, sortie: () => parole || maitre, public: public_, fond: fondSonore, niveau, presser, preparerFond, suivante, minuit, finale: () => sortieFinale, baisser, debloquer, preparer, ouvertureTv, geler, pret, fx, ambiance, preparerExtrait, jouerExtrait, pauseExtrait, reprendreExtrait, arreterExtrait, volumeExtrait, spectre, couper, estMuet: () => muet, relancerAmbiance() { if (joue && ctx) boucle(joue, true, 0.72); }, joue: () => joue };
 }

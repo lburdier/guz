@@ -1,37 +1,445 @@
 {
-  "nom": "Les petits génies",
-  "emoji": "🔭",
-  "couleur": "#8A7BFF",
-  "ordre": 36,
-  "description": "L'espace, la physique et quelques pommes.",
-  "ambiance": {"couleurs": ["#5B8DEF", "#B06CFF"], "motif": "espace"},
-  "questions": [
-    {"q": "Combien de planètes compte le système solaire ?", "variantes": ["Depuis que Pluton s'est fait virer, il reste… planètes."], "bonne": "8", "fausses": ["9", "7", "10", "12", "6"], "image": "/visuels/q/espace-sciences-01.webp"},
-    {"q": "Quelle planète est la plus proche du Soleil ?", "variantes": ["Un an y dure 88 jours : c'est…"], "bonne": "Mercure", "fausses": ["Vénus", "Mars", "La Terre", "Jupiter", "Saturne"], "image": "/visuels/q/espace-sciences-02.webp"},
-    {"q": "En combien de temps la lumière du Soleil arrive-t-elle sur Terre ?", "variantes": ["Si le Soleil s'éteignait, on le verrait seulement au bout d'environ…"], "bonne": "8 minutes", "fausses": ["1 seconde", "1 heure", "1 jour", "30 secondes", "1 an"], "image": "/visuels/q/espace-sciences-03.webp"},
-    {"q": "Qui est le premier homme allé dans l'espace ?", "variantes": ["12 avril 1961 : un tour de la Terre en 108 minutes pour…"], "bonne": "Youri Gagarine", "fausses": ["Neil Armstrong", "Buzz Aldrin", "John Glenn", "Alan Shepard", "Michael Collins"], "image": "/visuels/q/espace-sciences-04.webp"},
-    {"q": "Qui est le premier Français allé dans l'espace ?", "variantes": ["En 1982, il s'envole vers une station soviétique : …"], "bonne": "Jean-Loup Chrétien", "fausses": ["Thomas Pesquet", "Patrick Baudry", "Philippe Perrin", "Jean-François Clervoy", "Claudie Haigneré"], "image": "/visuels/q/espace-sciences-05.webp"},
-    {"q": "H2O, c'est…", "variantes": ["Le savant a soif. Il demande du H2O, donc…"], "bonne": "De l'eau", "fausses": ["Du sel", "De l'oxygène", "De l'alcool", "Du sucre", "Du vinaigre"], "image": "/visuels/q/espace-sciences-06.webp"},
-    {"q": "De quel gaz l'air est-il surtout composé ?", "variantes": ["Dans l'air que tu respires, il y a presque 80 %…"], "bonne": "D'azote", "fausses": ["D'oxygène", "De gaz carbonique", "D'hydrogène", "D'hélium", "De méthane"], "info": "L'oxygène, c'est environ 21 %.", "image": "/visuels/q/espace-sciences-07.webp"},
-    {"q": "À quelle vitesse le son voyage-t-il dans l'air, à peu près ?", "variantes": ["Compte trois secondes entre l'éclair et le tonnerre : l'orage est à un kilomètre. Le son fait donc…"], "bonne": "340 m/s", "fausses": ["34 m/s", "3 400 m/s", "100 m/s", "1 000 m/s", "300 000 km/s"], "image": "/visuels/q/espace-sciences-08.webp"},
-    {"q": "Pourquoi voit-on l'éclair avant d'entendre le tonnerre ?", "variantes": ["L'éclair d'abord, le boum après, parce que…"], "bonne": "La lumière va plus vite que le son", "fausses": ["L'éclair est plus près", "Nos oreilles sont lentes", "Le tonnerre part plus tard", "Le vent freine l'éclair", "La pluie cache le bruit"], "image": "/visuels/q/espace-sciences-09.webp"},
-    {"q": "Quel savant associe-t-on à la chute d'une pomme ?", "variantes": ["Une pomme tombe, il comprend la gravité. La légende parle de…"], "bonne": "Newton", "fausses": ["Einstein", "Galilée", "Darwin", "Pasteur", "Copernic"], "image": "/visuels/q/espace-sciences-10.webp"},
-    {"q": "Qui a écrit E = mc² ?", "variantes": ["Il tire la langue sur la photo et il a changé la physique : …"], "bonne": "Albert Einstein", "fausses": ["Isaac Newton", "Marie Curie", "Nikola Tesla", "Stephen Hawking", "Niels Bohr"], "image": "/visuels/q/espace-sciences-11.webp"},
-    {"q": "Quel élément Marie Curie a-t-elle découvert ?", "variantes": ["Avec Pierre, elle découvre le polonium et…"], "bonne": "Le radium", "fausses": ["L'uranium", "L'hélium", "Le mercure", "Le plomb", "Le titane"], "image": "/visuels/q/espace-sciences-12.webp"},
-    {"q": "Quelle planète a les anneaux les plus visibles ?", "variantes": ["Glace, cailloux et poussière forment les anneaux de…"], "bonne": "Saturne", "fausses": ["Jupiter", "Mars", "Vénus", "Mercure", "Neptune"], "image": "/visuels/q/espace-sciences-13.webp"},
-    {"q": "La Grande Tache rouge de Jupiter, c'est…", "variantes": ["Sur Jupiter, il y a une tache plus grande que la Terre. C'est…"], "bonne": "Une tempête", "fausses": ["Un volcan", "Un océan", "Un cratère", "Une forêt", "Une montagne"], "image": "/visuels/q/espace-sciences-14.webp"},
-    {"q": "Le Soleil fait partie des…", "variantes": ["Dans l'espace, on range le Soleil avec les…"], "bonne": "Étoiles", "fausses": ["Planètes", "Comètes", "Lunes", "Galaxies", "Astéroïdes"], "image": "/visuels/q/espace-sciences-15.webp"},
-    {"q": "Quelle est l'étoile la plus proche de la Terre ?", "variantes": ["Attention au piège : l'étoile la plus proche de nous, c'est…"], "bonne": "Le Soleil", "fausses": ["L'étoile Polaire", "Sirius", "Bételgeuse", "Véga", "Proxima du Centaure"], "image": "/visuels/q/espace-sciences-16.webp"},
-    {"q": "Quelle forme a l'ADN ?", "variantes": ["Dans chacune de tes cellules, l'ADN est enroulé en…"], "bonne": "Double hélice", "fausses": ["Triangle", "Étoile", "Cube", "Anneau simple", "Pyramide"], "image": "/visuels/q/espace-sciences-17.webp"},
-    {"q": "Le citron a un goût acide. Sur l'échelle du pH, il est…", "variantes": ["Un pH de 2, comme le citron, c'est…"], "bonne": "Acide", "fausses": ["Basique", "Neutre", "Salé", "Sucré", "Métallique"], "image": "/visuels/q/espace-sciences-18.webp"},
-    {"q": "Qu'attire un aimant ?", "variantes": ["Pose un aimant sur la table : il attrape…"], "bonne": "Le fer", "fausses": ["Le bois", "Le plastique", "Le verre", "Le papier", "L'or"], "image": "/visuels/q/espace-sciences-19.webp"},
-    {"q": "Comment s'appelle la roche fondue quand elle est encore sous terre ?", "variantes": ["Dehors, c'est de la lave. Dessous, c'est du…"], "bonne": "Magma", "fausses": ["Granit", "Pétrole", "Charbon", "Basalte", "Mercure"], "image": "/visuels/q/espace-sciences-20.webp"},
-    {"q": "Il y a combien de temps les dinosaures ont-ils disparu ?", "variantes": ["Un gros caillou tombe du ciel et adieu les dinosaures, il y a…"], "bonne": "66 millions d'années", "fausses": ["1 million d'années", "6 000 ans", "500 millions d'années", "2 milliards d'années", "100 000 ans"], "image": "/visuels/q/espace-sciences-21.webp"},
-    {"q": "Qui a découvert la pénicilline ?", "variantes": ["Une boîte oubliée, un peu de moisi, et on sauve des millions de gens. Merci à…"], "bonne": "Alexander Fleming", "fausses": ["Louis Pasteur", "Marie Curie", "Robert Koch", "Edward Jenner", "Charles Darwin"], "image": "/visuels/q/espace-sciences-22.webp"},
-    {"q": "Depuis 2006, comment classe-t-on Pluton ?", "variantes": ["Pluton n'est plus une planète, c'est une…"], "bonne": "Planète naine", "fausses": ["Étoile morte", "Comète", "Lune", "Galaxie", "Météorite"], "image": "/visuels/q/espace-sciences-23.webp"},
-    {"q": "Comment s'appelle le télescope spatial lancé à Noël 2021 ?", "variantes": ["Un miroir doré de six mètres et demi : c'est le télescope…"], "bonne": "James-Webb", "fausses": ["Hubble", "Kepler", "Galilée", "Spitzer", "Euclid"], "image": "/visuels/q/espace-sciences-24.webp"},
-    {"q": "Combien de temps y a-t-il entre deux pleines lunes ?", "variantes": ["D'une pleine lune à la suivante, il faut environ…"], "bonne": "29 jours", "fausses": ["7 jours", "14 jours", "40 jours", "24 heures", "60 jours"], "image": "/visuels/q/espace-sciences-25.webp"},
-    {"q": "À quelle température l'eau gèle-t-elle ?", "variantes": ["Le verglas arrive quand il fait…"], "bonne": "0 °C", "fausses": ["10 °C", "−10 °C", "4 °C", "−25 °C", "32 °C"], "image": "/visuels/q/espace-sciences-26.webp"},
-    {"q": "Quel inventeur américain dépose le brevet d'une ampoule durable, en 1879 ?", "variantes": ["Il a déposé plus de mille brevets, dont celui d'une ampoule. C'est…"], "bonne": "Thomas Edison", "fausses": ["Benjamin Franklin", "Alexandre Volta", "Gustave Eiffel", "Isaac Newton", "Denis Papin"], "image": "/visuels/q/espace-sciences-27.webp"}
-  ]
+ "nom": "Les petits génies",
+ "emoji": "🔭",
+ "couleur": "#8A7BFF",
+ "ordre": 36,
+ "description": "L'espace, la physique et quelques pommes.",
+ "ambiance": {
+  "couleurs": [
+   "#5B8DEF",
+   "#B06CFF"
+  ],
+  "motif": "espace"
+ },
+ "questions": [
+  {
+   "q": "Combien de planètes compte le système solaire ?",
+   "variantes": [
+    "Depuis que Pluton s'est fait virer, il reste… planètes."
+   ],
+   "bonne": "8",
+   "fausses": [
+    "9",
+    "7",
+    "10",
+    "12",
+    "6"
+   ],
+   "image": "/visuels/q/espace-sciences-01.webp",
+   "photo": "voie-lactee"
+  },
+  {
+   "q": "Quelle planète est la plus proche du Soleil ?",
+   "variantes": [
+    "Un an y dure 88 jours : c'est…"
+   ],
+   "bonne": "Mercure",
+   "fausses": [
+    "Vénus",
+    "Mars",
+    "La Terre",
+    "Jupiter",
+    "Saturne"
+   ],
+   "image": "/visuels/q/espace-sciences-02.webp",
+   "photo": "soleil"
+  },
+  {
+   "q": "En combien de temps la lumière du Soleil arrive-t-elle sur Terre ?",
+   "variantes": [
+    "Si le Soleil s'éteignait, on le verrait seulement au bout d'environ…"
+   ],
+   "bonne": "8 minutes",
+   "fausses": [
+    "1 seconde",
+    "1 heure",
+    "1 jour",
+    "30 secondes",
+    "1 an"
+   ],
+   "image": "/visuels/q/espace-sciences-03.webp",
+   "photo": "lever-soleil"
+  },
+  {
+   "q": "Qui est le premier homme allé dans l'espace ?",
+   "variantes": [
+    "12 avril 1961 : un tour de la Terre en 108 minutes pour…"
+   ],
+   "bonne": "Youri Gagarine",
+   "fausses": [
+    "Neil Armstrong",
+    "Buzz Aldrin",
+    "John Glenn",
+    "Alan Shepard",
+    "Michael Collins"
+   ],
+   "image": "/visuels/q/espace-sciences-04.webp",
+   "photo": "vostok"
+  },
+  {
+   "q": "Qui est le premier Français allé dans l'espace ?",
+   "variantes": [
+    "En 1982, il s'envole vers une station soviétique : …"
+   ],
+   "bonne": "Jean-Loup Chrétien",
+   "fausses": [
+    "Thomas Pesquet",
+    "Patrick Baudry",
+    "Philippe Perrin",
+    "Jean-François Clervoy",
+    "Claudie Haigneré"
+   ],
+   "image": "/visuels/q/espace-sciences-05.webp",
+   "photo": "soyouz"
+  },
+  {
+   "q": "H2O, c'est…",
+   "variantes": [
+    "Le savant a soif. Il demande du H2O, donc…"
+   ],
+   "bonne": "De l'eau",
+   "fausses": [
+    "Du sel",
+    "De l'oxygène",
+    "De l'alcool",
+    "Du sucre",
+    "Du vinaigre"
+   ],
+   "image": "/visuels/q/espace-sciences-06.webp",
+   "photo": "goutte"
+  },
+  {
+   "q": "De quel gaz l'air est-il surtout composé ?",
+   "variantes": [
+    "Dans l'air que tu respires, il y a presque 80 %…"
+   ],
+   "bonne": "D'azote",
+   "fausses": [
+    "D'oxygène",
+    "De gaz carbonique",
+    "D'hydrogène",
+    "D'hélium",
+    "De méthane"
+   ],
+   "info": "L'oxygène, c'est environ 21 %.",
+   "image": "/visuels/q/espace-sciences-07.webp",
+   "photo": "montgolfiere"
+  },
+  {
+   "q": "À quelle vitesse le son voyage-t-il dans l'air, à peu près ?",
+   "variantes": [
+    "Compte trois secondes entre l'éclair et le tonnerre : l'orage est à un kilomètre. Le son fait donc…"
+   ],
+   "bonne": "340 m/s",
+   "fausses": [
+    "34 m/s",
+    "3 400 m/s",
+    "100 m/s",
+    "1 000 m/s",
+    "300 000 km/s"
+   ],
+   "image": "/visuels/q/espace-sciences-08.webp",
+   "photo": "cone-vapeur"
+  },
+  {
+   "q": "Pourquoi voit-on l'éclair avant d'entendre le tonnerre ?",
+   "variantes": [
+    "L'éclair d'abord, le boum après, parce que…"
+   ],
+   "bonne": "La lumière va plus vite que le son",
+   "fausses": [
+    "L'éclair est plus près",
+    "Nos oreilles sont lentes",
+    "Le tonnerre part plus tard",
+    "Le vent freine l'éclair",
+    "La pluie cache le bruit"
+   ],
+   "image": "/visuels/q/espace-sciences-09.webp",
+   "photo": "eclair"
+  },
+  {
+   "q": "Quel savant associe-t-on à la chute d'une pomme ?",
+   "variantes": [
+    "Une pomme tombe, il comprend la gravité. La légende parle de…"
+   ],
+   "bonne": "Newton",
+   "fausses": [
+    "Einstein",
+    "Galilée",
+    "Darwin",
+    "Pasteur",
+    "Copernic"
+   ],
+   "image": "/visuels/q/espace-sciences-10.webp",
+   "photo": "pomme"
+  },
+  {
+   "q": "Qui a écrit E = mc² ?",
+   "variantes": [
+    "Il tire la langue sur la photo et il a changé la physique : …"
+   ],
+   "bonne": "Albert Einstein",
+   "fausses": [
+    "Isaac Newton",
+    "Marie Curie",
+    "Nikola Tesla",
+    "Stephen Hawking",
+    "Niels Bohr"
+   ],
+   "image": "/visuels/q/espace-sciences-11.webp"
+  },
+  {
+   "q": "Quel élément Marie Curie a-t-elle découvert ?",
+   "variantes": [
+    "Avec Pierre, elle découvre le polonium et…"
+   ],
+   "bonne": "Le radium",
+   "fausses": [
+    "L'uranium",
+    "L'hélium",
+    "Le mercure",
+    "Le plomb",
+    "Le titane"
+   ],
+   "image": "/visuels/q/espace-sciences-12.webp"
+  },
+  {
+   "q": "Quelle planète a les anneaux les plus visibles ?",
+   "variantes": [
+    "Glace, cailloux et poussière forment les anneaux de…"
+   ],
+   "bonne": "Saturne",
+   "fausses": [
+    "Jupiter",
+    "Mars",
+    "Vénus",
+    "Mercure",
+    "Neptune"
+   ],
+   "image": "/visuels/q/espace-sciences-13.webp",
+   "photo": "anneaux-saturne"
+  },
+  {
+   "q": "La Grande Tache rouge de Jupiter, c'est…",
+   "variantes": [
+    "Sur Jupiter, il y a une tache plus grande que la Terre. C'est…"
+   ],
+   "bonne": "Une tempête",
+   "fausses": [
+    "Un volcan",
+    "Un océan",
+    "Un cratère",
+    "Une forêt",
+    "Une montagne"
+   ],
+   "image": "/visuels/q/espace-sciences-14.webp",
+   "photo": "tache-rouge"
+  },
+  {
+   "q": "Le Soleil fait partie des…",
+   "variantes": [
+    "Dans l'espace, on range le Soleil avec les…"
+   ],
+   "bonne": "Étoiles",
+   "fausses": [
+    "Planètes",
+    "Comètes",
+    "Lunes",
+    "Galaxies",
+    "Astéroïdes"
+   ],
+   "image": "/visuels/q/espace-sciences-15.webp",
+   "photo": "soleil"
+  },
+  {
+   "q": "Quelle est l'étoile la plus proche de la Terre ?",
+   "variantes": [
+    "Attention au piège : l'étoile la plus proche de nous, c'est…"
+   ],
+   "bonne": "Le Soleil",
+   "fausses": [
+    "L'étoile Polaire",
+    "Sirius",
+    "Bételgeuse",
+    "Véga",
+    "Proxima du Centaure"
+   ],
+   "image": "/visuels/q/espace-sciences-16.webp",
+   "photo": "pleiades"
+  },
+  {
+   "q": "Quelle forme a l'ADN ?",
+   "variantes": [
+    "Dans chacune de tes cellules, l'ADN est enroulé en…"
+   ],
+   "bonne": "Double hélice",
+   "fausses": [
+    "Triangle",
+    "Étoile",
+    "Cube",
+    "Anneau simple",
+    "Pyramide"
+   ],
+   "image": "/visuels/q/espace-sciences-17.webp"
+  },
+  {
+   "q": "Le citron a un goût acide. Sur l'échelle du pH, il est…",
+   "variantes": [
+    "Un pH de 2, comme le citron, c'est…"
+   ],
+   "bonne": "Acide",
+   "fausses": [
+    "Basique",
+    "Neutre",
+    "Salé",
+    "Sucré",
+    "Métallique"
+   ],
+   "image": "/visuels/q/espace-sciences-18.webp",
+   "photo": "citron"
+  },
+  {
+   "q": "Qu'attire un aimant ?",
+   "variantes": [
+    "Pose un aimant sur la table : il attrape…"
+   ],
+   "bonne": "Le fer",
+   "fausses": [
+    "Le bois",
+    "Le plastique",
+    "Le verre",
+    "Le papier",
+    "L'or"
+   ],
+   "image": "/visuels/q/espace-sciences-19.webp"
+  },
+  {
+   "q": "Comment s'appelle la roche fondue quand elle est encore sous terre ?",
+   "variantes": [
+    "Dehors, c'est de la lave. Dessous, c'est du…"
+   ],
+   "bonne": "Magma",
+   "fausses": [
+    "Granit",
+    "Pétrole",
+    "Charbon",
+    "Basalte",
+    "Mercure"
+   ],
+   "image": "/visuels/q/espace-sciences-20.webp",
+   "photo": "lave"
+  },
+  {
+   "q": "Il y a combien de temps les dinosaures ont-ils disparu ?",
+   "variantes": [
+    "Un gros caillou tombe du ciel et adieu les dinosaures, il y a…"
+   ],
+   "bonne": "66 millions d'années",
+   "fausses": [
+    "1 million d'années",
+    "6 000 ans",
+    "500 millions d'années",
+    "2 milliards d'années",
+    "100 000 ans"
+   ],
+   "image": "/visuels/q/espace-sciences-21.webp",
+   "photo": "tyrannosaure"
+  },
+  {
+   "q": "Qui a découvert la pénicilline ?",
+   "variantes": [
+    "Une boîte oubliée, un peu de moisi, et on sauve des millions de gens. Merci à…"
+   ],
+   "bonne": "Alexander Fleming",
+   "fausses": [
+    "Louis Pasteur",
+    "Marie Curie",
+    "Robert Koch",
+    "Edward Jenner",
+    "Charles Darwin"
+   ],
+   "image": "/visuels/q/espace-sciences-22.webp",
+   "photo": "petri"
+  },
+  {
+   "q": "Depuis 2006, comment classe-t-on Pluton ?",
+   "variantes": [
+    "Pluton n'est plus une planète, c'est une…"
+   ],
+   "bonne": "Planète naine",
+   "fausses": [
+    "Étoile morte",
+    "Comète",
+    "Lune",
+    "Galaxie",
+    "Météorite"
+   ],
+   "image": "/visuels/q/espace-sciences-23.webp",
+   "photo": "pluton"
+  },
+  {
+   "q": "Comment s'appelle le télescope spatial lancé à Noël 2021 ?",
+   "variantes": [
+    "Un miroir doré de six mètres et demi : c'est le télescope…"
+   ],
+   "bonne": "James-Webb",
+   "fausses": [
+    "Hubble",
+    "Kepler",
+    "Galilée",
+    "Spitzer",
+    "Euclid"
+   ],
+   "image": "/visuels/q/espace-sciences-24.webp",
+   "photo": "carene"
+  },
+  {
+   "q": "Combien de temps y a-t-il entre deux pleines lunes ?",
+   "variantes": [
+    "D'une pleine lune à la suivante, il faut environ…"
+   ],
+   "bonne": "29 jours",
+   "fausses": [
+    "7 jours",
+    "14 jours",
+    "40 jours",
+    "24 heures",
+    "60 jours"
+   ],
+   "image": "/visuels/q/espace-sciences-25.webp",
+   "photo": "lune"
+  },
+  {
+   "q": "À quelle température l'eau gèle-t-elle ?",
+   "variantes": [
+    "Le verglas arrive quand il fait…"
+   ],
+   "bonne": "0 °C",
+   "fausses": [
+    "10 °C",
+    "−10 °C",
+    "4 °C",
+    "−25 °C",
+    "32 °C"
+   ],
+   "image": "/visuels/q/espace-sciences-26.webp",
+   "photo": "glace"
+  },
+  {
+   "q": "Quel inventeur américain dépose le brevet d'une ampoule durable, en 1879 ?",
+   "variantes": [
+    "Il a déposé plus de mille brevets, dont celui d'une ampoule. C'est…"
+   ],
+   "bonne": "Thomas Edison",
+   "fausses": [
+    "Benjamin Franklin",
+    "Alexandre Volta",
+    "Gustave Eiffel",
+    "Isaac Newton",
+    "Denis Papin"
+   ],
+   "image": "/visuels/q/espace-sciences-27.webp",
+   "photo": "ampoule"
+  }
+ ]
 }

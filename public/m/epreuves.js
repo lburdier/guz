@@ -1,5 +1,6 @@
 // GUZ — les épreuves sur le téléphone : la pompe à ballon, les touches de l'écho, la feuille à dessin, le vote.
 import { TOUCHES, ENCRES, TRAITS, tracer } from '/tv/tableaux.js';
+import { creerEpreuves2 } from '/m/epreuves2.js';
 
 const FORMES = { rond: '<circle cx="50" cy="50" r="34"/>', triangle: '<path d="M50 12L92 84H8z" stroke-linejoin="round" stroke-width="10" stroke="currentColor"/>', carre: '<rect x="18" y="18" width="64" height="64" rx="10"/>', etoile: '<path d="M50 6l13 28 31 4-23 21 6 31-27-15-27 15 6-31L6 38l31-4z"/>' };
 const forme = (i) => `<svg viewBox="0 0 100 100" aria-hidden="true" fill="currentColor">${FORMES[TOUCHES[i][1]]}</svg>`, BAUDRUCHE = 'M100 226C58 196 14 142 14 86 14 38 52 6 100 6s86 32 86 80c0 56-44 110-86 140z', NOMS = ['Rond vert', 'Triangle jaune', 'Carré rose', 'Étoile bleue'];
@@ -79,15 +80,16 @@ export function creerEpreuves({ sons, secouer = () => {}, flash = () => {}, act,
     else if (p === 'effacer') { dessin.traits = []; dessin.attente = [{ efface: 1 }]; redessiner(); vibrer(20); viderDessin(); }
     else if (p === 'autre-mot') { dessin.change = false; dessin.traits = []; redessiner(); chercherMot(true); rendre(); }
   });
-  void html;
+  void html; const six = creerEpreuves2({ sons, flash, act, maintenant, vibrer, esc, nu, moiId, toast, rendre, espions, secouer, ficheDe, D });
   return {
-    espions,
+    espions, enlever: (f, moi) => six.enlever(f, moi),
     question(e, moi, tete, choisie, reponses) {
-      const q = e.question, E = q.epreuve; if (E.type === 'ballon') return vuePompe(e, moi, q, tete); if (E.type === 'echo') return vueEcho(e, moi, q, tete); if (E.type === 'quidenous') return vueVote(e, moi, q, tete, choisie);
+      const q = e.question, E = q.epreuve; if (six.a(E.type)) return six.question(e, moi, tete, choisie); if (E.type === 'ballon') return vuePompe(e, moi, q, tete); if (E.type === 'echo') return vueEcho(e, moi, q, tete); if (E.type === 'quidenous') return vueVote(e, moi, q, tete, choisie);
       if (E.artiste === moiId()) return vueArtiste(e, moi, q, tete); const pret = maintenant() >= q.ouvreA, fait = !!e.repondu[moiId()] || choisie >= 0;
       return pret ? tete + reponses(pret && !fait) + `<p class="note">${fait ? 'Réponse envoyée.' : `Que dessine ${nomDe(e, E.artiste)} ? Plus tu trouves vite, plus tu marques.`}</p>` : tete + `<p class="grand jaune">${nomDe(e, E.artiste)} dessine</p><p class="note">Regarde la télé. Les propositions arrivent dans un instant.</p>`;
     },
     resultat(e, moi, x) {
+      if (six.a(e.question.epreuve.type)) return six.resultat(e, moi, x);
       const q = e.question, E = q.epreuve, r = e.resultat, gain = (v) => (v ? `<p class="chiffre ${v < 0 ? 'moins' : ''}">${v > 0 ? '+' : ''}${v}</p>` : ''); if (!x) x = { gain: 0, choix: -1 };
       if (E.type === 'ballon') return (x.creve ? '<p class="grand rouge">PAF !</p><p class="note">Zéro point pour ce ballon.</p>' : x.gros ? '<p class="grand menthe">Le plus gros ballon !</p>' : `<p class="grand">${x.taille ? 'Il a tenu' : 'Pas un coup de pompe ?'}</p>`) + gain(x.gain) + `<p class="note">Ils éclataient à <b>${E.limite}</b> coups de pompe${x.taille && !x.creve ? `, le tien en était à <b>${x.taille}</b>` : ''}.</p>`;
       if (E.type === 'echo') return `<p class="grand ${x.ok ? 'menthe' : 'rouge'}">${x.ok ? 'Sans faute !' : x.choix < 0 ? 'Trop tard' : `${x.notes} sur ${E.suite.length}`}</p>` + gain(x.gain) + `<p class="note">Il fallait faire :</p><div class="suite-tel">${E.suite.map((i) => `<i style="--c:${TOUCHES[i][0]}">${forme(i)}</i>`).join('')}</div>`;

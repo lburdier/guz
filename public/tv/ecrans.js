@@ -4,6 +4,7 @@ import * as THREE from '/vendor/three.min.js';
 import { nu } from '/commun/icones.js';
 import { MANCHES, nombreFr } from '/commun/visuels.js';
 import { tableaux, creerFeuille } from '/tv/tableaux.js';
+import { tableaux2 } from '/tv/tableaux2.js';
 
 const W = 2048, H = 826, LD = 768, HD = 440, BAGEL = '"Bagel Fat One", system-ui, sans-serif', INTER = 'Inter, system-ui, sans-serif', pi = Math.PI;
 const doux = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }, borne = (x, a, b) => Math.max(a, Math.min(b, x)), rebond = (x) => { x = borne(x, 0, 1); return 1 + 2.7 * (x - 1) ** 3 + 1.7 * (x - 1) ** 2; };
@@ -95,10 +96,10 @@ export function creerEcrans({ D, persoDe, NOMS, ICONES, amb, qualite }) {
   function horloge(x, a, b, r, f) { pastille(x, a, b, r, 'rgba(10,12,40,.75)', 16); x.beginPath(); x.moveTo(a, b); x.arc(a, b, r * 0.86, -pi / 2, -pi / 2 + 2 * pi * f); x.closePath(); x.fillStyle = 'rgba(124,231,210,.55)'; x.fill(); for (let i = 0; i < 12; i++) { const g = i * pi / 6; x.save(); x.translate(a, b); x.rotate(g); boite(x, -6, -r * 0.88, 12, i % 3 ? 22 : 42, 6); x.fillStyle = '#fff'; x.fill(); x.restore(); } x.save(); x.translate(a, b); x.rotate(2 * pi * f); boite(x, -8, -r * 0.74, 16, r * 0.86, 8); x.fillStyle = '#FFD23F'; x.fill(); x.restore(); pastille(x, a, b, 22, '#fff', 0); }
 
   // ------------------------------------------------------------------ les épreuves ont leurs propres tableaux
-  const feuille = creerFeuille(); let nowJeu = 0; Object.assign(T_, tableaux({ W, H, texte, lignes, tete, pastille, boite, puce, pose, etoile, telephone, doigt, joueursDe, rebond, doux, borne, D, BAGEL, INTER, feuille, heure: () => nowJeu }));
+  const feuille = creerFeuille(); let nowJeu = 0; const outils = { W, H, texte, lignes, tete, pastille, boite, puce, pose, etoile, telephone, doigt, joueursDe, rebond, doux, borne, D, BAGEL, INTER, feuille, im, heure: () => nowJeu }; Object.assign(T_, tableaux(outils), tableaux2(outils));
 
   // ------------------------------------------------------------------ quel tableau, à quel moment
-  const ANIMES = new Set(['lot_alerte', 'lot_pose', 'themes', 'disque', 'mise', 'viseur', 'boum', 'scores', 'gagnant', 'aide_telephone', 'aide_vitesse', 'aide_atouts', 'aide_programme', 'aide_danse', 'regle_chrono', 'regle_roquette', 'regle_tomates', 'regle_vraifaux', 'regle_image', 'regle_nombre', 'regle_mise', 'regle_battle', 'ballon', 'ballon_fin', 'echo', 'echo_fin', 'dessin', 'quidenous', 'quidenous_fin', 'regle_ballon', 'regle_echo', 'regle_dessin', 'regle_quidenous']);
+  const ANIMES = new Set(['lot_alerte', 'lot_pose', 'themes', 'disque', 'mise', 'viseur', 'boum', 'scores', 'gagnant', 'aide_telephone', 'aide_vitesse', 'aide_atouts', 'aide_programme', 'aide_danse', 'regle_chrono', 'regle_roquette', 'regle_tomates', 'regle_vraifaux', 'regle_image', 'regle_nombre', 'regle_mise', 'regle_battle', 'ballon', 'ballon_fin', 'echo', 'echo_fin', 'dessin', 'quidenous', 'quidenous_fin', 'regle_ballon', 'regle_echo', 'regle_dessin', 'regle_quidenous', ...['feu', 'pile', 'defile', 'vestiaire', 'derby', 'baratin', 'soucoupe'].flatMap((k) => [k, k + '_fin', 'regle_' + k])]);
   function choisir(e, ouvert, regle) {
     const m = e.manche, q = e.question; if (!ouvert) return ['logo', 'logo', 0.35]; if (api.lot && e.phase !== 'final') return ['lot_' + api.lot.scene, 'lot_' + api.lot.scene + api.lot.id, 0.55];
     switch (e.phase) {
@@ -108,7 +109,7 @@ export function creerEcrans({ D, persoDe, NOMS, ICONES, amb, qualite }) {
       case 'choixTheme': return ['themes', 'themes' + e.mancheIndex + e.choisisseurId, 0.85];
       case 'annonceManche': return regle ? ['regle_' + m.type, 'regle' + e.mancheIndex, 0.85] : ['manche', 'manche' + e.mancheIndex, 0.6];
       case 'mise': return ['mise', 'mise' + e.mancheIndex + '_' + (m.n || 0), 0.8];
-      case 'question': case 'reponseBuzz': if (!q) break; if (q.epreuve) return [q.epreuve.type, 'q' + q.uid, 0.8]; if (q.type === 'audio') return ['disque', 'q' + q.uid, 0.35]; return [m.type === 'image' ? 'mystere' : m.type === 'vraifaux' ? 'vraifaux' : q.nombre ? 'nombre' : 'question', 'q' + q.uid, 0.75];
+      case 'question': case 'reponseBuzz': if (!q) break; if (q.epreuve) return [q.epreuve.type, 'q' + q.uid + (q.epreuve.etape || ''), 0.8]; if (q.type === 'audio') return ['disque', 'q' + q.uid, 0.35]; return [m.type === 'image' ? 'mystere' : m.type === 'vraifaux' ? 'vraifaux' : q.nombre ? 'nombre' : 'question', 'q' + q.uid, 0.75];
       case 'cible': return ['viseur', 'cible' + (e.cible && e.cible.id), 0.8];
       case 'transfert': return ['viseur', 'cible' + (e.cible && e.cible.id), 0.8];
       case 'resultat': if (q && q.epreuve) return [q.epreuve.type + '_fin', 'r' + q.uid, 0.8]; return q && e.resultat && !e.resultat.court ? ['reponse', 'r' + q.uid, 0.8] : ['question', 'q' + (q && q.uid), 0.75];
@@ -119,9 +120,10 @@ export function creerEcrans({ D, persoDe, NOMS, ICONES, amb, qualite }) {
       default: break;
     } return ['entracte', 'entracte', 0.3];
   }
-  const urls = (nom, e) => { const q = e.question, L = []; if (q) L.push(q.image, q.theme && q.theme.image, ...(q.choix || []).map((c) => c.i)); if (e.manche) L.push(MANCHES[e.manche.type], e.manche.theme && e.manche.theme.image); if (nom === 'themes') L.push(...e.themes.map((t) => t.image)); if (nom === 'aide_programme') L.push(...e.manches.map((m) => MANCHES[m.type])); for (const j of e.joueurs) { const p = persoDe(j.id); if (p) L.push(p.tete); } return [...new Set(L.filter(Boolean))]; };
+  const OBJETS_REGLE = { regle_defile: ['oie', 'lapin', 'bonhomme'], regle_vestiaire: ['cactus', 'couronne', 'manette', 'fromage'] }, objets = (L) => L.filter(Boolean).map((k) => `/visuels/objets/${k}.webp`);
+  const urls = (nom, e) => { const q = e.question, L = objets([...(OBJETS_REGLE[nom] || []), ...((q && q.epreuve && q.epreuve.objets) || [])]); if (q) L.push(q.image, q.theme && q.theme.image, ...(q.choix || []).map((c) => c.i)); if (e.manche) L.push(MANCHES[e.manche.type], e.manche.theme && e.manche.theme.image); if (nom === 'themes') L.push(...e.themes.map((t) => t.image)); if (nom === 'aide_programme') L.push(...e.manches.map((m) => MANCHES[m.type])); for (const j of e.joueurs) { const p = persoDe(j.id); if (p) L.push(p.tete); } return [...new Set(L.filter(Boolean))]; };
   // Ève se tient à droite et les têtes des joueurs cachent le bas : ces tableaux se serrent en haut à gauche (échelle, décalage, haut)
-  const CADRES = { ballon_fin: [0.94, 0, 0], echo: [0.90, 0, 34], echo_fin: [0.96, 0, 0], quidenous: [0.96, 0, 0], quidenous_fin: [0.94, 0, 0], themes: [0.90, 0, 4], scores: [0.94, 0, 0], viseur: [0.96, 0, 0], gagnant: [0.86, 0, 16] };
+  const CADRES = { feu: [0.90, 0, 0], pile: [0.90, 0, 0], defile: [0.92, 0, 0], defile_fin: [0.90, 0, 0], vestiaire: [0.93, 0, -10], derby: [0.94, 0, 2], pile_fin: [0.96, 0, 0], baratin: [0.86, 0, 60], baratin_fin: [0.88, 0, 60], soucoupe: [0.92, 0, 8], soucoupe_fin: [0.92, 0, 0], ballon_fin: [0.94, 0, 0], echo: [0.90, 0, 34], echo_fin: [0.96, 0, 0], quidenous: [0.96, 0, 0], quidenous_fin: [0.94, 0, 0], themes: [0.90, 0, 4], scores: [0.94, 0, 0], viseur: [0.96, 0, 0], gagnant: [0.86, 0, 16] };
   let courant = { cle: '', nom: '' }, etat = null, demande = 0, dernier = 0, signature = '', sigBande = '', secondes = -1;
   const peindre = (T, nom, e, t) => { const x = T.x; x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.filter = 'none'; x.clearRect(0, 0, W, H); const c = CADRES[nom] || (/^(aide|regle)_/.test(nom) && !['aide_danse', 'aide_fin'].includes(nom) ? [0.79, -14, 32] : null); if (c) x.setTransform(c[0], 0, 0, c[0], (W - W * c[0]) / 2 + c[1] - (/^(aide|regle)_/.test(nom) ? 84 : 0), c[2]); try { (T_[nom] || T_.entracte)(x, e, t); } catch (err) { console.error('écran', nom, err); } T.t.needsUpdate = true; };
   async function montrer(nom, cle, sombre, e, temps) {
@@ -161,9 +163,9 @@ export function creerEcrans({ D, persoDe, NOMS, ICONES, amb, qualite }) {
     avancer(e, ouvert, regle, now, t, temps) {
       if (!e) return; etat = e; s2 = t; nowJeu = now; const [nom, cle, sombre] = choisir(e, ouvert, regle), M = amb.montage; if (cle !== courant.cle) montrer(nom, cle, sombre, e, temps);
       const ips = qualite === 'basse' ? 12 : 24; if (!courant.attente && courant.t0 != null && ANIMES.has(courant.nom) && t - dernier > 1 / ips) { dernier = t; peindre(murs[devant], courant.nom, e, t - courant.t0); }
-      const q = e.question, enQ = e.phase === 'question' && q, reste = enQ ? (q.finA - now) / q.duree : 0, vis = enQ && now >= q.ouvreA ? 1 : 0; M.minut.value.set(borne(reste, 0, 1), M.minut.value.y + (vis - M.minut.value.y) * 0.15);
+      const q = e.question, enQ = e.phase === 'question' && q, reste = enQ ? (q.finA - now) / q.duree : 0, cache = enQ && q.epreuve && ['feu', 'pile', 'soucoupe'].includes(q.epreuve.type), vis = enQ && now >= q.ouvreA && !cache ? 1 : 0; M.minut.value.set(borne(reste, 0, 1), M.minut.value.y + (vis - M.minut.value.y) * 0.15);
       let f = 0; if (e.manche && e.manche.type === 'image' && enQ && courant.nom === 'mystere') { const v = borne((now - q.ouvreA) / (q.duree * 0.9), 0, 1); f = (1 - v) ** 1.5; } M.flou.value = f; if (!ANIMES.has(courant.nom)) M.zoom.value = Math.min(0.05, M.zoom.value + 0.00006);
-      const s = enQ && now >= q.ouvreA ? Math.max(0, Math.ceil((q.finA - now) * (e.vitesse || 1) / 1000)) : -1, sig = [ouvert, e.phase, e.mancheIndex, q && q.uid, s, e.porteurId, e.buzzeurId, amb.A.getHexString(), e.joueurs.map((j) => j.nom + (j.energie ?? '') + (['scores', 'final'].includes(e.phase) ? j.score : '')).join(), ['accueil', 'aide'].includes(e.phase) ? Math.floor(t / 4) : 0].join('|');
+      const s = enQ && now >= q.ouvreA && !cache ? Math.max(0, Math.ceil((q.finA - now) * (e.vitesse || 1) / 1000)) : -1, sig = [ouvert, e.phase, e.mancheIndex, q && q.uid, s, e.porteurId, e.buzzeurId, amb.A.getHexString(), e.joueurs.map((j) => j.nom + (j.energie ?? '') + (['scores', 'final'].includes(e.phase) ? j.score : '')).join(), ['accueil', 'aide'].includes(e.phase) ? Math.floor(t / 4) : 0].join('|');
       if (sig !== signature && t - (api.dalleA || -1) > 0.10) { signature = sig; api.dalleA = t; peindreDalles(e, ouvert, s); } peindreBandeau(e, ouvert); secondes = s;
     },
     rafraichir() { signature = ''; courant.cle = ''; },
