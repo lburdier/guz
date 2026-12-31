@@ -15,6 +15,7 @@ import { veiller, dormir } from '/m/veille.js';
 import { creerEpreuves } from '/m/epreuves.js';
 import { creerLiaison } from '/commun/liaison.js';
 import { codeDe } from '/commun/code.js';
+import { guetterSite, nomDuSite } from '/commun/site.js';
 import { creerSons } from '/m/sons.js';
 import { aJour } from '/commun/version.js';
 const OEIL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.4 12S6 5.6 12 5.6 21.6 12 21.6 12 18 18.4 12 18.4 2.4 12 2.4 12z"/><circle cx="12" cy="12" r="3.1"/></svg>';
@@ -29,6 +30,7 @@ const mem = {
 };
 const D = await (await fetch('/commun/persos.json')).json();
 const info = await fetch('/api/info').then((r) => r.json()).catch(() => ({ saison: 'aucune' })); if (!aJour(info)) await new Promise(() => {});
+guetterSite(info.site);
 const sons = creerSons({ mem, info });
 
 const LETTRES = 'ABCD';
@@ -707,8 +709,8 @@ function menu() {
   f.innerHTML = `<div class="carte"><h2>La partie</h2>${enJeu && !e.pause ? (chef ? '<button class="bouton" data-a="pause">Mettre le jeu en pause</button>' : '<p>Besoin d\'une pause ? Le meneur peut l\'arrêter depuis son téléphone, ou la touche P sur le PC.</p>') : ''}<button class="bouton discret" data-a="inviter">Faire venir quelqu'un</button><button class="bascule" data-a="sons" role="switch" aria-checked="${!sons.coupe}"><span><b>Sons sur ce téléphone</b><small>Ils suivent la partie. Monte le volume.</small></span><i></i></button><button class="bouton discret" data-a="fermer">Fermer</button></div>`; f.hidden = false;
 }
 function inviter() {
-  const code = codeDe(location.origin), site = (info.site || '').replace(/^https?:\/\//, '').replace(/\/$/, ''), lien = code && info.site ? info.site + '#' + code.replace(/\D/g, '') : location.origin + '/m', f = $('#feuille'); f.className = ''; delete f.dataset.places; let app = false; try { app = !!(window.GuzAppli && window.GuzAppli.envoyer); } catch { app = false; }
-  f.innerHTML = `<div class="carte"><h2>Faire venir quelqu'un</h2><p>Sur le même wifi que le PC du jeu. Il ouvre cette adresse, puis tape le code :</p>${code && site ? `<p class="adresse-site">${esc(site)}</p><p class="code-partie">${code}</p>` : `<p class="adresse-site">${esc(location.host)}/m</p>`}<p class="fin">Dans l'appli GUZ, le même code marche aussi.</p>${app ? `<button class="bouton" data-a="envoyer" data-v="${esc('Rejoins ma partie de GUZ : ' + lien)}">Envoyer le lien</button>` : `<button class="bouton" data-a="copier" data-v="${esc(lien)}">Copier le lien</button>`}<button class="bouton discret" data-a="fermer">Fermer</button></div>`; f.hidden = false;
+  const code = codeDe(location.origin), site = nomDuSite(info.site), lien = code && site ? info.site + '#' + code.replace(/\D/g, '') : location.origin + '/m', f = $('#feuille'); f.className = ''; delete f.dataset.places; let app = false; try { app = !!(window.GuzAppli && window.GuzAppli.envoyer); } catch { app = false; }
+  f.innerHTML = `<div class="carte"><h2>Faire venir quelqu'un</h2><p>Sur le même wifi que le PC du jeu. Il ouvre cette adresse${code && site ? ', puis tape le code' : ''} :</p>${code && site ? `<p class="adresse-site">${esc(site)}</p><p class="code-partie">${code}</p>` : `<p class="adresse-site">${esc(location.host)}/m</p>`}<p class="fin">${code && !site ? `Dans l'appli GUZ, le code ${code} marche aussi.` : "Dans l'appli GUZ, le même code marche aussi."}</p>${app ? `<button class="bouton" data-a="envoyer" data-v="${esc('Rejoins ma partie de GUZ : ' + lien)}">Envoyer le lien</button>` : `<button class="bouton" data-a="copier" data-v="${esc(lien)}">Copier le lien</button>`}<button class="bouton discret" data-a="fermer">Fermer</button></div>`; f.hidden = false;
 }
 
 // ---------------------------------------------------------------- gestes

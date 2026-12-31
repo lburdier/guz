@@ -1,5 +1,6 @@
 // GUZ — ce qui se passe autour de l'émission : la pause, quelqu'un qui a perdu la connexion et peut revenir, le code pour rejoindre sans appareil photo, et les boutons de la souris.
 import { codeDe } from '/commun/code.js';
+import { guetterSite, nomDuSite } from '/commun/site.js';
 import { nu } from '/commun/icones.js';
 import { flotter, ranger } from '/tv/flottants.js';
 
@@ -7,10 +8,10 @@ export function creerAntenne({ esc, D, persoDe, qrSvg, adresse, info, annoncer, 
   const cree = (id, props = {}) => { const d = document.createElement('div'); d.id = id; d.hidden = true; Object.assign(d, props); document.body.insertBefore(d, document.querySelector('#flash')); return d; };
   const P = cree('pause-tv'), A = cree('absent'), S = cree('souris'), L = cree('liaison-tv'); P.setAttribute('role', 'dialog'); P.setAttribute('aria-label', 'Pause'); flotter(S, ['droite', 'bas', 'haut', 'gauche']); flotter(A, ['haut', 'sous', 'plus-bas', 'milieu']);
   let etat = null, demande = 0, vuP = '', vuA = '', finSouris = 0, compteVu = 0, perdueA = 0; const partis = new Map();
-  const site = (info.site || '').replace(/^https?:\/\//, '').replace(/\/$/, ''), code = () => codeDe(adresse() || '');
+  const site = () => nomDuSite(info.site), code = () => codeDe(adresse() || ''); guetterSite(info.site, () => { if (etat) { vuP = ''; vuA = ''; maj(etat); } });
   const ecrire = (z, h, vu) => { if (h !== vu) z.innerHTML = h; return h; };
   /** sans appareil photo : une adresse facile, et six chiffres */
-  const sansPhoto = () => { const c = code(); return c && site ? `<p class="sans-photo">Pas d'appareil photo ? Ouvre<b>${esc(site)}</b>et tape le code<strong>${c}</strong></p>` : ''; };
+  const sansPhoto = () => { const c = code(); return c ? `<p class="sans-photo">Pas d'appareil photo ? Ouvre<b>${esc(site()) || "l'appli GUZ"}</b>et tape le code<strong>${c}</strong></p>` : ''; };
   const qr = () => { const u = adresse(); return u ? `<div class="qr">${qrSvg(u)}</div>` : ''; };
   const noms = (l) => { const t = l.map((j) => `<b>${esc(j.nom)}</b>`); return t.length < 2 ? t.join('') : t.slice(0, -1).join(', ') + ' et ' + t[t.length - 1]; };
   const enJeu = () => !!etat && !['accueil', 'final'].includes(etat.phase);
@@ -26,7 +27,7 @@ export function creerAntenne({ esc, D, persoDe, qrSvg, adresse, info, annoncer, 
   function vueAbsent(e) {
     const t = performance.now(), abs = e.joueurs.filter((j) => !j.connecte && t - (partis.get(j.id) || t) > 1200), force = t < demande; if (e.pause || !enJeu() || (!abs.length && !force)) return '';
     if (abs.length && !force && abs.every((j) => t - partis.get(j.id) > 45000)) return `<div class="pancarte petit"><span>${noms(abs)} ${abs.length > 1 ? 'sont absents' : 'est absent'}. Touche Q : le code pour revenir</span></div>`;
-    return `<div class="pancarte"><div class="qr">${qrSvg(adresse() || location.origin)}</div><div><p>${abs.length ? `${noms(abs)} ${abs.length > 1 ? 'ont' : 'a'} perdu la connexion.` : 'Scanne pour rejoindre la partie.'}</p>${code() ? `<p class="code">${site ? esc(site) : ''}<strong>${code()}</strong></p>` : ''}<p class="aide-p"><kbd>P</kbd>pause, pour l'attendre</p></div></div>`;
+    return `<div class="pancarte"><div class="qr">${qrSvg(adresse() || location.origin)}</div><div><p>${abs.length ? `${noms(abs)} ${abs.length > 1 ? 'ont' : 'a'} perdu la connexion.` : 'Scanne pour rejoindre la partie.'}</p>${code() ? `<p class="code">${esc(site()) || 'Appli GUZ'}<strong>${code()}</strong></p>` : ''}<p class="aide-p"><kbd>P</kbd>pause, pour l'attendre</p></div></div>`;
   }
   function maj(e) {
     etat = e; const t = performance.now(); for (const j of e.joueurs) if (j.connecte) partis.delete(j.id); else if (!partis.has(j.id)) partis.set(j.id, t);
@@ -42,7 +43,7 @@ export function creerAntenne({ esc, D, persoDe, qrSvg, adresse, info, annoncer, 
     /** met en pause, ou reprend ; rend vrai si la touche a servi */
     pause() { if (!enJeu()) return false; agir(etat.pause ? 'reprendre' : 'pause'); return true; },
     code() { if (!enJeu() || etat.pause) return; demande = performance.now() < demande ? 0 : performance.now() + 25000; maj(etat); },
-    async lien() { const c = code(), u = c && info.site ? info.site + '#' + c.replace(/\D/g, '') : adresse(); try { await navigator.clipboard.writeText(u); annoncer('Lien copié. Colle-le dans un message.', 3000); } catch { annoncer(c ? 'Le code de la partie : ' + c : u, 6000); } },
+    async lien() { const c = code(), u = c && site() ? info.site + '#' + c.replace(/\D/g, '') : adresse(); try { await navigator.clipboard.writeText(u); annoncer('Lien copié. Colle-le dans un message.', 3000); } catch { annoncer(c ? 'Le code de la partie : ' + c : u, 6000); } },
     /** le PC du jeu ne répond plus */
     coupure(oui) { clearTimeout(perdueA); if (!oui) { L.hidden = true; return; } perdueA = setTimeout(() => { L.innerHTML = '<div class="pancarte"><b>Le jeu ne répond plus</b><span>Regarde la fenêtre noire de GUZ sur ce PC. Si elle est fermée, relance Lancer-GUZ.bat : cette page repartira toute seule.</span></div>'; L.hidden = false; }, 5000); },
   };
