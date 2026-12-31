@@ -13,5 +13,117 @@ Grand requin blanc : shark, par Babylon.js (CC BY 4.0) https://github.com/Babylo
 Fauteuil de mamie, format géant : ChairDamaskPurplegold, par Wayfair et Eric Chadwick (CC BY 4.0) https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/ChairDamaskPurplegold
 Canapé de star : GlamVelvetSofa, par Wayfair (CC BY 4.0) https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/GlamVelvetSofa
 Robot géant : RobotExpressive, par Tomás Laulhé (CC0) https://github.com/mrdoob/three.js/tree/dev/examples/models/gltf/RobotExpressive
+Monoplace de course : ( FREE ) Formula One LP-830 SDC, par SDC PERFORMANCE (CC BY 4.0) https://sketchfab.com/3d-models/aeebdfa53e294e0390f3c2e8bbfe31b6
+Bagnole américaine à gros moteur : Phoenix 455 '71 - Low poly model, par Daniel Zhabotinsky (CC BY 4.0) https://sketchfab.com/3d-models/955edc733c6d44fabc0ad7c246a15896
+Buggy des dunes : Sci - Fi Buggy, par TiyaMakes (CC BY 4.0) https://sketchfab.com/3d-models/085bd97876a64eacbc041299ac945e9c
+Monster truck : drunk Monster Truck, par aleksandr.yatsenco (CC BY 4.0) https://sketchfab.com/3d-models/82b67c22d68343d399439342ab935e0a
+Camping-car des grandes vacances : FREE GMC Motorhome reimagined low poly, par Lionsharp Studios (CC BY 4.0) https://sketchfab.com/3d-models/6hiH0iyDqXqtdD9wbqSbyLLhKmz
+Tracteur : David Brown 25D tractor, par Lassi Kaukonen (CC BY 4.0) https://sketchfab.com/3d-models/85720bad20b341ec8508ddbc84f11795
+Camion de pompiers : Generic civil service vehicles pack, par Comrade1280 (CC BY 4.0) https://sketchfab.com/3d-models/8ff2a13f30914932a70c7950cfa58465
+Van des années soixante : Retro Anime Vintage Volkswagen Van, par Jungle Jim (CC BY 4.0) https://sketchfab.com/3d-models/5772dc675e5347e09979998bfcf54938
+Kart de compétition : Cartoonish Go-Kart, par CaptCaviness (CC BY 4.0) https://sketchfab.com/3d-models/cb5b6546a26d48cd8c80320c11d24737
+Bus londonien à étage : London Bus double-decker (AEC Look-alike), par Libau Media (CC BY 4.0) https://sketchfab.com/3d-models/2e32927de49e42fe913ec01c097fb257
+Camion de glaces : Ice Cream Truck, par Bogdan Strielecki (CC BY 4.0) https://sketchfab.com/3d-models/b8b1294228044e64af8bfbae82c80ac0
+Pelleteuse : Excavator, par Anton Krupnov (CC BY 4.0) https://sketchfab.com/3d-models/3c4d505819294b4982a67218fa8baaa2
+Locomotive à vapeur : BR 01 german steam locomotive, par Tom Zimmermann (CC BY 4.0) https://sketchfab.com/3d-models/cdf7e415aa75441897c0b5dfb384302f
+Sous-marin de poche : ( FREE ) Nautilus Submarine - SDC, par SDC PERFORMANCE (CC BY 4.0) https://sketchfab.com/3d-models/be50bf46e3304024989706c804023c24
+Canot de star : Riva aquarama lamborghini, par Anton Kovalev (CC BY 4.0) https://sketchfab.com/3d-models/9d5716a2ab6645b9a1452f1d6b0372ef
+Bateau pirate : Ship X, par gogiart (CC BY 4.0) https://sketchfab.com/3d-models/5ee233a53e644e239f3f91ba12dff28c
+Cuisine équipée : Small Modern Kitchen, par dylanheyes (CC BY 4.0) https://sketchfab.com/3d-models/2cc658a96e304a6d9db1813233ed90d1
+Jacuzzi six places : Soulmate Jacuzzi, par NXTLVLPLY (CC BY 4.0) https://sketchfab.com/3d-models/ae75ae3e7dd24652b008e95e8b4b93d5
+Table de billard : Pool Table, par Pieter Ferreira (CC BY 4.0) https://sketchfab.com/3d-models/4dcb0e9d6802443fb4f8ea8ff79c2dc4
+Baby-foot : Foosball Table, par Glowbox 3D (CC BY 4.0) https://sketchfab.com/3d-models/f2509fdfa22341cc82d8b95c188efbc0
+Flipper : PINBALL FINAL, par menarzuw (CC BY 4.0) https://sketchfab.com/3d-models/2b6a4681b1bc4cb7956a6cb6361d9e13
+Piano à queue : Grand Piano, par richterbelmont26 (CC BY 4.0) https://sketchfab.com/3d-models/4ce9e8dbeb74425eb215e4168807dcb5
+Machine à pinces : Claw Machine, par Victoria Reinhold (CC BY 4.0) https://sketchfab.com/3d-models/1bb221027d914639907eb6ea7f1551af
+Lion de pierre : Lion Statue - optimized, par Thomas Flynn (CC0) https://sketchfab.com/3d-models/62662d27c94d4994b2479b8de3a66ca7
+Armure de robot géant : EGGBOT 2022 Idle Animation, par andycee (CC BY 4.0) https://sketchfab.com/3d-models/9aa054df0e1641fa886909eff2a6fe85
+Belle américaine de 1960 : Low Poly Car - Chrysler Saratoga 1960, par ROH3D (CC BY 4.0) https://sketchfab.com/3d-models/3fa89e6bf78b49aab111af4195efb6fe
+Tank en jouet, taille réelle : Dangerous Toy Tank, par Baptiste.Barbe (CC BY 4.0) https://sketchfab.com/3d-models/7702919ae37448cd828a16a99497fd1a
+Avion de ligne : Airbus A380, par KOG_THORNS (CC BY 4.0) https://sketchfab.com/3d-models/2370a0adb0a140fe962972effcd08cbb
+Jet privé : Miljet, par dannzjs (CC BY 4.0) https://sketchfab.com/3d-models/c9c7a5d09850485bbe198c793078c50f
+Hélicoptère : EC 135, par GRIP420 (CC BY 4.0) https://sketchfab.com/3d-models/ec30f802c6ac43a8843948fbadb674d2
+Fusée grand format : Toy Rocket, par eltayerkebulan (CC BY 4.0) https://sketchfab.com/3d-models/a010d41c43314d68a314c89edf5ab84c
+Navette spatiale : Orbiter Space Shuttle OV-103 Discovery, par The Smithsonian Institution (CC0) https://sketchfab.com/3d-models/5f7176a2ae284d6b99fc970c9d265c04
+Biplan de 1917 : Sopwith Camel, par bradacvojtech (CC BY 4.0) https://sketchfab.com/3d-models/70ad9a87976e4d4eaeedaa4cd78dc94b
+Yacht : Small Yacht, par Miguelangelo Rosario (CC BY 4.0) https://sketchfab.com/3d-models/09a9fc4a0061464fba1bc3ba76848869
+Distributeur de bonbons japonais : Vending Machine, par ¡Jacques (CC BY 4.0) https://sketchfab.com/3d-models/f537e142a592428d85ca7a940be221d3
+Toilettes en or massif : Golden Toilet, par Axiom Vertex (CC BY 4.0) https://sketchfab.com/3d-models/c58414393f6643f4bb7237c5fc64a351
+Trône du roi des tricheurs : Throne, par Nils Folker (CC BY 4.0) https://sketchfab.com/3d-models/bfc6d2989bb0411d9572733d35c3e6d1
+Squelette de T. rex : Tyrannosaurus Rex skeleton, par Rigsters (CC BY 4.0) https://sketchfab.com/3d-models/77e21c4e5d65468bbe11780ae0557b95
+Manège de chevaux de bois : WIP CGMA Merry-go-round carousel, par Enkarra (CC BY 4.0) https://sketchfab.com/3d-models/ab3bd8f68e3b4ab787961e77eafec4b2
+Grande roue : Ferris wheel, par David Aganov (CC BY 4.0) https://sketchfab.com/3d-models/675ab80b477b40f280b7311f81fee730
+Château gonflable : Bouncy Castle, par jone1853 (CC BY 4.0) https://sketchfab.com/3d-models/76abc72492b24566a6e802eb1a372975
+Vache normande : Cow, par Josué Boisvert (CC BY 4.0) https://sketchfab.com/3d-models/99d333e3b4e4470a8d7d38436489c001
+Canard de bain géant : Rubber duck, par Ikki_3d (CC BY 4.0) https://sketchfab.com/3d-models/f1de4fc390db4266a509b9739350512a
+Igloo : Igloo, par Vera4Art (CC BY 4.0) https://sketchfab.com/3d-models/224f673917e6486eb08c496baf77ce84
+Maison de conte de fées : Tiny House - Render Test Lit, par Morgan Grandjean (CC BY 4.0) https://sketchfab.com/3d-models/301cce816c774546a65983c1448bc06b
+Grosse moto : Three Cylinder Naked Street Bike, par Jamie Hamel-Smith (CC BY 4.0) https://sketchfab.com/3d-models/0897a975845647919728095d117a6255
+Vieux tramway : Lowpoly Vintage Streetcar, par Flovi Studios (CC BY 4.0) https://sketchfab.com/3d-models/0a5a267ffc814be49592cab5bdcf5d92
+Montgolfière : Viva Balloon, par KevinAz61 (CC BY 4.0) https://sketchfab.com/3d-models/ab7a88ee339a4a1b9c36ddbae44ae4a2
+Jet-ski : MAVERICK GT, par dannzjs (CC BY 4.0) https://sketchfab.com/3d-models/1cbe1b65836d4536bade28ca351ba164
+Batterie complète : Drum Kit, par art.katja (CC BY 4.0) https://sketchfab.com/3d-models/898f2f4ba1704abe9c784066e2b0f751
+Boomerang qui ne revient pas : Kinetic boomerang, par Cradle of the Cube (CC BY 4.0) https://sketchfab.com/3d-models/adfc76dec5fe49359e09fdd7e34cd251
+Cactus de compagnie : Cacti pot, par Spacyy (CC BY 4.0) https://sketchfab.com/3d-models/71b53eaee72e4a829a9256a7bcfb7dab
+Ballon signé : Soccer Ball, par typhomnt (CC BY 4.0) https://sketchfab.com/3d-models/46c91864ef384158b0078e20bdbfe3e9
+Parapluie anti-tomates : Elegant umbrella, par Araon (CC BY 4.0) https://sketchfab.com/3d-models/ca9bb8c8ffc640c6a9be8ad5f341c9c4
+Oie de garde : Cute little Duck, par TadenStar (CC BY 4.0) https://sketchfab.com/3d-models/7d731ce780534a01b5a11f72f7e93fd2
+Poste de tonton : Vintage radio, par Loïc (CC BY 4.0) https://sketchfab.com/3d-models/e2b64f5031fa45e8be661a89baeae3f0
+Chapeau de shérif de salon : Cowboy Hat, par Pieter Ferreira (CC BY 4.0) https://sketchfab.com/3d-models/13943f326b8041c0a26ee19f41cabdb6
+Guitare électrique : Guitar, par ironcladmax501 (CC BY 4.0) https://sketchfab.com/3d-models/7ab6e59ba93b46bd8afa981fef92f114
+Casque de pilote de canapé : Motor Helmet, par Tom Verbeeck (CC BY 4.0) https://sketchfab.com/3d-models/43e1596b7548478ab4a12ee433cedd5d
+Disque d'or de la fausse note : 12" Vinyl Record, par AleixoAlonso (CC BY 4.0) https://sketchfab.com/3d-models/dd27284e8c1a4622b3a0433c7cc8ee72
+Sapin éternel : 2.5k Followers Christmas Special, par SpatialNeglect (CC BY 4.0) https://sketchfab.com/3d-models/1fd1cdc4c2d94ecfa8d80a25f1818e8c
+Scooter de salon : Retro Vespa Scooter, par annaandrei (CC BY 4.0) https://sketchfab.com/3d-models/d2841db11a87440b990a595c3a3f46d1
+Soucoupe volante d'occasion : UFO, par Duznot (CC BY 4.0) https://sketchfab.com/3d-models/f8a9a4260e2f4576a8214af5e7c64885
+Cerveau en cristal : Human brain, Cerebrum & Brainstem, par FrankJohansson (CC BY 4.0) https://sketchfab.com/3d-models/0aa0e33c5c854d1bab7bac9e1c7acaec
+Ananas d'or : Pineapple, par Lassi Kaukonen (CC BY 4.0) https://sketchfab.com/3d-models/80d1d06100994c4cba6d62e0d9e5cd2c
+Lingots garantis chocolat : Fine Gold Bar, par Incg5764 (CC BY 4.0) https://sketchfab.com/3d-models/0d1ff6b3e6d045cba78889caf7f5bc6e
+Bonhomme de neige : Snowman, par alixor22 (CC BY 4.0) https://sketchfab.com/3d-models/7d683ce4a9c54f158cc73d65a16a9a29
+La couronne de GUZ : Royal Crown, par Incg5764 (CC BY 4.0) https://sketchfab.com/3d-models/2d7c97ee437e42f2a93b85bb64bffa2b
+Diamant gros comme ton ego : Diamond, par Karolina Renkiewicz (CC BY 4.0) https://sketchfab.com/3d-models/1ab1e8de5a604b4081c15326eaa5682b
+La grande coupe GUZ : Trophy, par Urielgc (CC BY 4.0) https://sketchfab.com/3d-models/cafed175700143669f1786dd04d84b6b
+Yoyo de compétition : Wide Angle Shutter Yoyo, par RoutineStudio (CC BY 4.0) https://sketchfab.com/3d-models/2c102806cff04cd6a8ad481df7156453
+Cassette démêlée : Retro Micro Cassette Audio Tape, par HermesAlvarado (CC BY 4.0) https://sketchfab.com/3d-models/90f49303cb3d4e2da9b80179f3f88c15
+Baguette sous le bras : French baguette, par Rainbow (CC BY 4.0) https://sketchfab.com/3d-models/b6c483995db04698bf5041c9cef369c0
+Escarpin solitaire : Red High Heel, par CIMtech Inc. (CC BY 4.0) https://sketchfab.com/3d-models/754a6e7eeecd4b648e1cdab68d385310
+Fromage de garde : cheese, par Christian Roder (CC BY 4.0) https://sketchfab.com/3d-models/369162946a4943cba3b9fcbffde98020
+Chaussons de champion : house slippers, par headless_christ (CC BY 4.0) https://sketchfab.com/3d-models/ac25fc96e7ff4c138d8503b1072b7ea3
+Manette du petit frère : Snes PAL Controller, par kwstasg (CC BY 4.0) https://sketchfab.com/3d-models/332c4b913ca1421b8b6001dc0b7a214b
+Tortue de course : Turtle By RISD Naturelab - optimised, par Thomas Flynn (CC BY 4.0) https://sketchfab.com/3d-models/07f52e154aca40cfa1ce4e9260d2ae73
+Hibou insomniaque : Common Barn Owl, par Innovation Studio (CC BY 4.0) https://sketchfab.com/3d-models/19c989a6681145bc999c332699eb852e
+Épée dans son rocher : The Holy Sword Excalibure, par Adan (CC BY 4.0) https://sketchfab.com/3d-models/f9f61a95817946b48b99bd4b5feaad6b
+Baskets qui courent vite : Brown Sneakers, par yanix (CC BY 4.0) https://sketchfab.com/3d-models/e6c51d2e77d945d1a0efbca530fb4b5b
+Dinosaure de compagnie : Triceratop, par kenchoo (CC BY 4.0) https://sketchfab.com/3d-models/4425e68c2d8648e79159dc00ddeddf77
+Requin de baignoire : Hammerhead Shark, par kenchoo (CC BY 4.0) https://sketchfab.com/3d-models/1bb18da3050843f687de6753fb31b7c5
+Petit train à l'heure : Painted Toy Train Model, par daguytoday (CC BY 4.0) https://sketchfab.com/3d-models/aa1e3e6271b940599e35a3d3e434209d
+Pieuvre masseuse : Octopus, par aumiella (CC BY 4.0) https://sketchfab.com/3d-models/25a0347763cf4ef6b0ea2794eec0a977
+Volcan d'intérieur : Volcano Island Lowpoly, par Animateria (CC BY 4.0) https://sketchfab.com/3d-models/4a6591dc9fee40d8bfda8350683af9af
+Satellite personnel : Satellite, par Phobos (CC BY 4.0) https://sketchfab.com/3d-models/f8bd72434281441db77e85ce830f89c1
+Crayon magique : Used Pencil - 2048px², par Mark Peters (CC BY 4.0) https://sketchfab.com/3d-models/4f14532caf244e19bdb5faf925a95184
+Cola tiède : Beer can, par Arte Hexe (CC BY 4.0) https://sketchfab.com/3d-models/b3257907af8248ab99cd27ff8c6a86d1
+Chapeau de plage : straw boater hat w/ black silk ribbon, par clairenicole22 (CC BY 4.0) https://sketchfab.com/3d-models/cd78d72dca1748048c7badfbb2f4e06c
+Tournesol de salon : Sunflower, par zvanstone (CC BY 4.0) https://sketchfab.com/3d-models/3a9514b8df044abe809432201b8f1c6e
+Ramens sans fin : Spicy Ramen Noodle, par JChing (CC BY 4.0) https://sketchfab.com/3d-models/101c08b5c8534944b43959b142a140b1
+Marteau du dimanche : Ball Peen Hammer PBR, par artssionate (CC BY 4.0) https://sketchfab.com/3d-models/9f79f47d9b664f238bd7eac5781a5ed0
+Globe de poche : Golden Globe Decoration, par Nicholas-3D (CC BY 4.0) https://sketchfab.com/3d-models/328498b205c64897a78d24ddb8a73703
+Volant de secours : Race Steering wheel - Lamborghini Essenza SCV12, par SDC PERFORMANCE (CC BY 4.0) https://sketchfab.com/3d-models/7fd7543c58994fd09344d761978eecfa
+Main de supporter : CC0 - Foam Finger, par plaggy (CC BY 4.0) https://sketchfab.com/3d-models/e6bd2d2a8bf24d13947941cdc4a56f32
+Serpent à sonnette : Snake Model, par dercruz926 (CC BY 4.0) https://sketchfab.com/3d-models/ce642db7a44b4cbb9bbae22b977df0ae
+Calendrier de l'an neuf : DeskCalendar, par Xin (CC BY 4.0) https://sketchfab.com/3d-models/8bf6cd3f54504302abad4e028863c94f
+Boîte à rythmes : TR-808, par VictorBorgions (CC BY 4.0) https://sketchfab.com/3d-models/577cb95c8d78491795918d06e0afe05b
+Astronaute égaré : Animated Astronaut Character in Space Suit Loop, par LasquetiSpice (CC BY 4.0) https://sketchfab.com/3d-models/8fe5c8d3365e4d87bb7bc253d53a64e1
+Baleine d'aquarium : Ballena, par pepetrincado (CC BY 4.0) https://sketchfab.com/3d-models/8554d9c0cea14e30a5ac1dc220cabf66
+Toque de grand chef : Chef Hat, par Awesopossum (CC BY 4.0) https://sketchfab.com/3d-models/cacfc7474a604ed4b0275b8a3293eff6
+Botte gauche : Blue Left Cowboy Boot, par TowerDweller.com 3D-Scans (CC BY 4.0) https://sketchfab.com/3d-models/8f78f998fa8c4fa9ada22db3aa28a1e3
+Lunettes de star incognito : Aviator sunglasses, par Kimppo (CC BY 4.0) https://sketchfab.com/3d-models/00d1cb5aa82745228a3b764c97f867de
+Boule à facettes de poche : Free Realistic Disco Ball, par Szatmari Zoltan (CC BY 4.0) https://sketchfab.com/3d-models/f59e18c05c99406086dc1bffff07bafc
+Fusée personnelle : Toy Rocket, par Kroko.blend (CC BY 4.0) https://sketchfab.com/3d-models/48a2138808574d39bd671ff75dd4d4d5
+Le micro d'or de Guz : Vintage Microphone, par ersinkiymaz (CC BY 4.0) https://sketchfab.com/3d-models/e70da12e1c574aaebb0d329d4d6faa53
+Bolide plaqué or : Mercedes-Benz 300 SL Gullwing, par Lexyc16 (CC BY 4.0) https://sketchfab.com/3d-models/505241c829c540a4921533000736904e
+Tour Eiffel d'appartement : ( FREE ) La tour Eiffel, par SDC PERFORMANCE (CC BY 4.0) https://sketchfab.com/3d-models/8553f94d06e24cb4b0fde1080f281674
+Chien en ballon : Balloon Dog, par Octaclee (CC BY 4.0) https://sketchfab.com/3d-models/e10d4f9e8eb34a62b1f67927e390d82f
+Lapin de magicien : Rabbit Rigged, par FourthGreen (CC BY 4.0) https://sketchfab.com/3d-models/e7213589744d436b9d96e2dbb31198a5
+Château en livre animé : Medieval Fantasy Book, par Pixel (CC BY 4.0) https://sketchfab.com/3d-models/06d5a80a04fc4c5ab552759e9a97d91a
 
 CC BY 4.0 : https://creativecommons.org/licenses/by/4.0/deed.fr

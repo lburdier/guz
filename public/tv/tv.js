@@ -203,12 +203,13 @@ const AMB_GROS = { alerte: { cle: 'alerte', a: '#ff2a1c', b: '#ff8a1c', motif: '
 function lancerGros(id, r, heure, v, o = {}) {
   clearTimeout(minuterieExtrait); dire(null); const scene = (s) => { lot = { scene: s, id: r.id, nom: r.nom }; plateau.ambiancer(AMB_GROS[s]); rendre(); }, ici = () => lot && lot.id === r.id;
   if (o.direct) { lot = { scene: 'pose', id: r.id, nom: r.nom }; return plateau.grosLot(id, { ...r.gros, id: r.id }, { direct: true }); }
+  const cri = r.gros.cri, apres = cri ? 1300 : 0; if (cri) son.fx.cri(cri, true);
   plateau.grosLot(id, { ...r.gros, id: r.id }, { vitesse: v, heure, graine: Math.floor(heure() * 7 + r.id.length * 131 + (etat.cadeau ? etat.cadeau.ouvertA % 1e6 : 5)), son: (n) => { if (n === 'ouverture') signaler('ouverture'); if (son.fx[n]) son.fx[n](); else son.fx.lot(n); }, quand(m) {
     if (m === 'vide') { son.public('deception', 0.8); dire(tirer(REPLIQUES.vide), 2500 / v); }
     if (m === 'alerte') { scene('alerte'); signaler('alarme'); son.ambiance(false); plateau.poursuivre(null); plateau.public('suspense', 1, 0); setTimeout(() => { if (ici()) dire(tirer(REPLIQUES.alerte), 3000 / v); }, 700 / v); }
     if (m === 'pose') {
-      scene('pose'); signaler('lot'); dire(null); son.fx.gagne(); plateau.eclairage('geant', 9); plateau.public('delire', 1, 8 / v); plateau.ola(); plateau.photos(3); if (!demo) replique(id, 'gagne', 900 / v);
-      setTimeout(() => { if (ici()) { son.ambiance(true); dire(tirer(REPLIQUES.grosLot), 4200 / v); } }, 3300 / v); if (demo) setTimeout(finDemo, 9000 / v);
+      scene('pose'); signaler('lot'); dire(null); if (cri) setTimeout(() => { if (ici()) son.fx.cri(cri); }, 420 / v); son.fx.gagne(); plateau.eclairage('geant', 9); plateau.public('delire', 1, 8 / v); plateau.ola(); plateau.photos(3); if (!demo) replique(id, 'gagne', (900 + apres) / v);
+      setTimeout(() => { if (ici()) { son.ambiance(true); dire(tirer(REPLIQUES.grosLot), 4200 / v); } }, (3300 + apres * 0.7) / v); if (demo) setTimeout(finDemo, 9000 / v);
     }
   } });
 }

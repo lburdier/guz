@@ -347,7 +347,8 @@ export function creerPlateau(canvas, D, saison, options = {}) {
   function remettreCadeau(id, objId, o = {}) {        // elle s'ouvre, l'objet monte, Guz l'attrape et le donne au gagnant
     if (!remise || remise.id !== id) preparerCadeau(id);
     const r = remise = { etape: 'ouverture', id, t: 0, v: o.vitesse || 1, legende: o.couleur || '#FFE7A0' }; faisceau.material.uniforms.c.value.set(r.legende); rayons.material.uniforms.c.value.set(r.legende); rayons.material.uniforms.k.value = 0.9;
-    creerObjet(objId, 0.52).then((x) => { if (remise !== r) return; objet = x; x.visible = r.etape === 'fini'; avant.add(x); r.objet = x; }).catch(() => {});
+    creerObjet(objId, 0.52).then((x) => { if (remise !== r) return; const d = new THREE.Box3().setFromObject(x, true).getSize(new THREE.Vector3()).divideScalar(0.52).toArray().sort((p, q) => q - p); x.scale.setScalar(x.userData.e *= Math.min(1.32, 2 / (1 + d[1])));          // un objet tout en longueur se montre un peu plus grand
+      objet = x; x.visible = r.etape === 'fini'; avant.add(x); r.objet = x; }).catch(() => {});
     if (o.son) r.son = o.son;
   }
   const mainsDe = (p) => { const m = p.userData.modele; if (!m) return null; const a = m.getObjectByName('hand_l'), b = m.getObjectByName('hand_r'); if (!a || !b) return null; const x = a.getWorldPosition(V(0, 0, 0)), y = b.getWorldPosition(V(0, 0, 0)); return x.add(y).multiplyScalar(0.5); };
@@ -523,7 +524,7 @@ export function creerPlateau(canvas, D, saison, options = {}) {
     let i = 0; for (const h of Object.values(hotes)) if (h.vu) un(h.p, h.g.position, i++); for (const j of joueurs.values()) if (j.pos) un(j.perso, j.pos, i++); if (boite.visible || roquette.visible || gros) { const s = sondes.pres(gros ? CENTRE_GROS : boite.position); if (s && s.env) objets(s.env.texture); }
     if (tourEnv % (Q === 'haute' ? 2 : 5) === 0) sondes.avancer(utiles);
   }
-  const objets = (env) => { for (const o of [boite, objet, roquette, gros && gros.A && gros.A.groupe]) if (o && o.visible) o.traverse((m) => { if (m.isMesh) for (const x of [].concat(m.material)) if (x.isMeshStandardMaterial && x.envMap !== env) x.envMap = env; }); };
+  const objets = (env) => { for (const o of [boite, objet, roquette, gros && gros.A && gros.A.groupe]) if (o && o.visible) o.traverse((m) => { if (m.isMesh) for (const x of [].concat(m.material)) if (x.isMeshStandardMaterial && x.envMap !== env) { x.envMap = env; if (x.metalness > 0.78) { x.metalness = 0.78; if (!x.roughnessMap) x.roughness = Math.max(x.roughness, 0.17); } } }); };   // un métal parfait ne renvoie que le noir de la salle : on lui laisse un peu de sa couleur
 
   // ------------------------------------------------------------ boucle
   let largeur = 0, hauteur = 0, images = 0, L_ = 16, H_ = 9;

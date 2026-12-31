@@ -244,9 +244,9 @@ qualité moyenne ou basse si le PC est vraiment juste.
 LES CADEAUX ET LA COLLECTION
 ----------------------------
 62 objets en 3D : communs, rares, épiques et légendaires. Le hasard évite les objets que le gagnant a déjà.
-Et les gros lots : bolide de course, avion, maison hantée, requin, robot, quartier de Tokyo… Trop gros pour la boîte. Elle s'ouvre
-vide, l'alarme sonne, et l'objet arrive tout seul : il sort du tunnel et dérape, fait le tour de la salle, tombe du ciel, surfe sur
-une vague ou se monte pièce par pièce. Ils sont rares, mais la chance monte à chaque partie qui n'en a pas donné, et ils tombent
+Et 60 gros lots : monoplace de course, avion de ligne, cuisine équipée, camion de pompiers, locomotive, manège, jacuzzi, T. rex… Trop gros pour la
+boîte. Elle s'ouvre vide, l'alarme sonne, et l'objet arrive tout seul : il sort du tunnel et dérape, fait le tour de la salle, tombe du ciel, surfe sur
+une vague ou se monte pièce par pièce, puis il klaxonne, siffle ou meugle. Ils sont rares, mais la chance monte à chaque partie qui n'en a pas donné, et ils tombent
 plus souvent le soir du 31 décembre. Pour en voir un sans jouer : touche D dans la salle d'attente.
 Les auteurs des modèles 3D sont dans Serveur/public/tresors/CREDITS.txt.
 Chaque cadeau est gardé avec la date et les adversaires, sur le téléphone et sur le PC (donnees/profils.json).

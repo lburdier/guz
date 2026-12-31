@@ -1,7 +1,7 @@
 {
   "name": "guz",
-  "version": "2.5.0",
-  "appli": "2.5",
+  "version": "2.6.0",
+  "appli": "2.6",
   "description": "GUZ — quiz de salon : la télé affiche le plateau 3D, les téléphones servent de buzzers.",
   "homepage": "https://lburdier.github.io/guz/",
   "repository": "github:lburdier/guz",

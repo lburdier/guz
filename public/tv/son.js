@@ -157,6 +157,7 @@ export function creerSon(saison = 'aucune') {
   fx.echo = (i, vol = 0.9) => bref('echo' + (i + 1), vol); fx.miroir = () => bref('miroir', 0.9); fx.vote = (k = 0) => bref('vote', 0.7, 1 + k * 0.06);
   // les gros lots : l'alarme, l'engin qui arrive, l'atterrissage, les pièces du kit
   const FORT = { alarme: 0.8, moteur: 0.95, avion: 0.95, helico: 0.9, impact: 1, pose: 0.9, fusee: 0.95, train: 0.9 };
+  fx.cri = (nom, pret) => { if (pret) morceau('cri-' + nom); else coup('cri-' + nom, 1); };
   fx.lot = (nom) => { if (nom === 'piece') return bref('lot-piece' + (1 + Math.floor(Math.random() * 3)), 0.75, 0.88 + Math.random() * 0.3, 0.045); coup('lot-' + nom, FORT[nom] || 0.85); }; fx.preparerLot = () => ['alarme', 'impact', 'pose', 'moteur', 'avion', 'helico', 'fusee', 'train', 'treuil', 'vague', 'trappe', 'chute', 'piece1', 'piece2', 'piece3'].reduce((p, n) => p.then(() => morceau('lot-' + n)), Promise.resolve());
   /** le public : bravo, applaudir, deception, surprise, rire */
   function public_(quoi, vol = 1) { coup(quoi, 0.8 * vol, null, etouffe); }

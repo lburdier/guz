@@ -1,10 +1,15 @@
-Des cadeaux trop gros pour la boîte, et le plateau vu depuis sa place.
+122 cadeaux en vrais modèles 3D, dont 60 trop gros pour la boîte, et le plateau vu depuis sa place.
 
 **Les gros lots**
 
-- La boîte du gagnant est vide, l'alarme sonne, et l'objet arrive tout seul : bolide qui sort du tunnel et dérape, avion qui fait le tour de la salle, soucoupe, requin sur sa vague, maison hantée qui sort du sol, quartier de Tokyo qui se monte pièce par pièce.
+- La boîte du gagnant est vide, l'alarme sonne, et l'objet arrive tout seul : monoplace qui sort du tunnel et dérape, avion de ligne qui fait le tour de la salle, yacht sur sa vague, maison hantée qui sort du sol, cuisine équipée qui se monte pièce par pièce.
+- 60 objets différents, et la plupart font leur propre bruit : klaxon, sirène, sonar, orgue de Barbarie, meuh.
 - Ils sont rares. La chance monte à chaque partie qui n'en a pas donné, et ils tombent plus souvent le 31 décembre.
 - `D` dans la salle d'attente en fait arriver un, pour voir.
+
+**Les autres récompenses**
+
+- Les 62 objets de la collection sont refaits avec de vrais modèles détaillés, tous signés par leurs auteurs dans `CREDITS.txt`.
 
 **Le plateau depuis ta place**
 

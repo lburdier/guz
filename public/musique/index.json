@@ -141,5 +141,89 @@
  },
  "lot-piece3": {
   "duree": 0.5
+ },
+ "cri-klaxon": {
+  "duree": 1.7
+ },
+ "cri-vroum": {
+  "duree": 2.5
+ },
+ "cri-pompiers": {
+  "duree": 2.7
+ },
+ "cri-corne": {
+  "duree": 2.7
+ },
+ "cri-sonar": {
+  "duree": 2.8
+ },
+ "cri-cloche_bord": {
+  "duree": 2.4
+ },
+ "cri-tram": {
+  "duree": 1.6
+ },
+ "cri-cabine": {
+  "duree": 1.9
+ },
+ "cri-sonnette": {
+  "duree": 1.9
+ },
+ "cri-sifflet": {
+  "duree": 2.4
+ },
+ "cri-rugit": {
+  "duree": 2.5
+ },
+ "cri-robot": {
+  "duree": 1.9
+ },
+ "cri-soucoupe": {
+  "duree": 2.6
+ },
+ "cri-meuh": {
+  "duree": 2.2
+ },
+ "cri-couic": {
+  "duree": 1.5
+ },
+ "cri-chasse": {
+  "duree": 3.0
+ },
+ "cri-bulles": {
+  "duree": 2.6
+ },
+ "cri-billard": {
+  "duree": 1.9
+ },
+ "cri-sifflet_arbitre": {
+  "duree": 2.6
+ },
+ "cri-canette": {
+  "duree": 1.9
+ },
+ "cri-bruleur": {
+  "duree": 2.3
+ },
+ "cri-fantome": {
+  "duree": 2.7
+ },
+ "cri-glaces": {
+  "duree": 3.4
+ },
+ "cri-manege": {
+  "duree": 3.2
+ },
+ "cri-fanfare": {
+  "duree": 2.6
+ },
+ "cri-piano": {
+  "duree": 3.2
+ },
+ "cri-batterie": {
+  "duree": 2.8
+ },
+ "cri-arcade": {
+  "duree": 1.9
  }
 }

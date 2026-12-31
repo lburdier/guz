@@ -98,7 +98,7 @@ Le plus simple reste un câble HDMI entre le PC et la télé. Par le wifi : inst
 
 Le gagnant de chaque partie ouvre un cadeau : un objet en 3D parmi 62, du cactus de compagnie à la couronne légendaire. L'appli Android les garde tous et les montre sans le PC. Les objets qui restent à gagner apparaissent en silhouette.
 
-Parfois, la boîte est vide. L'alarme sonne et un gros lot arrive tout seul sur le plateau : un bolide sort du tunnel et dérape, un avion fait le tour de la salle, un quartier de Tokyo se monte pièce par pièce, un requin surfe sur une vague. C'est rare, mais la chance monte à chaque partie qui n'en a pas donné.
+Parfois, la boîte est vide. L'alarme sonne et l'un des 60 gros lots arrive tout seul sur le plateau : une monoplace sort du tunnel et dérape, un avion de ligne fait le tour de la salle, une cuisine équipée se monte pièce par pièce, un yacht surfe sur une vague. C'est rare, mais la chance monte à chaque partie qui n'en a pas donné.
 
 ![L'appli : une couronne sur son socle, un globe, l'album des objets](docs/appli.jpg)
 
@@ -160,5 +160,5 @@ L'appli se reconstruit avec `appli-android/construire.sh` (outils Android d'Ubun
 - Drapeaux : [flag-icons](https://github.com/lipis/flag-icons) (MIT). Émojis : [Noto Emoji](https://github.com/googlefonts/noto-emoji) (Apache 2.0).
 - Polices : Bagel Fat One et Inter (SIL Open Font).
 - Node.js accompagne la version Windows, avec sa licence.
-- Gros lots : modèles sous licence CC BY 4.0 ou CC0, chaque auteur est nommé dans [CREDITS.txt](public/tresors/CREDITS.txt).
+- Récompenses et gros lots : modèles 3D publiés sur Sketchfab et ailleurs, sous licence CC BY 4.0 ou CC0, chaque auteur est nommé dans [CREDITS.txt](public/tresors/CREDITS.txt).
 - Décor, images et musiques : créés pour GUZ.
