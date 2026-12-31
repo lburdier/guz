@@ -77,6 +77,7 @@ export const DESSINS = {
   plus: T('M12 4.800v14.400M4.800 12h14.400'), poubelle: T('M4.500 6.800h15M9.500 6.600V4.400h5v2.200M6.500 6.800l.9 13h9.200l.9-13M10.200 10.600v5.600M13.800 10.600v5.600'),
   // divers
   bon: T('M4.800 12.800l4.700 4.700L19.400 7.200'), faux: T('M6.200 6.200l11.600 11.600M17.800 6.200L6.200 17.800'),
+  agrandir: T('M9.500 4.500H4.500v5M14.500 4.500h5v5M9.500 19.500H4.500v-5M14.500 19.500h5v-5'), reduire: T('M4.500 9.500h5v-5M19.500 9.500h-5v-5M4.500 14.500h5v5M19.500 14.500h-5v5'),
   gauche: T('M14.800 5.400L8.200 12l6.600 6.600'), droite: T('M9.200 5.400l6.600 6.600-6.600 6.600'),
   joueurs: C(9, 8.300, 3.400, 'p') + C(9, 8.300, 3.400) + T('M2.800 19.500c.3-3.600 2.700-5.700 6.200-5.700s5.900 2.100 6.200 5.700zM15.300 5.800a3 3 0 1 1 1.200 5.600M17.300 14.100c2.300.4 3.700 2.200 3.900 5.200'),
   couronne: P('M3.500 7.300l4.500 3.900L12 4.500l4 6.700 4.500-3.900-1.700 10.300H5.200z') + T('M3.500 7.300l4.500 3.900L12 4.500l4 6.700 4.500-3.900-1.700 10.300H5.200zM5.400 20.700h13.200'),
@@ -86,6 +87,8 @@ const EMOJIS = { '🎈': 'baudruche', '🔊': 'echo', '✏': 'gribouille', '👉
   '⏱': 'chrono', '🚀': 'roquette', '🍅': 'tomate', '⚡': 'battle', '❄': 'gel', '✖': 'double', '🧲': 'vol', '✂': 'moitie', '🛡': 'bouclier', '🌀': 'bazar', '♻': 'chance', '🎲': 'banco',
   '💨': 'puffs', '🔔': 'cloche', '🌍': 'globe', '🌎': 'globe', '🌏': 'globe', '👽': 'extraterrestre', '🎹': 'piano', '🚗': 'voiture', '🪩': 'disco', '🍳': 'cuisine', '🌴': 'palmier', '🗣': 'parole', '💬': 'parole', '🧠': 'cerveau', '🎄': 'sapin', '🎬': 'clap', '🎮': 'manette', '🦉': 'hibou', '⚽': 'ballon', '🥖': 'toureiffel', '🔭': 'telescope', '🏰': 'chateau', '🫀': 'coeur', '🧊': 'cube', '📟': 'oeuf', '🎤': 'micro', '📼': 'cassette', '💿': 'cd', '🎵': 'note', '🎶': 'note', '❓': 'question' };
 export const nu = (nom) => `<svg class="trait" viewBox="0 0 24 24" aria-hidden="true">${DESSINS[nom] || DESSINS.question}</svg>`;
+/** le dessin seul, d'après un nom d'icône ou l'emoji d'un thème */
+export const picto = (quoi) => nu(DESSINS[quoi] ? quoi : EMOJIS[String(quoi).replace(/\uFE0F/g, '')] || 'question');
 /** pastille blanche ronde ; accepte un nom d'icône ou l'emoji d'un thème (un emoji inconnu reste affiché tel quel) */
 export function ic(quoi, teinte) {
   const nom = DESSINS[quoi] ? quoi : EMOJIS[String(quoi).replace(/\uFE0F/g, '')];

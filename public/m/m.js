@@ -1,7 +1,8 @@
 // GUZ — manette téléphone : choix du perso, buzzer, réponses, atout.
-import { THREE, creerPerso, animerPerso, majTenue, eclairer, jouer, chargerModele } from '/commun/persos3d.js';
+import { THREE, creerPerso, animerPerso, majTenue, jouer, chargerModele } from '/commun/persos3d.js';
 import { creerAtelier } from '/m/atelier.js';
-import { ic, nu } from '/commun/icones.js';
+import { creerCabine } from '/m/cabine.js';
+import { ic, nu, picto } from '/commun/icones.js';
 import { MANCHES, img, pochette, secourirImages, nombreFr } from '/commun/visuels.js';
 secourirImages();
 import { dessinBuzzer, unBuzzer } from '/commun/buzzers.js';
@@ -11,7 +12,7 @@ import { creerEpreuves } from '/m/epreuves.js';
 const VISEUR = '<svg class="viseur" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="31"/><path d="M50 4v24M50 72v24M4 50h24M72 50h24"/></svg>';
 
 const $ = (s) => document.querySelector(s);
-const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const esc = (s) => String(s).replace(/ ([?!:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const mem = {
   // dans l'appli Android, tout est gardé par l'appli elle-même ; sinon par le navigateur
   lire(k) { try { if (window.GuzAppli) { const v = window.GuzAppli.lire(k); if (v) return v; } return localStorage.getItem(k); } catch { return null; } },
@@ -99,34 +100,18 @@ async function act(a, extra, silencieux) {
 }
 
 // ---------------------------------------------------------------- création du perso
-let apercu = null;
-function initApercu() {
-  try {
-    const rendu = new THREE.WebGLRenderer({ canvas: $('#apercu'), antialias: true, alpha: true });
-    rendu.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
-    const scene = new THREE.Scene();
-    eclairer(scene);
-    rendu.toneMapping = THREE.ACESFilmicToneMapping; rendu.toneMappingExposure = 0.92;
-    scene.environment = new THREE.PMREMGenerator(rendu).fromScene(new THREE.RoomEnvironment(), 0.04).texture;
-    scene.environmentIntensity = 0.55;
-    const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
-    apercu = { rendu, scene, cam, perso: null, horloge: new THREE.Clock(), actif: false, saut: 0 };
-  } catch {
-    $('#apercu').hidden = true;
-  }
-}
+let cabine = null;
+function initCabine() { try { cabine = creerCabine($('.scene-perso'), { surBalayage: (sens) => { if (mode !== 'casting') return false; changerPerso(sens); vibrer(12); return true; } }); } catch { $('#apercu').hidden = true; } }
 function majApercu(reconstruire) {
-  if (!apercu) return;
-  const couleur = D.couleurs[profil.couleur], perso = mode === 'atelier' ? atelier.creation.comme : profil.perso;
-  if (!reconstruire && apercu.perso) { if (mode === 'casting') majTenue(apercu.perso, couleur); return; }
-  if (apercu.perso) apercu.scene.remove(apercu.perso);
+  if (!cabine) return;
+  const couleur = D.couleurs[profil.couleur], perso = mode === 'atelier' ? atelier.creation.comme : profil.perso; cabine.teinter(mode === 'atelier' ? atelier.creation.c1 : couleur);
+  if (!reconstruire && cabine.perso) { if (mode === 'casting') majTenue(cabine.perso, couleur); return; }
   const saison = (etat && etat.saison) || info.saison;
-  const p = apercu.perso = creerPerso({ perso, couleur, saison: mode === 'atelier' ? 'aucune' : saison, creation: mode === 'atelier' ? JSON.parse(JSON.stringify(atelier.creation)) : null, dessin: () => atelier.imageDessin() });
-  p.userData.sage = true;
-  apercu.scene.add(p); apercu.tour = 0;
+  const p = creerPerso({ perso, couleur, saison: mode === 'atelier' ? 'aucune' : saison, creation: mode === 'atelier' ? JSON.parse(JSON.stringify(atelier.creation)) : null, dessin: () => atelier.imageDessin() });
+  p.userData.sage = true; cabine.poser(p); if (mode === 'casting') { cabine.tour = 0; cabine.tailles({ haut: p.userData.haut + (saison === 'noel' ? 0.13 : 0), oeil: p.userData.oeil }); cabine.cadrer('entier', true); }
   $('.scene-perso').classList.add('charge');
   p.userData.pret.then(() => {
-    if (apercu.perso !== p) return;
+    if (cabine.perso !== p) return;
     $('.scene-perso').classList.remove('charge');
     if (mode === 'atelier') { poserVue(vueAtelier, true); return; }
     jouer(p, 'gag', 0);
@@ -142,63 +127,40 @@ const atelier = creerAtelier({ hote: $('#atelier'), D,
   surVue(v) { vueAtelier = v; poserVue(v); } });
 async function travailler() {                           // seul le dernier réglage compte : le doigt va plus vite que les calculs
   enTravail = true;
-  while (prochaine) { const n = prochaine, p = apercu && apercu.perso; prochaine = null; if (p && p.userData.appliquer) { await p.userData.appliquer(n); if (!prochaine) poserVue(vueAtelier); } }
+  while (prochaine) { const n = prochaine, p = cabine && cabine.perso; prochaine = null; if (p && p.userData.appliquer) { await p.userData.appliquer(n); cabine.teinter(n.c1); if (!prochaine) poserVue(vueAtelier); } }
   enTravail = false;
 }
-const CADRES = { corps: (f) => [f.haut * 0.655, f.haut * 2.7], visage: (f) => [f.oeil * 1.3 - 0.02, 1.62], tete: (f) => [f.oeil * 1.3 - 0.05, 2.1], chapeau: (f) => [f.oeil * 1.3 + 0.09, 2.5], buste: (f) => [f.oeil * 1.3 - 0.44, 2.5], scene: (f) => [f.haut * 0.80, 4.7] };
 function poserVue(v, direct) {
-  const u = apercu && apercu.perso && apercu.perso.userData; if (!u || !u.fiche || mode !== 'atelier') return;
-  apercu.but = CADRES[v](u.fiche); if (direct || !apercu.vue) apercu.vue = apercu.but.slice();
-  const scene = v === 'scene'; u.atelier.montrerObjets(scene);
-  if (scene) { if (u.repos !== 'idle' || u.nom === 'neutre') { u.repos = 'idle'; jouer(apercu.perso, 'gag', 0.25); } } else if (u.nom !== 'neutre') jouer(apercu.perso, 'neutre', direct ? 0 : 0.25);
+  const u = cabine && cabine.perso && cabine.perso.userData; if (!u || !u.fiche || mode !== 'atelier') return;
+  cabine.tailles(u.fiche); if (direct || v !== cabine.cadre) cabine.cadrer(v, direct); const scene = v === 'scene' || $('#creation').classList.contains('plein'); u.atelier.montrerObjets(scene);
+  if (scene) { if (u.repos !== 'idle' || u.nom === 'neutre') { u.repos = 'idle'; jouer(cabine.perso, 'gag', 0.25); } } else if (u.nom !== 'neutre') jouer(cabine.perso, 'neutre', direct ? 0 : 0.25);
+}
+/** plus rien que le personnage, en pleine page ; on touche encore pour revenir */
+function voirEnGrand(oui) {
+  const c = $('#creation'), b = $('[data-a="grand"]'); c.classList.toggle('plein', oui); b.setAttribute('aria-pressed', oui); b.setAttribute('aria-label', oui ? 'Revenir aux réglages' : 'Voir en grand'); b.innerHTML = nu(oui ? 'reduire' : 'agrandir'); scrollTo(0, 0);
+  if (!cabine) return; cabine.refaire(); if (mode === 'atelier') poserVue(oui ? 'scene' : vueAtelier); else cabine.cadrer('entier');
 }
 function changerMode(m) {
   if (m === mode && !$('#creation').classList.contains('attente')) return;
   mode = m; $('#creation').classList.toggle('sur-mesure', m === 'atelier'); document.querySelectorAll('.modes button').forEach((b) => b.setAttribute('aria-checked', b.dataset.m === m));
   if (m === 'atelier' && !atelier.creation) { const c = profil0.creation; atelier.ouvrir(c, null); if (c) dessinDe(mem.lire('guz-dessin')).then((i) => { if (i) { atelier.ouvrir(c, i); majApercu(true); } }); }
-  if (apercu) { apercu.vue = null; apercu.w = 0; }
+  if (cabine) cabine.refaire(); scrollTo(0, 0);
   majFiche(); majApercu(true);
 }
 const dessinDe = (url) => (url ? new Promise((ok) => { const i = new Image(); i.onload = () => { const k = document.createElement('canvas'); k.width = k.height = 384; k.getContext('2d').drawImage(i, 0, 0, 384, 384); ok(k); }; i.onerror = () => ok(null); i.src = url; }) : Promise.resolve(null));
 // deux photos du personnage, prises dans l'aperçu : elles servent à la télé et dans la collection
 async function photographier() {
-  const p = apercu.perso, u = p.userData, { rendu, scene } = apercu, cam = new THREE.PerspectiveCamera(24, 1, 0.1, 50), v = new THREE.Vector3(), out = {};
   while (enTravail) await new Promise((ok) => setTimeout(ok, 40));
-  p.rotation.y = 0.12; u.atelier.montrerObjets(true); u.repos = 'idle'; jouer(p, 'idle', 0); for (let i = 0; i < 40; i++) animerPerso(p, i / 30, 1 / 30); p.updateMatrixWorld(true); u.tete.getWorldPosition(v);
-  const ratio = rendu.getPixelRatio(); rendu.setPixelRatio(1);
-  for (const [k, w, h, dy, d] of [['tete', 240, 240, 0.02, 1.75], ['carte', 400, 480, -0.40, 3.75]]) { rendu.setSize(w * 2, h * 2, false); cam.aspect = w / h; cam.updateProjectionMatrix(); cam.position.set(v.x + d * 0.1, v.y + dy + 0.06, v.z + d); cam.lookAt(v.x, v.y + dy, v.z); rendu.render(scene, cam); const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(rendu.domElement, 0, 0, w, h); out[k] = c.toDataURL('image/webp', 0.86); }
-  rendu.setPixelRatio(ratio); apercu.w = 0; return out;
+  return cabine.photo((rendu, scene, p) => {
+    const u = p.userData, cam = new THREE.PerspectiveCamera(24, 1, 0.1, 50), v = new THREE.Vector3(), out = {}; p.scale.setScalar(1);
+    p.rotation.y = 0.12; u.atelier.montrerObjets(true); u.repos = 'idle'; jouer(p, 'idle', 0); for (let i = 0; i < 40; i++) animerPerso(p, i / 30, 1 / 30); p.updateMatrixWorld(true); u.tete.getWorldPosition(v); rendu.setPixelRatio(1);
+    for (const [k, w, h, dy, d] of [['tete', 240, 240, 0.02, 1.75], ['carte', 400, 480, -0.40, 3.75]]) { rendu.setSize(w * 2, h * 2, false); cam.aspect = w / h; cam.updateProjectionMatrix(); cam.position.set(v.x + d * 0.1, v.y + dy + 0.06, v.z + d); cam.lookAt(v.x, v.y + dy, v.z); rendu.render(scene, cam); const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(rendu.domElement, 0, 0, w, h); out[k] = c.toDataURL('image/webp', 0.86); }
+    return out;
+  });
 }
 function garderDansCollection(c, tete) {
   collection = [{ creation: c, tete, dessin: atelier.dessinURL() }, ...collection.filter((x) => x.creation.nom !== c.nom)].slice(0, 6);
   try { localStorage.setItem('guz-mes-persos', JSON.stringify(collection)); } catch { collection = collection.slice(0, 2); }
-}
-
-function boucleApercu() {
-  if (!apercu || !apercu.actif) return;
-  const c = apercu.rendu.domElement, w = c.clientWidth, h = c.clientHeight;
-  if (w && h && (apercu.w !== w || apercu.h !== h)) {
-    apercu.w = w; apercu.h = h;
-    apercu.rendu.setSize(w, h, false);
-    apercu.cam.aspect = w / h;
-    apercu.cam.updateProjectionMatrix();
-  }
-  const dt = apercu.horloge.getDelta(), t = apercu.horloge.elapsedTime;
-  if (apercu.perso) {
-    animerPerso(apercu.perso, t, dt);
-    apercu.perso.rotation.y = mode === 'atelier' ? apercu.tour : Math.sin(t * 0.5) * 0.22;
-  }
-  if (mode === 'atelier' && apercu.vue) {
-    const q = 1 - Math.exp(-dt * 7); apercu.vue[0] += (apercu.but[0] - apercu.vue[0]) * q; apercu.vue[1] += (apercu.but[1] - apercu.vue[1]) * q;
-    const serre = Math.max(1, 0.86 / apercu.cam.aspect);
-    apercu.cam.position.set(0, apercu.vue[0] + apercu.vue[1] * 0.05, apercu.vue[1] * serre); apercu.cam.lookAt(0, apercu.vue[0], 0);
-    apercu.rendu.render(apercu.scene, apercu.cam); requestAnimationFrame(boucleApercu); return;
-  }
-  const vise = apercu.perso ? apercu.perso.userData.cadre : 1.3;
-  apercu.cam.position.set(0, vise + 0.55, 4.9);
-  apercu.cam.lookAt(0, vise + 0.3, 0);
-  apercu.rendu.render(apercu.scene, apercu.cam);
-  requestAnimationFrame(boucleApercu);
 }
 
 function majFiche() {
@@ -214,7 +176,7 @@ function majFiche() {
   html($('#couleurs'), D.couleurs.map((c, i) => `<button role="radio" aria-checked="${i === profil.couleur}" aria-label="Couleur ${i + 1}" style="background:${c}" data-a="couleur" data-i="${i}"></button>`).join(''));
   $('#motifs').hidden = D.motifs.length < 2;
   html($('#motifs'), D.motifs.map((m, i) => `<button role="radio" aria-checked="${i === profil.motif}" data-a="motif" data-i="${i}">${esc(m.nom)}</button>`).join(''));
-  $('#entrer').textContent = mode === 'atelier' ? (edition ? 'Valider mon personnage' : 'Entrer avec ce personnage') : edition ? 'Valider ma tenue' : 'Entrer sur le plateau';
+  $('#entrer').textContent = edition ? 'Valider' : `Entrer avec ${p.nom.split(' ')[0]}`; $('.valider').textContent = edition ? 'Valider' : 'Entrer';
 }
 
 function montrer(quoi) {
@@ -222,10 +184,10 @@ function montrer(quoi) {
   $('#jeu').hidden = quoi !== 'jeu';
   if (quoi === 'creation') {
     $('#nom').value = profil.nom;
-    if (!apercu) initApercu();
+    if (!cabine) initCabine(); voirEnGrand(false);
     if (mode === 'atelier') { $('#creation').classList.add('attente'); changerMode('atelier'); $('#creation').classList.remove('attente'); } else { majFiche(); majApercu(true); }
-    if (apercu && !apercu.actif) { apercu.actif = true; apercu.horloge.getDelta(); requestAnimationFrame(boucleApercu); }
-  } else if (apercu) apercu.actif = false;
+    if (cabine) cabine.marche(true);
+  } else if (cabine) cabine.marche(false);
 }
 
 // chaque perso arrive avec sa couleur, sauf si le joueur en a choisi une lui-même
@@ -243,15 +205,14 @@ function changerPerso(sens) {
 async function entrer() {
   const nom = $('#nom').value.replace(/\s+/g, ' ').trim();
   if (!nom) {
-    if (mode === 'atelier') { $('#feuille').innerHTML = '<div class="carte"><h2>Et toi, c\'est quoi ton prénom ?</h2><input id="nom2" class="champ" type="text" maxlength="12" autocomplete="off" autocapitalize="words" enterkeyhint="done" placeholder="Écris ton prénom"><button class="bouton" data-a="prenom">C\'est parti</button></div>'; $('#feuille').hidden = false; $('#nom2').focus(); return; }
-    toast('Écris ton prénom pour entrer.'); $('#nom').focus(); return;
+    { $('#feuille').innerHTML = '<div class="carte"><h2>C\'est quoi ton prénom ?</h2><input id="nom2" class="champ" type="text" maxlength="12" autocomplete="off" autocapitalize="words" enterkeyhint="done" placeholder="Écris ton prénom"><button class="bouton" data-a="prenom">C\'est parti</button></div>'; $('#feuille').hidden = false; $('#nom2').focus(); return; }
   }
   profil.nom = nom;
   let photos = null;
   if (mode === 'atelier') {
-    if (!apercu || !apercu.perso || !apercu.perso.userData.fiche) { toast('Une seconde, il s\'habille…'); return; }
-    $('#entrer').disabled = true; $('#entrer').textContent = 'Photo…';
-    try { photos = await photographier(); } catch { photos = {}; } finally { $('#entrer').disabled = false; }
+    if (!cabine || !cabine.perso || !cabine.perso.userData.fiche) { toast('Une seconde, il s\'habille…'); return; }
+    const bv = $('.valider'); bv.disabled = true; bv.textContent = 'Photo…';
+    try { photos = await photographier(); } catch { photos = {}; } finally { bv.disabled = false; bv.textContent = edition ? 'Valider' : 'Entrer'; }
     const c = JSON.parse(JSON.stringify(atelier.creation)); if (!c.nom.trim()) c.nom = nom;
     profil.creation = c; profil.perso = c.comme; const lum = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), a = lum(c.c1);
     profil.couleur = D.couleurs.map((x, i) => [lum(x).reduce((q, y, k) => q + (y - a[k]) ** 2, 0), i]).sort((x, y) => x[0] - y[0])[0][1];
@@ -283,6 +244,23 @@ function ficheDe(j) {
   const l = Object.assign({}, p.lignes); if (c && c.cri) { l.entre = [c.cri]; l.gagne = [c.cri]; }
   return { nom: c ? c.nom || j.nom : p.nom, lignes: l, atout: a, atoutNom: c ? a.nom : p.atoutNom, tete: im('tete'), carte: im('carte') };
 }
+// les thèmes proposés à la télé d'abord, puis tous les autres
+function themesRanges(e) { const P = e.proposes || [], la = e.themes.filter((t) => P.includes(t.id)), reste = e.themes.filter((t) => !P.includes(t.id)); return [...la.filter((t) => !t.joue), ...reste.filter((t) => !t.joue), ...e.themes.filter((t) => t.joue)]; }
+let vise = null, survole = null, minuterieSurvol = null;
+const afficheTheme = (t, classe = '', balise = 'button') => { const [a, b] = t.teintes || [t.couleur || '#8A4DFF', '#3F7BFF']; return `<${balise} class="affiche-theme ${classe}" data-cle="${esc(t.id)}" ${balise === 'button' ? `data-a="theme-voir" data-id="${esc(t.id)}"` : ''} style="--a:${esc(a)};--b:${esc(b)}">${img(t.affiche || t.image)}<span class="sorte">${picto(t.emoji)}${compte(t)}</span>${t.joue ? '<span class="joue">Déjà joué</span>' : ''}<span class="bas"><b>${esc(t.nom)}</b><em>${esc(t.description || '')}</em></span></${balise}>`; };
+/** l'affiche du milieu est celle qu'on regarde : elle s'allume, le fond prend ses couleurs, et la télé la montre à tout le monde */
+function majAffiches(glisse) {
+  const R = $('.affiches'); if (!R) return; if (!R._suivi) { R._suivi = true; let n = 0; R.addEventListener('scroll', () => { cancelAnimationFrame(n); n = requestAnimationFrame(() => { const c = R.scrollLeft + R.clientWidth / 2; let b = null, d = 1e9; for (const x of R.children) { const e = Math.abs(x.offsetLeft + x.offsetWidth / 2 - c); if (e < d) { d = e; b = x; } } if (b && b.dataset.id !== vise) { vise = b.dataset.id; vibrer(6); majAffiches(); } }); }, { passive: true }); }
+  for (const x of R.children) x.classList.toggle('visee', x.dataset.id === vise); const M = $('.mini-themes'); for (const x of M.children) { const la = x.dataset.id === vise; if (la !== (x.getAttribute('aria-current') === 'true')) { x.setAttribute('aria-current', la); if (la) M.scrollTo({ left: x.offsetLeft - M.clientWidth / 2 + 27, behavior: 'smooth' }); } }
+  const g = $('.choix-theme > .bouton'); if (g && g.dataset.id !== vise) g.dataset.id = vise; if (glisse) { const x = [...R.children].find((y) => y.dataset.id === vise); if (x) R.scrollTo({ left: x.offsetLeft + x.offsetWidth / 2 - R.clientWidth / 2, behavior: glisse === 'net' ? 'auto' : 'smooth' }); }
+  teindreFond(); if (survole !== vise) { clearTimeout(minuterieSurvol); minuterieSurvol = setTimeout(() => { survole = vise; act('survol', { themeId: vise }, true); }, 160); }
+}
+// les néons du fond suivent la partie : le thème, la manche, une bonne ou une mauvaise réponse
+let teinteLa = '';
+function teindreFond() {
+  const e = etat; let c = ['#8A4DFF', '#3F7BFF']; if (e) { const t = e.phase === 'choixTheme' && e.themes.find((x) => x.id === (e.choisisseurId === pid ? vise : e.survol)), r = e.phase === 'resultat' && e.resultat && e.resultat.resultats && e.resultat.resultats[pid]; if (t && t.teintes) c = t.teintes; else if (r && (r.ok || r.choix >= 0)) c = r.ok ? ['#1FE08F', '#22B8E6'] : ['#FF3B4E', '#9A2BFF']; else if (e.ambiance) c = [e.ambiance.a, e.ambiance.b]; }
+  if (c.join() === teinteLa) return; teinteLa = c.join(); const s = document.documentElement.style; s.setProperty('--fa', c[0]); s.setProperty('--fb', c[1]);
+}
 function compte(t) {
   if (t.nbAudio && t.nbTexte) return `${t.nbTexte} questions et ${t.nbAudio} extraits`;
   if (t.nbAudio) return `${t.nbAudio} extraits à reconnaître`;
@@ -309,7 +287,7 @@ const epreuves = creerEpreuves({ act: (a, x, s) => act(a, x, s), maintenant, vib
 const PEUT_DANSER = new Set(['accueil', 'intro', 'aide', 'choixTheme', 'annonceManche', 'transfert', 'resultat', 'boom', 'scores', 'cadeau', 'final']);
 function vue(e, moi) {
   const h = scene_(e, moi), q = e.question;
-  const libre = e.phase === 'question' && q && (e.repondu[pid] || moi.verrou || moi.elimine), cible = e.phase === 'choixTheme' && /data-a="theme"/.test(h);
+  const libre = e.phase === 'question' && q && (e.repondu[pid] || moi.verrou || moi.elimine), cible = e.phase === 'choixTheme' && e.choisisseurId === pid;
   if (cible || (e.phase === 'cadeau' && e.cadeau && e.cadeau.id === pid)) return h;
   if (e.phase === 'accueil') return h.replace('<div class="raccourcis">', danses() + '<div class="raccourcis">');
   return PEUT_DANSER.has(e.phase) || libre ? h + danses(libre ? 'En attendant, danse !' : 'Fais danser ton perso') : h;
@@ -338,7 +316,7 @@ function scene_(e, moi) {
       const f = e.reglages.format;
       return `<img class="ma-carte" src="${p.carte}" alt=""><p class="grand jaune">Tu es sur le plateau</p>
         <p class="ma-replique">« ${esc(p.lignes.entre[pid.charCodeAt(0) % p.lignes.entre.length])} »</p>
-        <p class="note">Tu joues <b>${esc(p.nom)}</b>. ${chef ? 'Tu es le meneur : c\'est toi qui lances la partie.' : 'Le meneur lance la partie quand tout le monde est là.'}</p>
+        <p class="note">Tu joues <b>${esc(p.nom)}</b>. ${chef ? 'Tu es le meneur : c\'est toi qui lances la partie.' : 'Le meneur lance la partie quand tout le monde est là.'}</p>
         <div class="joueurs">${e.joueurs.map((j) => `<span><i style="background:${D.couleurs[j.couleur]}"></i>${esc(j.nom)}</span>`).join('')}</div>
         ${chef ? `<div class="format">
             <button data-a="format" data-f="complete" aria-pressed="${f === 'complete'}">Complète<small>5 manches, 25 min</small></button>
@@ -358,11 +336,13 @@ function scene_(e, moi) {
     }
     case 'choixTheme':
       if (e.choisisseurId === pid) {
-        const carte = (t) => `<button class="carte-image ${t.joue ? 'jouee' : ''}" data-a="theme" data-id="${esc(t.id)}">${img(t.image)}${ic(t.emoji)}<span><b>${esc(t.nom)}</b><small>${compte(t)}${t.joue ? ', déjà joué' : ''}</small></span></button>`;
-        const la = e.themes.filter((t) => (e.proposes || []).includes(t.id)), reste = e.themes.filter((t) => !la.includes(t));
-        return `<p class="grand menthe">Choisis le thème</p>${barre(e.finChoixA, 30000 / e.vitesse)}<div class="liste images">${(la.length ? la : reste).map(carte).join('')}</div>${la.length && reste.length ? `<p class="note">Et tous les autres</p><div class="liste images">${reste.map(carte).join('')}</div>` : ''}`;
+        const L = themesRanges(e), t = L.find((x) => x.id === vise) || L[0]; if (!L.some((x) => x.id === vise)) vise = L[0].id;
+        return `<div class="choix-theme"><div class="tete-choix"><p class="grand">Choisis le thème</p><button class="rond-de" data-a="theme-hasard" aria-label="Un thème au hasard">${nu('banco')}</button></div>${barre(e.finChoixA, (e.dureeChoix || 40000))}
+          <div class="affiches" tabindex="0" aria-label="Les thèmes">${L.map((x) => afficheTheme(x)).join('')}</div>
+          <div class="mini-themes">${L.map((x) => `<button data-a="theme-voir" data-id="${esc(x.id)}" class="${x.joue ? 'joue' : ''}" aria-label="${esc(x.nom)}">${img(x.image)}</button>`).join('')}</div>
+          <button class="bouton gros" data-a="theme" data-id="${esc(t.id)}">Je prends ce thème</button></div>`;
       }
-      return attente(`${nomDe(e.choisisseurId)} choisit le thème`, 'Regarde la télé.');
+      { const t = e.themes.find((x) => x.id === e.survol); return attente(`${nomDe(e.choisisseurId)} choisit le thème`, t ? 'Son doigt hésite…' : 'Regarde la télé.') + (t ? afficheTheme(t, 'visee seule', 'div') : ''); }
     case 'annonceManche':
       return `<span class="etiquette">Manche ${e.mancheIndex + 1} sur ${e.manches.length}</span><div class="affiche">${img(MANCHES[m.type])}</div><p class="grand jaune">${NOMS[m.type]}</p><p class="note">${REGLES[m.type]}</p>`;
     case 'mise': {
@@ -491,11 +471,11 @@ function rendre() {
   const ecran = $('#vue'), q_ = e.question, k = [e.phase, e.mancheIndex, q_ ? q_.uid : '', e.aide ? e.aide.n : '', e.phase === 'question' && (e.porteurId === pid) + '' + !!moi.elimine, e.phase === 'cadeau' && !!(e.cadeau && e.cadeau.ouvert), e.phase === 'mise' && `${!!(e.mises && e.mises[pid] != null)}${e.manche && e.manche.n}`].join('|'), neuf = k !== cleEcran;
   if (neuf) { ecran.replaceChildren(); ecran._h = null; }
   const places = moi.bazar && !neuf ? new Map([...ecran.querySelectorAll('.rep[data-choix]')].map((x) => [x.dataset.choix, x.getBoundingClientRect().top])) : null;
-  html(ecran, vue(e, moi)); poserCurseur();
+  html(ecran, vue(e, moi)); poserCurseur(); teindreFond(); if (e.phase !== 'choixTheme') survole = null; else if ($('.affiches')) majAffiches(neuf && 'net');
   if (places && places.size && !calme()) for (const x of ecran.querySelectorAll('.rep[data-choix]')) { const y = places.get(x.dataset.choix) - x.getBoundingClientRect().top; if (y) x.animate([{ transform: `translateY(${y}px)` }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.3,1.35,.5,1)' }); }
   if (neuf) { const premier = !cleEcran; cleEcran = k; ecran.classList.remove('entre', 'secoue', 'theme-pris'); void ecran.offsetWidth; ecran.classList.add('entre'); clearTimeout(finEntree); finEntree = setTimeout(() => ecran.classList.remove('entre'), 1000); if (!premier) arrivee(e, moi, ecran); }
   { const s = $('#tete .score'); if (s && !enBattle && scoreVu != null && scoreVu !== moi.score) { compter(s, scoreVu, moi.score, 800, (x) => x + ' pts'); s.classList.remove('monte', 'baisse'); void s.offsetWidth; s.classList.add(moi.score > scoreVu ? 'monte' : 'baisse'); } scoreVu = moi.score; }
-  html($('#pied'), pied(e, moi));
+  $('#pied').hidden = e.phase === 'choixTheme' && e.choisisseurId === pid; html($('#pied'), pied(e, moi));
   const gele = moi.gel > maintenant();
   $('#gel').hidden = !gele;
   if (gele) $('#gel-texte').textContent = 'Encore ' + Math.ceil((moi.gel - maintenant()) / 1000 * (e.vitesse || 1)) + ' secondes sans pouvoir répondre';
@@ -569,7 +549,8 @@ document.addEventListener('click', async (ev) => {
   switch (a) {
     case 'perso': choisirPerso(el.dataset.id); majFiche(); majApercu(true); break;
     case 'mode': changerMode(el.dataset.m); break;
-    case 'hasard': atelier.hasard(); if (apercu) apercu.tour = 0; vibrer(20); break;
+    case 'hasard': atelier.hasard(); if (cabine) cabine.tour = 0; if (!$('#creation').classList.contains('plein')) poserVue(vueAtelier = 'corps'); vibrer(20); break;
+    case 'grand': voirEnGrand(!$('#creation').classList.contains('plein')); vibrer(12); break;
     case 'reprendre': { const x = collection[Number(el.dataset.i)]; if (!x) break; const im = await dessinDe(x.dessin); atelier.ouvrir(x.creation, im); changerMode('atelier'); break; }
     case 'prenom': { const v = $('#nom2').value.replace(/\s+/g, ' ').trim(); if (!v) { $('#nom2').focus(); break; } $('#nom').value = v; $('#feuille').hidden = true; entrer(); break; }
     case 'perso-prec': changerPerso(-1); break;
@@ -586,7 +567,9 @@ document.addEventListener('click', async (ev) => {
     case 'aide': act('reglage', { aide: el.dataset.v === '1' }); break;
     case 'passer': act('passer'); break;
     case 'lancer': act('lancer'); break;
-    case 'theme': vibrer(25); el.classList.add('prise'); el.closest('#vue').classList.add('theme-pris'); act('theme', { themeId: el.dataset.id }).then((r) => { if (!r.ok) { el.classList.remove('prise'); $('#vue').classList.remove('theme-pris'); } }); break;
+    case 'theme': vibrer([25, 30, 25]); $('#vue').classList.add('theme-pris'); act('theme', { themeId: vise || el.dataset.id }).then((r) => { if (!r.ok) $('#vue').classList.remove('theme-pris'); }); break;
+    case 'theme-voir': if (el.dataset.id !== vise) { vise = el.dataset.id; majAffiches('doux'); } else if (el.classList.contains('affiche-theme')) vibrer(8); break;
+    case 'theme-hasard': { const L = [...document.querySelectorAll('.affiches > :not(:has(.joue))')].map((x) => x.dataset.id); if (L.length > 1) { let n; do n = L[Math.floor(Math.random() * L.length)]; while (n === vise); vise = n; vibrer([10, 40, 10, 40, 20]); majAffiches('doux'); } break; }
     case 'buzz': vibrer(40); { const z = el.closest('.zone-buzz'); if (z) { z.classList.remove('parti'); void z.offsetWidth; z.classList.add('parti'); } } act('buzz'); break;
     case 'buzzers': coffre.grille($('#feuille')); break;
     case 'buzzer': choisirBuzzer(el.dataset.id); document.querySelectorAll('.grille-buzzers button').forEach((b) => b.setAttribute('aria-pressed', b === el)); break;
@@ -626,20 +609,8 @@ document.addEventListener('pointerdown', (ev) => { const b = ev.target.closest('
 $('#feuille').addEventListener('click', (ev) => { if (ev.target.id === 'feuille') $('#feuille').hidden = true; });
 $('#nom').addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); $('#nom').blur(); } });
 
-// balayage gauche/droite sur le perso pour en changer
-let x0 = null;
-$('.scene-perso').addEventListener('touchstart', (ev) => { x0 = ev.touches[0].clientX; }, { passive: true });
-$('.scene-perso').addEventListener('touchend', (ev) => {
-  if (x0 == null || mode === 'atelier') return;
-  const dx = ev.changedTouches[0].clientX - x0; x0 = null;
-  if (Math.abs(dx) > 40) changerPerso(dx < 0 ? 1 : -1);
-}, { passive: true });
-
-// dans l'atelier, on fait tourner le personnage avec le doigt
-{ let d = null; const z = $('.scene-perso'); z.addEventListener('pointerdown', (e) => { if (mode === 'atelier' && !e.target.closest('button')) { d = [e.clientX, apercu ? apercu.tour : 0]; z.setPointerCapture(e.pointerId); } }); z.addEventListener('pointermove', (e) => { if (d && apercu) apercu.tour = d[1] + (e.clientX - d[0]) * 0.011; }); for (const n of ['pointerup', 'pointercancel']) z.addEventListener(n, () => { d = null; }); }
-
 // ---------------------------------------------------------------- démarrage
-$('[data-a="hasard"]').innerHTML = nu('banco') + 'Au hasard';
+$('[data-a="hasard"]').innerHTML = nu('banco'); $('[data-a="grand"]').innerHTML = nu('agrandir');
 $('.fleche.gauche').innerHTML = nu('gauche'); $('.fleche.droite').innerHTML = nu('droite'); $('#gel-icone').innerHTML = ic('gel');
 setInterval(rendre, 200);
 requestAnimationFrame(animerBarres);
@@ -653,6 +624,6 @@ if (pid) {
   if (r.ok) { coffre.garder(r.profil); brancher(); montrer('jeu'); }
   else { pid = null; mem.ecrire('guz-pid', null); montrer('creation'); }
 } else montrer('creation');
-window.guzPret = true;
+window.guzCabine = () => cabine; window.guzPret = true;
 
 if (location.hash === '#collection') coffre.ouvrir();

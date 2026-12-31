@@ -14,7 +14,7 @@ const { pochette, IMAGES } = require('./lib/pochettes');
 const { extrait, DUREE } = require('./lib/extraits');
 const deezer = require('./lib/deezer');
 const { creerProfils } = require('./lib/profils');
-const { ambianceDe } = require('./lib/ambiances');
+const { ambianceDe, deTheme } = require('./lib/ambiances');
 const voixEleven = require('./lib/voix-elevenlabs-poser');
 const { chargerManches } = require('./lib/manches');
 const { creerMaj } = require('./lib/mise-a-jour');
@@ -41,7 +41,7 @@ const ms = (s) => Math.max(15, Math.round((s * 1000) / VITESSE));
 // ---------------------------------------------------------------- règles
 const R = {
   maxJoueurs: 8,
-  intro: 11, choixTheme: 30,
+  intro: 11, choixTheme: 40,
   // la présentation d'Ève : durée maximale de chaque page (la télé passe à la suivante dès qu'Ève a fini de parler)
   aide: { bonjour: 11, telephone: 13, vitesse: 13, atouts: 14, programme: 12, danse: 11, fin: 8 },
   annonce: { chrono: 17, roquette: 19, tomates: 19, battle: 20, vraifaux: 17, image: 17, nombre: 18, mise: 18, ballon: 17, echo: 17, dessin: 19, quidenous: 17 }, scores: 8, lectureAudio: 1.5,
@@ -128,7 +128,10 @@ function imageTheme(t) {
   const nom = fs.existsSync(path.join(DOSSIER_PUBLIC, 'visuels', t.id + '.jpg')) ? t.id : t.pistes.length && !t.questions.length ? 'musique' : 'question';
   return '/visuels/' + encodeURIComponent(nom) + '.jpg';
 }
+const affiches = new Set((() => { try { return fs.readdirSync(path.join(DOSSIER_PUBLIC, 'visuels', 'a')).filter((f) => f.endsWith('.webp')).map((f) => f.slice(0, -5)); } catch { return []; } })());
+const teintesDe = (t) => { try { const x = deTheme({ ...t, nbAudio: t.pistes.length }); return [x.a, x.b]; } catch { return undefined; } };
 const themePublic = (t) => t && {
+  affiche: !t.couverture && affiches.has(t.id) ? '/visuels/a/' + encodeURIComponent(t.id) + '.webp' : undefined, teintes: teintesDe(t),
   image: imageTheme(t),
   id: t.id, nom: t.nom, emoji: t.emoji, couleur: t.couleur, description: t.description,
   ambiance: t.ambiance || undefined,
@@ -209,7 +212,7 @@ function etatPublic() {
     mancheIndex: etat.mancheIndex,
     manche: m && { type: m.type, n: m.n, total: m.total || 0, theme: themePublic(themes.find((t) => t.id === m.themeId)), fusees: m.fusees || 0 },
     ambiance: ambianceDe(etat.phase, m, m && themePublic(themes.find((t) => t.id === (montrerQ && q.themeId || m.themeId))), SAISON),
-    choisisseurId: etat.choisisseurId, finChoixA: etat.finChoixA, proposes: etat.phase === 'choixTheme' ? etat.proposes : undefined,
+    choisisseurId: etat.choisisseurId, finChoixA: etat.finChoixA, dureeChoix: ms(R.choixTheme), proposes: etat.phase === 'choixTheme' ? etat.proposes : undefined, survol: etat.phase === 'choixTheme' ? etat.survol : undefined,
     mises: m && m.type === 'mise' ? (['resultat'].includes(etat.phase) ? etat.mises : Object.fromEntries(Object.keys(etat.mises).map((k) => [k, true]))) : undefined, finMiseA: etat.phase === 'mise' ? etat.finMiseA : undefined, choixMises: R.mise.mises, tapisFaits: m && m.type === 'mise' ? m.tapis || [] : undefined,
     question: montrerQ ? Object.assign({
       uid: q.uid, n: q.n, total: q.total, type: q.type, texte: q.texte, choix: q.choix,
@@ -787,7 +790,7 @@ function mancheSuivante() {
   if (SANS_THEME.has(m.type)) return annoncer(m);                                   // ces manches ont leurs propres questions
   if (etat.mancheIndex === 0) etat.choisisseurId = meneur().id;
   else { const min = Math.min(...c.map((j) => j.score)); etat.choisisseurId = choisir(c.filter((j) => j.score === min)).id; }
-  etat.proposes = proposer(); etat.finChoixA = Date.now() + ms(R.choixTheme);
+  etat.proposes = proposer(); etat.survol = null; etat.finChoixA = Date.now() + ms(R.choixTheme);
   etat.phase = 'choixTheme';
   planifier(R.choixTheme, () => {
     const dispo = themesJouables();
@@ -1132,6 +1135,14 @@ function agir(m) {
       if (!chef || etat.phase !== 'final') return non('Pas maintenant.');
       retourAccueil();
       return oui();
+    case 'mesure': {                                      // la fluidité de l'image sur la télé, gardée sur ce PC pour savoir quoi régler (donnees/image.json)
+      if (!tv || MODE_TEST && process.env.GUZ_TEST !== 'ecrire') return oui();
+      const nb = (v) => (Number.isFinite(v) ? Math.round(v * 100) / 100 : null), t = { quand: new Date().toISOString(), carte: String(m.carte || '').slice(0, 120), qualite: String(m.qualite || '').slice(0, 10), fenetre: String(m.fenetre || '').slice(0, 20), finesse: nb(m.finesse), msParImage: nb(m.ms), msCarteGraphique: nb(m.gpu), phase: etat.phase, joueurs: etat.joueurs.length };
+      const f = path.join(DOSSIER_DONNEES, 'image.json'); fs.promises.readFile(f, 'utf8').then(JSON.parse).catch(() => []).then((L) => fs.promises.writeFile(f, JSON.stringify([...(Array.isArray(L) ? L : []), t].slice(-120), null, 1))).catch(() => {});
+      return oui(); }
+    case 'survol':                                        // celui qui choisit fait défiler les affiches : la télé et les autres téléphones montrent celle qu'il regarde
+      if (etat.phase !== 'choixTheme' || !j || etat.choisisseurId !== j.id || !themesJouables().some((t) => t.id === m.themeId)) return non('Pas maintenant.');
+      if (etat.survol !== m.themeId) { etat.survol = m.themeId; diffuser(); } return oui();
     case 'maj':                                           // la nouvelle version proposée sur la télé
       if (!tv || etat.phase !== 'accueil') return non('Seulement depuis la télé, avant une partie.');
       MAJ.installer(); return oui();

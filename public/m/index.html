@@ -4,47 +4,51 @@
 <meta charset="utf-8">
 <title>GUZ — ma manette</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<meta name="theme-color" content="#55585B">
+<meta name="theme-color" content="#120D2B">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="GUZ"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="/appli/icone-180.png"><link rel="icon" type="image/png" href="/appli/icone-192.png"><link rel="manifest" href="/appli/guz.webmanifest">
 <link rel="stylesheet" href="/commun/base.css">
 <link rel="stylesheet" href="/m/m.css">
 <link rel="stylesheet" href="/m/atelier.css">
 <link rel="stylesheet" href="/m/coffre.css">
+<link rel="stylesheet" href="/m/decor.css">
 </head>
 <body>
+<div id="fond" aria-hidden="true"><i class="lum"></i><i class="coeur"></i><i class="voile"></i></div>
 <div id="app">
 
-  <!-- création / modification du personnage -->
+  <!-- création / modification du personnage : la scène en grand, et une feuille par-dessus -->
   <section id="creation" hidden>
-    <div class="modes segment" role="radiogroup" aria-label="Choix du personnage"><button role="radio" data-a="mode" data-m="casting" aria-checked="true">Le casting</button><button role="radio" data-a="mode" data-m="atelier" aria-checked="false">Créer le mien</button></div>
-    <div class="intro-perso"><h1>Qui entre sur le plateau ?</h1><p>Choisis ton personnage et sa tenue.</p></div>
     <div class="scene-perso">
+      <div class="decor-perso" aria-hidden="true"><i class="lum"></i><i class="flou"></i><i class="coeur"></i></div>
       <canvas id="apercu" aria-hidden="true"></canvas>
       <button class="fleche gauche" data-a="perso-prec" aria-label="Personnage précédent"></button>
       <button class="fleche droite" data-a="perso-suiv" aria-label="Personnage suivant"></button>
-      <div class="de-scene"><button data-a="hasard"></button></div>
+      <div class="de-scene"><button data-a="hasard" aria-label="Un personnage au hasard"></button><button data-a="grand" aria-label="Voir en grand" aria-pressed="false"></button></div>
     </div>
-    <div id="portraits" class="portraits" role="radiogroup" aria-label="Personnage"></div>
-    <div id="atelier"></div>
-    <section class="section du-casting">
-      <h2>Caractère</h2>
-      <div class="trait-perso"><span id="atout-icone"></span><div><small id="perso-trait"></small><b id="perso-nom"></b><p><b id="atout-nom" style="display:inline;font-size:inherit;letter-spacing:0"></b> <span id="atout-desc"></span></p></div></div>
-    </section>
-    <section class="section profil-perso">
-      <h2>Profil</h2>
-      <label class="ligne"><span>Prénom</span><input id="nom" type="text" maxlength="12" autocomplete="off" autocapitalize="words" enterkeyhint="done" placeholder="Écris ton prénom"></label>
-    </section>
-    <section class="section">
-      <h2>Ton buzzer</h2>
-      <div id="mon-buzzer"></div>
-    </section>
-    <section class="section du-casting">
-      <h2>Tenue</h2>
-      <div id="couleurs" class="pastilles" role="radiogroup" aria-label="Couleur de la tenue"></div>
-      <div id="motifs" class="segment" role="radiogroup" aria-label="Style de tenue"></div>
-    </section>
-    <button id="entrer" class="bouton gros" data-a="entrer">Entrer sur le plateau</button>
+    <div class="barre-haut">
+      <div class="modes segment" role="radiogroup" aria-label="Choix du personnage"><button role="radio" data-a="mode" data-m="casting" aria-checked="true">Le casting</button><button role="radio" data-a="mode" data-m="atelier" aria-checked="false">Créer le mien</button></div>
+      <button class="valider" data-a="entrer">Entrer</button>
+    </div>
+    <div class="fiche-perso">
+      <div class="nom-scene"><h1 id="perso-nom"></h1><p id="perso-trait"></p></div>
+      <div id="portraits" class="portraits" role="radiogroup" aria-label="Personnage"></div>
+      <div id="atelier"></div>
+      <section class="section du-casting carte-atout"><span id="atout-icone"></span><p><b id="atout-nom"></b><span id="atout-desc"></span></p></section>
+      <section class="section profil-perso">
+        <label class="ligne"><span>Ton prénom</span><input id="nom" type="text" maxlength="12" autocomplete="off" autocapitalize="words" enterkeyhint="done" placeholder="Écris-le ici"></label>
+      </section>
+      <section class="section du-casting">
+        <h2>Ta tenue</h2>
+        <div id="couleurs" class="pastilles" role="radiogroup" aria-label="Couleur de la tenue"></div>
+        <div id="motifs" class="segment" role="radiogroup" aria-label="Style de tenue"></div>
+      </section>
+      <section class="section du-casting">
+        <h2>Ton buzzer</h2>
+        <div id="mon-buzzer"></div>
+      </section>
+    </div>
+    <div class="bas-creation"><button id="entrer" class="bouton gros" data-a="entrer">Entrer sur le plateau</button></div>
   </section>
 
   <!-- partie -->

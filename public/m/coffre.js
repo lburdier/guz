@@ -2,7 +2,7 @@
 import { ic, nu } from '/commun/icones.js';
 import { dessinBuzzer, unBuzzer } from '/commun/buzzers.js';
 import { creerSon } from '/tv/son.js';
-const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const esc = (s) => String(s).replace(/ ([?!:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ORDRE = ['legendaire', 'epique', 'rare', 'commun'];
 
 export function creerCoffre({ D, info = {}, mem, act, toast, monBuzzer, choisirBuzzer }) {
