@@ -495,6 +495,118 @@
   "soucoupeVide": [
    "Elle repart à vide. Mauvaise soirée pour la galaxie.",
    "Personne ! Ils vont se faire disputer en rentrant."
+  ],
+  "soucoupeArrive": [
+   "La voilà ! Elle cherche quelqu'un.",
+   "Elle ralentit… Ça sent pas bon.",
+   "Attention, elle descend !",
+   "Elle allume le rayon. Planquez-vous !",
+   "Chut ! Elle écoute.",
+   "On n'est pas seuls ce soir."
+  ],
+  "eveSoucoupe": [
+   "Retour sur Terre. Gentil de sa part.",
+   "Dix secondes à bord, et déjà de retour. Ils ont dû goûter.",
+   "Rien de cassé ? Dommage, on avait une assurance."
+  ],
+  "eveSoucoupeVide": [
+   "Personne à bord. Elle est vexée.",
+   "Elle repart bredouille. C'est long, pour rentrer."
+  ],
+  "feuAttend": [
+   "Attendez…",
+   "Pas bouger…",
+   "Doucement…",
+   "On respire…"
+  ],
+  "eveFeu": [
+   "Le vert, c'est le vert.",
+   "Un feu, une pédale. C'était pourtant clair.",
+   "Le code, c'est le code."
+  ],
+  "derbyDepart": [
+   "À vos marques… Cancanez !",
+   "Et c'est parti ! Enfin, ça se dandine.",
+   "Allez les canards !"
+  ],
+  "derbyCourse": [
+   "Plus vite ! On dirait ma tante à la plage !",
+   "Allez, allez, allez !",
+   "Ça pédale, ça pédale !",
+   "Un pied, l'autre pied ! C'est pas sorcier !"
+  ],
+  "eveDerby": [
+   "Fin de la course. Les pouces peuvent refroidir.",
+   "Un canard a gagné. La soirée est complète."
+  ],
+  "baratinEcrire": [
+   "Plus c'est gros, plus ça passe.",
+   "Écrivez proprement, on va tout lire.",
+   "Inventez ! Comme sur votre CV.",
+   "Encore un peu de temps pour mentir."
+  ],
+  "vestiaireRideau": [
+   "Rideau !",
+   "Et hop, on ferme !",
+   "Fini de regarder !"
+  ],
+  "vestiaireQuoi": [
+   "Alors, il manque quoi ?",
+   "Quelqu'un s'est servi. Mais dans quoi ?",
+   "Qu'est-ce qui a disparu ?"
+  ],
+  "defileCombien": [
+   "C'est fini. Alors, combien ?",
+   "Voilà. Votre chiffre, et on ne souffle pas."
+  ],
+  "pileCache": [
+   "Et maintenant, plus d'horloge.",
+   "Je cache. À vous de sentir.",
+   "Voilà. Débrouillez-vous."
+  ],
+  "ballonGonfle": [
+   "Encore un peu… Encore un peu…",
+   "Oh, ça couine. Ça couine beaucoup !",
+   "À votre place, moi, j'arrêterais. Ou pas.",
+   "Il devient transparent, là, non ?"
+  ],
+  "echoAVous": [
+   "À vous !",
+   "Allez-y, refaites-le !",
+   "C'est votre tour !"
+  ],
+  "dessinMilieu": [
+   "Moi, je vois un canard. Mais je vois toujours un canard.",
+   "C'est de l'art moderne, ou son doigt a glissé ?",
+   "Attendez, ça prend forme. Enfin, ça prend une forme.",
+   "Ne riez pas, y a du travail, là."
+  ],
+  "quidenousVote": [
+   "Votez franchement. De toute façon, ça va se voir.",
+   "Ne vous regardez pas comme ça, votez.",
+   "C'est anonyme. Enfin, jusqu'au prochain repas."
+  ],
+  "imageMilieu": [
+   "Ça se précise… Pas trop tôt.",
+   "Là, même mon oncle l'aurait.",
+   "Plissez les yeux, ça aide. Enfin, moi, ça m'aide."
+  ],
+  "nombreMilieu": [
+   "Au pif, c'est déjà une méthode.",
+   "Réglez, réglez. Personne ne regarde. Si, moi.",
+   "Un chiffre au hasard, ça reste un chiffre."
+  ],
+  "eveMise": [
+   "Petite mise, petite vie.",
+   "Misez avec le cœur. Enfin, avec le pouce.",
+   "Qui ose tout mettre ? Je regarde."
+  ],
+  "presse": [
+   "Dépêchez-vous !",
+   "Plus que quelques secondes !",
+   "Allez, on se décide !",
+   "Ça va sonner !",
+   "Vite, vite, vite !"
   ]
  },
  "aide": {

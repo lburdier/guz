@@ -358,3 +358,7 @@ body[data-phase="choixTheme"] #bulle { bottom: 7.6rem !important; }
 /* pendant une question, Guz parle tout en haut, à la place des pastilles : le grand mur reste lisible */
 body[data-phase="question"] #bulle, body[data-phase="reponseBuzz"] #bulle, body[data-phase="resultat"] #bulle, body[data-phase="cible"] #bulle, body[data-phase="transfert"] #bulle { top: 1.15rem !important; max-width: 40rem; }
 .meta { transition: opacity .2s; } body:is([data-phase="question"], [data-phase="reponseBuzz"], [data-phase="resultat"], [data-phase="cible"], [data-phase="transfert"]):has(#bulle:not([hidden])) .meta { opacity: 0; }
+/* une autre page mène l'émission : celle-ci se tait */
+#autre-page { position: fixed; inset: 0; z-index: 60; display: grid; place-content: center; justify-items: center; gap: 1.1rem; padding: 3rem; text-align: center; color: #fff; background: radial-gradient(circle at 50% 38%, #5a2fc4, #120a33 72%); }
+#autre-page b { font: 400 9rem/1 'Bagel Fat One', sans-serif; } #autre-page p { margin: 0; font-size: 1.7rem; font-weight: 560; letter-spacing: -.02em; }
+#autre-page button { margin-top: .6rem; padding: .95rem 2.2rem; border: 0; border-radius: 99px; font: 600 1.35rem/1 Inter, sans-serif; color: #1a1040; background: #fff; cursor: pointer; } #autre-page button:focus-visible { outline: .25rem solid #ffd23f; outline-offset: .25rem; }

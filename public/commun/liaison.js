@@ -9,7 +9,7 @@ const SILENCE = 3000, ATTENTE = [1200, 1200, 1800, 2600, 4000], ESSAIS = [1600, 
  * surCoupure(coupee, depuis) : la liaison vient de lâcher, ou de revenir ; battre : donner signe de vie au PC (les téléphones) ;
  * autres : { evenement: fonction }, pour les messages que tout le monde ne reçoit pas
  */
-export function creerLiaison({ pid, surEtat, surFx, surCoupure = () => {}, battre = false, autres = {} }) {
+export function creerLiaison({ pid, surEtat, surFx, surCoupure = () => {}, battre = false, autres = {}, suite = () => '' }) {
   let flux = null, signe = performance.now(), ecarts = [], decalage = Date.now() - performance.now(), etat = null, coupeeA = 0, pouls = false, dernierBattement = 0, relance = 0, tours = 0, recu = false, essai = 0;
   // l'heure du PC, et l'heure de la partie : la même, sauf en pause, où elle s'arrête
   const heure = () => performance.now() + decalage, maintenant = () => { const h = heure(); return etat && etat.pause ? Math.min(h, etat.pause.depuis) : h; };
@@ -20,7 +20,7 @@ export function creerLiaison({ pid, surEtat, surFx, surCoupure = () => {}, battr
 
   function brancher() {
     if (flux) flux.close(); clearTimeout(relance); signe = performance.now(); recu = false;
-    const f = flux = new EventSource(`/flux?pid=${encodeURIComponent(pid() || '')}&v=${VERSION}`), ecouter = (nom, fn) => f.addEventListener(nom, (ev) => { if (f !== flux) return; vivant(); fn(JSON.parse(ev.data)); });
+    const f = flux = new EventSource(`/flux?pid=${encodeURIComponent(pid() || '')}&v=${VERSION}${suite()}`), ecouter = (nom, fn) => f.addEventListener(nom, (ev) => { if (f !== flux) return; vivant(); fn(JSON.parse(ev.data)); });
     ecouter('etat', (e) => {
       accorder(e.maintenant); const p = etat; if (!e.themes) e.themes = p ? p.themes : []; if (!e.historique) e.historique = p ? p.historique : null; pouls = !!e.pouls; etat = e; surEtat(p, e);
     });
@@ -46,7 +46,8 @@ export function creerLiaison({ pid, surEtat, surFx, surCoupure = () => {}, battr
   addEventListener('online', () => { if (flux) brancher(); });
 
   /** une action part avec une clé : si le wifi perd la réponse, on renvoie, et le PC ne la compte qu'une fois. L'heure du doigt voyage avec. */
-  async function agir(a, extra, { patient = true, delai = 0 } = {}) {
+  async function agir(a, extra, { patient = true, delai = 0, force = false } = {}) {
+    if (api.enVeille && !force) return { ok: false, veille: true };                      // une autre page mène l'émission
     const corps = JSON.stringify(Object.assign({ pid: pid(), a, k: cle(), t: Math.round(heure()), v: VERSION }, extra));
     for (let i = 0; ; i++) {
       const c = new AbortController(), m = setTimeout(() => c.abort(), delai || ESSAIS[i]);
@@ -55,6 +56,6 @@ export function creerLiaison({ pid, surEtat, surFx, surCoupure = () => {}, battr
       finally { clearTimeout(m); }
     }
   }
-  const api = { brancher, agir, heure, maintenant, trajet: 0, fermer() { if (flux) flux.close(); flux = null; clearTimeout(relance); }, essai(e) { this.fermer(); etat = e; decalage = Date.now() - performance.now(); }, get relie() { return !!flux && flux.readyState === 1 && !coupeeA; }, get etat() { return etat; } };
+  const api = { brancher, agir, heure, maintenant, trajet: 0, enVeille: false, fermer() { if (flux) flux.close(); flux = null; clearTimeout(relance); }, essai(e) { this.fermer(); etat = e; decalage = Date.now() - performance.now(); }, get relie() { return !!flux && flux.readyState === 1 && !coupeeA; }, get etat() { return etat; } };
   return api;
 }

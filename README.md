@@ -10,7 +10,7 @@ Un quiz de salon pour 1 à 8 joueurs. La télé affiche un plateau de jeu télé
 
 | À télécharger | Pour l'installer |
 |---|---|
-| **[Le jeu pour Windows](https://github.com/lburdier/guz/releases/latest/download/GUZ-Windows.zip)** (390 Mo) | Décompresse le fichier, ouvre le dossier `GUZ` et double-clique sur `Lancer-GUZ.bat`. Rien d'autre à installer. |
+| **[Le jeu pour Windows](https://github.com/lburdier/guz/releases/latest/download/GUZ-Windows.zip)** (500 Mo) | Décompresse le fichier, ouvre le dossier `GUZ` et double-clique sur `Lancer-GUZ.bat`. Rien d'autre à installer. |
 | **[L'appli Android](https://github.com/lburdier/guz/releases/latest/download/GUZ.apk)** (31 Mo) | Ouvre le fichier sur ton téléphone. C'est la manette, et la collection en 3D à montrer partout. Facultative : on peut jouer avec le navigateur du téléphone. |
 
 Toutes les versions, avec leurs nouveautés : [versions publiées](https://github.com/lburdier/guz/releases).
@@ -95,7 +95,7 @@ Le plus simple reste un câble HDMI entre le PC et la télé. Par le wifi : inst
 - 20 personnages, chacun avec sa voix, ses répliques et un atout à jouer une fois par partie. On peut aussi créer le sien sur le téléphone : il est en grand sur son podium, on le tourne et on s'en approche avec les doigts.
 - 34 thèmes : culture générale, cinéma, jeux vidéo, mangas, foot, drapeaux, rébus en émojis, code de la route, recettes, actu, Noël, Nouvel An, blind tests…
 - 713 questions, avec des réponses fausses tirées au hasard à chaque partie, plus 86 vrai ou faux, 298 images mystère, 52 nombres à deviner, 111 mots à dessiner, 74 votes et 50 questions improbables pour Le Baratin.
-- 2 293 phrases dites par Guz, Ève et les personnages.
+- 2 454 phrases dites par Guz, Ève et les personnages.
 - 12 buzzers et 16 danses.
 - Un décor qui change avec le thème et la saison, et un compte à rebours le 31 décembre.
 

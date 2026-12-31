@@ -252,6 +252,13 @@ function diffuser() {
 const regards = new Set(), ecransTele = new Map(), ECRANS = ['mur', 'dalles', 'bandeau'];
 function compterRegards(neuf) { for (const p of [...regards]) if (![...flux].some((f) => f.pid === p)) regards.delete(p); const d = paquet('regards', { n: regards.size, neuf: !!neuf }); for (const f of flux) if (f.pid === 'tv') ecrire(f, d); }
 function raconter(texte) { const d = 'event: scene\ndata: ' + texte + '\n\n'; for (const f of flux) if (regards.has(f.pid)) ecrire(f, d); }
+// Une seule page mène l'émission sur la télé. On choisit celle qu'on voit ; à égalité, la dernière ouverte. Les autres se taisent (tv.js, « regie »).
+const pages = new Map(); let meneuse = '';
+function placerPage(page, vue, ici) { if (!page) return; const p = pages.get(page) || { t: Date.now() }; if (ici || (vue && p.vue === false)) p.t = Date.now(); p.vue = vue; pages.set(page, p); setImmediate(regie); }
+function regie() {
+  const L = [...flux].filter((f) => f.pid === 'tv' && f.page), la = new Set(L.map((f) => f.page)); for (const k of pages.keys()) if (!la.has(k) && Date.now() - pages.get(k).t > 60000) pages.delete(k); if (!L.length) return;
+  const note = (f) => { const p = pages.get(f.page) || {}; return (p.vue ? 1e14 : 0) + (p.t || 0); }; meneuse = L.reduce((a, b) => (note(b) > note(a) ? b : a)).page; for (const f of L) { const oui = f.page === meneuse; if (f.mene !== oui) { f.mene = oui; ecrire(f, paquet('regie', { oui })); } }
+}
 // un battement par seconde : la télé et les téléphones savent tout de suite que la liaison est coupée, et gardent la même heure que ce PC
 setInterval(() => { if (flux.size) envoyer('pouls', { t: Date.now(), r: revision }); }, POULS).unref();
 // les derniers effets sont numérotés pour Unreal, qui les lit par /api/etat?depuis=N
@@ -1265,6 +1272,7 @@ function agir(m) {
       const nb = (v) => (Number.isFinite(v) ? Math.round(v * 100) / 100 : null), t = { quand: new Date().toISOString(), carte: String(m.carte || '').slice(0, 160), qualite: String(m.qualite || '').slice(0, 10), fenetre: String(m.fenetre || '').slice(0, 20), finesse: nb(m.finesse), msParImage: nb(m.ms), msCarteGraphique: nb(m.gpu), phase: etat.phase, joueurs: etat.joueurs.length };
       const f = path.join(DOSSIER_DONNEES, 'image.json'); fs.promises.readFile(f, 'utf8').then(JSON.parse).catch(() => []).then((L) => fs.promises.writeFile(f, JSON.stringify([...(Array.isArray(L) ? L : []), t].slice(-120), null, 1))).catch(() => {});
       return oui(); }
+    case 'regie': if (!tv) return non(); placerPage(String(m.page || '').slice(0, 12), !!m.vue, !!m.ici); return oui();
     case 'survol':                                        // celui qui choisit fait défiler les affiches : la télé et les autres téléphones montrent celle qu'il regarde
       if (etat.phase !== 'choixTheme' || !j || etat.choisisseurId !== j.id || !themesJouables().some((t) => t.id === m.themeId)) return non('Pas maintenant.');
       if (etat.survol !== m.themeId) { etat.survol = m.themeId; diffuser(); } return oui();
@@ -1366,12 +1374,13 @@ const serveur = http.createServer((req, res) => {
     req.socket.setNoDelay(true);
     const f = { res, pid, v: url.searchParams.get('v') || '', vu: Date.now(), tout: false };
     flux.add(f);
+    if (pid === 'tv') { f.page = (url.searchParams.get('page') || '').slice(0, 12); placerPage(f.page, url.searchParams.get('vue') !== '0', false); }
     if (pid === 'tv' && etat.phase === 'accueil') rechargerThemes();
     if (joueur(pid)) joueur(pid).sursis = 0;
     if (pid === 'tv') setImmediate(() => compterRegards(true));
     if (!presence()) { if (pid === 'tv') diffuser(); else { ecrire(f, paquet('etat', etatPublic())); f.tout = true; } }      // un téléphone qui se rebranche ne dérange pas les autres
     req.on('close', () => {
-      flux.delete(f); if (regards.has(pid)) setTimeout(compterRegards, 4000); const j = joueur(pid); if (!j || !j.connecte || [...flux].some((x) => x.pid === pid)) return;
+      flux.delete(f); if (pid === 'tv' && f.page) setTimeout(regie, 3500); if (regards.has(pid)) setTimeout(compterRegards, 4000); const j = joueur(pid); if (!j || !j.connecte || [...flux].some((x) => x.pid === pid)) return;
       j.sursis = Date.now() + ms(2.5); setTimeout(presence, ms(2.5) + 20);                                    // une coupure de deux secondes ne compte pas
     });
     return;

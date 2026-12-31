@@ -161,7 +161,10 @@ export function creerSon(saison = 'aucune') {
     morceau(nom).then((m) => { if (!m || !L.veut || L.src) return; const src = ctx.createBufferSource(), g = ctx.createGain(); src.buffer = m.b; src.loop = true; if (m.i.duree && !m.i.fondu) { src.loopEnd = Math.min(m.b.duration, m.i.duree); } L.k = m.k || 1; g.gain.value = 0.0001; g.gain.setTargetAtTime(L.vol * L.k, ctx.currentTime, t / 3); src.connect(g); g.connect(fond); src.start(); L.src = src; L.g = g; });
   }
   // un son joué une fois ; `sinon` : le petit synthé, tant que le fichier n'est pas là
-  function coup(nom, vol = 1, sinon = null, dest = null) { if (!ctx || muet) return; let pret_ = false; const p = morceau(nom); p.then((m) => { if (pret_) return; pret_ = true; if (!m) { if (sinon) sinon(); return; } const src = ctx.createBufferSource(), g = ctx.createGain(); src.buffer = m.b; g.gain.value = vol * (m.k || 1); src.connect(g); g.connect(dest || maitre); src.start(); }); setTimeout(() => { if (!pret_ && sinon) { pret_ = true; sinon(); } }, 160); }
+  let jingle = null;
+  /** le jingle en cours s'efface : la musique qui arrive ne joue pas par-dessus */
+  function finirJingle(t = 0.6) { const J = jingle; jingle = null; if (!J || !ctx) return; J.g.gain.setTargetAtTime(0, ctx.currentTime, t / 3); try { J.src.stop(ctx.currentTime + t * 1.6); } catch { /* déjà fini */ } }
+  function coup(nom, vol = 1, sinon = null, dest = null) { if (!ctx || muet) return; let pret_ = false; const p = morceau(nom); p.then((m) => { if (pret_) return; pret_ = true; if (!m) { if (sinon) sinon(); return; } const src = ctx.createBufferSource(), g = ctx.createGain(); src.buffer = m.b; g.gain.value = vol * (m.k || 1); src.connect(g); g.connect(dest || maitre); src.start(); if (dest === jingles) jingle = { src, g }; }); setTimeout(() => { if (!pret_ && sinon) { pret_ = true; sinon(); } }, 160); }
   // la soucoupe : un bourdon qui ondule tant qu'elle est là, un sifflement qui monte quand elle vise, un accord de scie musicale quand elle tire
   let bourdon = null;
   fx.ovni = (oui) => {
@@ -263,7 +266,11 @@ export function creerSon(saison = 'aucune') {
   }
   /** minuit : l'air qu'on chante en se prenant par la main ; rend de quoi l'arrêter en douceur */
   function minuit() { let s = null, g = null, fini = false; const avant = joue && [joue, force]; fondSonore(null, 0, 0.4); enFete = true; attente = avant; morceau('minuit').then((m) => { if (!m || fini || !ctx || muet) return; s = ctx.createBufferSource(); g = ctx.createGain(); s.buffer = m.b; g.gain.value = 0.95; s.connect(g); g.connect(etouffe); s.start(); }); return (t = 2) => { if (fini) return; fini = true; enFete = false; if (attente) fondSonore(attente[0], attente[1], 1.8); attente = null; if (s) { g.gain.setTargetAtTime(0, ctx.currentTime, t / 3); try { s.stop(ctx.currentTime + t * 2); } catch { /* déjà finie */ } } }; }
-  function couper(oui) { if (oui) patienter(false); muet = oui; if (maitre) maitre.gain.value = oui ? 0 : 0.9; audio.volume = oui ? 0 : 1; }
+  let voulu = false, veille = false;
+  function taire() { const oui = voulu || veille; if (oui) patienter(false); muet = oui; if (maitre) maitre.gain.value = oui ? 0 : 0.9; audio.volume = oui ? 0 : 1; }
+  function couper(oui) { voulu = oui; taire(); }
+  /** cette page n'est plus celle qui mène l'émission : silence complet, sans toucher au réglage du son */
+  function veiller(oui) { if (veille === !!oui) return; veille = !!oui; taire(); if (veille) { finirJingle(0.1); audio.pause(); } }
 
-  return { recharger() { catalogue = lireCatalogue(); catalogue.then((C) => { for (const [n, m] of [...morceaux]) m.then((x) => { if (C[n] && (!x || x.i.url !== C[n].url)) { morceaux.delete(n); if (boucles.has(n)) { const L = boucles.get(n); if (L.src) { boucle(n, false); boucle(n, true, 0.8); } } } }); }); }, ctx: () => ctx, sortie: () => parole || maitre, public: public_, fond: fondSonore, niveau, presser, preparerFond, suivante, minuit, finale: () => sortieFinale, baisser, debloquer, preparer, ouvertureTv, geler, pret, fx, ambiance, preparerExtrait, jouerExtrait, pauseExtrait, reprendreExtrait, arreterExtrait, volumeExtrait, spectre, couper, estMuet: () => muet, relancerAmbiance() { if (joue && ctx) boucle(joue, true, 0.72); }, joue: () => joue };
+  return { recharger() { catalogue = lireCatalogue(); catalogue.then((C) => { for (const [n, m] of [...morceaux]) m.then((x) => { if (C[n] && (!x || x.i.url !== C[n].url)) { morceaux.delete(n); if (boucles.has(n)) { const L = boucles.get(n); if (L.src) { boucle(n, false); boucle(n, true, 0.8); } } } }); }); }, ctx: () => ctx, sortie: () => parole || maitre, public: public_, fond: fondSonore, niveau, presser, preparerFond, suivante, minuit, finale: () => sortieFinale, baisser, debloquer, preparer, ouvertureTv, geler, pret, fx, ambiance, preparerExtrait, jouerExtrait, pauseExtrait, reprendreExtrait, arreterExtrait, volumeExtrait, spectre, couper, veiller, finirJingle, estMuet: () => muet, relancerAmbiance() { if (joue && ctx) boucle(joue, true, 0.72); }, joue: () => joue };
 }

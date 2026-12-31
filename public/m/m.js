@@ -370,10 +370,10 @@ function vue(e, moi) {
 }
 // le Juste Nombre : le curseur garde sa place même quand l'écran se redessine
 let curseur = null, pari = null, presente = false;                              // presente : pendant l'intro, la caméra est sur moi
-const milieu = (n) => n.min + Math.round((n.max - n.min) / 2 / n.pas) * n.pas;
-function poserCurseur() { const c = $('#curseur'), o = $('#mon-nombre'); if (!c || !curseur) return; if (document.activeElement !== c || Number(c.value) !== curseur.v) c.value = curseur.v; const t = nombreFr(curseur.v, curseur.n); if (o.textContent !== t) o.textContent = t; }
-document.addEventListener('input', (ev) => { if (ev.target.id === 'curseur' && curseur) { curseur.v = Number(ev.target.value); poserCurseur(); } });
-function decaler(s) { if (!curseur) return; const n = curseur.n; curseur.v = Math.max(n.min, Math.min(n.max, Number((curseur.v + s * n.pas).toFixed(4)))); vibrer(8); poserCurseur(); }
+function poserCurseur() { const c = $('#curseur'), o = $('#mon-nombre'); if (!c || !curseur) return; if (document.activeElement !== c || Number(c.value) !== curseur.v) c.value = curseur.v; const t = curseur.touche ? nombreFr(curseur.v, curseur.n) : '?'; if (o.textContent !== t) o.textContent = t; }
+const toucherCurseur = () => { const neuf = !curseur.touche; curseur.touche = true; poserCurseur(); if (neuf) rendre(); };
+document.addEventListener('input', (ev) => { if (ev.target.id === 'curseur' && curseur) { curseur.v = Number(ev.target.value); toucherCurseur(); } });
+function decaler(s) { if (!curseur) return; const n = curseur.n; curseur.v = Math.max(n.min, Math.min(n.max, Number((curseur.v + s * n.pas).toFixed(4)))); vibrer(8); toucherCurseur(); }
 function resultatNombre(q, r, x) {
   const vrai = `<p class="note">C'était <b>${esc(nombreFr(r.valeur, q.nombre))}</b>${x && x.valeur != null ? `, tu as dit ${esc(nombreFr(x.valeur, { ...q.nombre, unite: '' }))}` : ''}.</p>` + (r.info ? `<p class="note">${esc(r.info)}</p>` : '');
   if (!x || x.valeur == null) return '<p class="grand rouge">Trop tard</p>' + vrai;
@@ -429,8 +429,8 @@ function scene_(e, moi) {
       const entete = `<span class="etiquette">${NOMS[m.type]}${q.total && m.type !== 'battle' ? ', question ' + q.n + ' sur ' + q.total : ''}</span>`;
       if (q.epreuve) { const mien = envoi && envoi.uid === q.uid ? envoi.choix : -1; if (q.epreuve.type !== 'defile' || !ouvert) return epreuves.question(e, moi, entete + (SANS_BARRE.has(q.epreuve.type) || (!ouvert && ['defile', 'vestiaire', 'derby'].includes(q.epreuve.type)) ? '' : barre(q.finA, q.duree)), mien, (actifs) => reponses(q, moi, actifs, mien)); }
       if (m.type === 'nombre' || m.type === 'defile') {
-        const n = q.nombre, fait = !!e.repondu[pid] || (envoi && envoi.uid === q.uid); if (!curseur || curseur.uid !== q.uid) curseur = { uid: q.uid, v: m.type === 'defile' ? Math.round(n.max * 0.4) : milieu(n), n };
-        return entete + barre(q.finA, q.duree) + `<p class="intitule">${esc(q.texte)}</p><output class="mon-nombre" id="mon-nombre"></output><div class="reglette"><button data-a="moins" aria-label="Moins" ${fait ? 'disabled' : ''}>−</button><input type="range" id="curseur" min="${n.min}" max="${n.max}" step="${n.pas}" aria-label="Ton nombre" ${fait ? 'disabled' : ''}><button data-a="plus" aria-label="Plus" ${fait ? 'disabled' : ''}>+</button></div><div class="bornes"><span>${esc(nombreFr(n.min, n))}</span><span>${esc(nombreFr(n.max, n))}</span></div><button class="bouton gros rouge" data-a="estimer" ${ouvert && !fait ? '' : 'aria-disabled="true"'}>${fait ? 'C\'est envoyé' : ouvert ? 'Valider mon nombre' : 'Prépare-toi…'}</button>` + (moi.espion && e.vus ? `<p class="note">Les autres : ${e.joueurs.filter((j) => j.id !== pid && e.vus[j.id] != null).map((j) => `${esc(j.nom)} <b>${esc(nombreFr(e.vus[j.id], { ...n, unite: '' }))}</b>`).join(', ') || 'personne pour l\'instant'}</p>` : '');
+        const n = q.nombre, fait = !!e.repondu[pid] || (envoi && envoi.uid === q.uid); if (!curseur || curseur.uid !== q.uid) curseur = { uid: q.uid, v: n.min, n, touche: false };      // il part du minimum, et il faut le bouger : sinon la position de départ pourrait être la bonne réponse
+        return entete + barre(q.finA, q.duree) + `<p class="intitule">${esc(q.texte)}</p><output class="mon-nombre" id="mon-nombre"></output><div class="reglette"><button data-a="moins" aria-label="Moins" ${fait ? 'disabled' : ''}>−</button><input type="range" id="curseur" min="${n.min}" max="${n.max}" step="${n.pas}" aria-label="Ton nombre" ${fait ? 'disabled' : ''}><button data-a="plus" aria-label="Plus" ${fait ? 'disabled' : ''}>+</button></div><div class="bornes"><span>${esc(nombreFr(n.min, n))}</span><span>${esc(nombreFr(n.max, n))}</span></div><button class="bouton gros rouge" data-a="estimer" ${ouvert && !fait && curseur.touche ? '' : 'aria-disabled="true"'}>${fait ? 'C\'est envoyé' : !ouvert ? 'Prépare-toi…' : curseur.touche ? 'Valider mon nombre' : 'Règle ton nombre'}</button>` + (moi.espion && e.vus ? `<p class="note">Les autres : ${e.joueurs.filter((j) => j.id !== pid && e.vus[j.id] != null).map((j) => `${esc(j.nom)} <b>${esc(nombreFr(e.vus[j.id], { ...n, unite: '' }))}</b>`).join(', ') || 'personne pour l\'instant'}</p>` : '');
       }
       if (COLLECTIF.has(m.type)) {
         if (m.type === 'battle' && moi.elimine) return attente('Tu es éliminé', 'Encourage les autres. Ou siffle-les.');
@@ -780,7 +780,7 @@ async function agir(el, appui) {
     }
     case 'miser': { if (el.getAttribute('aria-disabled') === 'true') { nonNon(el); break; } const v = el.dataset.v; pari = { v }; sons.S.jeton(v === 'tapis'); const r = await act('miser', { mise: v === 'tapis' ? v : Number(v) }); if (!r.ok) pari = null; break; }
     case 'estimer': {
-      const q = etat && etat.question; if (!q || !curseur || etat.repondu[pid] || (envoi && envoi.uid === q.uid)) break; if (maintenant() < q.ouvreA) { vibrer(12); nonNon(el); break; }
+      const q = etat && etat.question; if (!q || !curseur || etat.repondu[pid] || (envoi && envoi.uid === q.uid)) break; if (maintenant() < q.ouvreA || !curseur.touche) { vibrer(12); nonNon(el); break; }
       envoi = { uid: q.uid, choix: -1 }; const r_ = act('estimer', { valeur: curseur.v }); sons.S.choisi(); setTimeout(() => sons.S.buzzer(monBuzzer(), true), 30); rendre(); const r = await r_; if (!r.ok) { envoi = null; rendre(); } break;
     }
     case 'cibler': if (appui && performance.now() - ecranDepuis < 260) break; act('cibler', { cibleId: el.dataset.id }); sons.S.choisi(); break;

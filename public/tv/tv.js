@@ -13,6 +13,7 @@ import { creerLiaison } from '/commun/liaison.js';
 import { creerAntenne } from '/tv/antenne.js';
 import { fondDe } from '/tv/musiques.js';
 import { creerIntro } from '/tv/intro.js';
+import { creerDirect } from '/tv/direct.js';
 import { creerSix, estSix, NOMS6, ICONES6, SANS_CHRONO } from '/tv/epreuves2.js';
 import * as ouverture from '/tv/ouverture.js';
 import { aJour } from '/commun/version.js';
@@ -80,8 +81,16 @@ if (document.fonts) {
 
 let adresseVue = false, minuterieAdresse = null;       // l'adresse du PC reste cachée ; la touche A la montre quinze secondes
 let etat = null, ouvert = false, iAdresse = 0, minuterieExtrait = null, dernierTic = 0, dernierEchap = 0, aLHeure = 0;
+// Une seule page mène l'émission. Avec deux onglets ouverts, tout jouerait en double : la musique, les voix, et la carte graphique dessinerait deux plateaux.
+const PAGE = Math.random().toString(36).slice(2, 10); let ecranVeille = null;
+function regie(oui) {
+  if (liaison.enVeille === !oui) return; liaison.enVeille = !oui; son.veiller(!oui); plateau.pause = !oui; if (!oui) { voix.taire('plateau'); voix.taire('joueurs'); }
+  if (oui) { if (ecranVeille) ecranVeille.remove(); ecranVeille = null; son.relancerAmbiance(); rendre(); return; }
+  ecranVeille = document.createElement('div'); ecranVeille.id = 'autre-page'; ecranVeille.innerHTML = '<b>GUZ</b><p>Le jeu est ouvert dans une autre fenêtre.</p><button type="button">Continuer ici</button>'; ecranVeille.querySelector('button').onclick = () => liaison.agir('regie', { page: PAGE, vue: 1, ici: 1 }, { force: true }); document.body.append(ecranVeille);
+}
+document.addEventListener('visibilitychange', () => { liaison.agir('regie', { page: PAGE, vue: document.hidden ? 0 : 1 }, { force: true, patient: false }); });
 const liaison = creerLiaison({
-  pid: () => 'tv', surFx: (f) => surFx(f), surCoupure: (oui) => { antenne.coupure(oui); }, autres: { regards: (x) => { if (temoin) temoin.regards(x.n, x.neuf); } },
+  pid: () => 'tv', surFx: (f) => surFx(f), surCoupure: (oui) => { antenne.coupure(oui); }, autres: { regards: (x) => { if (temoin) temoin.regards(x.n, x.neuf); }, regie: (x) => regie(!!x.oui) }, suite: () => `&page=${PAGE}&vue=${document.hidden ? 0 : 1}`,
   surEtat(p, e) {
     etat = e; regieLa.ok(); if (p && p.version && e.version && p.version !== e.version) { location.reload(); return; }          // le jeu vient d'être mis à jour
     if (p && p.voix !== e.voix) { voix.recharger(); if (!e.installation) son.recharger(); }          // les voix ElevenLabs viennent d'arriver
@@ -514,7 +523,7 @@ let finMinuit = null; const arreterMinuit = () => { if (finMinuit) finMinuit(2);
 let echos = [];                                                                 // les notes de l'écho, programmées à l'avance
 function resultatEpreuve(e, V_) {
   const q = e.question, r = e.resultat, E = q.epreuve, L = Object.entries(r.resultats), bons = L.filter(([, x]) => x.ok).map(([id]) => id), ici = () => etat.phase === 'resultat' && etat.question && etat.question.uid === q.uid, apres = (ms, fn) => setTimeout(() => { if (ici()) fn(); }, ms / V_);
-  const gains = (ms) => L.forEach(([id, x], i) => { if (x.gain) apres(ms + 90 * i, () => pop(id, (x.gain > 0 ? '+' : '') + x.gain, x.gain > 0 ? 'bon' : 'moins')); }), dit = (R, delai, limite = 2200) => commenter(R, { duree: r.duree, delai: delai / V_, limite: limite / V_, ms: 3200 / V_ });
+  const gains = (ms) => L.forEach(([id, x], i) => { if (x.gain) apres(ms + 90 * i, () => pop(id, (x.gain > 0 ? '+' : '') + x.gain, x.gain > 0 ? 'bon' : 'moins')); }), dit = (R, delai, limite = 2200, qui = 'Guz') => commenter(R, { duree: r.duree, delai: delai / V_, limite: limite / V_, ms: 3200 / V_, qui });
   son.niveau(0.2); son.reprendreExtrait(); plateau.photos(bons.length ? 1.1 : 0.1); const lumiere = () => { plateau.eclairage(bons.length ? 'bon' : 'faux', 6); apres(2300, () => plateau.eclairage('jeu', 1.6)); };
   if (estSix(q)) { six.verdict(e, V_, { L, gains, dit, lumiere, apres }); return; }
   if (r.epreuve === 'ballon') {
@@ -533,15 +542,16 @@ function resultatEpreuve(e, V_) {
     plateau.sequence([[(t + 250) / V_, () => (elus.length ? plateau.coupeGroupe(elus[0]) : plateau.plan('mur', { direct: true }))], [(t + 2500) / V_, () => (elus.length ? plateau.planJoueur(elus[0], { bas: true }) : plateau.coupeGroupe(null))]]);
   }
 }
-const six = creerSix({ etat: () => etat, maintenant, nomDe, son, plateau, voix, pop, REPLIQUES, tirer, insecable });
+const direct = creerDirect({ etat: () => etat, maintenant, voix, plateau, tirer, REPLIQUES });
+const six = creerSix({ etat: () => etat, maintenant, nomDe, son, plateau, voix, pop, REPLIQUES, tirer, insecable, glisser: direct.glisser });
 plateau.surSoucoupe = (quoi) => (quoi === 'avale' ? son.fx.ovniAvale() : son.fx.ovniRend());
-const intro = creerIntro({ plateau, son, voix, dire, tirer, REPLIQUES, act, D, esc, persoDe, etat: () => etat, attendre, lecture, calme: matchMedia('(prefers-reduced-motion: reduce)').matches, unBuzzer: (id) => D.buzzers.find((x) => x.id === id) });
+const intro = creerIntro({ plateau, son, voix, dire, tirer, REPLIQUES, act, D, esc, persoDe, etat: () => etat, attendre, lecture, calme: matchMedia('(prefers-reduced-motion: reduce)').matches, unBuzzer: (id) => D.buzzers.find((x) => x.id === id), replique: (id) => replique(id, 'entre', 380) });
 const entreesPretes = new Set(), seriesDites = new Map();                                                    // trois bonnes réponses d'affilée, puis cinq : on le dit une fois, pas à chaque question
 let tension = false;                                                             // les cinq dernières secondes : la salle s'assombrit et retient son souffle
 /** la pause : le son s'arrête net, l'image continue de vivre derrière ; à la reprise, tout repart où ça en était */
 function surPause(p, e) {
-  if (!ouvert) return; clearTimeout(minuterieExtrait); intro.figer(!!e.pause); if (e.pause) { son.geler(true); echos.forEach(clearTimeout); echos = []; six.arreter(); return; }
-  son.geler(false); const q = e.question; if (e.phase !== 'question' || !q) return;
+  if (!ouvert) return; clearTimeout(minuterieExtrait); intro.figer(!!e.pause); if (e.pause) { son.geler(true); echos.forEach(clearTimeout); echos = []; six.arreter(); direct.arreter(); return; }
+  son.geler(false); const q = e.question; if (e.phase !== 'question' || !q) return; direct.programmer(e);
   if (estSix(q)) { six.programmer(q, e.vitesse); plateau.realiser({ v: e.vitesse, genre: q.epreuve.type === 'soucoupe' ? 'soucoupe' : 'image', mur: six.mur(q) }); } if (q.epreuve && q.epreuve.type === 'echo' && maintenant() < q.ouvreA) jouerEcho(q); if (q.type === 'audio' && maintenant() < q.ouvreA) programmerExtrait(q);
 }
 /** les notes sonnent en même temps que les lumières */
@@ -579,11 +589,11 @@ function entrerPhase(e, nouvelleQ, avant = null) {
       break;
     case 'mise': {
       const i = (m.n || 0);
-      plateau.sequence([[0, () => plateau.plan(plateau.general(), { direct: true })], [3200 / V_, () => plateau.coupeGroupe(null)]]); plateau.eclairage('mise'); plateau.public('suspense', 1, 0); plateau.ambiance = 0.42; plateau.eteindreDomes(); son.arreterExtrait(); son.fond(fondDe(e), 0.58); if (i) son.fx.carte(); dire(null);
+      plateau.sequence([[0, () => plateau.plan(plateau.general(), { direct: true })], [3200 / V_, () => plateau.coupeGroupe(null)]]); plateau.eclairage('mise'); plateau.public('suspense', 1, 0); plateau.ambiance = 0.42; plateau.eteindreDomes(); son.arreterExtrait(); son.fond(fondDe(e), 0.58); if (i) son.fx.carte(); dire(null); direct.mise(e);
       break;
     }
     case 'question': {
-      const ep = q.epreuve; plateau.sequence([]); echos.forEach(clearTimeout); echos = []; if (estSix(q)) six.programmer(q, e.vitesse); else six.arreter(); plateau.ambiance = q.type === 'audio' ? 0.4 : 0.16; dire(null); plateau.public('calme', 0, 0); plateau.photos(0.1); plateau.eclairage(m.type === 'battle' ? 'battle' : q.type === 'audio' ? 'ecoute' : 'jeu', 3);
+      const ep = q.epreuve; plateau.sequence([]); echos.forEach(clearTimeout); echos = []; if (estSix(q)) six.programmer(q, e.vitesse); else six.arreter(); direct.programmer(e); plateau.ambiance = q.type === 'audio' ? 0.4 : 0.16; dire(null); plateau.public('calme', 0, 0); plateau.photos(0.1); plateau.eclairage(m.type === 'battle' ? 'battle' : q.type === 'audio' ? 'ecoute' : 'jeu', 3);
       { const rate = !nouvelleQ && avant && avant.phase === 'reponseBuzz' && avant.buzzeurId, plans = { v: e.vitesse, vise: m.type === 'roquette' ? e.porteurId : null, genre: estSix(q) ? (ep.type === 'soucoupe' ? 'soucoupe' : 'image') : ep ? ep.type : m.type === 'image' || q.nombre || q.visuel ? 'image' : q.type === 'audio' ? 'ecoute' : null, artiste: ep && ep.artiste, mur: nouvelleQ && q.visuel ? 3.4 / e.vitesse : !nouvelleQ || !ep ? 0 : estSix(q) ? six.mur(q) : ep.type === 'echo' ? (q.ouvreA - maintenant()) / 1000 : ep.type === 'quidenous' ? 4.4 / e.vitesse : 0, hote: nouvelleQ && !ep && !q.visuel && q.type !== 'audio' && m.type !== 'image' && (m.type !== 'roquette' || m.n <= 1) && !(m.type === 'battle' && Math.random() < 0.6) ? 2.7 / e.vitesse : 0 };
         if (rate) plateau.sequence([[3500 / V_, () => plateau.realiser(plans)]]); else plateau.realiser(plans); }      // il s'est trompé : on reste sur lui et sa tomate
       if (nouvelleQ) {
@@ -608,7 +618,7 @@ function entrerPhase(e, nouvelleQ, avant = null) {
       if (e.transfert) { plateau.sequence([]); plateau.poursuivre(e.transfert.a, 0.6); plateau.coupeGroupe(e.transfert.a); plateau.regarder(e.transfert.a, 4); }
       break;
     case 'resultat': {
-      echos.forEach(clearTimeout); echos = []; six.arreter(); if (e.resultat.epreuve) { resultatEpreuve(e, V_); break; }
+      echos.forEach(clearTimeout); echos = []; six.arreter(); direct.arreter(); if (e.resultat.epreuve) { resultatEpreuve(e, V_); break; }
       plateau.sequence([]); const r = e.resultat, rate = m.type === 'tomates' && avant && avant.phase === 'reponseBuzz' && avant.buzzeurId, victime = m.type === 'tomates' ? r.cibleId || rate : null, monter = (L) => { if (!victime) plateau.sequence(L); };
       if (m.type === 'image' && e.joueurs.length > 4) plateau.plan('mur', { direct: true }); else if (!victime) plateau.coupeGroupe(m.type === 'roquette' ? e.porteurId : null); son.reprendreExtrait(); son.niveau(0.2);
       // les tomates font leurs plans elles-mêmes (plateau.tomate) : le tireur, la victime, puis tout le monde
@@ -827,7 +837,7 @@ const veille = setInterval(() => {
 }, 3000);
 const navigateur = ((navigator.userAgentData && navigator.userAgentData.brands) || []).map((b) => b.brand).filter((b) => !/Not|Chromium/.test(b)).join('+').slice(0, 16) || 'autre';
 // la fluidité mesurée reste sur ce PC (donnees/image.json) : elle dit si l'image est réglée comme il faut
-setInterval(() => { const f = plateau._ && plateau._.finesse, m = f && f.etat; if (ouvert && !document.hidden && m && m.ms) liaison.agir('mesure', { carte: `${plateau._.montre.detail()} ${navigateur} ${screen.width}x${screen.height} ${plateau._.carte.replace(/^ANGLE \(|\(0x.*$/g, '')}`, qualite, fenetre: innerWidth + 'x' + innerHeight + (devicePixelRatio === 1 ? '' : ' @' + devicePixelRatio), finesse: m.k, ms: m.ms.image, gpu: m.ms.carte }, { patient: false }); }, 20000);
+setInterval(() => { const f = plateau._ && plateau._.finesse, m = f && f.etat; if (ouvert && !document.hidden && m && m.ms) liaison.agir('mesure', { carte: `${plateau._.montre.detail()} voix${voix.elevenlabs}-${voix.perdues} ${navigateur} ${screen.width}x${screen.height} ${plateau._.carte.replace(/^ANGLE \(|\(0x.*$/g, '')}`, qualite, fenetre: innerWidth + 'x' + innerHeight + (devicePixelRatio === 1 ? '' : ' @' + devicePixelRatio), finesse: m.k, ms: m.ms.image, gpu: m.ms.carte }, { patient: false }); }, 20000);
 if (prm.get('cadeau')) { const f = setInterval(() => { if (ouvert && etat && etat.phase === 'accueil' && !document.hidden) { clearInterval(f); setTimeout(() => demoLot(prm.get('cadeau')), 1200); } }, 300); }      // ?cadeau=gros_avion dans l’adresse : pour voir arriver un gros lot précis
 if (prm.get('auto')) ouvrir();
 else if (!superpose) ouverture.surAppui(() => { son.debloquer(); ouverture.jouer({ court: !etat || etat.phase !== 'accueil', musique: () => son.ouvertureTv(), calmer: (oui) => { plateau.pause = oui; }, ouvrir }); });      // au milieu d'une partie, pas de générique : on revient tout de suite

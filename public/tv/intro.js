@@ -28,15 +28,15 @@ export function creerIntro({ plateau, son, voix, dire, tirer, REPLIQUES, act, D,
       const d = voix.estimer('eve', T.voix) * 1000, debut = Math.max(350, 5950 - d); if (!await att(debut)) return; voix.dire('eve', T.voix); sous.textContent = T.voix; if (!await att(6000 - debut)) return;      // « … voici GUZ ! » tombe sur l'accord
       son.public('bravo', 1); plateau.public('delire', 1, 5 / v); plateau.photos(3); if (!await att(700)) return; sous.textContent = ''; if (!await att(2150)) return;
       // ---- Ève le fait entrer
-      plateau.plan('introEve', { direct: true }); plateau.eclairage('fete', 8); film.classList.add('fin'); son.fond('intro-plateau', 0.62, 0.3); setTimeout(() => { if (la()) couper(); }, 380 / v); plateau.geste('eve', 'montre'); const s = await dire(T.annonce, 0, 'Ève Idemment'); if (!await att(temps(T.annonce, s) - 180)) return;
-    } else { plateau.eclairage('noir', 60); son.fx.generique(); son.fond('intro-plateau', 0.5, 0.8); }
+      plateau.plan('introEve', { direct: true }); plateau.eclairage('fete', 8); film.classList.add('fin'); son.finirJingle(0.7); son.fond('intro-plateau', 0.5, 0.6); setTimeout(() => { if (la()) couper(); }, 380 / v); plateau.geste('eve', 'montre'); const s = await dire(T.annonce, 0, 'Ève Idemment'); if (!await att(temps(T.annonce, s) - 180)) return;
+    } else { plateau.eclairage('noir', 60); son.fond('intro-plateau', 0.62, 0.15); }
     // ---- la trappe : il monte dans la fumée, de dos, et salue le mur
     dire(null); plateau.plan('introGuz', { direct: true }); plateau.tourner('guz', Math.PI, true); plateau.eclairage('buzz', 30); plateau.poursuivre('guz', 1); if (!await att(courte ? 900 : 260)) return;
     plateau.monter('guz', { raide: 46, n: 34, force: 1.25 }); son.fx.trappe(); plateau.secousse(0.6); son.public('bravo', 1); plateau.public('delire', 1, 3 / v); plateau.photos(3.5); if (!await att(620)) return; plateau.geste('guz', 'victoire'); if (!await att(1500)) return;
     son.public('rire', 1); plateau.public('joie', 1, 2.5 / v); plateau.geste('eve', 'accuse'); if (!await att(750)) return; plateau.geste('guz', 'sursaute'); if (!await att(520)) return; plateau.tourner('guz', 0); if (!await att(620)) return;
     plateau.eclairage('plein', 5); plateau.poursuivre(null); plateau.plan('introSerre', { raideur: 1.6 }); const s2 = await dire(T.mot, 0); if (!await att(temps(T.mot, s2) + 220)) return;
     // ---- les candidats, un par un
-    plateau.geste('guz', 'accuse'); const s3 = await dire(T.candidats, 0); if (!await att(temps(T.candidats, s3) - 120)) return; dire(null); plateau.eclairage('buzz', 9); 
+    plateau.geste('guz', 'accuse'); const s3 = await dire(T.candidats, 0); if (!await att(temps(T.candidats, s3) - 120)) return; dire(null); plateau.eclairage('buzz', 9); son.niveau(0.3, 0.5);                       // chacun arrive avec ses bruits à lui : la musique passe derrière
     const vif = C.length > 5 ? 1.18 : C.length > 3 ? 1.06 : 1, pose_ = C.length > 5 ? 950 : C.length > 3 ? 1250 : 1700;
     for (const [i, x] of C.entries()) {
       nom.hidden = true; plateau.poursuivre(null); plateau.eclairage(i % 2 ? 'theme' : 'fete', 7); let pose = null; const place = new Promise((ok) => { pose = ok; }), d = await plateau.entrer(x.id, { vitesse: v * vif, son: bruiter, quand: pose }); if (!la()) return; if (!await Promise.race([place.then(() => true), pauseReelle(400 + d * 2500)])) plateau.finirEntree(); if (!await att(30)) return;      // un PC trop lent : on le pose à sa place, et on continue
@@ -45,7 +45,7 @@ export function creerIntro({ plateau, son, voix, dire, tirer, REPLIQUES, act, D,
     }
     plateau.finirEntree();
     // ---- tout le monde est là
-    nom.hidden = true; plateau.poursuivre(null); plateau.poserHotes([]); plateau.plan('large', { direct: true, raideur: 0.7 }); plateau.eclairage('fete', 6); plateau.confettis(true); plateau.public('delire', 1, 4 / v); plateau.ola(); plateau.photos(3); son.fx.introFin(); son.public('bravo', 1); son.niveau && son.niveau(0.2); for (const x of C) plateau.geste(x.id, 'bon');
+    nom.hidden = true; plateau.poursuivre(null); plateau.poserHotes([]); plateau.plan('large', { direct: true, raideur: 0.7 }); plateau.eclairage('fete', 6); plateau.confettis(true); plateau.public('delire', 1, 4 / v); plateau.ola(); plateau.photos(3); son.fond(null, 0, 0.3); son.fx.introFin(); son.public('bravo', 1); for (const x of C) plateau.geste(x.id, 'bon');
     if (!await att(700)) return; const s4 = await dire(T.fin, 0); if (!await att(Math.max(2100, temps(T.fin, s4) + 350))) return; plateau.confettis(false); act('suite', { n: 'intro' });
   }
   return { jouer, arreter, preparer, figer, get courte() { return vue; } };
