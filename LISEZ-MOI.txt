@@ -27,7 +27,7 @@ Touches sur le PC :  Entrée = lancer / passer   F = plein écran   M = couper l
 Les graphismes : le studio est calculé d'avance, caméra par caméra, mais en couches de lumière séparées. Le jeu les
 rallume en direct : la salle s'assombrit, vire au rouge, s'allume en vert, et les mêmes projecteurs éclairent les
 personnages, qui font de vraies ombres sur le plateau. Les personnages, le public et les écrans sont en 3D temps réel.
-Si l'image saccade, le jeu la calcule un peu plus petite tout seul. Sinon, appuie sur G pour passer en moyenne ou basse.
+Le jeu règle tout seul la finesse de l'image sur ta carte graphique. Si elle saccade quand même, appuie sur G.
 
 
 UNE PARTIE
@@ -71,7 +71,8 @@ La Battle         Les points deviennent de l'énergie (le premier part avec 100,
 Guz l'attrape et le lui donne.
 
 Avant le Chrono, la Roquette, les Tomates et les Enchères, un joueur choisit le thème : le meneur d'abord, puis le
-dernier au classement. La télé en propose neuf, qui changent à chaque fois ; tous les autres sont sur son téléphone.
+dernier au classement. Sur son téléphone, les 34 thèmes défilent en grandes affiches, avec ce qu'on va y trouver ; la
+télé et les autres téléphones montrent celle qu'il est en train de regarder. Il a 40 secondes, et un dé s'il hésite.
 
 
 LES PERSONNAGES ET LEURS ATOUTS (une fois par partie)
@@ -175,8 +176,11 @@ LA RÉALISATION
 La question est en bas de l'écran, comme à la télé, pour laisser voir les visages. Pendant qu'on joue, la caméra coupe :
 Guz qui lit, un joueur de près, un petit groupe, le plateau entier, les tribunes. Celui qui buzze est seul sous un
 projecteur, la salle s'éteint. Pour les tomates, la caméra suit le lanceur, puis la victime : elle la voit arriver, la prend en pleine figure,
-s'essuie de la main et cherche des yeux qui a fait ça. Un volet passe entre deux manches. Halo des lumières, reflets d'objectif et léger grain :
-la touche G les retire en qualité basse.
+s'essuie de la main et cherche des yeux qui a fait ça. Un volet passe entre deux manches.
+
+L'image est nette et sans grain. Le jeu mesure ce que ta carte graphique sait faire et règle tout seul la finesse : un
+chargement ou un à-coup ne la fait pas baisser, et elle remonte dès que la carte a de la marge. La touche G passe en
+qualité moyenne ou basse si le PC est vraiment juste.
 
 
 LES CADEAUX ET LA COLLECTION
@@ -213,10 +217,13 @@ CRÉER SON PERSONNAGE
 --------------------
 Sur le téléphone, touche « Créer le mien » en haut de l'écran. On règle le corps, le visage, les cheveux, le maquillage,
 la tenue, les accessoires et le caractère. On peut aussi écrire ou dessiner au doigt sur le t-shirt.
-Le dé « Au hasard » fabrique un personnage complet d'un coup.
   Il se comporte comme…   reprend les gestes et les objets d'un des 20 persos du casting
   Son cri de guerre       s'affiche à la télé quand il buzze ou quand il gagne
   Son atout               au choix parmi les dix
+Le personnage est en grand sur son podium. Un doigt le fait tourner, deux doigts l'approchent, deux petits coups montrent
+son visage. La caméra va toute seule sur ce qu'on règle : les yeux, le chapeau, les chaussures…
+Les deux boutons ronds : le dé fabrique un personnage complet d'un coup, l'autre montre le personnage en plein écran.
+Dans « Le casting », glisse le doigt sur le personnage pour passer au suivant.
 Les 6 derniers personnages créés restent sur le téléphone, au début de la rangée de portraits.
 
 
@@ -289,6 +296,7 @@ LES ANCIENNES PARTIES
 ---------------------
 Chaque partie terminée est enregistrée dans  donnees/parties.json.
 Les profils et les collections sont dans  donnees/profils.json.
+La fluidité de l'image sur la télé est notée dans  donnees/image.json  (rien ne sort du PC).
 L'accueil et l'écran final affichent les dernières parties et le classement général (victoires, points).
 Pour repartir de zéro, supprime ces fichiers.
 

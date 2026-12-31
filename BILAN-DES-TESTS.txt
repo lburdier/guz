@@ -1,6 +1,6 @@
-GUZ 2.0 — ce qui est vérifié, ce qui ne l'est pas
+GUZ 2.1 — ce qui est vérifié, ce qui ne l'est pas
 ==================================================
-Version du 30 décembre 2026. Tout a été essayé sur une machine sans carte graphique, sans vrai téléphone et sans
+Version du 31 décembre 2026. Tout a été essayé sur une machine sans carte graphique, sans vrai téléphone et sans
 haut-parleur.
 
 
@@ -11,26 +11,29 @@ VÉRIFIÉ
    Les douze manches y passent toutes. Une seule bonne réponse parmi les choix, jamais le titre d'une chanson dévoilé
    avant la fin de l'extrait, le nombre à trouver et les mises des autres jamais visibles, et à chaque fin un cadeau
    rangé dans le profil du gagnant.
-2. La télé, sur captures : les quatre nouvelles manches à 5 et 8 joueurs avec les nouveaux personnages, la tomate image
-   par image (lancer, arrivée, impact, essuyage, bouclier, miroir), les explications d'Ève, les drapeaux et les rébus
-   sur le grand mur, le compte à rebours de minuit et le feu d'artifice.
-3. Le téléphone, sur captures d'un navigateur au format mobile : les nouvelles manches, les danses, la collection.
-4. Les questions : chaque image, chaque réponse et chaque objet 3D existent, et aucune image ne montre la réponse.
-5. Les voix : les 1 631 phrases sont là, sur les vrais fichiers de ton PC. Une transcription automatique a réécouté les
-   483 dernières : aucune n'est coupée ni mélangée.
-6. L'appli Android : la page de la collection, sur captures (vide, remplie, petit écran), le partage d'un objet, et le
-   passage du navigateur à l'appli. Le fichier est construit, aligné et signé avec la même clé que la version 1.
-7. La version Windows : le fichier zip, décompressé dans un dossier avec des espaces et des accents, se lance avec son
-   propre Node.js (essayé avec Wine). La mise à jour par la touche U : téléchargement, vérification, remplacement et
-   redémarrage, avec un faux GitHub ; les profils restent en place.
+2. L'image de la télé, comparée avant et après sur les mêmes plans, à la taille de ta fenêtre (1910 × 902) : plateau,
+   Guz et Ève, joueurs de près, groupes, tribunes, vue d'ensemble, cadeau, dans les trois qualités (touche G).
+   Le réglage automatique de la finesse a été essayé sur douze situations simulées (carte rapide, juste, à-coups,
+   chargements). Si la carte graphique perd l'image (veille, pilote relancé), elle revient toute seule.
+3. Le téléphone, sur captures d'un navigateur au format mobile, du petit écran (360 × 640) au grand : casting, atelier,
+   salle d'attente, choix du thème, questions, résultats, collection. Les gestes sur le personnage : tourner, écarter
+   deux doigts, taper deux fois, passer au suivant, plein écran.
+4. Le choix du thème : la télé et les autres téléphones montrent l'affiche regardée par celui qui choisit.
+5. Les questions : chaque image, chaque réponse et chaque objet 3D existent, et aucune image ne montre la réponse.
+6. Les voix : les 1 631 phrases sont là, sur les vrais fichiers de ton PC.
+7. L'appli Android 2.1 : la page de la collection, sur captures (vide, remplie, petit écran), le partage d'un objet et
+   la recherche d'une partie. Le fichier est construit, aligné et signé avec la même clé que les versions d'avant : il
+   s'installe par-dessus.
+8. La version Windows (essayée pour la 2.0) : le fichier zip se lance avec son propre Node.js, et la touche U télécharge,
+   vérifie, remplace et redémarre, avec un faux GitHub ; les profils restent en place.
 
 
 PAS VÉRIFIÉ
 -----------
-- L'appli sur un vrai téléphone Android : la 3D, le partage et la recherche du PC sur le wifi.
-- La fluidité sur ton PC : la touche G passe en moyenne ou en basse si l'image saccade.
+- La fluidité sur ton PC. Le jeu la note tout seul dans donnees/image.json pendant que tu joues.
+- L'appli et les gestes sur un vrai téléphone.
 - Le son à l'oreille : les volumes des voix, des buzzers et de la musique ensemble, et le jeu des voix.
 - Le vrai Deezer : jamais joint depuis la machine d'essai.
 - Tes vrais mp3 : seuls des fichiers fabriqués ont été découpés.
-- L'équilibre des nouvelles manches : réglé sur des robots, pas sur des humains.
+- L'équilibre des manches : réglé sur des robots, pas sur des humains.
 - La version Unreal : elle n'a pas ces nouveautés.

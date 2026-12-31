@@ -2,18 +2,18 @@
 
 Un quiz de salon pour 1 à 8 joueurs. La télé affiche un plateau de jeu télévisé en 3D, chaque téléphone devient un buzzer en scannant un QR code.
 
-[![Une partie de GUZ : la télé et le téléphone d'un joueur](docs/gameplay.jpg)](docs/gameplay.mp4)
+![Une partie de GUZ : la télé et le téléphone d'un joueur](docs/gameplay.jpg)
 
-*Clique sur l'image pour ouvrir la vidéo.*
+[Voir une partie en vidéo](docs/gameplay.mp4) (77 secondes, filmées sur la version 2.0).
 
 ## Télécharger
 
 | À télécharger | Pour l'installer |
 |---|---|
-| **[L'appli Android](https://github.com/lburdier/guz/raw/main/public/appli/GUZ.apk)** (3 Mo) | Ouvre le fichier sur ton téléphone. C'est la manette, et la collection en 3D à montrer partout. Facultative : on peut jouer avec le navigateur du téléphone. |
-| **[Le jeu pour PC](https://github.com/lburdier/guz/archive/refs/heads/main.zip)** (230 Mo) | Installe d'abord [Node.js](https://nodejs.org/fr/download). Décompresse le fichier, ouvre le dossier `guz-main` et double-clique sur `Lancer-GUZ.bat`. |
+| **[Le jeu pour Windows](https://github.com/lburdier/guz/releases/latest/download/GUZ-Windows.zip)** (230 Mo) | Décompresse le fichier, ouvre le dossier `GUZ` et double-clique sur `Lancer-GUZ.bat`. Rien d'autre à installer. |
+| **[L'appli Android](https://github.com/lburdier/guz/releases/latest/download/GUZ.apk)** (3 Mo) | Ouvre le fichier sur ton téléphone. C'est la manette, et la collection en 3D à montrer partout. Facultative : on peut jouer avec le navigateur du téléphone. |
 
-La version Windows qui contient tout, sans rien d'autre à installer, est en cours de fabrication. Elle apparaîtra dans les [versions publiées](https://github.com/lburdier/guz/releases).
+Toutes les versions, avec leurs nouveautés : [versions publiées](https://github.com/lburdier/guz/releases).
 
 Au premier lancement :
 
@@ -48,7 +48,7 @@ npm start
 
 ## Une partie
 
-Le premier arrivé lance la partie depuis son téléphone : express (8 minutes), complète (25 minutes) ou marathon (45 minutes). Guz présente, Ève explique les règles avant chaque manche.
+Le premier arrivé lance la partie depuis son téléphone : express (8 minutes), complète (25 minutes) ou marathon (45 minutes). Guz présente, Ève explique les règles avant chaque manche. Celui qui choisit le thème fait défiler les affiches sur son téléphone, et la télé montre celle qu'il regarde.
 
 | | |
 |---|---|
@@ -72,7 +72,7 @@ Le premier arrivé lance la partie depuis son téléphone : express (8 minutes),
 
 ## Dans la boîte
 
-- 20 personnages, chacun avec sa voix, ses répliques et un atout à jouer une fois par partie. On peut aussi créer le sien sur le téléphone.
+- 20 personnages, chacun avec sa voix, ses répliques et un atout à jouer une fois par partie. On peut aussi créer le sien sur le téléphone : il est en grand sur son podium, on le tourne et on s'en approche avec les doigts.
 - 34 thèmes : culture générale, cinéma, jeux vidéo, mangas, foot, drapeaux, rébus en émojis, code de la route, recettes, actu, Noël, Nouvel An, blind tests…
 - 713 questions, avec des réponses fausses tirées au hasard à chaque partie, plus 86 vrai ou faux, 132 images mystère, 52 nombres à deviner, 111 mots à dessiner et 74 votes.
 - 1 631 phrases dites par Guz, Ève et les personnages.
@@ -114,9 +114,9 @@ Le mode d'emploi complet est dans [LISEZ-MOI.txt](LISEZ-MOI.txt).
 ## Publier une nouvelle version
 
 1. Envoie les changements sur `main`.
-2. Onglet **Actions**, **Publier une version**, **Run workflow** : donne un numéro plus grand que le précédent, comme `2.1.0`.
+2. Onglet **Actions**, **Publier une version**, **Run workflow** : donne un numéro plus grand que le précédent, comme `2.2.0`.
 
-GitHub fait jouer des parties entières à des robots, fabrique `GUZ-Windows.zip` et `GUZ.apk`, et publie la version. Tous les jeux déjà installés la proposent à leur prochain lancement. Pousser une étiquette `v2.1.0` fait la même chose.
+GitHub fait jouer des parties entières à des robots, fabrique `GUZ-Windows.zip` et `GUZ.apk`, et publie la version. Tous les jeux déjà installés la proposent à leur prochain lancement. Pousser une étiquette `v2.2.0` fait la même chose.
 
 ## Le code
 
