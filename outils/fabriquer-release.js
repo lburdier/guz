@@ -2,6 +2,7 @@
 // Fabrique les fichiers d'une version à publier : node outils/fabriquer-release.js [version] [dossier de sortie]
 //   GUZ-Windows.zip : le jeu complet avec Node.js dedans, il suffit de décompresser et de double-cliquer sur Lancer-GUZ.bat
 //   GUZ.apk         : l'appli Android (la manette et la collection)
+//   GUZ-TV.apk      : l'appli Android TV (elle télécharge les données du jeu au premier lancement, voir appli-tele)
 // C'est ce que fait GitHub à chaque version (.github/workflows/release.yml). Il faut Node.js, npm et tar ; aucune dépendance.
 const fs = require('fs'), path = require('path'), os = require('os'), zlib = require('zlib'), { execFileSync } = require('child_process');
 const RACINE = path.join(__dirname, '..'), paquet = JSON.parse(fs.readFileSync(path.join(RACINE, 'package.json'), 'utf8')), VERSION = String(process.argv[2] || paquet.version).replace(/^v/, ''), SORTIE = path.resolve(process.argv[3] || path.join(RACINE, 'sortie')), NOEUD = process.env.GUZ_NODE || '22.24.0';
@@ -30,7 +31,7 @@ function noeud() {
   const trouver = (r) => fs.readdirSync(r, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? trouver(path.join(r, e.name)) : [path.join(r, e.name)])), L = trouver(path.join(d, 'package'));
   return { exe: fs.readFileSync(L.find((f) => f.endsWith('node.exe'))), licence: L.filter((f) => /LICENSE$/i.test(f)).map((f) => fs.readFileSync(f))[0] };
 }
-const SANS = [/^\./, /^donnees\//, /^docs\//, /^tests\//, /^sortie\//, /^appli-android\//, /^appli-tele\//, /^public\/tv\.apk$/, /^node_modules\//, /^public\/dev\//, /^README\.md$/, /^BILAN-DES-TESTS\.txt$/, /^Voix-ElevenLabs\.bat$/, /^Telecharger-les-voix\.bat$/, /^outils\//, /^lib\/voix-elevenlabs\.json$/];
+const SANS = [/^\./, /^donnees\//, /^docs\//, /^tests\//, /^sortie\//, /^appli-android\//, /^appli-tele\//, /^node_modules\//, /^public\/dev\//, /^README\.md$/, /^BILAN-DES-TESTS\.txt$/, /^Voix-ElevenLabs\.bat$/, /^Telecharger-les-voix\.bat$/, /^outils\//, /^lib\/voix-elevenlabs\.json$/];
 const lister = (r = '') => fs.readdirSync(path.join(RACINE, r), { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name)).flatMap((e) => { const n = r + e.name + (e.isDirectory() ? '/' : ''); return SANS.some((x) => x.test(n)) ? [] : e.isDirectory() ? lister(n) : [n]; });
 
 // ce que le jeu doit contenir : mieux vaut s'arrêter ici que publier une version muette
@@ -39,5 +40,5 @@ if (Object.keys(voix).length < 1000 || muettes.length) { console.error(`Il manqu
 fs.mkdirSync(SORTIE, { recursive: true });
 const z = creerZip(path.join(SORTIE, 'GUZ-Windows.zip')); for (const n of lister()) z.ajouter('GUZ/' + n, n === 'package.json' ? Buffer.from(JSON.stringify(Object.assign({}, paquet, { version: VERSION }), null, 2) + '\n') : fs.readFileSync(path.join(RACINE, n)));
 const node = noeud(); z.ajouter('GUZ/node/node.exe', node.exe); if (node.licence) z.ajouter('GUZ/node/LICENSE.txt', node.licence); const nb = z.fermer();
-fs.copyFileSync(path.join(RACINE, 'public/appli/GUZ.apk'), path.join(SORTIE, 'GUZ.apk'));
-const mo = (f) => Math.round(fs.statSync(path.join(SORTIE, f)).size / 1e6) + ' Mo'; console.log(`GUZ ${VERSION} : ${nb} fichiers, ${Object.keys(voix).length} phrases. GUZ-Windows.zip (${mo('GUZ-Windows.zip')}), GUZ.apk (${mo('GUZ.apk')}).`);
+for (const f of ['GUZ.apk', 'GUZ-TV.apk']) fs.copyFileSync(path.join(RACINE, 'public/appli', f), path.join(SORTIE, f));
+const mo = (f) => Math.round(fs.statSync(path.join(SORTIE, f)).size / 1e6) + ' Mo'; console.log(`GUZ ${VERSION} : ${nb} fichiers, ${Object.keys(voix).length} phrases. GUZ-Windows.zip (${mo('GUZ-Windows.zip')}), GUZ.apk (${mo('GUZ.apk')}), GUZ-TV.apk (${mo('GUZ-TV.apk')}).`);

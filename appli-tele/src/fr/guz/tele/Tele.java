@@ -5,6 +5,7 @@ import android.app.Activity;
 import android.app.ActivityManager;
 import android.content.Context;
 import android.content.pm.PackageInfo;
+import android.content.res.ColorStateList;
 import android.content.res.AssetFileDescriptor;
 import android.content.res.AssetManager;
 import android.net.wifi.WifiManager;
@@ -30,6 +31,9 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import java.io.File;
 import java.io.FileInputStream;
@@ -41,12 +45,15 @@ import java.net.DatagramSocket;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.security.SecureRandom;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.TreeMap;
 import org.json.JSONObject;
 
-/** GUZ tout entier dans la télé : le petit serveur web, le moteur du jeu et le plateau. Les téléphones se connectent directement à elle, sans PC. */
+/** GUZ tout entier dans la télé : le petit serveur web, le moteur du jeu et le plateau. Les téléphones se connectent directement à elle, sans PC.
+ * L'appli ne pèse que quelques mégas : au premier lancement elle télécharge les données du jeu (voir Paquets), ensuite elle n'a plus besoin d'Internet. */
 public class Tele extends Activity implements Serveur.Maison {
     private static final int PORT = 3000, PORT_RECHERCHE = 3999;
     private FrameLayout cadre;
@@ -57,6 +64,13 @@ public class Tele extends Activity implements Serveur.Maison {
     private volatile int port;
     private String cle = "";
     private int pannes = 0;
+    private final Paquets paquets = new Paquets();
+    private volatile File donnees;
+    private volatile boolean fini = false;
+    private final Object signal = new Object();
+    private LinearLayout charge;
+    private ProgressBar jauge;
+    private TextView titre, detail;
     private boolean attendRetour = false;
     private WifiManager.WifiLock wifi;
     private WifiManager.MulticastLock diffusion;
@@ -79,10 +93,54 @@ public class Tele extends Activity implements Serveur.Maison {
     /** le serveur d'abord, puis la page qui contient le moteur et l'écran */
     private void demarrer() {
         try {
-            Serveur s = new Serveur(this, cle, versionAppli()); s.lireManifeste(getAssets().open("manifeste.txt")); port = s.ouvrir(PORT); serveur = s;
+            Serveur s = new Serveur(this, cle, versionAppli()); s.lireManifeste(getAssets().open("manifeste.txt"), paquets);
+            if (!paquets.liste.isEmpty()) { donnees = preparerDonnees(); if (donnees == null || fini) return; }
+            port = s.ouvrir(PORT); serveur = s;
             new Thread(new Runnable() { @Override public void run() { repondreAuxTelephones(); } }, "guz-recherche").start();
             runOnUiThread(new Runnable() { @Override public void run() { montrer(); } });
         } catch (final Exception e) { dire("Départ impossible : " + e); runOnUiThread(new Runnable() { @Override public void run() { ecrire("GUZ n'a pas réussi à démarrer.\n" + e.getMessage()); } }); }
+    }
+
+    // ------------------------------------------------------------------ le premier lancement : les données du jeu arrivent
+    /** là où les données peuvent se ranger : dans la télé d'abord, sinon sur une clé USB ou une carte branchée dessus */
+    private List<File> endroits() {
+        List<File> L = new ArrayList<File>(); L.add(new File(getNoBackupFilesDir(), "jeu")); try { File[] E = getExternalFilesDirs(null); if (E != null) for (File f : E) if (f != null) L.add(new File(f, "jeu")); } catch (RuntimeException e) { dire("Stockage : " + e); } return L;
+    }
+    private File preparerDonnees() {
+        while (!fini) {
+            try {
+                final File d = paquets.choisir(endroits()); if (paquets.complet(d)) return d;
+                annoncer("GUZ installe son plateau", "", (int) (paquets.fait(d) * 1000 / Math.max(1, paquets.total())));
+                paquets.charger(d, new Paquets.Suivi() {
+                    @Override public void avance(long fait, long total) { annoncer("GUZ installe son plateau", mo(fait) + " sur " + mo(total) + ". C'est seulement la première fois.", (int) (fait * 1000 / Math.max(1, total))); }
+                    @Override public void attend(int essai) { annoncer("GUZ installe son plateau", "La connexion a coupé, ça reprend tout seul.", -1); }
+                    @Override public boolean arrete() { return fini; }
+                });
+                if (paquets.complet(d)) { runOnUiThread(new Runnable() { @Override public void run() { if (charge != null) charge.setVisibility(View.GONE); } }); return d; }
+            } catch (Paquets.PlusDePlace e) {
+                dire("Place : il manque " + e.manque); annoncer("Il manque " + mo(Math.max(1000000L, e.manque)) + " sur la télé", "Dans les paramètres de la télé, désinstalle une appli qui ne sert plus,\nou branche une clé USB à la télé. Ensuite, appuie sur OK.", -2); attendreOk();
+            } catch (IOException e) {
+                dire("Données : " + e); annoncer("Le téléchargement s'est arrêté", "GUZ a besoin d'Internet pour son premier lancement (" + mo(paquets.total()) + ").\nVérifie la connexion de la télé, puis appuie sur OK : ce qui est déjà là est gardé.", -2); attendreOk();
+            }
+        }
+        return null;
+    }
+    private void attendreOk() { synchronized (signal) { try { signal.wait(); } catch (InterruptedException e) { Thread.currentThread().interrupt(); } } }
+    private void reprendre() { synchronized (signal) { signal.notifyAll(); } }
+    private int dp(int n) { return Math.round(n * getResources().getDisplayMetrics().density); }
+    /** part : sur mille ; -1 laisse la jauge où elle est, -2 la cache */
+    private void annoncer(final String t, final String s, final int part) {
+        runOnUiThread(new Runnable() { @Override public void run() {
+            if (charge == null) {
+                charge = new LinearLayout(Tele.this); charge.setOrientation(LinearLayout.VERTICAL); charge.setGravity(Gravity.CENTER);
+                ImageView i = new ImageView(Tele.this); i.setImageResource(R.drawable.banniere); charge.addView(i, new LinearLayout.LayoutParams(dp(320), dp(180)));
+                titre = new TextView(Tele.this); titre.setTextColor(0xFFFFFFFF); titre.setTextSize(28); titre.setGravity(Gravity.CENTER); LinearLayout.LayoutParams a = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT); a.topMargin = dp(26); charge.addView(titre, a);
+                jauge = new ProgressBar(Tele.this, null, android.R.attr.progressBarStyleHorizontal); jauge.setMax(1000); jauge.setProgressTintList(ColorStateList.valueOf(0xFFFFC52E)); jauge.setProgressBackgroundTintList(ColorStateList.valueOf(0xFF6A5FC0)); LinearLayout.LayoutParams b = new LinearLayout.LayoutParams(dp(460), dp(18)); b.topMargin = dp(18); charge.addView(jauge, b);
+                detail = new TextView(Tele.this); detail.setTextColor(0xFFCFC8F5); detail.setTextSize(19); detail.setGravity(Gravity.CENTER); LinearLayout.LayoutParams c = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT); c.topMargin = dp(12); charge.addView(detail, c);
+                cadre.addView(charge, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            }
+            charge.setVisibility(View.VISIBLE); titre.setText(t); detail.setText(s); if (part >= 0) { jauge.setVisibility(View.VISIBLE); jauge.setProgress(part); } else if (part == -2) jauge.setVisibility(View.INVISIBLE);
+        } });
     }
 
     @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
@@ -127,7 +185,7 @@ public class Tele extends Activity implements Serveur.Maison {
     public boolean dispatchKeyEvent(KeyEvent e) {
         final String n = nom(e.getKeyCode()); if (n == null) return super.dispatchKeyEvent(e);
         if (e.getAction() != KeyEvent.ACTION_DOWN || (e.getRepeatCount() > 0 && (n.equals("ok") || n.equals("retour") || n.equals("pause") || n.equals("menu") || e.getRepeatCount() % 3 != 0))) return true;
-        if (vue == null) { if (n.equals("retour")) finish(); return true; }
+        if (vue == null) { if (n.equals("retour")) finish(); else if (n.equals("ok")) reprendre(); return true; }
         // Retour : la page ouvre son menu. Si elle ne répond pas (elle charge encore, ou elle est bloquée), la touche quitte l'appli comme d'habitude
         if (n.equals("retour")) { attendRetour = true; principal.postDelayed(new Runnable() { @Override public void run() { if (attendRetour) finish(); } }, 1800); }
         vue.evaluateJavascript("window.touche ? touche('" + n + "') : false", new ValueCallback<String>() { @Override public void onReceiveValue(String r) { if (n.equals("retour")) { attendRetour = false; if (!"true".equals(r)) finish(); } } });
@@ -140,7 +198,7 @@ public class Tele extends Activity implements Serveur.Maison {
         @JavascriptInterface public String infos() {
             JSONObject o = new JSONObject();
             try {
-                ActivityManager.MemoryInfo m = new ActivityManager.MemoryInfo(); ((ActivityManager) getSystemService(Context.ACTIVITY_SERVICE)).getMemoryInfo(m); StatFs s = new StatFs(getFilesDir().getPath());
+                ActivityManager.MemoryInfo m = new ActivityManager.MemoryInfo(); ((ActivityManager) getSystemService(Context.ACTIVITY_SERVICE)).getMemoryInfo(m); StatFs s = new StatFs((donnees != null ? donnees : getFilesDir()).getPath());
                 o.put("modele", Build.MANUFACTURER + " " + Build.MODEL); o.put("android", Build.VERSION.RELEASE + " (API " + Build.VERSION.SDK_INT + ")"); o.put("appli", versionAppli()); o.put("vue", versionVue());
                 o.put("memoire", mo(m.availMem) + " libres sur " + mo(m.totalMem)); o.put("place", mo(s.getAvailableBytes()));
             } catch (Exception e) { dire("Infos : " + e); }
@@ -153,6 +211,7 @@ public class Tele extends Activity implements Serveur.Maison {
 
     // ------------------------------------------------------------------ ce que le serveur demande à l'appli (voir Serveur.Maison)
     @Override public InputStream ouvrir(Serveur.Fiche f, long debut) throws IOException {
+        if (f.range.indexOf(':') > 0) return paquets.ouvrir(donnees, f.range, debut);
         AssetFileDescriptor d = getAssets().openFd(f.range); FileInputStream in = d.createInputStream(); long n = 0; while (n < debut) { long k = in.skip(debut - n); if (k <= 0) break; n += k; } return in;
     }
     private File dossier() { File d = new File(getFilesDir(), "donnees"); d.mkdirs(); return d; }
@@ -188,6 +247,7 @@ public class Tele extends Activity implements Serveur.Maison {
     @Override protected void onStart() { super.onStart(); if (vue != null) { vue.onResume(); vue.evaluateJavascript("window.touche && touche('devant')", null); } }
     @Override
     protected void onDestroy() {
+        fini = true; reprendre();
         DatagramSocket o = oreille; oreille = null; if (o != null) o.close(); final Serveur s = serveur; serveur = null; if (vue != null) { cadre.removeView(vue); vue.destroy(); vue = null; }
         if (s != null) new Thread(new Runnable() { @Override public void run() { s.fermer(); } }).start();
         try { if (wifi != null && wifi.isHeld()) wifi.release(); if (diffusion != null && diffusion.isHeld()) diffusion.release(); } catch (RuntimeException e) { /* déjà rendus */ } super.onDestroy();

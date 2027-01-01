@@ -12,7 +12,7 @@ Un quiz de salon pour 1 à 8 joueurs. La télé affiche un plateau de jeu télé
 |---|---|
 | **[Le jeu pour Windows](https://github.com/lburdier/guz/releases/latest/download/GUZ-Windows.zip)** (500 Mo) | Décompresse le fichier, ouvre le dossier `GUZ` et double-clique sur `Lancer-GUZ.bat`. Rien d'autre à installer. |
 | **[L'appli Android](https://github.com/lburdier/guz/releases/latest/download/GUZ.apk)** (31 Mo) | Ouvre le fichier sur ton téléphone. C'est la manette, et la collection en 3D à montrer partout. Facultative : on peut jouer avec le navigateur du téléphone. |
-| **[L'appli Android TV](https://github.com/lburdier/guz/releases/latest/download/GUZ-TV.apk)** (200 Mo) | Le jeu entier dans la télé, sans PC. Voir [Sur une Android TV](#sur-une-android-tv). |
+| **[L'appli Android TV](https://github.com/lburdier/guz/releases/latest/download/GUZ-TV.apk)** (2,5 Mo, puis 200 Mo au premier lancement) | Le jeu entier dans la télé, sans PC. Voir [Sur une Android TV](#sur-une-android-tv). |
 
 Toutes les versions, avec leurs nouveautés : [versions publiées](https://github.com/lburdier/guz/releases).
 
@@ -89,7 +89,7 @@ L'œil, en haut du téléphone, installe le joueur derrière son pupitre : la sa
 
 ## Sur une Android TV
 
-**Sans PC.** `GUZ-TV.apk` contient le jeu entier : il tourne dans la télé, et les téléphones se connectent directement à elle. Il faut Android 7 ou plus, et 450 Mo de place pour l'installer.
+**Sans PC.** Avec `GUZ-TV.apk`, le jeu entier tourne dans la télé, et les téléphones se connectent directement à elle. L'appli est toute petite : au premier lancement elle télécharge le jeu (200 Mo), ensuite elle n'a plus besoin d'Internet. Il faut 250 Mo de place sur la télé, ou une clé USB branchée dessus.
 
 1. Sur la télé, installe **Downloader** depuis le Play Store.
 2. Tape `github.com/lburdier/guz/releases/latest/download/GUZ-TV.apk`. Avec GUZ ouvert sur un PC de la maison, son adresse suivie de `/tv.apk` suffit (la touche `A` l'affiche).
@@ -149,7 +149,7 @@ Le mode d'emploi complet est dans [LISEZ-MOI.txt](LISEZ-MOI.txt).
 1. Envoie les changements sur `main`.
 2. Onglet **Actions**, **Publier une version**, **Run workflow** : donne un numéro plus grand que le précédent, comme `2.2.0`.
 
-GitHub fait jouer des parties entières à des robots, fabrique `GUZ-Windows.zip` et `GUZ.apk`, et publie la version. Tous les jeux déjà installés la proposent à leur prochain lancement. Pousser une étiquette `v2.2.0` fait la même chose.
+GitHub fait jouer des parties entières à des robots, fabrique `GUZ-Windows.zip`, y joint les deux applis, et publie la version. Tous les jeux déjà installés la proposent à leur prochain lancement. Pousser une étiquette `v2.2.0` fait la même chose.
 
 ## Le code
 
@@ -168,7 +168,7 @@ tests/            des robots qui jouent des parties entières
 
 `npm test` fait jouer neuf parties complètes à des robots et signale la moindre anomalie. Les profils et les parties jouées sont enregistrés dans `donnees/`, qui n'est jamais envoyé sur GitHub.
 
-L'appli du téléphone se reconstruit avec `appli-android/construire.sh`, celle de la télé avec `appli-tele/construire.sh` (outils Android d'Ubuntu). La seconde dépasse la taille qu'accepte le dépôt : on la dépose à la main dans une version publiée, et les versions suivantes la reprennent toutes seules. Sa clé de signature n'est pas dans le dépôt : une appli signée avec une autre clé ne peut pas remplacer celle qui est déjà installée.
+L'appli du téléphone se reconstruit avec `appli-android/construire.sh`, celle de la télé avec `appli-tele/construire.sh` (outils Android d'Ubuntu). La seconde se fabrique en deux parties : l'APK, rangé avec le jeu, et les données qu'elle télécharge, envoyées dans la branche `tele-contenu`. Chaque fichier de données porte son empreinte dans son nom : on ajoute les nouveaux sans retirer ceux des versions encore installées. Sa clé de signature n'est pas dans le dépôt : une appli signée avec une autre clé ne peut pas remplacer celle qui est déjà installée.
 
 ## Crédits
 

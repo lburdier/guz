@@ -1580,7 +1580,7 @@ const serveur = http.createServer((req, res) => {
   else if (chemin === '/m' || chemin === '/m/') chemin = '/m/index.html';
   else if (chemin === '/tele' || chemin === '/tele/') chemin = '/tele/index.html';
   else if (chemin === '/apk') { res.writeHead(302, { Location: '/appli/GUZ.apk' }); return res.end(); }
-  else if (chemin === '/tv.apk' && !fs.existsSync(path.join(DOSSIER_PUBLIC, 'tv.apk'))) { res.writeHead(302, { Location: 'https://github.com/' + DEPOT + '/releases/latest/download/GUZ-TV.apk' }); return res.end(); }      // l'appli Android TV, trop lourde pour voyager avec le jeu
+  else if (chemin === '/tv.apk') { res.writeHead(302, { Location: fs.existsSync(path.join(DOSSIER_PUBLIC, 'appli', 'GUZ-TV.apk')) ? '/appli/GUZ-TV.apk' : 'https://github.com/' + DEPOT + '/releases/latest/download/GUZ-TV.apk' }); return res.end(); }      // l'appli Android TV
   else if (chemin === '/appli' || chemin === '/appli/') chemin = '/appli/index.html';
   else if (chemin === '/favicon.ico') { res.writeHead(204); return res.end(); }
   const longCache = chemin.startsWith('/vendor/') || chemin.startsWith('/fonts/');

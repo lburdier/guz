@@ -73,11 +73,11 @@ public final class Serveur {
         fils = Executors.newCachedThreadPool(new ThreadFactory() { @Override public Thread newThread(Runnable r) { Thread t = new Thread(null, r, "guz-" + n.incrementAndGet(), 256 * 1024); t.setDaemon(true); return t; } });
     }
 
-    /** la liste des fichiers : une ligne par fichier, « rangement TAB poids TAB z ou - TAB chemin » */
-    public void lireManifeste(InputStream flux) throws IOException {
+    /** la liste des fichiers : une ligne par fichier, « rangement TAB poids TAB z ou - TAB chemin ». Les lignes en « # » parlent des paquets à télécharger */
+    public void lireManifeste(InputStream flux, Paquets paquets) throws IOException {
         String t = new String(toutLire(flux), UTF8); int i = 0;
         while (i < t.length()) {
-            int f = t.indexOf('\n', i); if (f < 0) f = t.length();
+            int f = t.indexOf('\n', i); if (f < 0) f = t.length(); if (t.charAt(i) == '#') { paquets.lireLigne(t.substring(i, f)); i = f + 1; continue; }
             int a = t.indexOf('\t', i), b = t.indexOf('\t', a + 1), c = t.indexOf('\t', b + 1);
             if (a > 0 && c > 0 && c < f) fiches.put(t.substring(c + 1, f), new Fiche(t.substring(i, a), Long.parseLong(t.substring(a + 1, b)), t.charAt(b + 1) == 'z'));
             i = f + 1;

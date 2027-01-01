@@ -43,9 +43,10 @@ Le jeu règle tout seul la finesse de l'image sur ta carte graphique. Si elle sa
 SUR UNE ANDROID TV
 ------------------
 SANS PC : l'appli GUZ TV contient le jeu entier. Il tourne dans la télé, et les téléphones se connectent directement à elle.
-Il faut Android 7 ou plus et 450 Mo de place. Installe « Downloader » depuis le Play Store de la télé, lance GUZ sur le PC
-(une dernière fois), et tape l'adresse affichée par la touche A, suivie de /tv.apk (par exemple 192.168.1.20:3000/tv.apk).
-Accepte l'installation, ferme GUZ sur le PC, et ouvre « GUZ TV ». Télécommande : OK lance et fait avancer, haut et bas
+Il faut 250 Mo de place sur la télé, ou une clé USB branchée dessus. Installe « Downloader » depuis le Play Store de la télé,
+lance GUZ sur le PC (une dernière fois), et tape l'adresse affichée par la touche A, suivie de /tv.apk (par exemple
+192.168.1.20:3000/tv.apk). Accepte l'installation, ferme GUZ sur le PC, et ouvre « GUZ TV » : la première fois, elle
+télécharge le jeu (200 Mo), ensuite elle n'a plus besoin d'Internet. Télécommande : OK lance et fait avancer, haut et bas
 changent le nombre de manches, Retour ouvre le menu. Si l'image saccade : Retour, puis Image, et « plus fluide ».
 Les profils et les cadeaux gagnés sur la télé restent sur la télé.
 
