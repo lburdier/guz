@@ -361,6 +361,151 @@
    ],
    "info": "2027 n'est pas bissextile. Et celui-là compte aussi.",
    "image": "/visuels/q/nouvel-an-24.webp"
+  },
+  {
+   "q": "Combien de mois ont 31 jours ?",
+   "bonne": "7",
+   "fausses": [
+    "5",
+    "6",
+    "8",
+    "4"
+   ],
+   "info": "On peut compter sur ses doigts, avec les bosses du poing.",
+   "image": "/visuels/q/e-1f5d3.webp"
+  },
+  {
+   "q": "Quel jour de la semaine tombait le 1er janvier 2027 ?",
+   "bonne": "Un vendredi",
+   "fausses": [
+    "Un lundi",
+    "Un jeudi",
+    "Un samedi",
+    "Un dimanche"
+   ],
+   "info": "De quoi faire un long week-end.",
+   "image": "/visuels/q/e-1f5d3.webp"
+  },
+  {
+   "q": "En Grèce, que cache-t-on dans le gâteau du Nouvel An ?",
+   "bonne": "Une pièce",
+   "fausses": [
+    "Une fève",
+    "Une bague",
+    "Une amande",
+    "Un haricot"
+   ],
+   "info": "Celui qui la trouve aura de la chance toute l'année.",
+   "image": "/visuels/q/o-fanion-gr.webp"
+  },
+  {
+   "q": "En Écosse, quel premier visiteur de l'année porte bonheur ?",
+   "bonne": "Un grand brun",
+   "fausses": [
+    "Un petit blond",
+    "Un chat roux",
+    "Un facteur",
+    "Un enfant"
+   ],
+   "info": "Avec un morceau de charbon à la main, si possible.",
+   "image": "/visuels/q/e-1f6aa.webp"
+  },
+  {
+   "q": "Dans quelle ville joue-t-on un célèbre concert le 1er janvier ?",
+   "bonne": "Vienne",
+   "fausses": [
+    "Paris",
+    "Londres",
+    "Milan",
+    "Berlin"
+   ],
+   "info": "Des valses de Strauss, et le public tape dans ses mains.",
+   "image": "/visuels/q/e-1f3bb.webp"
+  },
+  {
+   "q": "Comment s'appelle notre calendrier ?",
+   "bonne": "Grégorien",
+   "fausses": [
+    "Julien",
+    "Romain",
+    "Républicain",
+    "Solaire"
+   ],
+   "info": "Il doit son nom au pape Grégoire XIII.",
+   "image": "/visuels/q/e-1f5d3.webp"
+  },
+  {
+   "q": "Combien de semaines y a-t-il dans une année ?",
+   "bonne": "52",
+   "fausses": [
+    "48",
+    "50",
+    "54",
+    "60"
+   ],
+   "info": "Et un jour qui dépasse.",
+   "image": "/visuels/q/e-1f5d3.webp"
+  },
+  {
+   "q": "Pendant la Révolution, « nivôse » était le mois de…",
+   "bonne": "La neige",
+   "fausses": [
+    "Le vent",
+    "La pluie",
+    "La moisson",
+    "Le vin"
+   ],
+   "info": "Il commençait vers le 21 décembre.",
+   "image": "/visuels/q/e-1f4dc.webp"
+  },
+  {
+   "q": "Aux États-Unis, dans le Sud, que mange-t-on le 1er janvier pour la chance ?",
+   "bonne": "Des haricots",
+   "fausses": [
+    "Des huîtres",
+    "Du homard",
+    "Des crêpes",
+    "Des pommes"
+   ],
+   "info": "Des haricots à œil noir, avec du riz.",
+   "image": "/visuels/q/o-fanion-us.webp"
+  },
+  {
+   "q": "Combien de secondes dure le dernier compte à rebours ?",
+   "bonne": "10",
+   "fausses": [
+    "5",
+    "20",
+    "30",
+    "60"
+   ],
+   "info": "Et il y a toujours quelqu'un en avance.",
+   "image": "/visuels/q/e-23f1.webp"
+  },
+  {
+   "q": "Quel mot souhaite-t-on après « Bonne année, bonne… » ?",
+   "bonne": "Santé",
+   "fausses": [
+    "Chance",
+    "Nuit",
+    "Route",
+    "Mine"
+   ],
+   "info": "Surtout la santé, comme dit mamie.",
+   "image": "/visuels/q/e-1f942.webp",
+   "photo": "champagne"
+  },
+  {
+   "q": "Quel pays fête le Nouvel An en lançant de l'eau sur tout le monde, en avril ?",
+   "bonne": "La Thaïlande",
+   "fausses": [
+    "Le Brésil",
+    "Le Maroc",
+    "Le Japon",
+    "L'Islande"
+   ],
+   "info": "La fête s'appelle Songkran.",
+   "image": "/visuels/q/e-1f4a6.webp"
   }
  ]
 }

@@ -14,11 +14,15 @@ import { creerAntenne } from '/tv/antenne.js';
 import { fondDe } from '/tv/musiques.js';
 import { creerIntro } from '/tv/intro.js';
 import { creerDirect } from '/tv/direct.js';
+import { creerScenes } from '/tv/scenes.js';
 import { creerSix, estSix, NOMS6, ICONES6, SANS_CHRONO } from '/tv/epreuves2.js';
 import * as ouverture from '/tv/ouverture.js';
 import { aJour } from '/commun/version.js';
 import { creerDiffusion } from '/tv/diffusion.js';
 import { creerTemoin } from '/tv/temoin.js';
+import { creerTuto } from '/tv/tuto.js';
+import { TUTOS } from '/commun/essai.js';
+import { momentAtout } from '/commun/moment.js';
 
 secourirImages();
 const $ = (s) => document.querySelector(s);
@@ -40,7 +44,7 @@ const LETTRES = 'ABCD';
 const NOMS = { chrono: 'Le Chrono', roquette: 'La Roquette', tomates: 'Les Tomates', battle: 'La Battle finale', vraifaux: 'Vrai ou Faux', image: 'L\'Image mystère', nombre: 'Le Juste Nombre', mise: 'Les Enchères', ballon: 'Ça va péter', echo: 'L\'Écho', dessin: 'Le Gribouillage', quidenous: 'Qui de nous ?', ...NOMS6 };
 const COLLECTIF = new Set(['chrono', 'battle', 'vraifaux', 'image', 'nombre', 'mise', 'dessin', 'vestiaire']);       // tout le monde répond en même temps
 const ICONES = { chrono: 'chrono', roquette: 'roquette', tomates: 'tomate', battle: 'battle', vraifaux: 'vraifaux', image: 'image', nombre: 'nombre', mise: 'mise', ballon: 'baudruche', echo: 'echo', dessin: 'gribouille', quidenous: 'doigt', ...ICONES6 };
-const { regles: REGLES, repliques: REPLIQUES, aide: AIDE, reglesEve: REGLES_EVE, aPlusieurs: A_PLUSIEURS } = await fetch('/commun/repliques.json').then((r) => r.json());
+const { regles: REGLES, repliques: REPLIQUES, aide: AIDE, aPlusieurs: A_PLUSIEURS } = await fetch('/commun/repliques.json').then((r) => r.json());
 
 const TAILLES = { petite: 0.62, normale: 0.74, grande: 0.96 };
 let taille = prm.get('taille'); if (!taille) { try { taille = localStorage.getItem('guz-taille'); } catch { taille = null; } } if (!TAILLES[taille]) taille = 'normale';
@@ -106,10 +110,14 @@ const antenne = creerAntenne({ esc, D, persoDe: (id) => persoDe(id), qrSvg: (u) 
 let lot = null, demo = null;                              // le gros lot en cours : { scene, id, nom } ; demo : on le montre pour le plaisir, depuis l'accueil
 let regleVue = false;                                   // Ève montre la règle de la manche
 lien.lire = () => ({ e: etat, ouvert, regle: regleVue, now: maintenant(), lot });
+const tuto = superpose ? null : creerTuto({ etat: () => etat, maintenant, plateau, NOMS, ICONES, nu, esc, son, qualite });
+const COEUR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.800C5 16 2.500 12.400 2.500 8.600 2.500 5.700 4.700 3.700 7.300 3.700c2 0 3.700 1.100 4.700 2.900 1-1.800 2.700-2.900 4.700-2.900 2.600 0 4.800 2 4.800 4.900 0 3.800-2.500 7.400-9.500 12.200z"/></svg>';
+/** les vies de la Roquette : les cœurs pleins, et celui qui vient de se briser */
+const vies = (n, max, perdue) => `<em class="vies">${Array.from({ length: max }, (_, i) => `<i class="${i < n ? 'la' : perdue && i === n ? 'perdue' : ''}">${COEUR}</i>`).join('')}</em>`;
 const nomDe = (id) => { const j = etat && etat.joueurs.find((x) => x.id === id); return j ? esc(j.nom) : 'Quelqu\'un'; };
 
 async function act(a, extra) {
-  const j = await liaison.agir(a, extra); if (!j.ok && j.e) annoncer(j.e); return j;
+  const j = await liaison.agir(a, extra); if (!j.ok && j.e && a !== 'suite') annoncer(j.e); return j;      // « suite » est un signe de la télé, pas un geste de joueur : arrivé trop tard, il ne regarde personne
 }
 
 // ---------------------------------------------------------------- petits éléments d'affichage
@@ -164,10 +172,11 @@ function replacer() {
 // une phrase du personnage, avec sa photo, près de sa tête (ou en bas à gauche par-dessus Unreal)
 const persoDe = (id) => {
   const j = etat && etat.joueurs.find((x) => x.id === id), p = j && D.persos.find((x) => x.id === j.perso), c = j && j.creation;
-  if (!c) return p && Object.assign({}, p, { tete: `/visuels/persos/${p.id}_tete.webp`, carte: `/visuels/persos/${p.id}_carte.webp` });
+  const a = j && D.atouts[j.atoutId], perso = p && j.atoutId && j.atoutId !== p.atout;
+  if (!c) return p && Object.assign({}, p, perso && a ? { atout: j.atoutId, atoutNom: a.nom } : null, { tete: `/visuels/persos/${p.id}_tete.webp`, carte: `/visuels/persos/${p.id}_carte.webp` });
   const l = Object.assign({}, p.lignes); if (c.cri) { l.entre = [c.cri]; l.buzz = [c.cri]; l.bon = [c.cri, ...l.bon]; l.gagne = [c.cri]; }
   const im = (k) => (j.images.includes(k) ? `/creation/${j.id}/${k}?v=${j.cv}` : `/visuels/persos/${p.id}_${k}.webp`);
-  return Object.assign({}, p, { nom: c.nom || j.nom, lignes: l, atoutNom: D.atouts[c.atout].nom, tete: im('tete'), carte: im('carte') });
+  return Object.assign({}, p, { nom: c.nom || j.nom, lignes: l, atoutNom: (a || D.atouts[c.atout]).nom, tete: im('tete'), carte: im('carte') });
 };
 const dernieres = new Map();
 function replique(id, quand, delai = 0, temps = 0) {
@@ -211,8 +220,11 @@ function popBuzzer(id, buzzer, petit = false) {
 }
 // ---------------------------------------------------------------- la remise du cadeau
 function lancerRemise(f) {
-  const r = D.recompenses.find((x) => x.id === f.objet), c = D.raretes[r.rarete].c, v = etat.vitesse; if (r.gros) return lancerGros(f.id, r, heureCadeau, v); clearTimeout(minuterieExtrait); dire(null);
-  plateau.remettreCadeau(f.id, f.objet, { vitesse: v, couleur: c, son: (n) => { if (n === 'ouverture') signaler('ouverture'); if (son.fx[n]) son.fx[n](); } });
+  const r = D.recompenses.find((x) => x.id === f.objet), c = D.raretes[r.rarete].c, v = etat.vitesse; if (r.gros) return lancerGros(f.id, r, heureCadeau, v, { choix: f.choix }); clearTimeout(minuterieExtrait); dire(null);
+  plateau.remettreCadeau(f.id, f.objet, { vitesse: v, couleur: c, choix: f.choix, autres: f.autres, quand(m, x) {
+    if (etat.phase !== 'cadeau') return; if (m === 'autres') { plateau.sequence([]); dire(tirer(REPLIQUES.boitesPerdues), 4200 / v); plateau.public('suspense', 1, 0); }
+    if (m === 'autre') { const o = D.recompenses.find((k) => k.id === x.objet), gros = o && (o.gros || o.rarete === 'legendaire'); son.public(gros ? 'deception' : 'rire', 0.9); plateau.public(gros ? 'decu' : 'joie', 1, 2 / v); rendre(); }
+  }, son: (n) => { if (n === 'ouverture') signaler('ouverture'); if (son.fx[n]) son.fx[n](); } });
   plateau.sequence([[3300 / v, () => dire(tirer(REPLIQUES.remise), 4600 / v)], [9600 / v, () => { dire(null); replique(f.id, 'gagne', 500); }]]);
 }
 // ---- les gros lots : trop gros pour la boîte, ils arrivent sur le plateau par leurs propres moyens
@@ -223,7 +235,7 @@ function lancerGros(id, r, heure, v, o = {}) {
   clearTimeout(minuterieExtrait); dire(null); const scene = (s) => { lot = { scene: s, id: r.id, nom: r.nom }; plateau.ambiancer(AMB_GROS[s]); rendre(); }, ici = () => lot && lot.id === r.id;
   if (o.direct) { lot = { scene: 'pose', id: r.id, nom: r.nom }; return plateau.grosLot(id, { ...r.gros, id: r.id }, { direct: true }); }
   const cri = r.gros.cri, apres = cri ? 1300 : 0; if (cri) son.fx.cri(cri, true);
-  plateau.grosLot(id, { ...r.gros, id: r.id }, { vitesse: v, heure, graine: Math.floor(heure() * 7 + r.id.length * 131 + (etat.cadeau ? etat.cadeau.ouvertA % 1e6 : 5)), son: (n) => { if (n === 'ouverture') signaler('ouverture'); if (son.fx[n]) son.fx[n](); else son.fx.lot(n); }, quand(m) {
+  plateau.grosLot(id, { ...r.gros, id: r.id }, { vitesse: v, heure, choix: o.choix, graine: Math.floor(heure() * 7 + r.id.length * 131 + (etat.cadeau ? etat.cadeau.ouvertA % 1e6 : 5)), son: (n) => { if (n === 'ouverture') signaler('ouverture'); if (son.fx[n]) son.fx[n](); else son.fx.lot(n); }, quand(m) {
     if (m === 'vide') { son.public('deception', 0.8); dire(tirer(REPLIQUES.vide), 2500 / v); }
     if (m === 'alerte') { scene('alerte'); signaler('alarme'); son.ambiance(false); son.preparerFond('podium'); plateau.poursuivre(null); plateau.public('suspense', 1, 0); setTimeout(() => { if (ici()) dire(tirer(REPLIQUES.alerte), 3000 / v); }, 700 / v); }
     if (m === 'pose') {
@@ -246,8 +258,10 @@ function carteTresor(id, classe = '', bas = '') {
 }
 function vueCadeau(e) {
   const c = e.cadeau, t = c.ouvert ? (maintenant() - c.ouvertA) * e.vitesse : -1;
-  if (!c.ouvert) return `<div class="haut"><div class="pancarte titre-phase">Un cadeau pour ${nomDe(c.id)}</div><div class="barre" style="width:26rem;justify-self:center"><i data-fin="${c.finA}" data-duree="${14000 / e.vitesse}"></i></div></div><p class="suite-final bas">${nomDe(c.id)} l'ouvre depuis son téléphone</p>`;
-  const x = D.recompenses.find((r) => r.id === c.objet); if (x && x.gros) return t > (finGros(x) + 1) * 1000 ? carteGros(c.objet) : '';
+  if (!c.ouvert) return `<div class="haut"><div class="pancarte titre-phase">${nomDe(c.id)}, choisis ta boîte</div><div class="barre" style="width:26rem;justify-self:center"><i data-fin="${c.finA}" data-duree="${16000 / e.vitesse}"></i></div></div><p class="suite-final bas">La 1, la 2 ou la 3 : ça se passe sur son téléphone</p>`;
+  const perdus = (c.autres || []).map((a) => ({ n: a.n + 1, r: D.recompenses.find((r) => r.id === a.objet) })).filter((a) => a.r), nomPerdu = (a) => `<div class="perdu" style="--r:${D.raretes[a.r.rarete].c}">${img(vignetteTresor(a.r.id))}<p><small>Dans la ${a.n}</small><b>${esc(a.r.nom)}</b><span class="rarete">${D.raretes[a.r.rarete].nom}</span></p></div>`;
+  const x = D.recompenses.find((r) => r.id === c.objet); if (x && x.gros) return t > (finGros(x) + 1) * 1000 ? carteGros(c.objet) + (t > (finGros(x) + 5) * 1000 && perdus.length ? `<div class="perdus haute">${perdus.map(nomPerdu).join('')}</div>` : '') : '';
+  if (t > 12700 && perdus.length) return `<div class="perdus">${perdus.filter((a, i) => t > 13700 + 1500 * i).map(nomPerdu).join('')}</div>`;
   return t > 2300 ? carteTresor(c.objet, t > 9300 ? 'posee' : '', t > 9300 ? `<p class="garde">${nu('bon')} Rangé dans la collection de ${nomDe(c.id)}</p>` : '') : '';
 }
 /** le volet qui passe devant l'image entre deux moments ; rend le temps à attendre avant de changer de plan */
@@ -297,7 +311,7 @@ function vueOptions(e) {
   return `<div class="pancarte options-partie" data-cle="options"><h3>La partie${meneur ? `<small>réglée par ${esc(meneur.nom)}</small>` : ''}</h3>
     <div class="opt-tete"><p data-opt="nb"><b>${nb}</b><span>manche${nb > 1 ? 's' : ''}<small>environ ${dureeDe(nb)}</small></span></p><p data-opt="aide" class="${e.reglages.aide ? 'oui' : ''}"><i>${nu(e.reglages.aide ? 'bon' : 'faux')}</i><span>${e.reglages.aide ? 'Ève explique' : 'Sans explication'}<small>${e.reglages.aide ? 'les règles au début' : 'ça démarre direct'}</small></span></p></div>
     <p class="opt-compte" data-opt="jeux">${L.length ? `<b>${reste}</b> mini-jeu${reste > 1 ? 'x' : ''} sur ${T.length}` : `Les <b>${T.length}</b> mini-jeux sont dans la partie`}</p>
-    <ul>${T.map((t) => { const non = L.includes(t), tot = !non && n < (DES[t] || 1); return `<li data-cle="${t}" data-jeu="${t}" class="${non ? 'non' : tot ? 'attend' : ''}">${nu(ICONES[t])}<span>${COURT(t)}</span>${tot ? `<em>${DES[t]}+</em>` : ''}</li>`; }).join('')}</ul></div>`;
+    <ul>${T.map((t) => { const non = L.includes(t), tot = !non && DES[t] > 1 && n < DES[t]; return `<li data-cle="${t}" data-jeu="${t}" class="${non ? 'non' : tot ? 'attend' : ''}">${nu(ICONES[t])}<span>${COURT(t)}</span>${tot ? `<em>${DES[t]}+</em>` : ''}</li>`; }).join('')}</ul></div>`;
 }
 /** une option vient de changer : la ligne s'éclaire, et on le dit en haut de l'écran */
 function surOptions(p, e) {
@@ -307,7 +321,11 @@ function surOptions(p, e) {
   if (sors.length || reviens.length) { dits.push(sors.length === 1 ? `Sans « ${NOMS[sors[0]]} »` : reviens.length === 1 ? `« ${NOMS[reviens[0]]} » revient` : reviens.length ? 'Tous les mini-jeux sont revenus' : `${sors.length} mini-jeux retirés`); clignote.push('[data-opt="jeux"]', ...[...sors, ...reviens].map((t) => `[data-jeu="${t}"]`)); }
   if (!dits.length) return; annoncer(dits.join('. '), 2400); son.fx.pop(); rendre(); for (const c of clignote) { const x = document.querySelector('#ui .options-partie ' + c); if (x && x.animate) x.animate([{ background: 'rgba(255,210,63,.85)', color: '#14162b', transform: 'scale(1.06)' }, { background: 'rgba(255,210,63,.55)', color: '#14162b', offset: 0.45 }, {}], { duration: 1100, easing: 'ease-out' }); }
 }
+const enumerer = (L) => (L.length < 2 ? L.join('') : L.slice(0, -1).join(', ') + ' et ' + L[L.length - 1]), attendus = (e) => e.joueurs.filter((j) => j.connecte && !j.pret && j.id !== e.meneurId);
+/** trois, deux, un : la partie commence */
+function vueDepart(e) { const k = Math.max(1, Math.ceil((e.depart.finA - maintenant()) / 1000 * (e.vitesse || 1))); return `<div class="depart"><p>La partie commence</p><b data-cle="d${k}">${k}</b></div>`; }
 function vueAccueil(e) {
+  if (e.depart) return vueDepart(e);
   const url = adresseJeu();
   const n = e.joueurs.length;
   const meneur = e.joueurs.find((j) => j.id === e.meneurId);
@@ -319,7 +337,7 @@ function vueAccueil(e) {
     : '<p class="url">Aucun réseau détecté</p><p class="aide">Connecte ce PC au wifi, puis recharge la page.</p>'}
     </div>
     <div class="bas-accueil"><div class="pied-accueil">
-      <p>${n ? `<b>${n} joueur${n > 1 ? 's' : ''}</b> sur le plateau. ${meneur ? esc(meneur.nom) + ' lance la partie depuis son téléphone.' : ''}` : 'Le plateau attend ses premiers joueurs.'}</p>
+      <p>${n ? `<b>${n} joueur${n > 1 ? 's' : ''}</b> sur le plateau. ${attendus(e).length ? `On attend ${enumerer(attendus(e).map((j) => esc(j.nom)))} : touchez « Je suis prêt ».` : meneur ? `${n > 1 ? 'Tout le monde est prêt. ' : ''}${esc(meneur.nom)} lance la partie depuis son téléphone.` : ''}` : 'Le plateau attend ses premiers joueurs.'}</p>
     </div>
     <div class="touches-accueil">${touches.map(([t, q]) => touche(t, q)).join('')}${e.themes.some((t) => t.deezer) ? '<p>Extraits musicaux : Deezer, pour une écoute privée en famille.</p>' : ''}${e.installation ? `<p>Installation des voix : ${e.installation.fait} sur ${e.installation.total}</p>` : ''}</div></div>
     ${n ? vueOptions(e) : ''}${e.themes.length && !n ? `<div class="pancarte programme"><h3>${e.themes.length > 9 ? `Au programme : ${e.themes.length} thèmes` : 'Au programme'}</h3><div>${vitrine(e.themes).map((t) => `<figure>${img(t.image)}<figcaption>${esc(t.nom)}</figcaption></figure>`).join('')}</div></div>` : ''}
@@ -332,6 +350,7 @@ function meta(e, plus = '') {
   h += `<span class="puce">${nu(ICONES[m.type])} ${NOMS[m.type]}</span>`;
   if (q && q.total && m.type !== 'battle') h += `<span class="puce">Question ${q.n} sur ${q.total}</span>`;
   if (m.type === 'roquette' && m.fusees) h += `<span class="puce">${m.fusees > 1 ? 'Encore ' + m.fusees + ' roquettes' : 'Dernière roquette'}</span>`;
+  if (m.type === 'battle' && m.enjeu && e.phase === 'question') h += `<span class="puce enjeu">Une erreur : −${m.enjeu}</span>`;
   if (m.theme) h += `<span class="puce theme">${img(m.theme.image, 'vignette')} ${esc(m.theme.nom)}</span>`;
   return `<div class="meta">${h}${superpose ? '' : plus}</div>`;
 }
@@ -399,7 +418,7 @@ function vueQuestion(e) {
   const mystere = e.manche.type === 'image' && e.phase === 'question';
   const barre = e.phase === 'question' ? `<div class="barre"><i data-fin="${q.finA}" data-duree="${q.duree}"></i></div>` : '';
   const tir = ['cible', 'transfert'].includes(e.phase), enonce = q.type === 'audio' && bonne >= 0 ? `<p><small>C'était</small>${esc(q.morceau ? q.morceau.titre : q.choix[bonne].t)}${(q.morceau ? q.morceau.artiste : q.choix[bonne].s) ? `<em>${esc(q.morceau ? q.morceau.artiste : q.choix[bonne].s)}</em>` : ''}</p>` : `<p>${insecable(q.texte)}</p>`;
-  return `<div class="haut">${meta(e, statut(e))}${e.manche.type === 'battle' ? vueEnergie(e) : ''}</div>
+  return `<div class="haut">${meta(e, statut(e))}${e.manche.type === 'battle' ? vueEnergie(e) : e.manche.type === 'roquette' ? vueVies(e) : ''}</div>
     ${mystere ? `<div class="mystere-cadre"><img src="${esc(q.image)}" alt="" data-net="${q.ouvreA}" data-duree="${q.duree}" style="filter:blur(3rem)"></div>` : ''}
     <div class="bas ${tir ? 'tir' : ''}"><div class="rang-statut"><div>${superpose ? statut(e) : ''}</div></div>
       ${tir ? '' : `<div class="tiers ${q.choix.some((c) => c.t.length > (c.i ? 26 : 34)) ? 'longs' : ''} ${q.type === 'audio' ? 'sonore' : ''} ${visibles ? '' : 'lecture'} ${mystere ? 'mystere' : ''} ${q.choix.length === 2 ? 'duo' : ''}" data-cle="q${q.uid}">${mystere ? '' : `<div class="illu">${illustration(q, bonne)}</div>`}<div class="colonne">
@@ -434,14 +453,18 @@ function illustration(q, bonne) {
   return u ? img(u) : '';
 }
 
+function vueVies(e, perdue) {
+  const m = e.manche, max = m.viesMax || 2, de = (j) => (m.vies && m.vies[j.id] != null ? m.vies[j.id] : max);
+  return `<div class="energie vies-tv">${e.joueurs.filter((j) => j.connecte).map((j) => `<div class="${de(j) < 1 ? 'ko' : ''} ${j.id === e.porteurId && e.phase !== 'boom' ? 'porte' : ''}" data-cle="${j.id}"><span>${esc(j.nom)}</span>${vies(de(j), max, perdue === j.id)}</div>`).join('')}</div>`;
+}
 function vueEnergie(e) {
   const tri = e.joueurs.filter((j) => j.energie != null).sort((a, b) => (a.elimine - b.elimine) || b.energie - a.energie);
   return `<div class="energie">${tri.map((j) =>
-    `<div class="${j.elimine ? 'ko' : ''}"><span>${esc(j.nom)}</span><b>${j.elimine ? 'K.-O.' : j.energie}</b><span class="jauge"><i style="width:${j.energie}%;background:${D.couleurs[j.couleur]}"></i></span></div>`).join('')}</div>`;
+    `<div class="${j.elimine ? 'ko' : j.sauve ? 'fil' : ''}"><span>${esc(j.nom)}</span><b>${j.elimine ? 'K.-O.' : j.energie}</b><span class="jauge"><i style="width:${j.energie}%;background:${D.couleurs[j.couleur]}"></i></span></div>`).join('')}</div>`;
 }
 
-function listeClassement(lignes, max) {
-  return `<ol>${lignes.map((j, i) => `<li><span class="rang">${j.rang || i + 1}</span><span class="pastille" style="background:${D.couleurs[j.couleur]}"></span><span class="nom">${esc(j.nom)}</span>${max != null ? `<span class="jauge"><i style="width:${Math.round((j.score / Math.max(1, max)) * 100)}%"></i></span>` : ''}<span class="pts">${j.score}</span></li>`).join('')}</ol>`;
+function listeClassement(lignes, max, prix) {
+  return `<ol>${lignes.map((j, i) => `<li><span class="rang">${j.rang || i + 1}</span><span class="pastille" style="background:${D.couleurs[j.couleur]}"></span><span class="nom">${esc(j.nom)}${((p) => (p ? `<small>${esc(p.nom)}</small>` : ''))((prix || []).find((x) => x.id === j.id))}</span>${max != null ? `<span class="jauge"><i style="width:${Math.round((j.score / Math.max(1, max)) * 100)}%"></i></span>` : ''}<span class="pts">${j.score}</span></li>`).join('')}</ol>`;
 }
 
 const auChoix = (e) => { const L = e.themes.filter((t) => (e.proposes || []).includes(t.id)); return L.length ? L : e.themes; };
@@ -462,11 +485,13 @@ function vue(e) {
       if (!superpose) return `<div class="haut">${meta(e)}</div>`;
       return `<div class="centre cote"><div class="pancarte annonce-manche"><div class="affiche">${img(MANCHES[m.type])}</div><div class="contenu"><p class="petit">Manche ${e.mancheIndex + 1} sur ${e.manches.length}</p><h1>${NOMS[m.type]}</h1><p class="regle">${REGLES[m.type]}</p>${m.theme ? `<span class="puce theme">${img(m.theme.image, 'vignette')} ${esc(m.theme.nom)}</span>` : m.type === 'battle' ? '<span class="puce">Tous les thèmes mélangés</span>' : ''}</div></div></div>`;
     case 'mise': return vueMise(e);
+    case 'atouts': { const I = e.instant; if (!I) return ''; const n = Object.keys(I.faits).length; return `<div class="bas decision"><div class="sous-titre">${n < I.pour.length ? `Jouez-le ou gardez-le, sur votre téléphone<span><b>${n}</b> sur ${I.pour.length}</span>` : 'Tout le monde a décidé'}</div><div class="barre"><i data-fin="${I.finA}" data-duree="${I.duree}"></i></div></div>`; }
     case 'question': case 'reponseBuzz': case 'cible': case 'transfert': case 'resultat':
       return e.question ? vueQuestion(e) : '';
     case 'boom': {
       const b = e.boom || {};
-      if (!superpose) return `<div class="bas"><div class="sous-titre">${b.protege ? `La carapace de <b>${nomDe(b.victimeId)}</b> a tenu` : `<b>${nomDe(b.victimeId)}</b> perd ${b.malus} points`}</div></div>`;
+      const dit = b.protege ? `La carapace de <b>${nomDe(b.victimeId)}</b> a tenu` : `<b>${nomDe(b.victimeId)}</b> perd une vie${b.malus ? ` et ${b.malus} points` : ''}${b.grille ? '. Plus de vie !' : ''}`, P = Object.keys(b.primes || {});
+      if (!superpose) return `<div class="haut">${meta(e)}${vueVies(e, b.protege ? null : b.victimeId)}</div><div class="bas"><div class="sous-titre">${dit}${b.fini && P.length ? `<small>${P.length > 1 ? 'Encore debout' : 'Seul debout'} : ${P.map((id) => `<b>${nomDe(id)}</b> +${b.primes[id]}`).join(', ')}</small>` : ''}</div></div>`;
       return `<div class="centre"><div class="boum">BOUM !</div><p>${b.protege ? `La carapace de <b>${nomDe(b.victimeId)}</b> a tenu` : `<b>${nomDe(b.victimeId)}</b> perd ${b.malus} points`}</p></div>`;
     }
     case 'scores': {
@@ -478,7 +503,7 @@ function vue(e) {
       const c = e.final.classement;
       return `<div class="final"><div class="cote-final">
         <div class="pancarte gagnant"><div class="affiche heros">${c[0] ? `<img src="${(persoDe(c[0].id) || { carte: `/visuels/persos/${c[0].perso}_carte.webp` }).carte}" alt="">` : img(MANCHES.battle)}</div><p>${e.final.battle ? 'Dernier debout de la Battle finale' : 'Meilleur score'}</p><h1>${c[0] ? esc(c[0].nom) + ' remporte la partie' : 'Partie terminée'}</h1>${c[0] ? `<p class="mot">«&nbsp;${esc(((persoDe(c[0].id) || D.persos.find((p) => p.id === c[0].perso) || D.persos[0]).lignes.gagne)[0])}&nbsp;»</p>` : ''}${e.final.record ? `<p class="record">Record battu${c[0] && e.final.record.id !== c[0].id ? ' par ' + esc(e.final.record.nom) : ''} : ${e.final.record.score.toLocaleString('fr-FR')} points</p>` : ''}${e.cadeau && e.cadeau.objet ? carteTresor(e.cadeau.objet) : ''}</div>
-        <div class="pancarte classement"><h2>Classement de la partie</h2>${e.final.battle ? '<p class="note">Dans l\'ordre de la Battle finale. À droite, les points marqués avant.</p>' : ''}${listeClassement(c, null)}</div></div>
+        <div class="pancarte classement"><h2>Classement de la partie</h2>${e.final.battle ? '<p class="note">Dans l\'ordre de la Battle finale. À droite, les points marqués avant.</p>' : ''}${listeClassement(c, null, e.final.prix)}</div></div>
         ${blocHistorique(e.historique, 'historique', 4)}
         <p class="suite-final">Entrée, ou le téléphone du meneur, pour revenir à l'accueil</p></div>`;
     }
@@ -501,19 +526,36 @@ const attendre = async (ms) => { let reste = ms; while (reste > 0) { const t = p
 const lecture = (t) => 1.6 + t.length * 0.062;                                     // le temps de lire, quand il n'y a pas de voix
 const variante = (L, cle) => L[Math.abs([...cle].reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 7)) % L.length];
 const graineSoiree = String(Math.floor(Math.random() * 1e6));
+/** Ève parle sans bulle : ce qu'elle dit est déjà écrit à l'écran. Rend la durée, ou 0 si la phrase n'a pas de voix */
+const direEve = async (t) => { if (!voix.connait('eve', t)) return 0; const s = await voix.dire('eve', t); if (s) plateau.parler('eve', s); return s || 0; };
+/** le tutoriel sur un vrai téléphone, raconté par Ève. Rend vrai quand il est fini, faux si la partie est passée à autre chose, null si on ne peut pas le montrer */
+async function raconterTuto(type, o, ici, V_) {
+  if (!tuto || !await tuto.jouer(type, o)) return null; if (!ici()) { tuto.arreter(); return false; }
+  plateau.sequence([]); plateau.plan('aide', { direct: true }); plateau.eclairage('aide', 4); plateau.reposHote('eve', 'montre'); son.fx.page && son.fx.page(); dire(null);
+  const ok = await tuto.raconter(type, { dire: direEve, lire: lecture, continuer: ici, vitesse: V_ });
+  if (ok) { const f = REPLIQUES.eveRegle && Math.random() < 0.6 && tirer(REPLIQUES.eveRegle, (t) => voix.connait('eve', t)), s = f ? await direEve(f) : 0; await attendre((s * 1000 + 350) / V_); }
+  tuto.arreter(); return ici();
+}
 async function presenterPage(e) {
   const a = e.aide, V_ = e.vitesse || 1, ici = () => etat && etat.phase === 'aide' && etat.aide && etat.aide.n === a.n, t = variante(AIDE[a.page], graineSoiree + a.page);
   await attendre((a.n === 1 ? 500 : 250) / V_); if (!ici()) return;
+  const T = { telephone: ['chrono', 'Ton téléphone, c\'est ton buzzer', 'Pour commencer'], atouts: ['atout', 'Ton atout', 'Le petit plus'] }[a.page];
+  if (T) { const r = await raconterTuto(T[0], { titre: T[1], sur: T[2] }, ici, V_); if (r) { reglesVues.add(T[0]); act('suite', { n: a.n }); } if (r !== null) return; }
   const s = await dire(t, 0, 'Ève Idemment'); await attendre(Math.max(a.page === 'fin' ? 2400 : 4600, (s || lecture(t)) * 1000 + 650) / V_); if (ici()) act('suite', { n: a.n });
 }
 const reglesVues = new Set();
 async function presenterManche(e) {
   const i = e.mancheIndex, m = e.manche, V_ = e.vitesse || 1, ici = () => etat && etat.phase === 'annonceManche' && etat.mancheIndex === i;
-  const mot = tirer(REPLIQUES[m.type]), s = await dire(mot, 0); await attendre(Math.max(2600, (s || lecture(mot)) * 1000 + 350) / V_); if (!ici()) return;
+  const mot = tirer(REPLIQUES[m.type]), t0 = performance.now(), s = await dire(mot, 0); await attendre(Math.max(2600 / V_, ((s || lecture(mot)) * 1000 + 350) / V_, finOuverture - t0 + 500 / V_)); if (!ici()) return;
+  if (!reglesVues.has(m.type)) { const g = scenes.gag(m.type); if (g) { dire(null); await attendre(g / V_); if (!ici()) return; } }
   if (!reglesVues.has(m.type)) {                                                // la règle, montrée par Ève sur le grand mur ; une seule fois par soirée
-    reglesVues.add(m.type); regleVue = true; plateau.plan('aide', { direct: true }); plateau.eclairage('aide', 4); plateau.reposHote('eve', 'montre'); son.fx.page && son.fx.page();
-    const t = REGLES_EVE[m.type], r = await dire(t, 0, 'Ève Idemment'); await attendre(Math.max(6200, (r || lecture(t)) * 1000 + 800) / V_); if (!ici()) return;
+    reglesVues.add(m.type); const r = await raconterTuto(m.type, {}, ici, V_); if (r === false) return;
+    if (r === null) {                                                           // pas de téléphone à montrer : l'ancienne démonstration, sur le mur
+      regleVue = true; plateau.plan('aide', { direct: true }); plateau.eclairage('aide', 4); plateau.reposHote('eve', 'montre'); son.fx.page && son.fx.page();
+      for (const t of TUTOS[m.type].etapes) { const s = voix.connait('eve', t) ? await dire(t, 0, 'Ève Idemment') : (dire(t, 0, 'Ève Idemment'), 0); await attendre(Math.max(1700, (s || lecture(t)) * 1000 + 250) / V_); if (!ici()) return; }
+    }
   } else await attendre(900 / V_);
+  if (m.type === 'battle' && !await scenes.combattants(etat, ici)) return;
   if (m.type === 'roquette') { dire(null); plateau.plan('large'); plateau.roquetteSur(e.porteurId); son.fx.sifflement(); await attendre(1700 / V_); }
   if (ici()) act('suite', { n: i });
 }
@@ -546,6 +588,7 @@ const direct = creerDirect({ etat: () => etat, maintenant, voix, plateau, tirer,
 const six = creerSix({ etat: () => etat, maintenant, nomDe, son, plateau, voix, pop, REPLIQUES, tirer, insecable, glisser: direct.glisser });
 plateau.surSoucoupe = (quoi) => (quoi === 'avale' ? son.fx.ovniAvale() : son.fx.ovniRend());
 const intro = creerIntro({ plateau, son, voix, dire, tirer, REPLIQUES, act, D, esc, persoDe, etat: () => etat, attendre, lecture, calme: matchMedia('(prefers-reduced-motion: reduce)').matches, unBuzzer: (id) => D.buzzers.find((x) => x.id === id), replique: (id) => replique(id, 'entre', 380) });
+const scenes = creerScenes({ plateau, son, voix, dire, direEve, tirer, R: REPLIQUES, etat: () => etat, attendre, lecture, pop, D, esc, persoDe, nu }); let finOuverture = 0;      // l'ouverture de la manche se termine avant le tutoriel
 const entreesPretes = new Set(), seriesDites = new Map();                                                    // trois bonnes réponses d'affilée, puis cinq : on le dit une fois, pas à chaque question
 let tension = false;                                                             // les cinq dernières secondes : la salle s'assombrit et retient son souffle
 /** la pause : le son s'arrête net, l'image continue de vivre derrière ; à la reprise, tout repart où ça en était */
@@ -558,10 +601,12 @@ function surPause(p, e) {
 function jouerEcho(q) { const ep = q.epreuve; echos.forEach(clearTimeout); echos = ep.suite.map((i, k) => setTimeout(() => son.fx.echo(i), Math.max(0, ep.montreA + k * ep.pas - maintenant()))); echos.push(setTimeout(() => { if (etat.phase === 'question') { son.fond(fondDe(etat), 0.5); son.fx.bon(); } }, Math.max(0, q.ouvreA - maintenant()))); }
 function programmerExtrait(q) { son.preparerExtrait(q.audio); minuterieExtrait = setTimeout(() => son.jouerExtrait(q.audio, { depart: q.depart, duree: q.extrait }), Math.max(0, q.ouvreA - maintenant())); }
 function entrerPhase(e, nouvelleQ, avant = null) {
-  clearTimeout(minuterieExtrait); tension = false; if (e.phase !== 'annonceManche') regleVue = false;
+  clearTimeout(minuterieExtrait); tension = false; scenes.arreter(); if (e.phase !== 'annonceManche') regleVue = false;
   if (['choixTheme', 'annonceManche', 'scores', 'final'].includes(e.phase)) document.querySelectorAll('.replique').forEach((x) => x.remove());
   if (!['reponseBuzz', 'cible', 'transfert', 'cadeau', 'final'].includes(e.phase)) plateau.poursuivre(null);
+  if (tuto && !['aide', 'annonceManche'].includes(e.phase)) tuto.arreter(); if (tuto && e.phase === 'accueil' && e.joueurs.length) setTimeout(() => { if (etat.phase === 'accueil') tuto.preparer(); }, 4000);
   if (!['aide', 'annonceManche'].includes(e.phase)) plateau.reposHote && plateau.reposHote('eve', 'idle');
+  if (e.phase === 'accueil') { plateau.couronner(null); scenes.oublier(); repondusA.clear(); } else if (!avant && e.manche && e.manche.type !== 'battle' && !['intro', 'aide', 'scores', 'final'].includes(e.phase)) plateau.couronner(scenes.couronne(e));      // page rechargée en pleine partie : la couronne est déjà à sa place
   if (e.phase === 'intro') entreesPretes.clear();                                // l'intro rend la mémoire de ses décors : on les rechargera pour la partie d'après
   if (e.phase === 'accueil') for (const x of e.joueurs) if (!entreesPretes.has(x.id + x.perso)) { entreesPretes.add(x.id + x.perso); setTimeout(() => plateau.preparerEntree(x.id), 2500 * entreesPretes.size % 9000); }
   const m = e.manche, q = e.question, V_ = e.vitesse || 1; if (e.phase !== 'intro') intro.arreter(); if (e.phase === 'accueil' && e.joueurs.length) intro.preparer();
@@ -583,9 +628,15 @@ function entrerPhase(e, nouvelleQ, avant = null) {
       plateau.sequence([]); son.arreterExtrait(); son.ambiance(true, 'choix', 0.7); plateau.plan('mur', { direct: true }); plateau.eclairage('theme'); plateau.ambiance = 0.35; plateau.roquetteSur(null); plateau.public('calme', 0, 0); plateau.photos(0.2); dire(null);
       break;
     case 'annonceManche':
+      if (m.type === 'battle') plateau.prevoirJoueurs();
       son.ambiance(false); son.arreterExtrait(); son.fx.annonce(); son.preparerFond(fondDe(e)); setTimeout(() => { if (etat.phase === 'annonceManche' && etat.mancheIndex === e.mancheIndex) son.fond(fondDe(e), 0.4, 1.8); }, 2300 / V_); son.public('applaudir', 0.7); plateau.nettoyer(); plateau.ambiance = 0.7; plateau.eclairage('annonce', 5); plateau.public('applaudit', 0.9, 2.6 / V_); plateau.photos(0.8);
-      { const d = volet(MANCHES[m.type], V_); plateau.sequence([[d, () => plateau.plan('large', { direct: true, raideur: 2 })], [d + 1500 / V_, () => plateau.plan('annonce', { direct: true })]]); }
+      { const d = volet(MANCHES[m.type], V_); const [S, duree] = m.type === 'battle' ? [[], 0] : scenes.ouverture(e, d, V_); finOuverture = performance.now() + d + duree;
+        plateau.sequence(S.length ? [...S, [d + duree, () => { plateau.ambiancer(etat.ambiance); plateau.eclairage('annonce', 4); plateau.plan('annonce', { direct: true }); }]] : [[d, () => plateau.plan('large', { direct: true, raideur: 2 })], [d + 1500 / V_, () => plateau.plan('annonce', { direct: true })]]); } if (m.type === 'battle') plateau.couronner(null);
       presenterManche(e);
+      break;
+    case 'atouts':
+      plateau.sequence([[0, () => plateau.plan('mur', { direct: true })], [5200 / V_, () => plateau.coupeGroupe(null)], [8600 / V_, () => plateau.plan('mur', { direct: true })]]); plateau.eclairage('viser', 4); plateau.public('suspense', 1, 0); plateau.ambiance = 0.5; plateau.eteindreDomes(); plateau.photos(0.2); son.ambiance(false); son.fond('q-mise', 0.5); son.fx.atout();
+      dire(tirer((e.instant.rendus.length && REPLIQUES.eveRecharge) || REPLIQUES.eveInstant), 6400 / V_, 'Ève Idemment'); plateau.reposHote('eve', 'montre');
       break;
     case 'mise': {
       const i = (m.n || 0);
@@ -593,14 +644,18 @@ function entrerPhase(e, nouvelleQ, avant = null) {
       break;
     }
     case 'question': {
+      if (e.mancheIndex >= e.manches.length - 1) plateau.prevoir('cadeau');
       const ep = q.epreuve; plateau.sequence([]); echos.forEach(clearTimeout); echos = []; if (estSix(q)) six.programmer(q, e.vitesse); else six.arreter(); direct.programmer(e); plateau.ambiance = q.type === 'audio' ? 0.4 : 0.16; dire(null); plateau.public('calme', 0, 0); plateau.photos(0.1); plateau.eclairage(m.type === 'battle' ? 'battle' : q.type === 'audio' ? 'ecoute' : 'jeu', 3);
-      { const rate = !nouvelleQ && avant && avant.phase === 'reponseBuzz' && avant.buzzeurId, plans = { v: e.vitesse, vise: m.type === 'roquette' ? e.porteurId : null, genre: estSix(q) ? (ep.type === 'soucoupe' ? 'soucoupe' : 'image') : ep ? ep.type : m.type === 'image' || q.nombre || q.visuel ? 'image' : q.type === 'audio' ? 'ecoute' : null, artiste: ep && ep.artiste, mur: nouvelleQ && q.visuel ? 3.4 / e.vitesse : !nouvelleQ || !ep ? 0 : estSix(q) ? six.mur(q) : ep.type === 'echo' ? (q.ouvreA - maintenant()) / 1000 : ep.type === 'quidenous' ? 4.4 / e.vitesse : 0, hote: nouvelleQ && !ep && !q.visuel && q.type !== 'audio' && m.type !== 'image' && (m.type !== 'roquette' || m.n <= 1) && !(m.type === 'battle' && Math.random() < 0.6) ? 2.7 / e.vitesse : 0 };
+      { const rate = !nouvelleQ && avant && avant.phase === 'reponseBuzz' && avant.buzzeurId, plans = { v: e.vitesse, vise: m.type === 'roquette' ? e.porteurId : null, genre: estSix(q) ? (ep.type === 'soucoupe' ? 'soucoupe' : 'image') : ep ? ep.type : m.type === 'image' || q.nombre || q.visuel ? 'image' : q.type === 'audio' ? 'ecoute' : null, artiste: ep && ep.artiste, mur: m.type === 'image' || q.visuel ? Math.max(1, (q.finA - maintenant()) / 1000) + 3 : !nouvelleQ || !ep ? 0 : estSix(q) ? six.mur(q) : ep.type === 'echo' ? (q.ouvreA - maintenant()) / 1000 : ep.type === 'quidenous' ? 4.4 / e.vitesse : 0, hote: nouvelleQ && !ep && !q.visuel && q.type !== 'audio' && m.type !== 'image' && (m.type !== 'roquette' || m.n <= 1) && !(m.type === 'battle' && Math.random() < 0.6) ? 2.7 / e.vitesse : 0 };
         if (rate) plateau.sequence([[3500 / V_, () => plateau.realiser(plans)]]); else plateau.realiser(plans); }      // il s'est trompé : on reste sur lui et sa tomate
       if (nouvelleQ) {
         document.querySelectorAll('.pop').forEach((x) => x.remove()); plateau.eteindreDomes(); son.arreterExtrait(); son.fx.carte();
         if (ep && ep.type === 'dessin' && plateau.feuille) plateau.feuille.effacer();
         if (ep && ep.type === 'echo') jouerEcho(q);
-        if (q.type !== 'audio') Promise.resolve(voix.dire('guz', q.dite || q.texte, { delai: 0.25 })).then((s) => plateau.parler('guz', s || 3));
+        if (q.type !== 'audio') {
+          const t = q.dite || q.texte, eve = Math.random() < 0.22, mot = voix.connait('guz', t) ? t : REPLIQUES.lecture && tirer(eve ? REPLIQUES.eveLecture : REPLIQUES.lecture, (x) => voix.connait(eve ? 'eve' : 'guz', x)), qui = eve && mot !== t ? 'eve' : 'guz';
+          if (mot) Promise.resolve(voix.dire(qui, mot, { delai: 0.25 })).then((s) => plateau.parler(qui, s || 2));
+        }
         else if (q.ouvreA - maintenant() > 1800) voix.dire('guz', tirer(REPLIQUES.titre), { delai: 0.1 });
         if (q.type === 'audio') programmerExtrait(q);
       } else son.reprendreExtrait();
@@ -624,6 +679,7 @@ function entrerPhase(e, nouvelleQ, avant = null) {
       // les tomates font leurs plans elles-mêmes (plateau.tomate) : le tireur, la victime, puis tout le monde
       for (const x of e.joueurs) if (x.etoiles < 3) seriesDites.delete(x.id);
       let unBon = false, delai = 0;
+      const vifs = new Set(Object.entries(r.resultats).filter(([id, x]) => x.ok && repondusA.get(id) && q && repondusA.get(id) - q.ouvreA < 1100 / V_).map(([id]) => id));
       for (const [id, x] of Object.entries(r.resultats)) {
         if (x.ok) unBon = true;
         if (m.type === 'tomates' && (x.rate || x.tomate)) continue;                  // sa perte s'affiche au moment du choc
@@ -641,7 +697,8 @@ function entrerPhase(e, nouvelleQ, avant = null) {
         delai += 90;
       }
       if (victime) break;                                                          // lumière, public et commentaires suivent la tomate, pas l'horloge
-      const collectif = COLLECTIF.has(m.type), pile = Object.entries(r.resultats).find(([, x]) => x.pile), bons = Object.entries(r.resultats).filter(([, x]) => x.ok);
+      if (r.battle && scenes.bataille(e)) { if (unBon) son.fx.bon(); else son.fx.faux(); break; }
+      const collectif = COLLECTIF.has(m.type), pile = Object.entries(r.resultats).find(([, x]) => x.pile), bons = Object.entries(r.resultats).filter(([, x]) => x.ok), presents = e.joueurs.filter((x) => x.connecte && !x.elimine).length, essais = Object.values(r.resultats).filter((x) => x.choix >= 0).length;
       plateau.eclairage(unBon ? 'bon' : 'faux', 6); setTimeout(() => { if (etat.phase === 'resultat') plateau.eclairage('jeu', 1.6); }, 2100 / V_); plateau.public(unBon ? (pile || bons.length === 1 ? 'debout' : 'joie') : 'decu', 1, (unBon ? 3.2 : 2.4) / V_); plateau.photos(unBon ? 1.2 : 0.1);
       if (bons.length === 1 && e.joueurs.length > 1) plateau.applaudir(bons[0][0], 2.6 / V_);
       if (collectif) setTimeout(() => { if (etat.phase !== 'resultat') return; (unBon ? son.fx.bon : son.fx.faux)(); son.public(unBon ? 'bravo' : 'deception', 0.7); }, apresAppui());
@@ -650,6 +707,10 @@ function entrerPhase(e, nouvelleQ, avant = null) {
       if (personne && !r.battle) { if (m.type !== 'roquette') commenter(REPLIQUES.temps, { duree: r.duree, delai: 200 / V_, limite: 1500 / V_, ms: 3000 / V_ }); }      // à la roquette, c'est le joueur qui râle
       else if (pile) { setTimeout(() => { if (etat.phase === 'resultat') dire(tirer(REPLIQUES.pile), 3600 / V_); }, 300); monter([foule_, [2500 / V_, () => plateau.planJoueur(pile[0], { bas: true })]]); }
       else if (enFeu && des < 0.8) { seriesDites.set(enFeu.id, enFeu.etoiles); commenter(REPLIQUES.serie, { duree: r.duree, ...attente, ms: 3200 / V_ }); monter([[1500 / V_, () => plateau.planJoueur(enFeu.id, { bas: true })]]); }
+      else if (collectif && !r.court && presents > 1 && bons.length === presents && des < 0.5) { commenter(REPLIQUES.tousBons, { duree: r.duree, ...attente, ms: 3000 / V_ }); monter([[1500 / V_, foule_[1]], [3300 / V_, () => plateau.plan(plateau.general(), { direct: true })]]); }
+      else if (collectif && !r.court && essais > 1 && !bons.length && des < 0.5) { commenter(REPLIQUES.tousFaux, { duree: r.duree, ...attente, ms: 3200 / V_ }); monter([[1500 / V_, () => plateau.coupeGroupe(null)]]); }
+      else if (collectif && !r.court && essais > 2 && bons.length === 1 && des < 0.6) { commenter(REPLIQUES.unSeul, { duree: r.duree, ...attente, ms: 3200 / V_ }); plateau.regarder(bons[0][0], 4); monter([[1300 / V_, () => plateau.planJoueur(bons[0][0], { bas: true })]]); }
+      else if (collectif && !r.court && bons.length && vifs.has(bons[0][0]) && des < 0.7) { commenter(REPLIQUES.rapide, { duree: r.duree, ...attente, ms: 2600 / V_ }); const id = [...vifs][0]; monter([[1300 / V_, () => plateau.planJoueur(id, { bas: true })]]); }
       else if (!r.court && des < 0.38) { commenter(unBon ? REPLIQUES.bon : REPLIQUES.faux, { duree: r.duree, ...attente, ms: 3000 / V_ }); if (unBon) monter([[1500 / V_, foule_[1]], [3300 / V_, () => plateau.plan(plateau.general(), { direct: true })]]); }
       else if (collectif) {
         const bavards = Object.entries(r.resultats).filter(([, x]) => x.ok || x.choix >= 0);        // un seul perso commente, sinon c'est la cohue
@@ -665,17 +726,23 @@ function entrerPhase(e, nouvelleQ, avant = null) {
     }
     case 'cadeau':
       plateau.sequence([]); son.arreterExtrait(); plateau.roquetteSur(null); son.ambiance(true, 'coffre', 0.75); plateau.ambiance = 0.6; plateau.confettis(false); plateau.eteindreDomes(); plateau.preparerCadeau(e.cadeau.id); son.fx.preparerLot(); plateau.eclairage('cadeau', 3); plateau.poursuivre(e.cadeau.id, 0.55); plateau.public('suspense', 1, 0);
-      if (!e.cadeau.ouvert) dire(tirer(REPLIQUES.cadeau), 7000 / e.vitesse);
+      if (!e.cadeau.ouvert) dire(tirer(REPLIQUES.boites || REPLIQUES.cadeau), 7000 / e.vitesse);
       break;
     case 'scores':
-      { const d = volet(null, V_); plateau.sequence([[d, () => plateau.plan('large', { direct: true })], [d + 2500 / V_, () => plateau.plan('mur', { direct: true })]]); } son.arreterExtrait(); plateau.roquetteSur(null); son.ambiance(true, 'classement', 0.66); son.public('applaudir', 0.85); plateau.eclairage('theme', 3); plateau.public('applaudit', 0.9, 4 / V_); plateau.ola(); plateau.ambiance = 0.45;
+      if (e.mancheIndex >= e.manches.length - 1) plateau.prevoir('cadeau', 'gros'); else if (e.manches[e.mancheIndex + 1].type === 'battle') plateau.prevoirJoueurs();      // les plans d'après sont prêts quand on y arrive
+      const nouv = scenes.nouvelles(e), premier = scenes.couronne(e), avantFin = e.manches.length > 2 && e.mancheIndex === e.manches.length - 3 && e.manches[e.manches.length - 1].type === 'battle' && Math.random() < 0.7;
+      { const d = volet(null, V_), poser = () => { if (premier !== undefined && plateau.couronner(premier)) son.fx.couronne(); }, mur = () => { plateau.poursuivre(null); plateau.eclairage('theme', 3); plateau.plan('mur', { direct: true }); };
+        if (nouv && nouv.quoi === 'tete') plateau.sequence([[d, () => plateau.plan(plateau.general(), { direct: true })], [d + 900 / V_, poser], [d + 2050 / V_, () => { plateau.eclairage('buzz', 7); plateau.poursuivre(nouv.id, 0.9); plateau.planJoueur(nouv.id, { distance: 8 }); plateau.geste(nouv.id, 'victoire'); plateau.photos(3); son.public('bravo', 0.8); }], [d + 4300 / V_, mur]]);
+        else if (nouv && nouv.quoi === 'remontee') plateau.sequence([[d, () => plateau.plan('large', { direct: true })], [d + 700 / V_, poser], [d + 1500 / V_, () => { plateau.poursuivre(nouv.id, 0.5); plateau.planJoueur(nouv.id, { distance: 8 }); plateau.geste(nouv.id, 'bon'); }], [d + 3600 / V_, mur]]);
+        else plateau.sequence([[d, () => plateau.plan('large', { direct: true })], [d + 700 / V_, poser], [d + 2500 / V_, mur]]); } son.arreterExtrait(); plateau.roquetteSur(null); son.ambiance(true, 'classement', 0.66); son.public('applaudir', 0.85); plateau.eclairage('theme', 3); plateau.public('applaudit', 0.9, 4 / V_); plateau.ola(); plateau.ambiance = 0.45;
       { const t = e.joueurs.slice().sort((a, b) => b.score - a.score); if (t[0]) plateau.geste(t[0].id, 'bon'); if (t.length > 1) plateau.geste(t[t.length - 1].id, 'doute'); }
-      dire(null); setTimeout(() => { if (etat.phase === 'scores') voix.dire('guz', tirer(REPLIQUES.scores)); }, 700);
+      dire(null); setTimeout(() => { if (etat.phase !== 'scores') return; const L = (nouv && nouv.quoi !== 'serre' && REPLIQUES[nouv.quoi]) || (avantFin && REPLIQUES.avantBataille) || (nouv && REPLIQUES[nouv.quoi]) || REPLIQUES.scores, t = tirer(L, (x) => voix.connait('guz', x)) || tirer(REPLIQUES.scores); Promise.resolve(voix.dire('guz', t)).then((s) => plateau.parler('guz', s || 3)); }, (nouv && nouv.quoi === 'tete' ? 1900 : 700) / V_);
       break;
     case 'final':
-      plateau.sequence([]); son.arreterExtrait(); plateau.roquetteSur(null); son.ambiance(false); son.preparerFond('podium'); son.fx.victoire(); setTimeout(() => { if (etat.phase === 'final') son.ambiance(true, 'podium', 0.7); }, 5200); plateau.ambiance = 0.95; plateau.eclairage('fete', 3); plateau.public('delire', 1, 9 / V_); plateau.ola(); plateau.photos(3);
+      plateau.sequence([]); plateau.deterrer(); son.arreterExtrait(); plateau.roquetteSur(null); son.ambiance(false); son.preparerFond('podium'); son.fx.victoire(); { const g = e.final.classement[0]; plateau.couronner(null); if (g && e.joueurs.length > 1) setTimeout(() => { if (etat.phase === 'final') { plateau.couronner(g.id); son.fx.couronne(); } }, 1500 / V_); } setTimeout(() => { if (etat.phase === 'final') son.ambiance(true, 'podium', 0.7); }, 5200); plateau.ambiance = 0.95; plateau.eclairage('fete', 3); plateau.public('delire', 1, 9 / V_); plateau.ola(); plateau.photos(3);
       { const r = e.cadeau && e.cadeau.objet && D.recompenses.find((x) => x.id === e.cadeau.objet); if (r && r.gros && !plateau.gros) lancerGros(e.cadeau.id, r, heureCadeau, e.vitesse, { direct: true }); }
       plateau.confettis(true); plateau.podium(e.final.classement); if (e.final.classement[0]) plateau.poursuivre(e.final.classement[0].id, 0.5); dire(null); setTimeout(() => { if (etat.phase === 'final') Promise.resolve(voix.dire('guz', tirer(REPLIQUES.final))).then((s) => plateau.parler('guz', s || 4)); }, 2300);
+      scenes.prix(e);
       break;
     default: break;
   }
@@ -690,9 +757,12 @@ function surEtat(p, e) {
   if (p && q && qp && qp.uid === q.uid && p.phase === 'question' && (e.phase === 'question' || e.phase === 'resultat') && e.manche.type !== 'ballon') { const N = Object.keys(e.repondu).filter((id) => !p.repondu[id] && !(q.epreuve && q.epreuve.type === 'feu' && (q.epreuve.coups[id] || {}).cale)); N.forEach((id, i) => (i ? setTimeout(() => appui(id, q.type === 'audio'), i * 110) : appui(id, q.type === 'audio'))); }
   if (p && qp && p.phase === 'question' && p.porteurId && e.manche && e.manche.type === 'roquette' && (e.phase === 'transfert' || (e.phase === 'resultat' && ((e.resultat.resultats || {})[p.porteurId] || {}).choix >= 0))) appui(p.porteurId);
   if (!p || p.phase !== e.phase || nouvelleQ || (e.aide && (!p.aide || p.aide.n !== e.aide.n))) entrerPhase(e, nouvelleQ, p);
+  if (nouvelleQ) repondusA.clear(); if (e.phase === 'question' || e.phase === 'resultat') for (const id of Object.keys(e.repondu)) if (!repondusA.has(id)) repondusA.set(id, maintenant());
   if (e.phase === 'question') for (const id of Object.keys(e.repondu)) { plateau.allumer(id, '#ffffff'); if (!(p && p.phase === 'question' && p.repondu[id])) plateau.geste(id, 'tape'); }
 }
 
+const repondusA = new Map();                                                   // à quelle heure chacun a répondu, vu d'ici
+let lanceForce = 0;
 function surFx(f) {
   if (!ouvert || !etat || f.type === 'tele') return;
   const a = f.atout && D.atouts[f.atout]; cartes.fx(f); if (six.fx(f)) return;
@@ -700,6 +770,10 @@ function surFx(f) {
     case 'rejoint': intro.preparer(); son.fx.pop(); if (etat.phase === 'accueil' && !demo) { plateau.plan('accueil', { raideur: 2 }); plateau.public('applaudit', 0.8, 2.5); son.public('applaudir', 0.5); } setTimeout(() => plateau.geste(f.id, 'salut'), 900); replique(f.id, 'entre', 1500); break;
     case 'buzzer': if (etat.phase === 'accueil') son.fx.buzzer(f.buzzer); break;
     case 'danse': { const c = D.couleurs[(etat.joueurs.find((j) => j.id === f.id) || {}).couleur || 0]; plateau.danser(f.id, f.danse, c); if (etat.phase !== 'question') son.fx.danse(); if (etat.phase === 'accueil' && Math.random() < 0.3) dire(tirer(REPLIQUES.danse), 3200); break; }
+    case 'pret': if (etat.phase !== 'accueil') break; if (f.oui) { son.fx.pop(); pop(f.id, 'Prêt !', 'bon'); plateau.geste(f.id, 'bon'); if (f.tous && etat.joueurs.length > 1) { son.public('applaudir', 0.8); plateau.public('joie', 0.8, 2.4); if (REPLIQUES.tousPrets) setTimeout(() => { if (etat.phase === 'accueil' && !etat.depart) dire(tirer(REPLIQUES.tousPrets), 4200); }, 500); } } break;
+    case 'depart3': { dire(null); son.fx.roulement && son.fx.roulement(); plateau.plan('large', { direct: true, raideur: 1.2 }); plateau.eclairage('suspense', 5); plateau.public('suspense', 1, 0); let k0 = 0; const V_ = etat.vitesse || 1, f3 = setInterval(() => { const e = etat; if (!e.depart) { clearInterval(f3); return; } const k = Math.ceil((e.depart.finA - maintenant()) / 1000 * V_); if (k !== k0 && k > 0 && k < 4) { k0 = k; son.fx.tic(); rendre(); } }, 60); break; }
+    case 'refus': if (f.e) annoncer(f.e); break;
+    case 'recharge': f.ids.forEach((id, i) => setTimeout(() => pop(id, D.atouts[(etat.joueurs.find((j) => j.id === id) || {}).atoutId] ? D.atouts[etat.joueurs.find((j) => j.id === id).atoutId].emoji : '✓', 'emoji'), 500 + 160 * i)); break;
     case 'mise': son.fx.pop(); pop(f.id, f.tapis ? 'Tapis !' : 'Misé', f.tapis ? 'buzz' : 'bon'); plateau.sauter(f.id); if (f.tapis) { plateau.public('joie', 0.7, 2); if (Math.random() < 0.7) setTimeout(() => { if (etat.phase === 'mise') dire(tirer(REPLIQUES.tapis), 3400); }, 200); } break;
     case 'cadeau': lancerRemise(f); break;
     case 'buzz': voix.taire('plateau'); son.fx.buzzer(f.buzzer); popBuzzer(f.id, f.buzzer); if (plateau.hote) plateau.hote('guz', 'buzz'); plateau.onde(); plateau.allumer(f.id, '#FFD23F'); plateau.jouer(f.id, 'buzz'); replique(f.id, 'buzz', 450); break;
@@ -728,13 +802,14 @@ function surFx(f) {
       (f.atout === 'gel' ? son.fx.gel : son.fx.atout)();
       pop(f.de, a.emoji, 'emoji');
       if (f.a) setTimeout(() => pop(f.a, a.emoji, 'emoji'), 380);
+      if (f.a && Math.random() < 0.55) { if (etat.phase === 'question') direct.glisser('guz', REPLIQUES.atoutJoue, 650 / (etat.vitesse || 1), 1500); else setTimeout(() => { if (['atouts', 'scores', 'choixTheme'].includes(etat.phase)) dire(tirer(REPLIQUES.atoutJoue, (x) => voix.connait('guz', x)), 2600); }, 650); }
       annoncer(`${nomDe(f.de).replace(/&amp;/g, '&')} : ${(persoDe(f.de) || a).atoutNom || a.nom}${f.a ? ' sur ' + nomDe(f.a).replace(/&amp;/g, '&') : ''}`);
       break;
     case 'bouclier': son.fx.bouclier(); pop(f.id, '🛡️', 'emoji'); annoncer(`${(persoDe(f.id) || {}).atoutNom || 'Le bouclier'} : ${nomDe(f.id)} bloque l'attaque`); break;
     case 'chance': son.fx.atout(); pop(f.id, '♻️', 'emoji'); break;
     case 'retour': son.fx.pop(); annoncer(`${(etat.joueurs.find((x) => x.id === f.id) || {}).nom || 'Quelqu\'un'} est de retour !`, 2200); setTimeout(() => plateau.geste(f.id, 'salut'), 500); break;
     case 'cede': annoncer('GUZ redémarre.', 4000); break;
-    case 'elimine': setTimeout(() => { son.fx.faux(); pop(f.id, 'K.-O.', 'ko'); }, 400); break;
+    case 'elimine': case 'sauve': break;                                          // la scène arrive avec le résultat (scenes.js)
     default: break;
   }
 }
@@ -814,7 +889,7 @@ document.addEventListener('keydown', (ev) => {
   if (k === 'a' && etat.phase === 'accueil') { if (adresseVue) iAdresse++; adresseVue = true; clearTimeout(minuterieAdresse); minuterieAdresse = setTimeout(() => { adresseVue = false; rendre(); }, 15000); rendre(); }
   if (k === 'enter' || k === ' ') {
     ev.preventDefault();
-    if (etat.phase === 'accueil') act('lancer');
+    if (etat.phase === 'accueil') { if (etat.depart) return; const force = Date.now() - lanceForce < 6000; lanceForce = 0; liaison.agir('lancer', { force }).then((r) => { if (r.ok) return; if (r.attend) { lanceForce = Date.now(); annoncer(`${r.e} Encore Entrée pour lancer quand même.`, 5600); } else if (r.e) annoncer(r.e); }); }
     else if (etat.phase === 'final') act('rejouer');
     else if (['intro', 'aide', 'annonceManche', 'resultat', 'scores', 'boom', 'transfert'].includes(etat.phase)) act('passer');
   }
@@ -843,7 +918,7 @@ if (prm.get('auto')) ouvrir();
 else if (!superpose) ouverture.surAppui(() => { son.debloquer(); ouverture.jouer({ court: !etat || etat.phase !== 'accueil', musique: () => son.ouvertureTv(), calmer: (oui) => { plateau.pause = oui; }, ouvrir }); });      // au milieu d'une partie, pas de générique : on revient tout de suite
 const diffusion = superpose ? null : creerDiffusion({ annoncer, touche: (t) => { const k = { ok: 'Enter', pause: 'p', menu: 'q', haut: '+', bas: '-' }[t]; if (k) document.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true })); } });      // l'image du jeu sur une autre télé
 const temoin = superpose ? null : creerTemoin({ plateau, heure: liaison.heure });      // les téléphones qui regardent le plateau voient la même chose que la télé
-window.guz = { diffusion, demoLot, finDemo, temoin, plateau, son, voix, ouvrir, etat: () => etat, liaison, antenne, poser: (e) => { const p = etat; liaison.essai(e); etat = e; surEtat(p, e); rendre(); } };
+window.guz = { tuto, diffusion, demoLot, finDemo, temoin, plateau, son, voix, ouvrir, etat: () => etat, liaison, antenne, poser: (e) => { const p = etat; liaison.essai(e); etat = e; surEtat(p, e); rendre(); } };
 window.guzPret = true;
 
 // ---------------------------------------------------------------- vitres : Unreal floute la 3D sous chaque panneau.

@@ -9,9 +9,16 @@ export function creerEpreuves2({ sons, flash = () => {}, act, maintenant, vibrer
 
   // ---------------------------------------------------------------- un seul appui, au bon moment : l'instant part avec le message, le wifi ne compte pas
   function vueFeu(e, moi, q, tete) {
-    const c = neuf(q), m = q.epreuve.coups[moiId()], r = m || c.r, pret = maintenant() >= q.ouvreA;
+    const c = neuf(q), m = q.epreuve.coups[moiId()], r = m || c.r; c.feu = q.epreuve;
     if (r) return tete + (r.cale ? dire('Calé !', 'rouge') + note('Trop tôt. Moins 100 points, et tout le monde t\'a vu.') : dire('Parti !', 'menthe') + `<p class="chiffre temps">${sec(r.ms)}</p>` + note('Regarde la télé : qui a fait mieux ?'));
-    return tete + `<div class="zone-coup" data-cle="feu"><button class="pedale" data-p="feu" ${pret ? '' : 'aria-disabled="true"'} aria-label="Démarrer"><i></i><i></i><i></i><i></i><b>${pret ? 'Démarre au vert' : 'Pied sur la pédale'}</b></button></div>` + note('Garde les yeux sur la télé. Avant le vert, tu cales.');
+    setTimeout(allumerFeu, 0); return tete + `<div class="zone-coup" data-cle="feu"><button class="feu-tel" data-p="feu" data-feu="attend" aria-label="Appuie quand c'est vert"><b>Prépare-toi</b></button></div>` + note('Rouge, tu attends. Vert, tu appuies.');
+  }
+  // l'écran entier est le feu : il change de couleur à l'instant exact où celui de la télé change
+  let prochainFeu = 0; const DIT_FEU = { attend: 'Prépare-toi', rouge: 'Attends…', orange: 'Attends encore…', vert: 'Appuie !' };
+  function allumerFeu() {
+    clearTimeout(prochainFeu); const el = document.querySelector('.feu-tel'), E = coup.feu; if (!el || !E) return; const t = maintenant(), l = E.leurre, c = t < coup.de ? 'attend' : t >= E.vertA ? 'vert' : l && t >= l.a && t < l.a + l.d ? 'orange' : 'rouge';
+    if (el.dataset.feu !== c) { el.dataset.feu = c; el.firstElementChild.textContent = DIT_FEU[c]; if (c === 'vert') vibrer(20); } if (c === 'vert') return;
+    const suite = [coup.de, E.vertA, l && l.a, l && l.a + l.d].filter((x) => x && x > t); if (suite.length) prochainFeu = setTimeout(allumerFeu, Math.max(4, Math.min(...suite) - t));
   }
   function vuePile(e, moi, q, tete) {
     const E = q.epreuve, c = neuf(q), fait = E.faits[moiId()] || c.r, pret = maintenant() >= E.departA; if (fait) return tete + dire('Arrêté !', 'menthe') + note('Garde ton impression pour toi, le verdict arrive.');
@@ -102,7 +109,7 @@ export function creerEpreuves2({ sons, flash = () => {}, act, maintenant, vibrer
   const VUES = { soucoupe: vueSoucoupe, feu: vueFeu, pile: vuePile, vestiaire: vueVestiaire, derby: vueDerby, baratin: vueBaratin, defile: (e, moi, q, tete) => tete + `<div class="a-compter" data-cle="compter"><img src="/visuels/objets/${q.epreuve.objets[0]}.webp" alt=""></div>` + dire(`Compte les ${esc(q.epreuve.pluriel)}`, 'jaune') + note('Regarde la télé. Tu donneras ton nombre après.') };
   const FINS = {
     soucoupe: (x, e, q) => dire(x.pris ? 'Elle t\'a rendu' : x.ok ? 'Jamais attrapé !' : 'Trop bien caché', x.pris ? 'rouge' : x.ok ? 'menthe' : '') + gain(x.gain) + note(x.pris ? `Tu as tenu <b>${String(x.tenu).replace('.', ',')} secondes</b>. Enlevé, on garde la moitié.` : x.ok ? `<b>${String(x.vu).replace('.', ',')} secondes</b> dehors, et ${q.epreuve.bonus} points de courage.` : `Dehors, c'est ${q.epreuve.parSeconde} points par seconde. Caché, c'est zéro.`),
-    feu: (x) => (x.cale ? dire('Calé !', 'rouge') : x.rang ? dire(x.rang === 1 ? 'Premier au feu !' : `${x.rang}e au démarrage`, x.rang === 1 ? 'menthe' : '') : dire('Resté au feu', 'rouge')) + gain(x.gain) + note(x.ms ? `Ton temps : <b>${sec(x.ms)}</b>` : x.cale ? 'Le bleu, le rose et l\'orange ne comptent pas.' : 'Il fallait appuyer au vert.'),
+    feu: (x) => (x.cale ? dire('Calé !', 'rouge') : x.rang ? dire(x.rang === 1 ? 'Premier au feu !' : `${x.rang}e au démarrage`, x.rang === 1 ? 'menthe' : '') : dire('Resté au feu', 'rouge')) + gain(x.gain) + note(x.ms ? `Ton temps : <b>${sec(x.ms)}</b>` : x.cale ? 'Attends que ce soit bien vert.' : 'Il fallait appuyer au vert.'),
     pile: (x, e, q) => (x.ecart == null ? dire('Jamais arrêté', 'rouge') : dire(x.pile ? 'Pile poil !' : x.rang === 1 ? 'Le plus près !' : `${x.rang}e`, x.pile || x.rang === 1 ? 'menthe' : '')) + gain(x.gain) + note(x.ecart == null ? `Il fallait t'arrêter à <b>${q.epreuve.cible} secondes</b>.` : `Tu étais <b>${ecart(x.ecart)}</b>.`),
     defile: (x, e, q) => (x.valeur == null ? dire('Pas de réponse', 'rouge') : dire(x.pile ? 'Le compte est bon !' : `Tu as dit ${x.valeur}`, x.pile ? 'menthe' : '')) + gain(x.gain) + note(`Il y en avait <b>${q.epreuve.total}</b>.`),
     vestiaire: (x, e, q) => dire(x.ok ? 'Bien vu !' : x.choix < 0 ? 'Trop tard' : 'Raté', x.ok ? 'menthe' : 'rouge') + gain(x.gain) + `<div class="a-compter petit"><img src="/visuels/objets/${q.epreuve.manque}.webp" alt=""></div>` + note(`Il manquait : <b>${esc((q.choix[e.resultat.bonne] || {}).t || '')}</b>`),

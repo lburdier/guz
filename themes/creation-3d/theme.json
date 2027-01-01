@@ -1,37 +1,770 @@
 {
-  "nom": "Pixels et polygones",
-  "emoji": "🧊",
-  "couleur": "#FF8A2A",
-  "ordre": 39,
-  "description": "Blender, Unreal, images de synthèse et design.",
-  "ambiance": {"couleurs": ["#FF8A2A", "#5B6BFF"], "motif": "disco"},
-  "questions": [
-    {"q": "Dans Blender, quelle touche déplace un objet ?", "variantes": ["Clavier, Blender, objet sélectionné. Pour le déplacer, tu tapes…"], "bonne": "G", "fausses": ["R", "S", "E", "X", "Tab"], "info": "G comme « grab », attraper.", "image": "/visuels/q/creation-3d-01.webp"},
-    {"q": "Dans Blender, à quoi sert la touche E ?", "variantes": ["En mode édition, une face sélectionnée et la touche E : tu vas…"], "bonne": "Extruder", "fausses": ["Effacer", "Enregistrer", "Exporter", "Éclairer", "Écraser"], "image": "/visuels/q/creation-3d-02.webp"},
-    {"q": "Quel objet Blender met-il au milieu de la scène au démarrage ?", "variantes": ["Tout le monde le supprime avant de commencer : c'est…"], "bonne": "Un cube", "fausses": ["Une sphère", "Un singe", "Un donut", "Un plan", "Une théière"], "image": "/visuels/q/creation-3d-03.webp"},
-    {"q": "Quel gâteau modélise-t-on dans le tutoriel Blender le plus connu ?", "variantes": ["Des millions de débutants ont commencé par modéliser un…"], "bonne": "Donut", "fausses": ["Croissant", "Éclair au chocolat", "Cookie", "Macaron", "Cupcake"], "image": "/visuels/q/creation-3d-04.webp"},
-    {"q": "Comment s'appelle la tête de singe de Blender ?", "variantes": ["Elle n'a pas de corps, mais elle a un prénom : la mascotte de Blender s'appelle…"], "bonne": "Suzanne", "fausses": ["Bubulle", "Monique", "Lucy", "Coco", "Teapot"], "image": "/visuels/q/creation-3d-05.webp"},
-    {"q": "Quel moteur de rendu de Blender calcule la lumière rayon par rayon ?", "variantes": ["Réaliste, magnifique, et ça fait chauffer la carte graphique : c'est…"], "bonne": "Cycles", "fausses": ["Eevee", "Workbench", "Lumen", "Chaos", "Arnold"], "image": "/visuels/q/creation-3d-06.webp"},
-    {"q": "Quelle société fait le moteur Unreal Engine ?", "variantes": ["Les créateurs de Fortnite font aussi Unreal Engine : c'est…"], "bonne": "Epic Games", "fausses": ["Unity", "Valve", "Adobe", "Autodesk", "Crytek"], "image": "/visuels/q/creation-3d-07.webp"},
-    {"q": "Dans Unreal Engine, comment s'appellent les scripts faits de boîtes reliées ?", "variantes": ["Pas une ligne de code, juste des nœuds et des fils : dans Unreal, ce sont les…"], "bonne": "Blueprints", "fausses": ["Macros", "Shaders", "Sprites", "Prefabs", "Plugins"], "image": "/visuels/q/creation-3d-08.webp"},
-    {"q": "Dans Unreal Engine 5, que gère Nanite ?", "variantes": ["Des millions de polygones à l'écran sans ramer, c'est le travail de Nanite. Il gère…"], "bonne": "Les maillages très détaillés", "fausses": ["Le son", "Les menus", "La musique", "Le réseau", "Les sauvegardes"], "image": "/visuels/q/creation-3d-09.webp"},
-    {"q": "Et Lumen, dans Unreal Engine 5, il calcule…", "variantes": ["Une lampe s'allume et toute la pièce change : Lumen gère…"], "bonne": "La lumière et ses rebonds", "fausses": ["Les collisions", "Les cheveux", "Le texte", "Les animations", "La météo"], "image": "/visuels/q/creation-3d-10.webp"},
-    {"q": "« Déplier les UV » d'un objet, ça sert à…", "variantes": ["On met l'objet à plat comme un carton pour…"], "bonne": "Lui poser une texture", "fausses": ["Le faire voler", "Le rendre plus léger", "L'imprimer", "L'animer", "Le découper"], "image": "/visuels/q/creation-3d-11.webp"},
-    {"q": "Une « normal map », ça donne l'illusion…", "variantes": ["Une image bleue et violette qui fait croire à…"], "bonne": "Du relief", "fausses": ["De la fumée", "Du mouvement", "De la transparence", "Du son", "De l'ombre portée"], "image": "/visuels/q/creation-3d-12.webp"},
-    {"q": "Un polygone à quatre côtés, en 3D, c'est…", "variantes": ["Les triangles font la tête, les modeleurs préfèrent les…"], "bonne": "Quads", "fausses": ["Ngones", "Tris", "Carreaux", "Voxels", "Pixels"], "image": "/visuels/q/creation-3d-13.webp"},
-    {"q": "« Rigger » un personnage, c'est…", "variantes": ["Avant de l'animer, on rigge le personnage. On lui donne…"], "bonne": "Un squelette", "fausses": ["Des vêtements", "Une voix", "Des couleurs", "Un nom", "Une ombre"], "image": "/visuels/q/creation-3d-14.webp"},
-    {"q": "Quelles couleurs un écran mélange-t-il ?", "variantes": ["Trois petites lumières par pixel : …"], "bonne": "Rouge, vert, bleu", "fausses": ["Rouge, jaune, bleu", "Cyan, magenta, jaune", "Noir, blanc, gris", "Rose, vert, orange", "Bleu, blanc, rouge"], "image": "/visuels/q/creation-3d-15.webp"},
-    {"q": "Dans CMJN, que veut dire le N ?", "variantes": ["Cyan, magenta, jaune et…"], "bonne": "Noir", "fausses": ["Neutre", "Naturel", "Nacre", "Néon", "Net"], "image": "/visuels/q/creation-3d-16.webp"},
-    {"q": "Quel format d'image garde la transparence ?", "variantes": ["Tu veux un logo sans fond blanc. Tu l'enregistres en…"], "bonne": "PNG", "fausses": ["JPEG", "BMP", "MP4", "TXT", "WAV"], "image": "/visuels/q/creation-3d-17.webp"},
-    {"q": "Pour éclairer une scène 3D avec une photo à 360°, on utilise…", "variantes": ["Un ciel, une rue ou un studio photo qui éclaire toute la scène : c'est une…"], "bonne": "HDRI", "fausses": ["GIF", "Keyframe", "Macro", "Police", "Playlist"], "image": "/visuels/q/creation-3d-18.webp"},
-    {"q": "En animation, une « keyframe », c'est…", "variantes": ["Tu poses une pose au début, une pose à la fin. Ce sont des…"], "bonne": "Images clés", "fausses": ["Images floues", "Images perdues", "Images par seconde", "Images de fond", "Images volées"], "image": "/visuels/q/creation-3d-19.webp"},
-    {"q": "Capter les gestes d'un acteur avec des capteurs, ça s'appelle…", "variantes": ["Une combinaison moulante et des petites boules partout, c'est pour la…"], "bonne": "Motion capture", "fausses": ["Modélisation", "Colorimétrie", "Stop motion", "Sérigraphie", "Synchro labiale"], "image": "/visuels/q/creation-3d-20.webp"},
-    {"q": "Quel est le premier long métrage entièrement en images de synthèse ?", "variantes": ["1995, une chambre d'enfant et des jouets qui parlent : …"], "bonne": "Toy Story", "fausses": ["Shrek", "Le Monde de Nemo", "Tron", "L'Âge de glace", "1001 pattes"], "image": "/visuels/q/creation-3d-21.webp"},
-    {"q": "Quel studio a pour mascotte une petite lampe de bureau ?", "variantes": ["Elle saute sur le « i » au début du film : c'est la lampe de…"], "bonne": "Pixar", "fausses": ["DreamWorks", "Illumination", "Ghibli", "Aardman", "Laika"], "image": "/visuels/q/creation-3d-22.webp"},
-    {"q": "Quel format de fichier est vectoriel ?", "variantes": ["Tu l'agrandis à l'infini, il reste net : c'est un…"], "bonne": "SVG", "fausses": ["PNG", "JPEG", "GIF", "MP3", "WEBP"], "image": "/visuels/q/creation-3d-23.webp"},
-    {"q": "Combien de pixels de large fait une image 4K UHD ?", "variantes": ["Quatre fois plus de pixels que le Full HD : l'image 4K fait… pixels de large."], "bonne": "3 840", "fausses": ["1 920", "1 280", "2 048", "7 680", "4 000"], "image": "/visuels/q/creation-3d-24.webp"},
-    {"q": "En photo, la « règle des tiers » sert à…", "variantes": ["Deux lignes dans un sens, deux dans l'autre, et on place le sujet dessus. On travaille…"], "bonne": "La composition", "fausses": ["La netteté", "Les couleurs", "Le prix", "Le flash", "Le format"], "image": "/visuels/q/creation-3d-25.webp"},
-    {"q": "Un modèle « low poly », c'est…", "variantes": ["Un renard en vingt triangles, c'est du low poly : …"], "bonne": "Très peu de polygones", "fausses": ["Beaucoup de couleurs", "Un petit fichier son", "Un modèle flou", "Un modèle sans texture", "Un modèle gratuit"], "image": "/visuels/q/creation-3d-26.webp"},
-    {"q": "Quelle entreprise édite Photoshop ?", "variantes": ["Photoshop, Illustrator, After Effects : tout ça, c'est…"], "bonne": "Adobe", "fausses": ["Apple", "Microsoft", "Google", "Corel", "Canva"], "image": "/visuels/q/creation-3d-27.webp"}
-  ]
+ "nom": "Pixels et polygones",
+ "emoji": "🧊",
+ "couleur": "#FF8A2A",
+ "ordre": 39,
+ "description": "Blender, Unreal, images de synthèse et design.",
+ "ambiance": {
+  "couleurs": [
+   "#FF8A2A",
+   "#5B6BFF"
+  ],
+  "motif": "disco"
+ },
+ "questions": [
+  {
+   "q": "Dans Blender, quelle touche déplace un objet ?",
+   "variantes": [
+    "Clavier, Blender, objet sélectionné. Pour le déplacer, tu tapes…"
+   ],
+   "bonne": "G",
+   "fausses": [
+    "R",
+    "S",
+    "E",
+    "X",
+    "Tab"
+   ],
+   "info": "G comme « grab », attraper.",
+   "image": "/visuels/q/creation-3d-01.webp"
+  },
+  {
+   "q": "Dans Blender, à quoi sert la touche E ?",
+   "variantes": [
+    "En mode édition, une face sélectionnée et la touche E : tu vas…"
+   ],
+   "bonne": "Extruder",
+   "fausses": [
+    "Effacer",
+    "Enregistrer",
+    "Exporter",
+    "Éclairer",
+    "Écraser"
+   ],
+   "image": "/visuels/q/creation-3d-02.webp"
+  },
+  {
+   "q": "Quel objet Blender met-il au milieu de la scène au démarrage ?",
+   "variantes": [
+    "Tout le monde le supprime avant de commencer : c'est…"
+   ],
+   "bonne": "Un cube",
+   "fausses": [
+    "Une sphère",
+    "Un singe",
+    "Un donut",
+    "Un plan",
+    "Une théière"
+   ],
+   "image": "/visuels/q/creation-3d-03.webp"
+  },
+  {
+   "q": "Quel gâteau modélise-t-on dans le tutoriel Blender le plus connu ?",
+   "variantes": [
+    "Des millions de débutants ont commencé par modéliser un…"
+   ],
+   "bonne": "Donut",
+   "fausses": [
+    "Croissant",
+    "Éclair au chocolat",
+    "Cookie",
+    "Macaron",
+    "Cupcake"
+   ],
+   "image": "/visuels/q/creation-3d-04.webp"
+  },
+  {
+   "q": "Comment s'appelle la tête de singe de Blender ?",
+   "variantes": [
+    "Elle n'a pas de corps, mais elle a un prénom : la mascotte de Blender s'appelle…"
+   ],
+   "bonne": "Suzanne",
+   "fausses": [
+    "Bubulle",
+    "Monique",
+    "Lucy",
+    "Coco",
+    "Teapot"
+   ],
+   "image": "/visuels/q/creation-3d-05.webp"
+  },
+  {
+   "q": "Quel moteur de rendu de Blender calcule la lumière rayon par rayon ?",
+   "variantes": [
+    "Réaliste, magnifique, et ça fait chauffer la carte graphique : c'est…"
+   ],
+   "bonne": "Cycles",
+   "fausses": [
+    "Eevee",
+    "Workbench",
+    "Lumen",
+    "Chaos",
+    "Arnold"
+   ],
+   "image": "/visuels/q/creation-3d-06.webp"
+  },
+  {
+   "q": "Quelle société fait le moteur Unreal Engine ?",
+   "variantes": [
+    "Les créateurs de Fortnite font aussi Unreal Engine : c'est…"
+   ],
+   "bonne": "Epic Games",
+   "fausses": [
+    "Unity",
+    "Valve",
+    "Adobe",
+    "Autodesk",
+    "Crytek"
+   ],
+   "image": "/visuels/q/creation-3d-07.webp"
+  },
+  {
+   "q": "Dans Unreal Engine, comment s'appellent les scripts faits de boîtes reliées ?",
+   "variantes": [
+    "Pas une ligne de code, juste des nœuds et des fils : dans Unreal, ce sont les…"
+   ],
+   "bonne": "Blueprints",
+   "fausses": [
+    "Macros",
+    "Shaders",
+    "Sprites",
+    "Prefabs",
+    "Plugins"
+   ],
+   "image": "/visuels/q/creation-3d-08.webp"
+  },
+  {
+   "q": "Dans Unreal Engine 5, que gère Nanite ?",
+   "variantes": [
+    "Des millions de polygones à l'écran sans ramer, c'est le travail de Nanite. Il gère…"
+   ],
+   "bonne": "Les maillages très détaillés",
+   "fausses": [
+    "Le son",
+    "Les menus",
+    "La musique",
+    "Le réseau",
+    "Les sauvegardes"
+   ],
+   "image": "/visuels/q/creation-3d-09.webp"
+  },
+  {
+   "q": "Et Lumen, dans Unreal Engine 5, il calcule…",
+   "variantes": [
+    "Une lampe s'allume et toute la pièce change : Lumen gère…"
+   ],
+   "bonne": "La lumière et ses rebonds",
+   "fausses": [
+    "Les collisions",
+    "Les cheveux",
+    "Le texte",
+    "Les animations",
+    "La météo"
+   ],
+   "image": "/visuels/q/creation-3d-10.webp"
+  },
+  {
+   "q": "« Déplier les UV » d'un objet, ça sert à…",
+   "variantes": [
+    "On met l'objet à plat comme un carton pour…"
+   ],
+   "bonne": "Lui poser une texture",
+   "fausses": [
+    "Le faire voler",
+    "Le rendre plus léger",
+    "L'imprimer",
+    "L'animer",
+    "Le découper"
+   ],
+   "image": "/visuels/q/creation-3d-11.webp"
+  },
+  {
+   "q": "Une « normal map », ça donne l'illusion…",
+   "variantes": [
+    "Une image bleue et violette qui fait croire à…"
+   ],
+   "bonne": "Du relief",
+   "fausses": [
+    "De la fumée",
+    "Du mouvement",
+    "De la transparence",
+    "Du son",
+    "De l'ombre portée"
+   ],
+   "image": "/visuels/q/creation-3d-12.webp"
+  },
+  {
+   "q": "Un polygone à quatre côtés, en 3D, c'est…",
+   "variantes": [
+    "Les triangles font la tête, les modeleurs préfèrent les…"
+   ],
+   "bonne": "Quads",
+   "fausses": [
+    "Ngones",
+    "Tris",
+    "Carreaux",
+    "Voxels",
+    "Pixels"
+   ],
+   "image": "/visuels/q/creation-3d-13.webp"
+  },
+  {
+   "q": "« Rigger » un personnage, c'est…",
+   "variantes": [
+    "Avant de l'animer, on rigge le personnage. On lui donne…"
+   ],
+   "bonne": "Un squelette",
+   "fausses": [
+    "Des vêtements",
+    "Une voix",
+    "Des couleurs",
+    "Un nom",
+    "Une ombre"
+   ],
+   "image": "/visuels/q/creation-3d-14.webp"
+  },
+  {
+   "q": "Quelles couleurs un écran mélange-t-il ?",
+   "variantes": [
+    "Trois petites lumières par pixel : …"
+   ],
+   "bonne": "Rouge, vert, bleu",
+   "fausses": [
+    "Rouge, jaune, bleu",
+    "Cyan, magenta, jaune",
+    "Noir, blanc, gris",
+    "Rose, vert, orange",
+    "Bleu, blanc, rouge"
+   ],
+   "image": "/visuels/q/creation-3d-15.webp"
+  },
+  {
+   "q": "Dans CMJN, que veut dire le N ?",
+   "variantes": [
+    "Cyan, magenta, jaune et…"
+   ],
+   "bonne": "Noir",
+   "fausses": [
+    "Neutre",
+    "Naturel",
+    "Nacre",
+    "Néon",
+    "Net"
+   ],
+   "image": "/visuels/q/creation-3d-16.webp"
+  },
+  {
+   "q": "Quel format d'image garde la transparence ?",
+   "variantes": [
+    "Tu veux un logo sans fond blanc. Tu l'enregistres en…"
+   ],
+   "bonne": "PNG",
+   "fausses": [
+    "JPEG",
+    "BMP",
+    "MP4",
+    "TXT",
+    "WAV"
+   ],
+   "image": "/visuels/q/creation-3d-17.webp"
+  },
+  {
+   "q": "Pour éclairer une scène 3D avec une photo à 360°, on utilise…",
+   "variantes": [
+    "Un ciel, une rue ou un studio photo qui éclaire toute la scène : c'est une…"
+   ],
+   "bonne": "HDRI",
+   "fausses": [
+    "GIF",
+    "Keyframe",
+    "Macro",
+    "Police",
+    "Playlist"
+   ],
+   "image": "/visuels/q/creation-3d-18.webp"
+  },
+  {
+   "q": "En animation, une « keyframe », c'est…",
+   "variantes": [
+    "Tu poses une pose au début, une pose à la fin. Ce sont des…"
+   ],
+   "bonne": "Images clés",
+   "fausses": [
+    "Images floues",
+    "Images perdues",
+    "Images par seconde",
+    "Images de fond",
+    "Images volées"
+   ],
+   "image": "/visuels/q/creation-3d-19.webp"
+  },
+  {
+   "q": "Capter les gestes d'un acteur avec des capteurs, ça s'appelle…",
+   "variantes": [
+    "Une combinaison moulante et des petites boules partout, c'est pour la…"
+   ],
+   "bonne": "Motion capture",
+   "fausses": [
+    "Modélisation",
+    "Colorimétrie",
+    "Stop motion",
+    "Sérigraphie",
+    "Synchro labiale"
+   ],
+   "image": "/visuels/q/creation-3d-20.webp"
+  },
+  {
+   "q": "Quel est le premier long métrage entièrement en images de synthèse ?",
+   "variantes": [
+    "1995, une chambre d'enfant et des jouets qui parlent : …"
+   ],
+   "bonne": "Toy Story",
+   "fausses": [
+    "Shrek",
+    "Le Monde de Nemo",
+    "Tron",
+    "L'Âge de glace",
+    "1001 pattes"
+   ],
+   "image": "/visuels/q/creation-3d-21.webp"
+  },
+  {
+   "q": "Quel studio a pour mascotte une petite lampe de bureau ?",
+   "variantes": [
+    "Elle saute sur le « i » au début du film : c'est la lampe de…"
+   ],
+   "bonne": "Pixar",
+   "fausses": [
+    "DreamWorks",
+    "Illumination",
+    "Ghibli",
+    "Aardman",
+    "Laika"
+   ],
+   "image": "/visuels/q/creation-3d-22.webp"
+  },
+  {
+   "q": "Quel format de fichier est vectoriel ?",
+   "variantes": [
+    "Tu l'agrandis à l'infini, il reste net : c'est un…"
+   ],
+   "bonne": "SVG",
+   "fausses": [
+    "PNG",
+    "JPEG",
+    "GIF",
+    "MP3",
+    "WEBP"
+   ],
+   "image": "/visuels/q/creation-3d-23.webp"
+  },
+  {
+   "q": "Combien de pixels de large fait une image 4K UHD ?",
+   "variantes": [
+    "Quatre fois plus de pixels que le Full HD : l'image 4K fait… pixels de large."
+   ],
+   "bonne": "3 840",
+   "fausses": [
+    "1 920",
+    "1 280",
+    "2 048",
+    "7 680",
+    "4 000"
+   ],
+   "image": "/visuels/q/creation-3d-24.webp"
+  },
+  {
+   "q": "En photo, la « règle des tiers » sert à…",
+   "variantes": [
+    "Deux lignes dans un sens, deux dans l'autre, et on place le sujet dessus. On travaille…"
+   ],
+   "bonne": "La composition",
+   "fausses": [
+    "La netteté",
+    "Les couleurs",
+    "Le prix",
+    "Le flash",
+    "Le format"
+   ],
+   "image": "/visuels/q/creation-3d-25.webp"
+  },
+  {
+   "q": "Un modèle « low poly », c'est…",
+   "variantes": [
+    "Un renard en vingt triangles, c'est du low poly : …"
+   ],
+   "bonne": "Très peu de polygones",
+   "fausses": [
+    "Beaucoup de couleurs",
+    "Un petit fichier son",
+    "Un modèle flou",
+    "Un modèle sans texture",
+    "Un modèle gratuit"
+   ],
+   "image": "/visuels/q/creation-3d-26.webp"
+  },
+  {
+   "q": "Quelle entreprise édite Photoshop ?",
+   "variantes": [
+    "Photoshop, Illustrator, After Effects : tout ça, c'est…"
+   ],
+   "bonne": "Adobe",
+   "fausses": [
+    "Apple",
+    "Microsoft",
+    "Google",
+    "Corel",
+    "Canva"
+   ],
+   "image": "/visuels/q/creation-3d-27.webp"
+  },
+  {
+   "q": "Dans Blender, quelle touche fait tourner un objet ?",
+   "bonne": "R",
+   "fausses": [
+    "T",
+    "G",
+    "S",
+    "X"
+   ],
+   "info": "R comme rotation.",
+   "image": "/visuels/q/o-cubefil.webp"
+  },
+  {
+   "q": "Et quelle touche change sa taille ?",
+   "bonne": "S",
+   "fausses": [
+    "T",
+    "R",
+    "G",
+    "Z"
+   ],
+   "info": "S comme scale.",
+   "image": "/visuels/q/o-cubefil.webp"
+  },
+  {
+   "q": "Dans Blender, quelle touche entre en mode édition ?",
+   "bonne": "Tab",
+   "fausses": [
+    "Entrée",
+    "Échap",
+    "F5",
+    "Espace"
+   ],
+   "info": "Et la même pour en sortir.",
+   "image": "/visuels/q/o-clavier.webp"
+  },
+  {
+   "q": "Dans Blender, quel raccourci ajoute un objet ?",
+   "bonne": "Maj + A",
+   "fausses": [
+    "Ctrl + A",
+    "Alt + F4",
+    "Ctrl + N",
+    "Maj + Z"
+   ],
+   "info": "Alt + F4, à ne pas essayer.",
+   "image": "/visuels/q/o-clavier.webp"
+  },
+  {
+   "q": "Quel moteur de rendu de Blender est fait pour aller vite ?",
+   "bonne": "Eevee",
+   "fausses": [
+    "Cycles",
+    "V-Ray",
+    "Arnold",
+    "Octane"
+   ],
+   "info": "Comme le Pokémon.",
+   "image": "/visuels/q/e-26a1.webp"
+  },
+  {
+   "q": "Combien de sommets a un cube ?",
+   "bonne": "8",
+   "fausses": [
+    "6",
+    "12",
+    "4",
+    "10"
+   ],
+   "info": "Six faces, et douze arêtes.",
+   "image": "/visuels/q/o-cubefil.webp"
+  },
+  {
+   "q": "Le raccourci préféré des artistes, Ctrl + Z, sert à…",
+   "bonne": "Annuler",
+   "fausses": [
+    "Zoomer",
+    "Dormir",
+    "Enregistrer",
+    "Imprimer"
+   ],
+   "info": "Dommage qu'il n'existe pas dans la vraie vie.",
+   "image": "/visuels/q/o-clavier.webp"
+  },
+  {
+   "q": "Dans Photoshop, que fait la baguette magique ?",
+   "bonne": "Elle sélectionne une zone de même couleur",
+   "fausses": [
+    "Elle efface tout",
+    "Elle dessine des étoiles",
+    "Elle corrige les yeux rouges",
+    "Elle imprime"
+   ],
+   "info": "Un clic, et c'est détouré. Presque.",
+   "image": "/visuels/q/e-2728.webp"
+  },
+  {
+   "q": "Quel logiciel d'Adobe sert au dessin vectoriel ?",
+   "bonne": "Illustrator",
+   "fausses": [
+    "Photoshop",
+    "Premiere Pro",
+    "Lightroom",
+    "Audition"
+   ],
+   "info": "On agrandit sans jamais devenir flou.",
+   "image": "/visuels/q/e-2712.webp"
+  },
+  {
+   "q": "Quel logiciel d'Adobe sert à monter des vidéos ?",
+   "bonne": "Premiere Pro",
+   "fausses": [
+    "Illustrator",
+    "InDesign",
+    "Acrobat",
+    "Lightroom"
+   ],
+   "info": "After Effects, lui, fait les effets.",
+   "image": "/visuels/q/e-1f39e.webp"
+  },
+  {
+   "q": "Sur un écran, rouge, vert et bleu à fond, ça donne…",
+   "bonne": "Du blanc",
+   "fausses": [
+    "Du noir",
+    "Du marron",
+    "Du gris",
+    "Du violet"
+   ],
+   "info": "En peinture, ce serait plutôt de la boue.",
+   "image": "/visuels/q/e-1f5a5.webp"
+  },
+  {
+   "q": "De quelle couleur est le code #000000 ?",
+   "bonne": "Noir",
+   "fausses": [
+    "Blanc",
+    "Rouge",
+    "Gris",
+    "Transparent"
+   ],
+   "info": "Et #FFFFFF, c'est blanc.",
+   "image": "/visuels/q/e-1f3a8.webp"
+  },
+  {
+   "q": "De quelle couleur est le code #FF0000 ?",
+   "bonne": "Rouge",
+   "fausses": [
+    "Vert",
+    "Bleu",
+    "Jaune",
+    "Rose"
+   ],
+   "info": "Rouge à fond, le reste à zéro.",
+   "image": "/visuels/q/e-1f3a8.webp"
+  },
+  {
+   "q": "Le « stop motion », c'est…",
+   "bonne": "Bouger des objets et les photographier un à un",
+   "fausses": [
+    "Arrêter la caméra",
+    "Une image floue",
+    "Un ralenti",
+    "Un film muet"
+   ],
+   "info": "Vingt-quatre photos pour une seule seconde.",
+   "image": "/visuels/q/e-1f4f8.webp"
+  },
+  {
+   "q": "En quoi sont faits Wallace et Gromit ?",
+   "bonne": "En pâte à modeler",
+   "fausses": [
+    "En bois",
+    "En images de synthèse",
+    "En papier",
+    "En laine"
+   ],
+   "info": "On voit parfois les traces de doigts.",
+   "image": "/visuels/q/e-1f9c0.webp"
+  },
+  {
+   "q": "Quel studio a fait « Moi, moche et méchant » ?",
+   "bonne": "Illumination",
+   "fausses": [
+    "Pixar",
+    "DreamWorks",
+    "Disney",
+    "Ghibli"
+   ],
+   "info": "Les animateurs travaillent à Paris.",
+   "image": "/visuels/q/e-1f34c.webp"
+  },
+  {
+   "q": "Quel studio a fait « Shrek » ?",
+   "bonne": "DreamWorks",
+   "fausses": [
+    "Pixar",
+    "Disney",
+    "Illumination",
+    "Aardman"
+   ],
+   "info": "Et Kung Fu Panda, et Madagascar.",
+   "image": "/visuels/q/e-1f9c5.webp"
+  },
+  {
+   "q": "Lancer un « rendu », c'est demander à l'ordinateur de…",
+   "bonne": "Calculer l'image finale",
+   "fausses": [
+    "Rendre l'argent",
+    "S'éteindre",
+    "Enregistrer le fichier",
+    "Supprimer la scène"
+   ],
+   "info": "Le bon moment pour aller se faire un café.",
+   "image": "/visuels/q/e-1f4bb.webp"
+  },
+  {
+   "q": "Un « storyboard », c'est…",
+   "bonne": "Le film dessiné plan par plan",
+   "fausses": [
+    "La liste des acteurs",
+    "Le générique",
+    "Le budget",
+    "L'affiche"
+   ],
+   "info": "Un peu comme une BD.",
+   "image": "/visuels/q/e-270f.webp"
+  },
+  {
+   "q": "Un « travelling », c'est quand…",
+   "bonne": "La caméra se déplace",
+   "fausses": [
+    "L'équipe voyage",
+    "L'image se fige",
+    "L'acteur court",
+    "Le décor change"
+   ],
+   "info": "Sur des rails, souvent.",
+   "image": "/visuels/q/e-1f3a5.webp"
+  },
+  {
+   "q": "En « contre-plongée », la caméra filme…",
+   "bonne": "D'en bas, vers le haut",
+   "fausses": [
+    "D'en haut, vers le bas",
+    "Sous l'eau",
+    "De dos",
+    "De très loin"
+   ],
+   "info": "Ça donne l'air immense et puissant.",
+   "image": "/visuels/q/e-1f3a5.webp"
+  },
+  {
+   "q": "Un « timelapse », c'est…",
+   "bonne": "Du temps accéléré",
+   "fausses": [
+    "Du temps ralenti",
+    "Un retour en arrière",
+    "Une panne",
+    "Un long silence"
+   ],
+   "info": "Une fleur qui s'ouvre en trois secondes.",
+   "image": "/visuels/q/e-23e9.webp"
+  },
+  {
+   "q": "À quoi sert un fond vert ?",
+   "bonne": "À changer le décor derrière",
+   "fausses": [
+    "À reposer les yeux",
+    "À filmer la nuit",
+    "À faire pousser des plantes",
+    "À cacher les câbles"
+   ],
+   "info": "Alors on évite le pull vert.",
+   "image": "/visuels/q/e-1f3ac.webp"
+  },
+  {
+   "q": "Quel langage utilise-t-on pour programmer dans Blender ?",
+   "bonne": "Python",
+   "fausses": [
+    "C#",
+    "JavaScript",
+    "PHP",
+    "Java"
+   ],
+   "info": "Comme les Monty Python, pas comme le serpent.",
+   "image": "/visuels/q/e-1f4bb.webp"
+  },
+  {
+   "q": "Quel langage utilise-t-on dans Unity ?",
+   "bonne": "C#",
+   "fausses": [
+    "Python",
+    "PHP",
+    "Ruby",
+    "Swift"
+   ],
+   "info": "Ça se dit « si charpe ».",
+   "image": "/visuels/q/e-1f3ae.webp"
+  },
+  {
+   "q": "Quel moteur de jeu gratuit a un robot bleu pour logo ?",
+   "bonne": "Godot",
+   "fausses": [
+    "Unity",
+    "Unreal",
+    "GameMaker",
+    "CryEngine"
+   ],
+   "info": "On ne l'attend plus.",
+   "image": "/visuels/q/e-1f916.webp"
+  },
+  {
+   "q": "Des matières « PBR » sont faites pour être…",
+   "bonne": "Réalistes",
+   "fausses": [
+    "Transparentes",
+    "Légères",
+    "Colorées",
+    "Animées"
+   ],
+   "info": "La lumière s'y comporte comme dans la vraie vie.",
+   "image": "/visuels/q/e-1f52e.webp"
+  },
+  {
+   "q": "Une imprimante 3D classique fabrique un objet…",
+   "bonne": "Couche par couche",
+   "fausses": [
+    "D'un seul coup",
+    "Avec des ciseaux",
+    "En le gonflant",
+    "En le congelant"
+   ],
+   "info": "Et parfois, ça finit en spaghettis.",
+   "image": "/visuels/q/e-1f5a8.webp"
+  },
+  {
+   "q": "Que perd-on si on oublie d'enregistrer et que tout plante ?",
+   "bonne": "Tout depuis la dernière sauvegarde",
+   "fausses": [
+    "Rien",
+    "La souris",
+    "Seulement les couleurs",
+    "La licence"
+   ],
+   "info": "Ctrl + S. Maintenant. On t'attend.",
+   "image": "/visuels/q/e-1f4be.webp"
+  }
+ ]
 }

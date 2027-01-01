@@ -4,6 +4,7 @@
  "couleur": "#5CC8FF",
  "ordre": 30,
  "description": "Les grands classiques, pour toutes les générations.",
+ "pourTous": true,
  "questions": [
   {
    "q": "Quelle est la capitale de l'Australie ?",
@@ -705,6 +706,360 @@
    ],
    "image": "/visuels/q/culture-generale-40.webp",
    "photo": "pieuvre"
+  },
+  {
+   "q": "Combien d'arrondissements compte Paris ?",
+   "bonne": "20",
+   "fausses": [
+    "12",
+    "15",
+    "18",
+    "24"
+   ],
+   "info": "Ils tournent comme un escargot, en partant du centre.",
+   "image": "/visuels/q/e-1f5fa.webp",
+   "photo": "paris-toits"
+  },
+  {
+   "q": "Combien de départements compte la France, outre-mer compris ?",
+   "bonne": "101",
+   "fausses": [
+    "96",
+    "95",
+    "100",
+    "110"
+   ],
+   "info": "96 en métropole, 5 outre-mer.",
+   "image": "/visuels/q/o-fanion-fr.webp"
+  },
+  {
+   "q": "Dans quel musée est exposée La Joconde ?",
+   "bonne": "Le Louvre",
+   "fausses": [
+    "Le musée d'Orsay",
+    "Le Prado",
+    "Le British Museum",
+    "Le Centre Pompidou"
+   ],
+   "info": "Derrière une vitre blindée.",
+   "image": "/visuels/q/e-1f5bc.webp",
+   "photo": "joconde"
+  },
+  {
+   "q": "Quel est l'animal symbole de la France ?",
+   "bonne": "Le coq",
+   "fausses": [
+    "L'aigle",
+    "Le lion",
+    "Le taureau",
+    "Le cheval"
+   ],
+   "info": "En latin, gallus veut dire coq, et aussi Gaulois.",
+   "image": "/visuels/q/o-fanion-fr.webp"
+  },
+  {
+   "q": "Qui a écrit « Les Trois Mousquetaires » ?",
+   "bonne": "Alexandre Dumas",
+   "fausses": [
+    "Victor Hugo",
+    "Jules Verne",
+    "Honoré de Balzac",
+    "Molière"
+   ],
+   "info": "Et aussi Le Comte de Monte-Cristo.",
+   "image": "/visuels/q/o-epee.webp"
+  },
+  {
+   "q": "Athos, Porthos, Aramis… et le quatrième mousquetaire ?",
+   "bonne": "D'Artagnan",
+   "fausses": [
+    "Rochefort",
+    "Cyrano",
+    "Zorro",
+    "Planchet"
+   ],
+   "info": "Il vient de Gascogne.",
+   "image": "/visuels/q/e-2694.webp"
+  },
+  {
+   "q": "Que collectionne un philatéliste ?",
+   "bonne": "Des timbres",
+   "fausses": [
+    "Des pièces",
+    "Des papillons",
+    "Des étiquettes",
+    "Des cartes postales"
+   ],
+   "info": "Les pièces, c'est le numismate.",
+   "image": "/visuels/q/e-1f50d.webp"
+  },
+  {
+   "q": "De quelle couleur est la « boîte noire » d'un avion ?",
+   "bonne": "Orange",
+   "fausses": [
+    "Noire",
+    "Jaune",
+    "Rouge",
+    "Grise"
+   ],
+   "info": "Pour la retrouver plus facilement.",
+   "image": "/visuels/q/e-2708.webp",
+   "photo": "cone-vapeur"
+  },
+  {
+   "q": "Combien y a-t-il d'étoiles sur le drapeau américain ?",
+   "bonne": "50",
+   "fausses": [
+    "13",
+    "48",
+    "52",
+    "51"
+   ],
+   "info": "Une par État.",
+   "image": "/visuels/q/e-2b50.webp"
+  },
+  {
+   "q": "Quel animal voit-on sur le logo de Ferrari ?",
+   "bonne": "Un cheval",
+   "fausses": [
+    "Un taureau",
+    "Un lion",
+    "Un aigle",
+    "Un jaguar"
+   ],
+   "info": "Le taureau, c'est Lamborghini.",
+   "image": "/visuels/q/e-1f3ce.webp"
+  },
+  {
+   "q": "Quelle pierre précieuse est verte ?",
+   "bonne": "L'émeraude",
+   "fausses": [
+    "Le rubis",
+    "Le saphir",
+    "Le diamant",
+    "La topaze"
+   ],
+   "info": "Le saphir est bleu, le rubis est rouge.",
+   "image": "/visuels/q/e-1f48d.webp"
+  },
+  {
+   "q": "Que fête-t-on en France tous les 21 juin ?",
+   "bonne": "La musique",
+   "fausses": [
+    "Le travail",
+    "Les voisins",
+    "La nature",
+    "Le cinéma"
+   ],
+   "info": "Le jour de l'été, depuis 1982.",
+   "image": "/visuels/q/e-1f5d3.webp"
+  },
+  {
+   "q": "Que fête-t-on le 8 mai ?",
+   "bonne": "La victoire de 1945",
+   "fausses": [
+    "L'armistice de 1918",
+    "La prise de la Bastille",
+    "La fête du Travail",
+    "Le Débarquement"
+   ],
+   "info": "L'armistice de 1918, c'est le 11 novembre.",
+   "image": "/visuels/q/e-1f396.webp"
+  },
+  {
+   "q": "Quel savant grec aurait crié « Eurêka ! » dans son bain ?",
+   "bonne": "Archimède",
+   "fausses": [
+    "Pythagore",
+    "Socrate",
+    "Aristote",
+    "Euclide"
+   ],
+   "info": "Ça veut dire : j'ai trouvé !",
+   "image": "/visuels/q/e-1f6c1.webp"
+  },
+  {
+   "q": "Quel compositeur devenu sourd a écrit « Ta ta ta tam » ?",
+   "bonne": "Beethoven",
+   "fausses": [
+    "Mozart",
+    "Bach",
+    "Chopin",
+    "Vivaldi"
+   ],
+   "info": "La Cinquième Symphonie.",
+   "image": "/visuels/q/e-1f3b9.webp",
+   "photo": "piano"
+  },
+  {
+   "q": "Comment appelle-t-on les habitants de Madagascar ?",
+   "bonne": "Les Malgaches",
+   "fausses": [
+    "Les Madagascariens",
+    "Les Malais",
+    "Les Malgaux",
+    "Les Maldiviens"
+   ],
+   "info": "Les Malais, eux, vivent en Malaisie.",
+   "image": "/visuels/q/e-1f30d.webp"
+  },
+  {
+   "q": "Que veut dire « RSVP » en bas d'une invitation ?",
+   "bonne": "Répondez, s'il vous plaît",
+   "fausses": [
+    "Restez surtout vous-même",
+    "Retour sans valise possible",
+    "Rendez-vous sur place",
+    "Rien sans votre présence"
+   ],
+   "info": "Même les Anglais l'écrivent en français.",
+   "image": "/visuels/q/e-2709.webp"
+  },
+  {
+   "q": "En quelle année ouvre le tunnel sous la Manche ?",
+   "bonne": "1994",
+   "fausses": [
+    "1974",
+    "1984",
+    "2000",
+    "2004"
+   ],
+   "info": "Cinquante kilomètres de long, dont trente-huit sous la mer.",
+   "image": "/visuels/q/e-1f684.webp",
+   "photo": "tgv"
+  },
+  {
+   "q": "Quel est le prénom de monsieur Eiffel ?",
+   "bonne": "Gustave",
+   "fausses": [
+    "Alexandre",
+    "Auguste",
+    "Louis",
+    "Georges"
+   ],
+   "info": "Il habitait parfois tout en haut de sa tour.",
+   "image": "/visuels/q/o-toureiffel.webp",
+   "photo": "eiffel"
+  },
+  {
+   "q": "Comment dit-on « merci » en italien ?",
+   "bonne": "Grazie",
+   "fausses": [
+    "Gracias",
+    "Prego",
+    "Obrigado",
+    "Danke"
+   ],
+   "info": "Gracias, c'est en espagnol.",
+   "image": "/visuels/q/o-fanion-it.webp"
+  },
+  {
+   "q": "Quel arbre figure sur le drapeau du Canada ?",
+   "bonne": "L'érable",
+   "fausses": [
+    "Le chêne",
+    "Le sapin",
+    "Le bouleau",
+    "Le platane"
+   ],
+   "info": "C'est lui qui donne le sirop.",
+   "image": "/visuels/q/o-fanion-ca.webp"
+  },
+  {
+   "q": "Comment appelle-t-on une période de dix ans ?",
+   "bonne": "Une décennie",
+   "fausses": [
+    "Un siècle",
+    "Un lustre",
+    "Une ère",
+    "Un trimestre"
+   ],
+   "info": "Un lustre, c'est cinq ans.",
+   "image": "/visuels/q/e-23f3.webp"
+  },
+  {
+   "q": "Quel jeu a des fous, des tours et des cavaliers ?",
+   "bonne": "Les échecs",
+   "fausses": [
+    "Les dames",
+    "Le Monopoly",
+    "Le Risk",
+    "Le backgammon"
+   ],
+   "info": "Il y a plus de parties possibles que d'atomes dans l'univers, paraît-il.",
+   "image": "/visuels/q/e-1f3b2.webp"
+  },
+  {
+   "q": "Quelles sont les trois couleurs des feux de signalisation ?",
+   "bonne": "Rouge, orange, vert",
+   "fausses": [
+    "Rouge, bleu, vert",
+    "Jaune, orange, rouge",
+    "Rouge, blanc, vert",
+    "Bleu, jaune, rouge"
+   ],
+   "info": "Partout dans le monde, ou presque.",
+   "image": "/visuels/q/e-1f697.webp"
+  },
+  {
+   "q": "Combien font deux faces opposées d'un dé, additionnées ?",
+   "bonne": "7",
+   "fausses": [
+    "6",
+    "8",
+    "9",
+    "5"
+   ],
+   "info": "Un et six, deux et cinq, trois et quatre.",
+   "image": "/visuels/q/e-1f3b2.webp"
+  },
+  {
+   "q": "Quelle ville italienne a une tour qui penche ?",
+   "bonne": "Pise",
+   "fausses": [
+    "Rome",
+    "Florence",
+    "Venise",
+    "Milan"
+   ],
+   "info": "Elle penchait déjà pendant sa construction.",
+   "image": "/visuels/q/o-fanion-it.webp"
+  },
+  {
+   "q": "Dans quelle ville se déplace-t-on en gondole ?",
+   "bonne": "Venise",
+   "fausses": [
+    "Amsterdam",
+    "Bruges",
+    "Naples",
+    "Annecy"
+   ],
+   "info": "Il y a plus de 400 ponts.",
+   "image": "/visuels/q/e-1f6a3.webp"
+  },
+  {
+   "q": "Quel est le métier de quelqu'un qui fait des chapeaux ?",
+   "bonne": "Chapelier",
+   "fausses": [
+    "Chapelain",
+    "Drapier",
+    "Tapissier",
+    "Coiffeur"
+   ],
+   "info": "Et pour les chapeaux de dames, c'est la modiste.",
+   "image": "/visuels/q/e-1f3a9.webp"
+  },
+  {
+   "q": "Quel est le plus grand désert chaud du monde ?",
+   "bonne": "Le Sahara",
+   "fausses": [
+    "Le désert de Gobi",
+    "Le Kalahari",
+    "L'Atacama",
+    "Le désert d'Arabie"
+   ],
+   "info": "Aussi grand que les États-Unis, à peu près.",
+   "image": "/visuels/q/e-1f3dc.webp"
   }
  ]
 }

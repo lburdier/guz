@@ -423,6 +423,322 @@
     "Un écureuil"
    ],
    "image": "/visuels/q/annees-2000-27.webp"
+  },
+  {
+   "q": "Quelle console de 2006 se joue en agitant une manette blanche ?",
+   "bonne": "La Wii",
+   "fausses": [
+    "La GameCube",
+    "La Xbox 360",
+    "La Nintendo 64",
+    "La Dreamcast"
+   ],
+   "info": "Combien de télés cassées au bowling ?",
+   "image": "/visuels/q/e-1f3b3.webp"
+  },
+  {
+   "q": "Quelle console portable avait deux écrans ?",
+   "bonne": "La Nintendo DS",
+   "fausses": [
+    "La PSP",
+    "La Game Boy",
+    "La Game Gear",
+    "La Lynx"
+   ],
+   "info": "Avec un stylet qu'on perdait tout le temps.",
+   "image": "/visuels/q/e-1f3ae.webp",
+   "photo": "game-boy"
+  },
+  {
+   "q": "Quelle est la console la plus vendue de Sony ?",
+   "bonne": "La PlayStation 2",
+   "fausses": [
+    "La PlayStation 1",
+    "La PlayStation 3",
+    "La PSP",
+    "La PlayStation 4"
+   ],
+   "info": "Plus de 150 millions.",
+   "image": "/visuels/q/e-1f3ae.webp"
+  },
+  {
+   "q": "Qui vit dans un ananas sous la mer ?",
+   "bonne": "Bob l'éponge",
+   "fausses": [
+    "Nemo",
+    "Ariel",
+    "Patrick",
+    "Flipper"
+   ],
+   "info": "Patrick, lui, habite sous un caillou.",
+   "image": "/visuels/q/e-1f34d.webp",
+   "photo": "ananas"
+  },
+  {
+   "q": "Qui chante « Femme Like U » en 2004 ?",
+   "bonne": "K-Maro",
+   "fausses": [
+    "Corneille",
+    "Billy Crawford",
+    "Matt Pokora",
+    "Willy Denzey"
+   ],
+   "info": "Un Québécois né à Beyrouth.",
+   "image": "/visuels/q/e-1f3a4.webp"
+  },
+  {
+   "q": "Qui chante « Parce qu'on vient de loin » ?",
+   "bonne": "Corneille",
+   "fausses": [
+    "K-Maro",
+    "Tragédie",
+    "Kyo",
+    "Calogero"
+   ],
+   "info": "Né en Allemagne, il a grandi au Rwanda.",
+   "image": "/visuels/q/e-1f399.webp"
+  },
+  {
+   "q": "Qui chantait « Près de moi » et « Sur un air latino » ?",
+   "bonne": "Lorie",
+   "fausses": [
+    "Jenifer",
+    "Alizée",
+    "Nâdiya",
+    "Priscilla"
+   ],
+   "info": "Elle avait même sa poupée.",
+   "image": "/visuels/q/e-1f483.webp"
+  },
+  {
+   "q": "Quel duo russe chante « All the Things She Said » ?",
+   "bonne": "t.A.T.u.",
+   "fausses": [
+    "Roxette",
+    "Daft Punk",
+    "Aqua",
+    "Ace of Base"
+   ],
+   "info": "La chanson existait d'abord en russe.",
+   "image": "/visuels/q/o-fanion-ru.webp"
+  },
+  {
+   "q": "Dans quelle série des naufragés sont-ils coincés sur une île étrange ?",
+   "bonne": "Lost",
+   "fausses": [
+    "Koh-Lanta",
+    "Prison Break",
+    "Heroes",
+    "Alias"
+   ],
+   "info": "Il y a même un ours polaire.",
+   "image": "/visuels/q/e-1f3dd.webp"
+  },
+  {
+   "q": "Dans quelle série Jack Bauer n'a-t-il qu'une journée pour tout sauver ?",
+   "bonne": "24 heures chrono",
+   "fausses": [
+    "Les Experts",
+    "NCIS",
+    "Prison Break",
+    "Alerte Cobra"
+   ],
+   "info": "Et il ne va jamais aux toilettes.",
+   "image": "/visuels/q/e-23f1.webp"
+  },
+  {
+   "q": "Dans quelle série un héros se tatoue-t-il le plan d'une prison ?",
+   "bonne": "Prison Break",
+   "fausses": [
+    "Lost",
+    "Dexter",
+    "24 heures chrono",
+    "Oz"
+   ],
+   "info": "Il fallait y penser.",
+   "image": "/visuels/q/e-1f5fa.webp"
+  },
+  {
+   "q": "Quelle série de 2005 suit des chirurgiens à Seattle ?",
+   "bonne": "Grey's Anatomy",
+   "fausses": [
+    "Urgences",
+    "Docteur House",
+    "Scrubs",
+    "H"
+   ],
+   "info": "Prévoyez les mouchoirs.",
+   "image": "/visuels/q/e-1f3e5.webp"
+  },
+  {
+   "q": "Dans « Un gars, une fille », qui jouait avec Alexandra Lamy ?",
+   "bonne": "Jean Dujardin",
+   "fausses": [
+    "Franck Dubosc",
+    "Gad Elmaleh",
+    "Arnaud Ducret",
+    "José Garcia"
+   ],
+   "info": "Loulou et Chouchou.",
+   "image": "/visuels/q/e-1f46b.webp"
+  },
+  {
+   "q": "Quelle toupie lançait-on en criant « Hyper vitesse ! » ?",
+   "bonne": "La Beyblade",
+   "fausses": [
+    "Le Yo-yo",
+    "Le Bakugan",
+    "Le Diabolo",
+    "Le Pog"
+   ],
+   "info": "Trois, deux, un…",
+   "image": "/visuels/q/e-1f300.webp"
+  },
+  {
+   "q": "Dans les années 2000, le jean se portait…",
+   "bonne": "Taille basse",
+   "fausses": [
+    "Taille haute",
+    "Retourné",
+    "Repassé",
+    "Avec des bretelles"
+   ],
+   "info": "Avec le caleçon qui dépasse.",
+   "image": "/visuels/q/e-1f456.webp"
+  },
+  {
+   "q": "Où louait-on ses films pour le samedi soir ?",
+   "bonne": "Au vidéoclub",
+   "fausses": [
+    "À la poste",
+    "À la mairie",
+    "Au cinéma",
+    "À la pharmacie"
+   ],
+   "info": "Et il fallait rembobiner la cassette.",
+   "image": "/visuels/q/e-1f4fc.webp",
+   "photo": "dvd"
+  },
+  {
+   "q": "En quelle année une énorme canicule frappe-t-elle la France ?",
+   "bonne": "2003",
+   "fausses": [
+    "2000",
+    "2005",
+    "2008",
+    "1999"
+   ],
+   "info": "Depuis, on a le plan canicule.",
+   "image": "/visuels/q/e-1f975.webp"
+  },
+  {
+   "q": "Quel avion plus rapide que le son arrête de voler en 2003 ?",
+   "bonne": "Le Concorde",
+   "fausses": [
+    "L'A380",
+    "Le Boeing 747",
+    "Le Rafale",
+    "La Caravelle"
+   ],
+   "info": "Paris-New York en trois heures et demie.",
+   "image": "/visuels/q/e-2708.webp"
+  },
+  {
+   "q": "Qui est élu président de la République en 2007 ?",
+   "bonne": "Nicolas Sarkozy",
+   "fausses": [
+    "Jacques Chirac",
+    "François Hollande",
+    "Ségolène Royal",
+    "Lionel Jospin"
+   ],
+   "info": "Jacques Chirac l'était depuis 1995.",
+   "image": "/visuels/q/e-1f5f3.webp"
+  },
+  {
+   "q": "Qui gagne la « Nouvelle Star » en 2007, avec une barrette dans les cheveux ?",
+   "bonne": "Julien Doré",
+   "fausses": [
+    "Christophe Willem",
+    "Amel Bent",
+    "Camélia Jordana",
+    "Steeve Estatof"
+   ],
+   "info": "Christophe Willem avait gagné l'année d'avant.",
+   "image": "/visuels/q/e-1f3b8.webp"
+  },
+  {
+   "q": "La Tecktonik, vers 2007, c'était…",
+   "bonne": "Une danse",
+   "fausses": [
+    "Une console",
+    "Une marque de soda",
+    "Un jeu de société",
+    "Une coiffeuse"
+   ],
+   "info": "Beaucoup de bras, et beaucoup de gel.",
+   "image": "/visuels/q/e-1f3a7.webp"
+  },
+  {
+   "q": "Quelles chaussures cachaient une roulette dans le talon ?",
+   "bonne": "Les Heelys",
+   "fausses": [
+    "Les Crocs",
+    "Les Converse",
+    "Les Moon Boots",
+    "Les Kickers"
+   ],
+   "info": "La terreur des supermarchés.",
+   "image": "/visuels/q/e-1f45f.webp"
+  },
+  {
+   "q": "Sur quel site retrouvait-on ses anciens camarades de classe ?",
+   "bonne": "Copains d'avant",
+   "fausses": [
+    "Skyblog",
+    "Caramail",
+    "Deezer",
+    "Lycos"
+   ],
+   "info": "Et on voyait qu'ils avaient vieilli, eux aussi.",
+   "image": "/visuels/q/e-1f392.webp"
+  },
+  {
+   "q": "Dans Word, quel objet avec des yeux proposait son aide ?",
+   "bonne": "Un trombone",
+   "fausses": [
+    "Un crayon",
+    "Une gomme",
+    "Une agrafeuse",
+    "Une ampoule"
+   ],
+   "info": "Personne ne lui avait rien demandé.",
+   "image": "/visuels/q/e-1f4dd.webp"
+  },
+  {
+   "q": "Combien de chansons tenaient dans la poche avec un lecteur MP3 ?",
+   "bonne": "Des centaines",
+   "fausses": [
+    "Une seule",
+    "Trois",
+    "Douze",
+    "Un demi-album"
+   ],
+   "info": "Avant, c'était un baladeur CD qui sautait à chaque pas.",
+   "image": "/visuels/q/e-1f3a7.webp",
+   "photo": "ipod"
+  },
+  {
+   "q": "Quel sorcier a fait lire toute une génération ?",
+   "bonne": "Harry Potter",
+   "fausses": [
+    "Merlin",
+    "Gandalf",
+    "Panoramix",
+    "Gargamel"
+   ],
+   "info": "Des files d'attente devant les librairies, à minuit.",
+   "image": "/visuels/q/e-1f9d9.webp"
   }
  ]
 }

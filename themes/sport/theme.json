@@ -11,6 +11,7 @@
   ],
   "motif": "vitesse"
  },
+ "pourTous": true,
  "questions": [
   {
    "q": "Qui marque deux buts de la tête en finale de la Coupe du monde 1998 ?",
@@ -429,6 +430,300 @@
    ],
    "image": "/visuels/q/sport-27.webp",
    "photo": "saut-ski"
+  },
+  {
+   "q": "Quel pays a inventé le judo ?",
+   "bonne": "Le Japon",
+   "fausses": [
+    "La Chine",
+    "La Corée",
+    "Le Brésil",
+    "La France"
+   ],
+   "info": "Par Jigoro Kano, en 1882.",
+   "image": "/visuels/q/e-1f94b.webp"
+  },
+  {
+   "q": "En natation, quelle nage va le plus vite ?",
+   "bonne": "Le crawl",
+   "fausses": [
+    "La brasse",
+    "Le papillon",
+    "Le dos",
+    "L'indienne"
+   ],
+   "info": "La brasse est la plus lente.",
+   "image": "/visuels/q/e-1f3ca.webp"
+  },
+  {
+   "q": "Combien de temps dure la grande course du Mans ?",
+   "bonne": "24 heures",
+   "fausses": [
+    "12 heures",
+    "6 heures",
+    "48 heures",
+    "3 heures"
+   ],
+   "info": "De jour comme de nuit.",
+   "image": "/visuels/q/e-1f3c1.webp"
+  },
+  {
+   "q": "Quelle équipe de rugby danse le haka ?",
+   "bonne": "La Nouvelle-Zélande",
+   "fausses": [
+    "L'Australie",
+    "L'Écosse",
+    "L'Afrique du Sud",
+    "L'Argentine"
+   ],
+   "info": "Les All Blacks.",
+   "image": "/visuels/q/e-1f3c9.webp",
+   "photo": "rugby"
+  },
+  {
+   "q": "Quel demi de mêlée français est champion olympique de rugby à sept en 2024 ?",
+   "bonne": "Antoine Dupont",
+   "fausses": [
+    "Romain Ntamack",
+    "Gaël Fickou",
+    "Maxime Lucu",
+    "Sébastien Chabal"
+   ],
+   "info": "Et il joue aussi à Toulouse, à XV.",
+   "image": "/visuels/q/e-1f947.webp"
+  },
+  {
+   "q": "Dans quel sport joue-t-on le Tournoi des Six Nations ?",
+   "bonne": "Le rugby",
+   "fausses": [
+    "Le foot",
+    "Le tennis",
+    "Le ski",
+    "Le handball"
+   ],
+   "info": "Battre les cinq autres, c'est le Grand Chelem.",
+   "image": "/visuels/q/e-1f3c6.webp"
+  },
+  {
+   "q": "À quelle hauteur est un panier de basket ?",
+   "bonne": "3,05 mètres",
+   "fausses": [
+    "2,50 mètres",
+    "2,80 mètres",
+    "3,50 mètres",
+    "4 mètres"
+   ],
+   "info": "Les mêmes dix pieds depuis 1891.",
+   "image": "/visuels/q/e-1f3c0.webp",
+   "photo": "panier"
+  },
+  {
+   "q": "Laquelle n'est pas une arme d'escrime ?",
+   "bonne": "La dague",
+   "fausses": [
+    "L'épée",
+    "Le fleuret",
+    "Le sabre"
+   ],
+   "info": "Ces trois-là sont aux Jeux olympiques.",
+   "image": "/visuels/q/e-1f93a.webp"
+  },
+  {
+   "q": "Quel art martial vient de Corée ?",
+   "bonne": "Le taekwondo",
+   "fausses": [
+    "Le karaté",
+    "L'aïkido",
+    "Le kung-fu",
+    "Le judo"
+   ],
+   "info": "Il y a beaucoup de coups de pied.",
+   "image": "/visuels/q/o-fanion-kr.webp"
+  },
+  {
+   "q": "Combien d'épreuves y a-t-il dans un décathlon ?",
+   "bonne": "10",
+   "fausses": [
+    "5",
+    "7",
+    "8",
+    "12"
+   ],
+   "info": "En deux jours seulement.",
+   "image": "/visuels/q/e-1f3c3.webp",
+   "photo": "marathon"
+  },
+  {
+   "q": "Entre deux séances de tir, comment se déplace-t-on au biathlon ?",
+   "bonne": "En ski de fond",
+   "fausses": [
+    "En vélo",
+    "En courant",
+    "En luge",
+    "En raquettes"
+   ],
+   "info": "Chaque cible ratée coûte un tour de plus.",
+   "image": "/visuels/q/e-1f3af.webp"
+  },
+  {
+   "q": "Quel nageur a gagné 23 médailles d'or olympiques ?",
+   "bonne": "Michael Phelps",
+   "fausses": [
+    "Mark Spitz",
+    "Ian Thorpe",
+    "Léon Marchand",
+    "Alain Bernard"
+   ],
+   "info": "Le record de tous les sports.",
+   "image": "/visuels/q/e-1f947.webp"
+  },
+  {
+   "q": "Quel joueur de tennis suisse a gagné 20 tournois du Grand Chelem ?",
+   "bonne": "Roger Federer",
+   "fausses": [
+    "Stan Wawrinka",
+    "Novak Djokovic",
+    "Rafael Nadal",
+    "Andre Agassi"
+   ],
+   "info": "Huit rien qu'à Wimbledon.",
+   "image": "/visuels/q/e-1f3be.webp",
+   "photo": "tennis"
+  },
+  {
+   "q": "Combien de secondes l'arbitre compte-t-il pour un K.-O. ?",
+   "bonne": "10",
+   "fausses": [
+    "5",
+    "8",
+    "15",
+    "20"
+   ],
+   "info": "À dix, c'est fini.",
+   "image": "/visuels/q/e-1f94a.webp"
+  },
+  {
+   "q": "Quelle course à la voile fait le tour du monde en solitaire ?",
+   "bonne": "Le Vendée Globe",
+   "fausses": [
+    "La Route du Rhum",
+    "La Coupe de l'America",
+    "La Transat Jacques Vabre",
+    "Le Fastnet"
+   ],
+   "info": "Sans escale et sans aide.",
+   "image": "/visuels/q/e-26f5.webp"
+  },
+  {
+   "q": "Combien de trous compte un parcours de golf complet ?",
+   "bonne": "18",
+   "fausses": [
+    "9",
+    "12",
+    "16",
+    "20"
+   ],
+   "info": "Le dix-neuvième, c'est le bar.",
+   "image": "/visuels/q/e-26f3.webp",
+   "photo": "golf"
+  },
+  {
+   "q": "Quel boxeur voulait « voler comme un papillon et piquer comme une abeille » ?",
+   "bonne": "Mohamed Ali",
+   "fausses": [
+    "Mike Tyson",
+    "Rocky Balboa",
+    "Marcel Cerdan",
+    "George Foreman"
+   ],
+   "info": "Il s'appelait Cassius Clay avant.",
+   "image": "/visuels/q/e-1f98b.webp"
+  },
+  {
+   "q": "Dans quel sport frappe-t-on une balle avec une batte ?",
+   "bonne": "Le baseball",
+   "fausses": [
+    "Le hockey",
+    "Le golf",
+    "La crosse",
+    "Le squash"
+   ],
+   "info": "Et on court faire le tour des bases.",
+   "image": "/visuels/q/e-1f9e2.webp"
+  },
+  {
+   "q": "« En garde ! Prêts ? Allez ! », c'est pour…",
+   "bonne": "L'escrime",
+   "fausses": [
+    "La boxe",
+    "Le sprint",
+    "Le tir à l'arc",
+    "Le judo"
+   ],
+   "info": "En compétition, on le dit en français partout dans le monde.",
+   "image": "/visuels/q/e-1f5e3.webp"
+  },
+  {
+   "q": "Quel pilote partage le record de sept titres avec Michael Schumacher ?",
+   "bonne": "Lewis Hamilton",
+   "fausses": [
+    "Alain Prost",
+    "Ayrton Senna",
+    "Max Verstappen",
+    "Sebastian Vettel"
+   ],
+   "info": "Alain Prost en a quatre.",
+   "image": "/visuels/q/e-1f3ce.webp"
+  },
+  {
+   "q": "Quelle joueuse américaine a gagné 23 tournois du Grand Chelem ?",
+   "bonne": "Serena Williams",
+   "fausses": [
+    "Venus Williams",
+    "Steffi Graf",
+    "Coco Gauff",
+    "Martina Navratilova"
+   ],
+   "info": "Dont un en étant enceinte.",
+   "image": "/visuels/q/e-1f3be.webp",
+   "photo": "tennis"
+  },
+  {
+   "q": "Quel cycliste breton a gagné cinq Tours de France ?",
+   "bonne": "Bernard Hinault",
+   "fausses": [
+    "Louison Bobet",
+    "Jean Robic",
+    "Raymond Poulidor",
+    "Laurent Fignon"
+   ],
+   "info": "On l'appelait le Blaireau.",
+   "image": "/visuels/q/e-1f6b4.webp",
+   "photo": "peloton"
+  },
+  {
+   "q": "Comment appelle-t-on quelqu'un qui grimpe sans corde sur de petits rochers ?",
+   "bonne": "Un grimpeur de bloc",
+   "fausses": [
+    "Un alpiniste",
+    "Un spéléologue",
+    "Un voltigeur",
+    "Un cascadeur"
+   ],
+   "info": "Il y a un gros tapis en dessous.",
+   "image": "/visuels/q/e-1f9d7.webp"
+  },
+  {
+   "q": "Dans quel sport utilise-t-on des clubs et un tee ?",
+   "bonne": "Le golf",
+   "fausses": [
+    "Le billard",
+    "Le croquet",
+    "Le polo",
+    "Le bowling"
+   ],
+   "info": "Le tee, c'est le petit support de la balle.",
+   "image": "/visuels/q/e-1f331.webp"
   }
  ]
 }

@@ -429,6 +429,405 @@
     "Moe's"
    ],
    "image": "/visuels/q/cinema-series-27.webp"
+  },
+  {
+   "q": "Quel aventurier au fouet a peur des serpents ?",
+   "bonne": "Indiana Jones",
+   "fausses": [
+    "Jack Sparrow",
+    "Lara Croft",
+    "Zorro",
+    "Robin des Bois"
+   ],
+   "info": "Pourquoi faut-il toujours que ce soient des serpents ?",
+   "image": "/visuels/q/e-1f40d.webp"
+  },
+  {
+   "q": "Dans quel film une voiture voyage-t-elle dans le temps ?",
+   "bonne": "Retour vers le futur",
+   "fausses": [
+    "Fast and Furious",
+    "Cars",
+    "Taxi",
+    "Ghostbusters"
+   ],
+   "info": "Une DeLorean, sortie en 1981.",
+   "image": "/visuels/q/e-23f0.webp"
+  },
+  {
+   "q": "À combien de miles à l'heure doit rouler la DeLorean pour changer d'époque ?",
+   "bonne": "88",
+   "fausses": [
+    "55",
+    "66",
+    "100",
+    "121"
+   ],
+   "info": "Environ 140 kilomètres à l'heure.",
+   "image": "/visuels/q/e-1f3ce.webp"
+  },
+  {
+   "q": "Qui joue Terminator ?",
+   "bonne": "Arnold Schwarzenegger",
+   "fausses": [
+    "Sylvester Stallone",
+    "Bruce Willis",
+    "Jean-Claude Van Damme",
+    "Chuck Norris"
+   ],
+   "info": "« I'll be back. »",
+   "image": "/visuels/q/e-1f916.webp"
+  },
+  {
+   "q": "Qui joue Rocky ?",
+   "bonne": "Sylvester Stallone",
+   "fausses": [
+    "Arnold Schwarzenegger",
+    "Mel Gibson",
+    "Robert De Niro",
+    "Bruce Willis"
+   ],
+   "info": "Il a aussi écrit le film.",
+   "image": "/visuels/q/e-1f94a.webp"
+  },
+  {
+   "q": "Dans Star Wars, qui est le père de Luke ?",
+   "bonne": "Dark Vador",
+   "fausses": [
+    "Obi-Wan",
+    "Han Solo",
+    "L'Empereur",
+    "Yoda"
+   ],
+   "info": "La vraie réplique, c'est : « Non, je suis ton père. »",
+   "image": "/visuels/q/e-1f30c.webp"
+  },
+  {
+   "q": "Quel maître Jedi tout vert parle à l'envers ?",
+   "bonne": "Yoda",
+   "fausses": [
+    "Chewbacca",
+    "Jabba",
+    "C-3PO",
+    "Dark Maul"
+   ],
+   "info": "Petit, mais puissant il est.",
+   "image": "/visuels/q/e-1f5e1.webp"
+  },
+  {
+   "q": "Dans « Le père Noël est une ordure », que sont les doubitchous ?",
+   "bonne": "Des chocolats bulgares",
+   "fausses": [
+    "Des chaussons",
+    "Des saucisses",
+    "Une danse",
+    "Des boucles d'oreilles"
+   ],
+   "info": "Roulés sous les aisselles. Bon appétit.",
+   "image": "/visuels/q/e-1f385.webp"
+  },
+  {
+   "q": "Dans « La Grande Vadrouille », qui joue avec Louis de Funès ?",
+   "bonne": "Bourvil",
+   "fausses": [
+    "Fernandel",
+    "Jean Gabin",
+    "Michel Galabru",
+    "Jean Marais"
+   ],
+   "info": "En 1966, et toujours à la télé.",
+   "image": "/visuels/q/e-1f3ac.webp"
+  },
+  {
+   "q": "Dans « Les Visiteurs », comment s'appelle l'écuyer de Godefroy ?",
+   "bonne": "Jacquouille",
+   "fausses": [
+    "Perceval",
+    "Numérobis",
+    "Sganarelle",
+    "Passepartout"
+   ],
+   "info": "Okay !",
+   "image": "/visuels/q/e-1f3f0.webp"
+  },
+  {
+   "q": "Dans « Le Dîner de cons », que fabrique François Pignon ?",
+   "bonne": "Des maquettes en allumettes",
+   "fausses": [
+    "Des avions en papier",
+    "Des marionnettes",
+    "Des puzzles",
+    "Des chapeaux"
+   ],
+   "info": "La tour Eiffel, 346 422 allumettes.",
+   "image": "/visuels/q/e-1f37d.webp"
+  },
+  {
+   "q": "Quel film suit une serveuse de Montmartre qui fait le bien en cachette ?",
+   "bonne": "Amélie Poulain",
+   "fausses": [
+    "Paris, je t'aime",
+    "Ratatouille",
+    "La Môme",
+    "Hugo Cabret"
+   ],
+   "info": "Le café existe vraiment, rue Lepic.",
+   "image": "/visuels/q/e-2615.webp",
+   "photo": "moulin"
+  },
+  {
+   "q": "Dans « Stranger Things », que mange Onze sans arrêt ?",
+   "bonne": "Des gaufres",
+   "fausses": [
+    "Des pizzas",
+    "Des bonbons",
+    "Des burgers",
+    "Des céréales"
+   ],
+   "info": "Elle les vole même au supermarché.",
+   "image": "/visuels/q/e-1f6b2.webp"
+  },
+  {
+   "q": "Dans « Breaking Bad », quel est le métier de Walter White au début ?",
+   "bonne": "Professeur de chimie",
+   "fausses": [
+    "Policier",
+    "Pharmacien",
+    "Cuisinier",
+    "Avocat"
+   ],
+   "info": "Et laveur de voitures, le soir.",
+   "image": "/visuels/q/e-1f690.webp"
+  },
+  {
+   "q": "Dans « Peaky Blinders », que cachent-ils dans leur casquette ?",
+   "bonne": "Des lames de rasoir",
+   "fausses": [
+    "De l'argent",
+    "Une arme à feu",
+    "Des cartes",
+    "Une photo"
+   ],
+   "info": "D'où leur nom, paraît-il.",
+   "image": "/visuels/q/e-1f9e2.webp"
+  },
+  {
+   "q": "Quelle est la couleur des cheveux de Marge Simpson ?",
+   "bonne": "Bleu",
+   "fausses": [
+    "Jaune",
+    "Rouge",
+    "Vert",
+    "Violet"
+   ],
+   "info": "Et ils montent très, très haut.",
+   "image": "/visuels/q/e-1f487.webp"
+  },
+  {
+   "q": "Qui a réalisé « Avatar » ?",
+   "bonne": "James Cameron",
+   "fausses": [
+    "Steven Spielberg",
+    "George Lucas",
+    "Peter Jackson",
+    "Christopher Nolan"
+   ],
+   "info": "Et Titanic aussi.",
+   "image": "/visuels/q/e-1f3a5.webp"
+  },
+  {
+   "q": "Dans « Avatar », comment s'appelle la planète des êtres bleus ?",
+   "bonne": "Pandora",
+   "fausses": [
+    "Tatooine",
+    "Krypton",
+    "Solaris",
+    "Arrakis"
+   ],
+   "info": "C'est une lune, en fait.",
+   "image": "/visuels/q/e-1f334.webp"
+  },
+  {
+   "q": "Comment s'appelle la princesse dans « Shrek » ?",
+   "bonne": "Fiona",
+   "fausses": [
+    "Peach",
+    "Aurore",
+    "Leia",
+    "Elsa"
+   ],
+   "info": "La nuit, elle a un petit secret.",
+   "image": "/visuels/q/e-1f9c5.webp"
+  },
+  {
+   "q": "Comment s'appelle le cow-boy de « Toy Story » ?",
+   "bonne": "Woody",
+   "fausses": [
+    "Buzz",
+    "Lucky Luke",
+    "Andy",
+    "Rex"
+   ],
+   "info": "Il y a un serpent dans sa botte.",
+   "image": "/visuels/q/e-1f9f8.webp"
+  },
+  {
+   "q": "Comment Gollum appelle-t-il son anneau ?",
+   "bonne": "Mon précieux",
+   "fausses": [
+    "Mon trésor",
+    "Mon amour",
+    "Ma lumière",
+    "Mon bijou"
+   ],
+   "info": "À lire avec la voix, évidemment.",
+   "image": "/visuels/q/e-1f48d.webp"
+  },
+  {
+   "q": "Quel agent secret a le matricule 007 ?",
+   "bonne": "James Bond",
+   "fausses": [
+    "Ethan Hunt",
+    "Jason Bourne",
+    "OSS 117",
+    "Austin Powers"
+   ],
+   "info": "Au shaker, pas à la cuillère.",
+   "image": "/visuels/q/e-1f575.webp"
+  },
+  {
+   "q": "Selon Forrest Gump, la vie, c'est comme…",
+   "bonne": "Une boîte de chocolats",
+   "fausses": [
+    "Une longue route",
+    "Un match de ping-pong",
+    "Un fleuve tranquille",
+    "Une plume"
+   ],
+   "info": "On ne sait jamais sur quoi on va tomber.",
+   "image": "/visuels/q/e-1f3c3.webp"
+  },
+  {
+   "q": "Comment s'appelle la statuette dorée du cinéma américain ?",
+   "bonne": "L'Oscar",
+   "fausses": [
+    "Le César",
+    "Le Golden Boy",
+    "L'Emmy",
+    "Le Grammy"
+   ],
+   "info": "Elle pèse presque quatre kilos.",
+   "image": "/visuels/q/e-1f3c6.webp"
+  },
+  {
+   "q": "Dans « Vice-versa », de quelle couleur est Colère ?",
+   "bonne": "Rouge",
+   "fausses": [
+    "Vert",
+    "Bleu",
+    "Violet",
+    "Jaune"
+   ],
+   "info": "Joie est jaune et Tristesse est bleue.",
+   "image": "/visuels/q/e-1f9e0.webp"
+  },
+  {
+   "q": "Qui joue OSS 117 dans « Le Caire, nid d'espions » ?",
+   "bonne": "Jean Dujardin",
+   "fausses": [
+    "Omar Sy",
+    "Gad Elmaleh",
+    "Gérard Jugnot",
+    "Vincent Cassel"
+   ],
+   "info": "Il adore se faire battre. Enfin, non.",
+   "image": "/visuels/q/e-1f42a.webp"
+  },
+  {
+   "q": "Dans « Le Grand Bleu », les héros sont champions de…",
+   "bonne": "Plongée en apnée",
+   "fausses": [
+    "Natation",
+    "Voile",
+    "Pêche",
+    "Surf"
+   ],
+   "info": "Sans bouteille, un seul souffle.",
+   "image": "/visuels/q/e-1f30a.webp",
+   "photo": "dauphin"
+  },
+  {
+   "q": "Dans quelle série Omar Sy joue-t-il un roi du vol ?",
+   "bonne": "Lupin",
+   "fausses": [
+    "Arsène",
+    "Le Bureau",
+    "HPI",
+    "Engrenages"
+   ],
+   "info": "Toute la famille regarde, et personne ne voit rien.",
+   "image": "/visuels/q/e-1f3a9.webp"
+  },
+  {
+   "q": "Dans « Dix pour cent », on suit des…",
+   "bonne": "Agents d'acteurs",
+   "fausses": [
+    "Banquiers",
+    "Policiers",
+    "Pâtissiers",
+    "Vendeurs"
+   ],
+   "info": "Dix pour cent, c'est leur part.",
+   "image": "/visuels/q/e-260e.webp"
+  },
+  {
+   "q": "Comment s'appelle le campeur de Franck Dubosc dans « Camping » ?",
+   "bonne": "Patrick Chirac",
+   "fausses": [
+    "Jacques Martin",
+    "Jean-Claude Dusse",
+    "Gérard Lambert",
+    "Michel Blanc"
+   ],
+   "info": "Comme le président. Mais en tongs.",
+   "image": "/visuels/q/e-26fa.webp"
+  },
+  {
+   "q": "Dans « Les Bronzés font du ski », qui dit « Je sens que ce soir, je vais conclure » ?",
+   "bonne": "Jean-Claude Dusse",
+   "fausses": [
+    "Popeye",
+    "Jérôme",
+    "Bernard",
+    "Gilbert"
+   ],
+   "info": "Spoiler : il ne conclut pas.",
+   "image": "/visuels/q/e-1f3bf.webp"
+  },
+  {
+   "q": "Dans « Taxi », quelle marque de voiture conduit Daniel ?",
+   "bonne": "Peugeot",
+   "fausses": [
+    "Renault",
+    "Citroën",
+    "Mercedes",
+    "Ferrari"
+   ],
+   "info": "Une 406 blanche, dans les rues de Marseille.",
+   "image": "/visuels/q/e-1f695.webp"
+  },
+  {
+   "q": "Combien y a-t-il de tomes, et donc d'histoires, dans « Harry Potter » ?",
+   "bonne": "7",
+   "fausses": [
+    "5",
+    "6",
+    "8",
+    "10"
+   ],
+   "info": "Mais huit films : le dernier livre a été coupé en deux.",
+   "image": "/visuels/q/e-26a1.webp",
+   "photo": "alnwick"
   }
  ]
 }

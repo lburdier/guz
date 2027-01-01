@@ -1,36 +1,665 @@
 {
-  "nom": "Super-héros",
-  "emoji": "🦸",
-  "couleur": "#E8301A",
-  "ordre": 46,
-  "description": "Capes, marteaux et identités secrètes.",
-  "ambiance": {"couleurs": ["#E8301A", "#2C6BE8"], "motif": "vitesse"},
-  "questions": [
-    {"q": "De quelle planète vient Superman ?", "bonne": "Krypton", "fausses": ["Mars", "Vulcain", "Asgard", "Namek", "Pandora", "Saturne"], "image": "/visuels/q/super-heros-01.webp"},
-    {"q": "Quel est le vrai nom de Batman ?", "bonne": "Bruce Wayne", "fausses": ["Clark Kent", "Peter Parker", "Tony Stark", "Bruce Banner", "Steve Rogers", "Barry Allen"], "image": "/visuels/q/super-heros-02.webp"},
-    {"q": "Qui est Spider-Man, quand il enlève son masque ?", "bonne": "Peter Parker", "fausses": ["Tony Stark", "Clark Kent", "Matt Murdock", "Scott Lang", "Wade Wilson", "Bruce Wayne"], "image": "/visuels/q/super-heros-03.webp"},
-    {"q": "Qu'est-ce qui a mordu Spider-Man ?", "bonne": "Une araignée", "fausses": ["Un serpent", "Un moustique", "Une chauve-souris", "Un rat", "Un chien", "Son frère"], "info": "Radioactive, l'araignée. Sinon, ça gratte, c'est tout.", "image": "/visuels/q/super-heros-04.webp"},
-    {"q": "De quelle couleur est Hulk ?", "bonne": "Vert", "fausses": ["Bleu", "Rouge", "Violet", "Orange", "Jaune", "Marron"], "info": "À ses débuts, il était gris. C'est l'imprimeur qui n'y arrivait pas.", "image": "/visuels/q/super-heros-05.webp"},
-    {"q": "Quelle est l'arme préférée de Thor ?", "bonne": "Un marteau", "fausses": ["Une épée", "Un arc", "Une hache", "Une lance", "Un bouclier", "Une fourchette"], "info": "Mjöllnir. Lui seul peut le soulever, ou presque.", "image": "/visuels/q/super-heros-06.webp"},
-    {"q": "De quel métal sont recouverts les os de Wolverine ?", "bonne": "D'adamantium", "fausses": ["De vibranium", "De titane", "D'argent", "D'aluminium", "De bronze", "D'uranium"], "image": "/visuels/q/super-heros-07.webp"},
-    {"q": "En quoi est le bouclier de Captain America ?", "bonne": "En vibranium", "fausses": ["En acier", "En adamantium", "En or", "En bois", "En titane", "En plastique recyclé"], "info": "Le même métal que le costume de Black Panther.", "image": "/visuels/q/super-heros-08.webp"},
-    {"q": "Dans quelle ville vit Batman ?", "bonne": "Gotham City", "fausses": ["Metropolis", "New York", "Star City", "Chicago", "Londres", "Springfield"], "image": "/visuels/q/super-heros-09.webp"},
-    {"q": "Qui est l'ennemi numéro un de Batman ?", "bonne": "Le Joker", "fausses": ["Thanos", "Loki", "Magneto", "Le Bouffon vert", "Venom", "Lex Luthor"], "image": "/visuels/q/super-heros-10.webp"},
-    {"q": "Comment s'appelle le majordome de Batman ?", "bonne": "Alfred", "fausses": ["Jarvis", "Edgar", "Nestor", "Hector", "Igor", "Charles"], "image": "/visuels/q/super-heros-11.webp"},
-    {"q": "De quel pays Black Panther est-il le roi ?", "bonne": "Le Wakanda", "fausses": ["Le Kenya", "La Latvérie", "Le Zamunda", "La Sokovie", "Genosha", "Le Nigéria"], "image": "/visuels/q/super-heros-12.webp"},
-    {"q": "Combien de pierres d'Infinité Thanos cherche-t-il ?", "bonne": "Six", "fausses": ["Trois", "Cinq", "Sept", "Neuf", "Dix", "Douze"], "info": "Une seule claque de doigts, et la moitié du monde disparaît.", "image": "/visuels/q/super-heros-13.webp"},
-    {"q": "Quel est le super-pouvoir de Flash ?", "bonne": "La vitesse", "fausses": ["Le vol", "L'invisibilité", "La force", "La télépathie", "Le feu", "L'élasticité"], "image": "/visuels/q/super-heros-14.webp"},
-    {"q": "Qu'est-ce qui rend Superman tout faible ?", "bonne": "La kryptonite", "fausses": ["Le café", "L'argent", "Le sel", "L'ail", "Le froid", "La musique"], "image": "/visuels/q/super-heros-15.webp"},
-    {"q": "Qui se cache dans l'armure d'Iron Man ?", "bonne": "Tony Stark", "fausses": ["Bruce Wayne", "Steve Rogers", "Peter Quill", "Clint Barton", "Stephen Strange", "James Bond"], "image": "/visuels/q/super-heros-16.webp"},
-    {"q": "Quel héros parle aux poissons ?", "bonne": "Aquaman", "fausses": ["Ant-Man", "Cyclope", "Daredevil", "Green Lantern", "Robin", "Hawkeye"], "image": "/visuels/q/super-heros-17.webp"},
-    {"q": "Que répète tout le temps Groot, l'arbre des Gardiens de la Galaxie ?", "bonne": "Je s'appelle Groot", "fausses": ["J'ai soif", "On rentre quand ?", "Attention à mes feuilles", "Bonjour", "Où est Rocket ?", "Coupez pas"], "info": "Et pourtant, Rocket comprend tout.", "image": "/visuels/q/super-heros-18.webp"},
-    {"q": "Et Rocket, le copain de Groot, c'est quel animal ?", "bonne": "Un raton laveur", "fausses": ["Un renard", "Un écureuil", "Un blaireau", "Une loutre", "Un chat", "Un castor"], "image": "/visuels/q/super-heros-19.webp"},
-    {"q": "Que fait le lasso de Wonder Woman ?", "bonne": "Il oblige à dire la vérité", "fausses": ["Il rend invisible", "Il endort", "Il gèle", "Il fait danser", "Il téléporte", "Il rend amoureux"], "info": "Il manque dans certaines familles.", "image": "/visuels/q/super-heros-20.webp"},
-    {"q": "Quelle famille de super-héros vit cachée en banlieue ?", "bonne": "Les Indestructibles", "fausses": ["Les Simpson", "Les Fantastiques", "Les Pierrafeu", "La famille Addams", "Les Barbapapa", "Les Thunderman"], "image": "/visuels/q/super-heros-21.webp"},
-    {"q": "Dans Les Indestructibles, qu'est-ce qu'Edna refuse de coudre ?", "bonne": "Une cape", "fausses": ["Un slip", "Une poche", "Un masque", "Des gants", "Un col", "Une fermeture"], "info": "« Pas de cape ! »", "image": "/visuels/q/super-heros-22.webp"},
-    {"q": "Avec quel héros Ladybug protège-t-elle Paris ?", "bonne": "Chat Noir", "fausses": ["Coq Sportif", "Hibou Gris", "Loup Blanc", "Requin Bleu", "Souris Verte", "Pigeon Volant"], "image": "/visuels/q/super-heros-23.webp"},
-    {"q": "Qui est le père de Thor ?", "bonne": "Odin", "fausses": ["Zeus", "Loki", "Thanos", "Jupiter", "Ragnar", "Poséidon"], "info": "Il a donné un œil pour devenir plus sage.", "image": "/visuels/q/super-heros-24.webp"},
-    {"q": "En quelle décennie Superman est-il né, en bande dessinée ?", "bonne": "Les années 1930", "fausses": ["Les années 1950", "Les années 1960", "Les années 1970", "Les années 1980", "Les années 1910", "Les années 2000"], "info": "En juin 1938. Il a l'air en forme.", "image": "/visuels/q/super-heros-25.webp"},
-    {"q": "Quel métier exerce Clark Kent ?", "bonne": "Journaliste", "fausses": ["Pompier", "Avocat", "Facteur", "Dentiste", "Policier", "Comptable"], "info": "Personne ne le reconnaît, à cause des lunettes.", "image": "/visuels/q/super-heros-26.webp"}
-  ]
+ "nom": "Super-héros",
+ "emoji": "🦸",
+ "couleur": "#E8301A",
+ "ordre": 46,
+ "description": "Capes, marteaux et identités secrètes.",
+ "ambiance": {
+  "couleurs": [
+   "#E8301A",
+   "#2C6BE8"
+  ],
+  "motif": "vitesse"
+ },
+ "questions": [
+  {
+   "q": "De quelle planète vient Superman ?",
+   "bonne": "Krypton",
+   "fausses": [
+    "Mars",
+    "Vulcain",
+    "Asgard",
+    "Namek",
+    "Pandora",
+    "Saturne"
+   ],
+   "image": "/visuels/q/super-heros-01.webp"
+  },
+  {
+   "q": "Quel est le vrai nom de Batman ?",
+   "bonne": "Bruce Wayne",
+   "fausses": [
+    "Clark Kent",
+    "Peter Parker",
+    "Tony Stark",
+    "Bruce Banner",
+    "Steve Rogers",
+    "Barry Allen"
+   ],
+   "image": "/visuels/q/super-heros-02.webp"
+  },
+  {
+   "q": "Qui est Spider-Man, quand il enlève son masque ?",
+   "bonne": "Peter Parker",
+   "fausses": [
+    "Tony Stark",
+    "Clark Kent",
+    "Matt Murdock",
+    "Scott Lang",
+    "Wade Wilson",
+    "Bruce Wayne"
+   ],
+   "image": "/visuels/q/super-heros-03.webp"
+  },
+  {
+   "q": "Qu'est-ce qui a mordu Spider-Man ?",
+   "bonne": "Une araignée",
+   "fausses": [
+    "Un serpent",
+    "Un moustique",
+    "Une chauve-souris",
+    "Un rat",
+    "Un chien",
+    "Son frère"
+   ],
+   "info": "Radioactive, l'araignée. Sinon, ça gratte, c'est tout.",
+   "image": "/visuels/q/super-heros-04.webp"
+  },
+  {
+   "q": "De quelle couleur est Hulk ?",
+   "bonne": "Vert",
+   "fausses": [
+    "Bleu",
+    "Rouge",
+    "Violet",
+    "Orange",
+    "Jaune",
+    "Marron"
+   ],
+   "info": "À ses débuts, il était gris. C'est l'imprimeur qui n'y arrivait pas.",
+   "image": "/visuels/q/super-heros-05.webp"
+  },
+  {
+   "q": "Quelle est l'arme préférée de Thor ?",
+   "bonne": "Un marteau",
+   "fausses": [
+    "Une épée",
+    "Un arc",
+    "Une hache",
+    "Une lance",
+    "Un bouclier",
+    "Une fourchette"
+   ],
+   "info": "Mjöllnir. Lui seul peut le soulever, ou presque.",
+   "image": "/visuels/q/super-heros-06.webp"
+  },
+  {
+   "q": "De quel métal sont recouverts les os de Wolverine ?",
+   "bonne": "D'adamantium",
+   "fausses": [
+    "De vibranium",
+    "De titane",
+    "D'argent",
+    "D'aluminium",
+    "De bronze",
+    "D'uranium"
+   ],
+   "image": "/visuels/q/super-heros-07.webp"
+  },
+  {
+   "q": "En quoi est le bouclier de Captain America ?",
+   "bonne": "En vibranium",
+   "fausses": [
+    "En acier",
+    "En adamantium",
+    "En or",
+    "En bois",
+    "En titane",
+    "En plastique recyclé"
+   ],
+   "info": "Le même métal que le costume de Black Panther.",
+   "image": "/visuels/q/super-heros-08.webp"
+  },
+  {
+   "q": "Dans quelle ville vit Batman ?",
+   "bonne": "Gotham City",
+   "fausses": [
+    "Metropolis",
+    "New York",
+    "Star City",
+    "Chicago",
+    "Londres",
+    "Springfield"
+   ],
+   "image": "/visuels/q/super-heros-09.webp"
+  },
+  {
+   "q": "Qui est l'ennemi numéro un de Batman ?",
+   "bonne": "Le Joker",
+   "fausses": [
+    "Thanos",
+    "Loki",
+    "Magneto",
+    "Le Bouffon vert",
+    "Venom",
+    "Lex Luthor"
+   ],
+   "image": "/visuels/q/super-heros-10.webp"
+  },
+  {
+   "q": "Comment s'appelle le majordome de Batman ?",
+   "bonne": "Alfred",
+   "fausses": [
+    "Jarvis",
+    "Edgar",
+    "Nestor",
+    "Hector",
+    "Igor",
+    "Charles"
+   ],
+   "image": "/visuels/q/super-heros-11.webp"
+  },
+  {
+   "q": "De quel pays Black Panther est-il le roi ?",
+   "bonne": "Le Wakanda",
+   "fausses": [
+    "Le Kenya",
+    "La Latvérie",
+    "Le Zamunda",
+    "La Sokovie",
+    "Genosha",
+    "Le Nigéria"
+   ],
+   "image": "/visuels/q/super-heros-12.webp"
+  },
+  {
+   "q": "Combien de pierres d'Infinité Thanos cherche-t-il ?",
+   "bonne": "Six",
+   "fausses": [
+    "Trois",
+    "Cinq",
+    "Sept",
+    "Neuf",
+    "Dix",
+    "Douze"
+   ],
+   "info": "Une seule claque de doigts, et la moitié du monde disparaît.",
+   "image": "/visuels/q/super-heros-13.webp"
+  },
+  {
+   "q": "Quel est le super-pouvoir de Flash ?",
+   "bonne": "La vitesse",
+   "fausses": [
+    "Le vol",
+    "L'invisibilité",
+    "La force",
+    "La télépathie",
+    "Le feu",
+    "L'élasticité"
+   ],
+   "image": "/visuels/q/super-heros-14.webp"
+  },
+  {
+   "q": "Qu'est-ce qui rend Superman tout faible ?",
+   "bonne": "La kryptonite",
+   "fausses": [
+    "Le café",
+    "L'argent",
+    "Le sel",
+    "L'ail",
+    "Le froid",
+    "La musique"
+   ],
+   "image": "/visuels/q/super-heros-15.webp"
+  },
+  {
+   "q": "Qui se cache dans l'armure d'Iron Man ?",
+   "bonne": "Tony Stark",
+   "fausses": [
+    "Bruce Wayne",
+    "Steve Rogers",
+    "Peter Quill",
+    "Clint Barton",
+    "Stephen Strange",
+    "James Bond"
+   ],
+   "image": "/visuels/q/super-heros-16.webp"
+  },
+  {
+   "q": "Quel héros parle aux poissons ?",
+   "bonne": "Aquaman",
+   "fausses": [
+    "Ant-Man",
+    "Cyclope",
+    "Daredevil",
+    "Green Lantern",
+    "Robin",
+    "Hawkeye"
+   ],
+   "image": "/visuels/q/super-heros-17.webp"
+  },
+  {
+   "q": "Que répète tout le temps Groot, l'arbre des Gardiens de la Galaxie ?",
+   "bonne": "Je s'appelle Groot",
+   "fausses": [
+    "J'ai soif",
+    "On rentre quand ?",
+    "Attention à mes feuilles",
+    "Bonjour",
+    "Où est Rocket ?",
+    "Coupez pas"
+   ],
+   "info": "Et pourtant, Rocket comprend tout.",
+   "image": "/visuels/q/super-heros-18.webp"
+  },
+  {
+   "q": "Et Rocket, le copain de Groot, c'est quel animal ?",
+   "bonne": "Un raton laveur",
+   "fausses": [
+    "Un renard",
+    "Un écureuil",
+    "Un blaireau",
+    "Une loutre",
+    "Un chat",
+    "Un castor"
+   ],
+   "image": "/visuels/q/super-heros-19.webp"
+  },
+  {
+   "q": "Que fait le lasso de Wonder Woman ?",
+   "bonne": "Il oblige à dire la vérité",
+   "fausses": [
+    "Il rend invisible",
+    "Il endort",
+    "Il gèle",
+    "Il fait danser",
+    "Il téléporte",
+    "Il rend amoureux"
+   ],
+   "info": "Il manque dans certaines familles.",
+   "image": "/visuels/q/super-heros-20.webp"
+  },
+  {
+   "q": "Quelle famille de super-héros vit cachée en banlieue ?",
+   "bonne": "Les Indestructibles",
+   "fausses": [
+    "Les Simpson",
+    "Les Fantastiques",
+    "Les Pierrafeu",
+    "La famille Addams",
+    "Les Barbapapa",
+    "Les Thunderman"
+   ],
+   "image": "/visuels/q/super-heros-21.webp"
+  },
+  {
+   "q": "Dans Les Indestructibles, qu'est-ce qu'Edna refuse de coudre ?",
+   "bonne": "Une cape",
+   "fausses": [
+    "Un slip",
+    "Une poche",
+    "Un masque",
+    "Des gants",
+    "Un col",
+    "Une fermeture"
+   ],
+   "info": "« Pas de cape ! »",
+   "image": "/visuels/q/super-heros-22.webp"
+  },
+  {
+   "q": "Avec quel héros Ladybug protège-t-elle Paris ?",
+   "bonne": "Chat Noir",
+   "fausses": [
+    "Coq Sportif",
+    "Hibou Gris",
+    "Loup Blanc",
+    "Requin Bleu",
+    "Souris Verte",
+    "Pigeon Volant"
+   ],
+   "image": "/visuels/q/super-heros-23.webp"
+  },
+  {
+   "q": "Qui est le père de Thor ?",
+   "bonne": "Odin",
+   "fausses": [
+    "Zeus",
+    "Loki",
+    "Thanos",
+    "Jupiter",
+    "Ragnar",
+    "Poséidon"
+   ],
+   "info": "Il a donné un œil pour devenir plus sage.",
+   "image": "/visuels/q/super-heros-24.webp"
+  },
+  {
+   "q": "En quelle décennie Superman est-il né, en bande dessinée ?",
+   "bonne": "Les années 1930",
+   "fausses": [
+    "Les années 1950",
+    "Les années 1960",
+    "Les années 1970",
+    "Les années 1980",
+    "Les années 1910",
+    "Les années 2000"
+   ],
+   "info": "En juin 1938. Il a l'air en forme.",
+   "image": "/visuels/q/super-heros-25.webp"
+  },
+  {
+   "q": "Quel métier exerce Clark Kent ?",
+   "bonne": "Journaliste",
+   "fausses": [
+    "Pompier",
+    "Avocat",
+    "Facteur",
+    "Dentiste",
+    "Policier",
+    "Comptable"
+   ],
+   "info": "Personne ne le reconnaît, à cause des lunettes.",
+   "image": "/visuels/q/super-heros-26.webp"
+  },
+  {
+   "q": "Quel ennemi de Spider-Man a quatre bras mécaniques ?",
+   "bonne": "Le docteur Octopus",
+   "fausses": [
+    "Le Bouffon vert",
+    "Venom",
+    "Le Lézard",
+    "Electro"
+   ],
+   "info": "Un savant très, très collant.",
+   "image": "/visuels/q/e-1f9be.webp"
+  },
+  {
+   "q": "Chez quelle tante vit Peter Parker ?",
+   "bonne": "May",
+   "fausses": [
+    "Marthe",
+    "Jane",
+    "Rose",
+    "Lily"
+   ],
+   "info": "Elle fait de très bons gâteaux.",
+   "image": "/visuels/q/e-1f3e0.webp"
+  },
+  {
+   "q": "Comment s'appelle le frère adoptif de Thor ?",
+   "bonne": "Loki",
+   "fausses": [
+    "Odin",
+    "Heimdall",
+    "Surtur",
+    "Thanos"
+   ],
+   "info": "Le dieu des mauvaises blagues.",
+   "image": "/visuels/q/e-1f528.webp"
+  },
+  {
+   "q": "Quel héros peut devenir aussi petit qu'une fourmi ?",
+   "bonne": "Ant-Man",
+   "fausses": [
+    "Spider-Man",
+    "Hawkeye",
+    "Flash",
+    "Cyclope"
+   ],
+   "info": "Et aussi immense, quand il veut.",
+   "image": "/visuels/q/e-1f4cf.webp"
+  },
+  {
+   "q": "Quel X-Man lance des rayons rouges avec ses yeux ?",
+   "bonne": "Cyclope",
+   "fausses": [
+    "Wolverine",
+    "Tornade",
+    "Diablo",
+    "Le Fauve"
+   ],
+   "info": "D'où les lunettes, même la nuit.",
+   "image": "/visuels/q/e-1f576.webp"
+  },
+  {
+   "q": "Qui dirige l'école des X-Men ?",
+   "bonne": "Le professeur Xavier",
+   "fausses": [
+    "Magneto",
+    "Le docteur Strange",
+    "Nick Fury",
+    "Dumbledore"
+   ],
+   "info": "Il lit dans les pensées.",
+   "image": "/visuels/q/e-1f3eb.webp"
+  },
+  {
+   "q": "Qui peut commander au métal ?",
+   "bonne": "Magneto",
+   "fausses": [
+    "Iron Man",
+    "Cyclope",
+    "Le Joker",
+    "Loki"
+   ],
+   "info": "Mieux vaut enlever ses clés.",
+   "image": "/visuels/q/e-1f529.webp"
+  },
+  {
+   "q": "Qui est le jeune coéquipier de Batman ?",
+   "bonne": "Robin",
+   "fausses": [
+    "Alfred",
+    "Flash",
+    "Bucky",
+    "Gordon"
+   ],
+   "info": "Rouge, vert et jaune. Très discret.",
+   "image": "/visuels/q/e-1f987.webp"
+  },
+  {
+   "q": "Quel héros est avocat le jour, et aveugle ?",
+   "bonne": "Daredevil",
+   "fausses": [
+    "Iron Fist",
+    "Deadpool",
+    "Punisher",
+    "Hawkeye"
+   ],
+   "info": "Il entend battre les cœurs.",
+   "image": "/visuels/q/e-2696.webp"
+  },
+  {
+   "q": "Quel ennemi chauve ne supporte pas Superman ?",
+   "bonne": "Lex Luthor",
+   "fausses": [
+    "Thanos",
+    "Le Joker",
+    "Bane",
+    "Le Pingouin"
+   ],
+   "info": "Milliardaire, et jaloux.",
+   "image": "/visuels/q/e-1f4bc.webp"
+  },
+  {
+   "q": "Comment s'appelle l'équipe d'Iron Man, Thor et Captain America ?",
+   "bonne": "Les Avengers",
+   "fausses": [
+    "La Ligue des justiciers",
+    "Les X-Men",
+    "Les Gardiens",
+    "Les Quatre Fantastiques"
+   ],
+   "info": "En français, on disait les Vengeurs.",
+   "image": "/visuels/q/e-1f9b8.webp"
+  },
+  {
+   "q": "Batman, Superman et Wonder Woman forment…",
+   "bonne": "La Ligue des justiciers",
+   "fausses": [
+    "Les Avengers",
+    "Les X-Men",
+    "Les Indestructibles",
+    "La Suicide Squad"
+   ],
+   "info": "Chez DC, pas chez Marvel.",
+   "image": "/visuels/q/e-1f6e1.webp"
+  },
+  {
+   "q": "Quel scénariste a créé Spider-Man avec Steve Ditko ?",
+   "bonne": "Stan Lee",
+   "fausses": [
+    "Walt Disney",
+    "Bob Kane",
+    "René Goscinny",
+    "Tim Burton"
+   ],
+   "info": "Il apparaissait dans presque tous les films.",
+   "image": "/visuels/q/e-270d.webp"
+  },
+  {
+   "q": "Quel héros est un ancien chirurgien devenu magicien ?",
+   "bonne": "Doctor Strange",
+   "fausses": [
+    "Le professeur Xavier",
+    "Loki",
+    "Batman",
+    "Star-Lord"
+   ],
+   "info": "Avec une cape qui a son caractère.",
+   "image": "/visuels/q/e-1f3e5.webp"
+  },
+  {
+   "q": "Comment s'appelle Hulk quand il est calme ?",
+   "bonne": "Bruce Banner",
+   "fausses": [
+    "Bruce Wayne",
+    "Steve Rogers",
+    "Clark Kent",
+    "Scott Lang"
+   ],
+   "info": "Il ne faut surtout pas l'énerver.",
+   "image": "/visuels/q/e-1f49a.webp"
+  },
+  {
+   "q": "Comment s'appelle l'assistant informatique d'Iron Man ?",
+   "bonne": "Jarvis",
+   "fausses": [
+    "Siri",
+    "Alfred",
+    "Ultron",
+    "Cortana"
+   ],
+   "info": "Le nom d'un majordome.",
+   "image": "/visuels/q/e-1f935.webp"
+  },
+  {
+   "q": "Qui peut soulever le marteau de Thor ?",
+   "bonne": "Celui qui en est digne",
+   "fausses": [
+    "Le plus fort",
+    "Le plus riche",
+    "N'importe qui",
+    "Personne"
+   ],
+   "info": "Et pas les autres, même à plusieurs.",
+   "image": "/visuels/q/e-1f528.webp"
+  },
+  {
+   "q": "Que fait Thanos en claquant des doigts ?",
+   "bonne": "Il efface la moitié des vivants",
+   "fausses": [
+    "Il allume la lumière",
+    "Il arrête le temps",
+    "Il appelle un taxi",
+    "Il devient invisible"
+   ],
+   "info": "Il trouvait qu'on était trop nombreux.",
+   "image": "/visuels/q/e-1f9e4.webp"
+  },
+  {
+   "q": "Dans « Les Quatre Fantastiques », lequel est en pierre ?",
+   "bonne": "La Chose",
+   "fausses": [
+    "La Torche",
+    "M. Fantastique",
+    "La Femme invisible",
+    "Le Silver Surfer"
+   ],
+   "info": "Il ne peut plus mettre de chaussures.",
+   "image": "/visuels/q/e-1f525.webp"
+  },
+  {
+   "q": "Quel super-héros français porte un béret et une ceinture en flanelle ?",
+   "bonne": "Superdupont",
+   "fausses": [
+    "Fantômette",
+    "Chat Noir",
+    "Photonik",
+    "Astérix"
+   ],
+   "info": "Né dans la revue Pilote, en 1972.",
+   "image": "/visuels/q/e-1f956.webp"
+  },
+  {
+   "q": "Enfant, de quoi Bruce Wayne avait-il très peur ?",
+   "bonne": "Des chauves-souris",
+   "fausses": [
+    "Des clowns",
+    "Du noir",
+    "Des araignées",
+    "De l'eau"
+   ],
+   "info": "Alors il en a fait son costume.",
+   "image": "/visuels/q/e-1f3da.webp"
+  },
+  {
+   "q": "Quel est le vrai prénom de Ladybug ?",
+   "bonne": "Marinette",
+   "fausses": [
+    "Alya",
+    "Chloé",
+    "Juliette",
+    "Manon"
+   ],
+   "info": "Ses parents sont boulangers.",
+   "image": "/visuels/q/e-1f41e.webp"
+  },
+  {
+   "q": "Quel héros pas comme les autres parle au spectateur ?",
+   "bonne": "Deadpool",
+   "fausses": [
+    "Batman",
+    "Wolverine",
+    "Hulk",
+    "Thor"
+   ],
+   "info": "Et il ne se tait jamais.",
+   "image": "/visuels/q/e-1f5e3.webp"
+  },
+  {
+   "q": "Dans Spider-Man, qu'est-ce qui vient avec un grand pouvoir ?",
+   "bonne": "De grandes responsabilités",
+   "fausses": [
+    "De grandes vacances",
+    "Un grand costume",
+    "De grands ennemis",
+    "Un grand salaire"
+   ],
+   "info": "Merci, oncle Ben.",
+   "image": "/visuels/q/e-1f578.webp"
+  },
+  {
+   "q": "Sur quelle île est née Wonder Woman ?",
+   "bonne": "L'île des Amazones",
+   "fausses": [
+    "L'île de Pâques",
+    "La Crète",
+    "L'île du Crâne",
+    "Krypton"
+   ],
+   "info": "Themyscira, de son petit nom.",
+   "image": "/visuels/q/e-1f3dd.webp"
+  }
+ ]
 }

@@ -11,6 +11,7 @@
   ],
   "motif": "bulles"
  },
+ "pourTous": true,
  "questions": [
   {
    "q": "Combien de pattes a une araignée ?",
@@ -440,6 +441,324 @@
    ],
    "info": "Jonathan, une tortue des Seychelles, est né vers 1832.",
    "image": "/visuels/q/animaux-27.webp"
+  },
+  {
+   "q": "Comment s'appelle le petit du cheval ?",
+   "bonne": "Le poulain",
+   "fausses": [
+    "Le veau",
+    "Le chevreau",
+    "Le faon",
+    "Le chiot"
+   ],
+   "info": "Il tient debout une heure après sa naissance.",
+   "image": "/visuels/q/e-1f434.webp",
+   "photo": "cheval"
+  },
+  {
+   "q": "Le corbeau croasse. Et la grenouille ?",
+   "bonne": "Elle coasse",
+   "fausses": [
+    "Elle croasse",
+    "Elle glousse",
+    "Elle stridule",
+    "Elle cacabe"
+   ],
+   "info": "Une seule lettre de différence.",
+   "image": "/visuels/q/e-1f438.webp"
+  },
+  {
+   "q": "Combien de pattes a un crabe ?",
+   "bonne": "10",
+   "fausses": [
+    "6",
+    "8",
+    "12",
+    "14"
+   ],
+   "info": "En comptant les deux pinces.",
+   "image": "/visuels/q/e-1f980.webp"
+  },
+  {
+   "q": "Combien d'yeux ont la plupart des araignées ?",
+   "bonne": "8",
+   "fausses": [
+    "2",
+    "4",
+    "6",
+    "10"
+   ],
+   "info": "Et beaucoup voient quand même très mal.",
+   "image": "/visuels/q/e-1f577.webp",
+   "photo": "toile"
+  },
+  {
+   "q": "Quel est le plus grand poisson du monde ?",
+   "bonne": "Le requin-baleine",
+   "fausses": [
+    "Le grand requin blanc",
+    "La baleine bleue",
+    "L'espadon",
+    "Le mérou"
+   ],
+   "info": "La baleine, elle, est un mammifère.",
+   "image": "/visuels/q/e-1f30a.webp",
+   "photo": "vague-mer"
+  },
+  {
+   "q": "Comment appelle-t-on la maison du castor ?",
+   "bonne": "La hutte",
+   "fausses": [
+    "Le terrier",
+    "La tanière",
+    "Le gîte",
+    "La bauge"
+   ],
+   "info": "On y entre par-dessous l'eau.",
+   "image": "/visuels/q/e-1f9ab.webp",
+   "photo": "barrage-castor"
+  },
+  {
+   "q": "Comment se défend la mouffette ?",
+   "bonne": "Elle envoie un jet puant",
+   "fausses": [
+    "Elle mord",
+    "Elle fait la morte",
+    "Elle crache du feu",
+    "Elle se roule en boule"
+   ],
+   "info": "Ça se sent à plus d'un kilomètre.",
+   "image": "/visuels/q/e-1f9a8.webp"
+  },
+  {
+   "q": "Quel mammifère est le plus lent du monde ?",
+   "bonne": "Le paresseux",
+   "fausses": [
+    "La tortue",
+    "Le koala",
+    "L'hippopotame",
+    "Le panda"
+   ],
+   "info": "Il ne descend de son arbre qu'une fois par semaine.",
+   "image": "/visuels/q/e-23f1.webp"
+  },
+  {
+   "q": "Combien de poches a l'estomac d'une vache ?",
+   "bonne": "4",
+   "fausses": [
+    "1",
+    "2",
+    "3",
+    "6"
+   ],
+   "info": "La panse est la plus grande.",
+   "image": "/visuels/q/e-1f404.webp"
+  },
+  {
+   "q": "Quel chien sauvait les voyageurs perdus dans la neige ?",
+   "bonne": "Le saint-bernard",
+   "fausses": [
+    "Le husky",
+    "Le berger allemand",
+    "Le labrador",
+    "Le teckel"
+   ],
+   "info": "Le petit tonneau au cou, par contre, c'est une légende.",
+   "image": "/visuels/q/e-1f3d4.webp"
+  },
+  {
+   "q": "Quel animal surnomme-t-on « la licorne des mers » ?",
+   "bonne": "Le narval",
+   "fausses": [
+    "L'espadon",
+    "L'hippocampe",
+    "Le dauphin",
+    "Le morse"
+   ],
+   "info": "Sa corne est une dent qui peut faire deux mètres.",
+   "image": "/visuels/q/e-1f984.webp"
+  },
+  {
+   "q": "De quel animal descend le chien ?",
+   "bonne": "Du loup",
+   "fausses": [
+    "Du renard",
+    "Du chacal",
+    "De l'ours",
+    "Du coyote"
+   ],
+   "info": "Même le chihuahua.",
+   "image": "/visuels/q/e-1f436.webp"
+  },
+  {
+   "q": "Que deviennent les bois du cerf chaque année ?",
+   "bonne": "Ils tombent et repoussent",
+   "fausses": [
+    "Ils changent de couleur",
+    "Ils durcissent",
+    "Ils rétrécissent",
+    "Rien du tout"
+   ],
+   "info": "Ceux qui les ramassent en forêt cherchent des « mues ».",
+   "image": "/visuels/q/e-1f98c.webp",
+   "photo": "cerf"
+  },
+  {
+   "q": "De quel animal vient le cachemire ?",
+   "bonne": "D'une chèvre",
+   "fausses": [
+    "D'un mouton",
+    "D'un lama",
+    "D'un lapin",
+    "D'un yack"
+   ],
+   "info": "Il faut plusieurs chèvres pour un seul pull.",
+   "image": "/visuels/q/e-1f9f6.webp"
+  },
+  {
+   "q": "Quel oiseau incapable de voler est le symbole de la Nouvelle-Zélande ?",
+   "bonne": "Le kiwi",
+   "fausses": [
+    "L'émeu",
+    "L'autruche",
+    "Le dodo",
+    "Le manchot"
+   ],
+   "info": "Le fruit porte son nom, pas l'inverse.",
+   "image": "/visuels/q/o-fanion-nz.webp"
+  },
+  {
+   "q": "Comment un chien fait-il pour se rafraîchir ?",
+   "bonne": "Il halète",
+   "fausses": [
+    "Il transpire du dos",
+    "Il se gratte",
+    "Il bâille",
+    "Il ferme les yeux"
+   ],
+   "info": "Il ne transpire que par les coussinets.",
+   "image": "/visuels/q/e-1f415.webp"
+  },
+  {
+   "q": "Un groupe de poissons, c'est…",
+   "bonne": "Un banc",
+   "fausses": [
+    "Un essaim",
+    "Un troupeau",
+    "Une meute",
+    "Une nuée"
+   ],
+   "info": "L'essaim, c'est pour les abeilles.",
+   "image": "/visuels/q/e-1f41f.webp"
+  },
+  {
+   "q": "Comment s'appelle le petit de la vache ?",
+   "bonne": "Le veau",
+   "fausses": [
+    "L'agneau",
+    "Le poulain",
+    "Le porcelet",
+    "Le cabri"
+   ],
+   "info": "La génisse, c'est une jeune vache.",
+   "image": "/visuels/q/e-1f42e.webp"
+  },
+  {
+   "q": "Quel oiseau déplie une grande queue pleine de faux yeux ?",
+   "bonne": "Le paon",
+   "fausses": [
+    "Le coq",
+    "Le dindon",
+    "Le faisan",
+    "L'autruche"
+   ],
+   "info": "Et la femelle est toute marron.",
+   "image": "/visuels/q/e-1f440.webp"
+  },
+  {
+   "q": "Quel animal a une poche sur le ventre pour son petit ?",
+   "bonne": "Le kangourou",
+   "fausses": [
+    "L'ours",
+    "Le castor",
+    "La loutre",
+    "Le lièvre"
+   ],
+   "info": "À la naissance, le petit mesure deux centimètres.",
+   "image": "/visuels/q/e-1f476.webp"
+  },
+  {
+   "q": "Quel reptile change de couleur ?",
+   "bonne": "Le caméléon",
+   "fausses": [
+    "Le crocodile",
+    "La tortue",
+    "La vipère",
+    "Le varan"
+   ],
+   "info": "Pour communiquer, plus que pour se cacher.",
+   "image": "/visuels/q/e-1f3a8.webp"
+  },
+  {
+   "q": "Où vivent les manchots empereurs ?",
+   "bonne": "En Antarctique",
+   "fausses": [
+    "Au pôle Nord",
+    "En Alaska",
+    "En Sibérie",
+    "Au Groenland"
+   ],
+   "info": "Ils ne croisent donc jamais d'ours polaire.",
+   "image": "/visuels/q/e-1f427.webp",
+   "photo": "manchot"
+  },
+  {
+   "q": "Comment appelle-t-on un animal qui ne mange que des plantes ?",
+   "bonne": "Un herbivore",
+   "fausses": [
+    "Un carnivore",
+    "Un omnivore",
+    "Un insectivore",
+    "Un charognard"
+   ],
+   "info": "Nous, on est omnivores. Surtout devant un buffet.",
+   "image": "/visuels/q/e-1f33f.webp"
+  },
+  {
+   "q": "Quel est le plus gros animal terrestre ?",
+   "bonne": "L'éléphant d'Afrique",
+   "fausses": [
+    "L'hippopotame",
+    "Le rhinocéros",
+    "La girafe",
+    "Le mammouth"
+   ],
+   "info": "Jusqu'à six tonnes et demie.",
+   "image": "/visuels/q/e-2696.webp"
+  },
+  {
+   "q": "Quel insecte transporte la maladie du paludisme ?",
+   "bonne": "Le moustique",
+   "fausses": [
+    "La tique",
+    "La guêpe",
+    "La mouche",
+    "La puce"
+   ],
+   "info": "C'est l'animal qui tue le plus d'humains au monde.",
+   "image": "/visuels/q/e-1f9a0.webp"
+  },
+  {
+   "q": "Comment s'appelle la femelle du singe ?",
+   "bonne": "La guenon",
+   "fausses": [
+    "La singesse",
+    "La gorille",
+    "La guenuche",
+    "La macaque"
+   ],
+   "info": "Et les grands singes rient quand on les chatouille.",
+   "image": "/visuels/q/e-1f412.webp"
   }
  ]
 }

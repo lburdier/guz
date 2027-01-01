@@ -430,6 +430,210 @@
    ],
    "image": "/visuels/q/noel-25.webp",
    "photo": "stonehenge"
+  },
+  {
+   "q": "Que laisse-t-on au Père Noël à côté de la cheminée, aux États-Unis ?",
+   "bonne": "Du lait et des cookies",
+   "fausses": [
+    "Une bière",
+    "Des chaussures",
+    "Une lettre recommandée",
+    "De la soupe"
+   ],
+   "info": "Et une carotte pour les rennes.",
+   "image": "/visuels/q/e-1f385.webp"
+  },
+  {
+   "q": "Comment dit-on « joyeux Noël » en italien ?",
+   "bonne": "Buon Natale",
+   "fausses": [
+    "Feliz Natal",
+    "Buona sera",
+    "Buon giorno",
+    "Felice anno"
+   ],
+   "info": "Feliz Natal, c'est du portugais.",
+   "image": "/visuels/q/o-fanion-it.webp"
+  },
+  {
+   "q": "Qui chantait « Petit Papa Noël » en 1946 ?",
+   "bonne": "Tino Rossi",
+   "fausses": [
+    "Charles Trenet",
+    "Luis Mariano",
+    "Yves Montand",
+    "Georges Guétary"
+   ],
+   "info": "Un Corse, et trente millions de disques, dit-on.",
+   "image": "/visuels/q/e-1f399.webp"
+  },
+  {
+   "q": "Que met-on tout en haut du sapin ?",
+   "bonne": "Une étoile",
+   "fausses": [
+    "Une bougie",
+    "Un bonnet",
+    "Une clochette",
+    "Un renne"
+   ],
+   "info": "Et on la met toujours en dernier.",
+   "image": "/visuels/q/e-1f384.webp"
+  },
+  {
+   "q": "Quelle plante a des feuilles qui piquent et des boules rouges ?",
+   "bonne": "Le houx",
+   "fausses": [
+    "Le gui",
+    "Le lierre",
+    "Le laurier",
+    "Le sapin"
+   ],
+   "info": "Les boules ne se mangent pas.",
+   "image": "/visuels/q/e-1f33f.webp"
+  },
+  {
+   "q": "Dans la crèche, quels animaux tiennent chaud au petit Jésus ?",
+   "bonne": "Le bœuf et l'âne",
+   "fausses": [
+    "Le mouton et le coq",
+    "Le chameau et le chien",
+    "Le cheval et la vache",
+    "Deux chats"
+   ],
+   "info": "Le chauffage central de l'époque.",
+   "image": "/visuels/q/e-1f476.webp"
+  },
+  {
+   "q": "Qu'apportent les Rois mages ?",
+   "bonne": "L'or, l'encens et la myrrhe",
+   "fausses": [
+    "Le pain, le vin et le fromage",
+    "Des jouets",
+    "Des bijoux et du sel",
+    "Des dattes et du miel"
+   ],
+   "info": "La myrrhe, c'est une résine parfumée.",
+   "image": "/visuels/q/e-1f451.webp"
+  },
+  {
+   "q": "Comment s'appellent les petits personnages des crèches de Provence ?",
+   "bonne": "Les santons",
+   "fausses": [
+    "Les poupons",
+    "Les marmousets",
+    "Les lutins",
+    "Les figurants"
+   ],
+   "info": "Un mot provençal : petit saint.",
+   "image": "/visuels/q/e-1f3e1.webp"
+  },
+  {
+   "q": "À Noël 1914, que font des soldats ennemis dans les tranchées ?",
+   "bonne": "Une trêve",
+   "fausses": [
+    "Une bataille de neige",
+    "Un procès",
+    "Un marathon",
+    "Un grand feu"
+   ],
+   "info": "Certains ont même joué au foot ensemble.",
+   "image": "/visuels/q/e-2744.webp"
+  },
+  {
+   "q": "Avec quel fruit fait-on les marrons glacés ?",
+   "bonne": "La châtaigne",
+   "fausses": [
+    "Le marron d'Inde",
+    "La noisette",
+    "La noix",
+    "Le gland"
+   ],
+   "info": "Le marron des cours d'école est toxique.",
+   "image": "/visuels/q/e-1f36c.webp"
+  },
+  {
+   "q": "Comment s'appelle la messe du soir de Noël ?",
+   "bonne": "La messe de minuit",
+   "fausses": [
+    "La messe du coq",
+    "Les vêpres",
+    "La messe basse",
+    "Le grand soir"
+   ],
+   "info": "En Espagne, on dit vraiment « la messe du coq ».",
+   "image": "/visuels/q/e-1f514.webp"
+  },
+  {
+   "q": "Qui accompagne saint Nicolas et fait peur aux enfants ?",
+   "bonne": "Le père Fouettard",
+   "fausses": [
+    "Le Grinch",
+    "Le croque-mitaine",
+    "Le lutin Ronchon",
+    "L'ogre"
+   ],
+   "info": "Lui, il n'a pas de cadeaux.",
+   "image": "/visuels/q/e-1f381.webp"
+  },
+  {
+   "q": "Quelle chanson de Mariah Carey revient chaque mois de décembre ?",
+   "bonne": "All I Want for Christmas Is You",
+   "fausses": [
+    "Last Christmas",
+    "Hero",
+    "Jingle Bells",
+    "White Christmas"
+   ],
+   "info": "Last Christmas, c'est le groupe Wham!.",
+   "image": "/visuels/q/e-1f3a4.webp"
+  },
+  {
+   "q": "Dans quel film de Tim Burton un squelette vole-t-il Noël ?",
+   "bonne": "L'Étrange Noël de monsieur Jack",
+   "fausses": [
+    "Edward aux mains d'argent",
+    "Les Noces funèbres",
+    "Beetlejuice",
+    "Frankenweenie"
+   ],
+   "info": "Il voulait seulement bien faire.",
+   "image": "/visuels/q/e-1f383.webp"
+  },
+  {
+   "q": "Quel sapin garde le mieux ses aiguilles ?",
+   "bonne": "Le Nordmann",
+   "fausses": [
+    "L'épicéa",
+    "Le mélèze",
+    "Le pin parasol",
+    "Le cèdre"
+   ],
+   "info": "Le mélèze, lui, les perd toutes en automne.",
+   "image": "/visuels/q/e-1f332.webp"
+  },
+  {
+   "q": "Que trouve-t-on traditionnellement au pied du lit ou de la cheminée en Angleterre ?",
+   "bonne": "Des chaussettes",
+   "fausses": [
+    "Des bottes",
+    "Des chapeaux",
+    "Des paniers",
+    "Des gants"
+   ],
+   "info": "Remplies pendant la nuit.",
+   "image": "/visuels/q/e-1f3e0.webp"
+  },
+  {
+   "q": "Quel gâteau de Noël vient d'Allemagne, tout blanc de sucre ?",
+   "bonne": "Le stollen",
+   "fausses": [
+    "Le panettone",
+    "Le pudding",
+    "La bûche",
+    "Le kouglof"
+   ],
+   "info": "Il ressemble à un bébé dans ses langes.",
+   "image": "/visuels/q/o-fanion-de.webp"
   }
  ]
 }

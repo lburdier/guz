@@ -450,6 +450,356 @@
     "Une place de parking"
    ],
    "image": "/visuels/q/code-de-la-route-27.webp"
+  },
+  {
+   "q": "Le feu rouge du passage à niveau clignote. Que fais-tu ?",
+   "bonne": "Je m'arrête",
+   "fausses": [
+    "Je me dépêche de passer",
+    "Je passe si la barrière est levée",
+    "Je klaxonne et je passe",
+    "Je descends regarder"
+   ],
+   "info": "Un train lancé met parfois plus d'un kilomètre à s'arrêter.",
+   "image": "/visuels/q/e-1f682.webp"
+  },
+  {
+   "q": "Dans une « zone de rencontre », on roule à combien, au maximum ?",
+   "bonne": "20 km/h",
+   "fausses": [
+    "30 km/h",
+    "50 km/h",
+    "5 km/h",
+    "40 km/h"
+   ],
+   "info": "Et les piétons ont la priorité, même sur la chaussée.",
+   "image": "/visuels/q/e-1f6b6.webp"
+  },
+  {
+   "q": "Sur un long trajet, une pause toutes les…",
+   "bonne": "Deux heures",
+   "fausses": [
+    "Cinq heures",
+    "Dix minutes",
+    "Huit heures",
+    "Quand on dort déjà"
+   ],
+   "info": "Et même avant, si les yeux piquent.",
+   "image": "/visuels/q/e-2615.webp"
+  },
+  {
+   "q": "Un carrefour sans panneau et sans feu. Qui passe en premier ?",
+   "bonne": "Celui qui vient de ma droite",
+   "fausses": [
+    "Celui qui vient de ma gauche",
+    "Le plus pressé",
+    "La plus grosse voiture",
+    "Celui qui klaxonne"
+   ],
+   "info": "La fameuse priorité à droite.",
+   "image": "/visuels/q/e-1f697.webp"
+  },
+  {
+   "q": "Combien de côtés a le panneau STOP ?",
+   "bonne": "8",
+   "fausses": [
+    "6",
+    "4",
+    "5",
+    "10"
+   ],
+   "info": "On le reconnaît même de dos, et même couvert de neige.",
+   "image": "/visuels/q/e-270b.webp"
+  },
+  {
+   "q": "Au STOP, personne à l'horizon. Que fais-tu ?",
+   "bonne": "Je m'arrête quand même",
+   "fausses": [
+    "Je ralentis et je passe",
+    "Je passe en regardant",
+    "J'accélère",
+    "Je fais un signe de la main"
+   ],
+   "info": "Les roues doivent vraiment s'arrêter.",
+   "image": "/visuels/q/e-1f6d1.webp"
+  },
+  {
+   "q": "Hors de la ville, à quelle distance double-t-on un cycliste ?",
+   "bonne": "1,50 mètre",
+   "fausses": [
+    "50 centimètres",
+    "20 centimètres",
+    "5 mètres",
+    "On le frôle"
+   ],
+   "info": "En ville, c'est un mètre.",
+   "image": "/visuels/q/e-1f6b2.webp"
+  },
+  {
+   "q": "Jusqu'à quel âge un enfant voyage-t-il à l'arrière, en général ?",
+   "bonne": "10 ans",
+   "fausses": [
+    "5 ans",
+    "7 ans",
+    "14 ans",
+    "18 ans"
+   ],
+   "info": "Et dans un siège à sa taille.",
+   "image": "/visuels/q/e-1f467.webp"
+  },
+  {
+   "q": "À vélo, qu'est-ce qui est obligatoire avant 12 ans ?",
+   "bonne": "Le casque",
+   "fausses": [
+    "Les gants",
+    "Le klaxon",
+    "Les genouillères",
+    "Le permis"
+   ],
+   "info": "Après 12 ans, il sert toujours autant.",
+   "image": "/visuels/q/e-1f6b2.webp"
+  },
+  {
+   "q": "À partir de quel âge peut-on rouler en trottinette électrique ?",
+   "bonne": "14 ans",
+   "fausses": [
+    "8 ans",
+    "10 ans",
+    "12 ans",
+    "18 ans"
+   ],
+   "info": "C'était 12 ans jusqu'en 2023.",
+   "image": "/visuels/q/e-1f6f4.webp"
+  },
+  {
+   "q": "À deux sur une trottinette électrique, c'est…",
+   "bonne": "Interdit",
+   "fausses": [
+    "Autorisé en descente",
+    "Autorisé si on est amoureux",
+    "Obligatoire",
+    "Autorisé le dimanche"
+   ],
+   "info": "Une trottinette, une personne.",
+   "image": "/visuels/q/e-1f6f4.webp"
+  },
+  {
+   "q": "Le A rouge collé à l'arrière d'une voiture, c'est pour…",
+   "bonne": "Un jeune conducteur",
+   "fausses": [
+    "Un ambulancier",
+    "Un artisan",
+    "Un Allemand",
+    "Un as du volant"
+   ],
+   "info": "A comme apprenti.",
+   "image": "/visuels/q/e-1f170.webp"
+  },
+  {
+   "q": "Quand il pleut, la distance de freinage…",
+   "bonne": "Est beaucoup plus longue",
+   "fausses": [
+    "Est plus courte",
+    "Ne change pas",
+    "Dépend de la couleur de la voiture",
+    "Disparaît"
+   ],
+   "info": "Environ deux fois plus longue.",
+   "image": "/visuels/q/e-1f327.webp"
+  },
+  {
+   "q": "L'aquaplaning, c'est quand…",
+   "bonne": "Les pneus flottent sur l'eau",
+   "fausses": [
+    "On lave sa voiture",
+    "On fait du ski nautique",
+    "Le moteur est noyé",
+    "Il pleut dans la voiture"
+   ],
+   "info": "On lève le pied, et on ne freine pas fort.",
+   "image": "/visuels/q/e-1f4a6.webp"
+  },
+  {
+   "q": "À partir de quelle usure un pneu doit-il être changé ?",
+   "bonne": "Moins de 1,6 millimètre",
+   "fausses": [
+    "Moins de 1 centimètre",
+    "Moins de 5 millimètres",
+    "Quand il éclate",
+    "Tous les dix ans"
+   ],
+   "info": "On le voit grâce à de petits témoins dans les rainures.",
+   "image": "/visuels/q/e-1f699.webp"
+  },
+  {
+   "q": "Un panneau rond bordé de rouge, c'est…",
+   "bonne": "Une interdiction",
+   "fausses": [
+    "Un danger",
+    "Un conseil",
+    "Une direction",
+    "Une obligation"
+   ],
+   "info": "Le triangle, c'est le danger.",
+   "image": "/visuels/q/e-2b55.webp"
+  },
+  {
+   "q": "De quelle couleur sont les panneaux d'autoroute ?",
+   "bonne": "Bleus",
+   "fausses": [
+    "Verts",
+    "Jaunes",
+    "Blancs",
+    "Marron"
+   ],
+   "info": "Les verts sont sur les grandes routes.",
+   "image": "/visuels/q/e-1f6e3.webp",
+   "photo": "autoroute"
+  },
+  {
+   "q": "Les pompiers arrivent derrière, sirène hurlante. Que fais-tu ?",
+   "bonne": "Je me range pour les laisser passer",
+   "fausses": [
+    "J'accélère pour leur ouvrir la route",
+    "Je ne bouge pas",
+    "Je les suis",
+    "Je freine d'un coup"
+   ],
+   "info": "Chaque seconde compte.",
+   "image": "/visuels/q/e-1f692.webp"
+  },
+  {
+   "q": "En panne sur l'autoroute, où attends-tu les secours ?",
+   "bonne": "Derrière la barrière",
+   "fausses": [
+    "Dans la voiture",
+    "Devant le capot",
+    "Sur la bande d'arrêt d'urgence",
+    "Au milieu de la voie"
+   ],
+   "info": "Gilet jaune sur le dos, et loin des voitures.",
+   "image": "/visuels/q/e-1f6a7.webp",
+   "photo": "bau"
+  },
+  {
+   "q": "Te garer sur une place handicapé sans carte, ça coûte…",
+   "bonne": "135 €",
+   "fausses": [
+    "11 €",
+    "35 €",
+    "Rien, pour cinq minutes",
+    "50 €"
+   ],
+   "info": "Et la voiture peut partir à la fourrière.",
+   "image": "/visuels/q/e-267f.webp"
+  },
+  {
+   "q": "La nuit, une voiture arrive en face. Tes pleins phares ?",
+   "bonne": "Je passe en feux de croisement",
+   "fausses": [
+    "Je les laisse",
+    "J'éteins tout",
+    "Je fais un appel de phares",
+    "Je mets les warnings"
+   ],
+   "info": "Sinon, on l'éblouit.",
+   "image": "/visuels/q/e-1f303.webp"
+  },
+  {
+   "q": "Un enfant n'est pas attaché dans la voiture. Qui paie l'amende ?",
+   "bonne": "Le conducteur",
+   "fausses": [
+    "L'enfant",
+    "Sa grand-mère",
+    "Le vendeur de la voiture",
+    "Personne"
+   ],
+   "info": "Jusqu'à 18 ans, c'est lui le responsable.",
+   "image": "/visuels/q/e-1f4ba.webp"
+  },
+  {
+   "q": "Voiture neuve : premier contrôle technique au bout de…",
+   "bonne": "4 ans",
+   "fausses": [
+    "1 an",
+    "2 ans",
+    "6 ans",
+    "10 ans"
+   ],
+   "info": "Ensuite, c'est tous les deux ans.",
+   "image": "/visuels/q/e-1f527.webp"
+  },
+  {
+   "q": "Un zigzag jaune peint sur la route, c'est…",
+   "bonne": "Un arrêt de bus",
+   "fausses": [
+    "Un ralentisseur",
+    "Une œuvre d'art",
+    "Un passage piéton",
+    "Un parking moto"
+   ],
+   "info": "On ne s'y gare pas, même deux minutes.",
+   "image": "/visuels/q/e-3030.webp"
+  },
+  {
+   "q": "Un clignotant, ça sert à…",
+   "bonne": "Prévenir avant de tourner",
+   "fausses": [
+    "Décorer",
+    "Dire merci",
+    "Faire joli la nuit",
+    "Saluer les copains"
+   ],
+   "info": "Avant. Pas pendant. Pas après.",
+   "image": "/visuels/q/e-1f695.webp"
+  },
+  {
+   "q": "Petite route de montagne : on ne peut pas se croiser. Qui s'arrête ?",
+   "bonne": "Celui qui descend",
+   "fausses": [
+    "Celui qui monte",
+    "Le plus petit",
+    "Le plus poli",
+    "Celui qui a le vertige"
+   ],
+   "info": "Redémarrer en montée, c'est plus dur.",
+   "image": "/visuels/q/e-26f0.webp"
+  },
+  {
+   "q": "Un piéton s'engage sur le passage. Que fais-tu ?",
+   "bonne": "Je le laisse passer",
+   "fausses": [
+    "Je klaxonne",
+    "Je passe derrière lui",
+    "J'accélère",
+    "Je lui fais signe d'attendre"
+   ],
+   "info": "Même s'il regarde son téléphone.",
+   "image": "/visuels/q/e-1f6b8.webp"
+  },
+  {
+   "q": "Conduire avec des écouteurs dans les oreilles, c'est…",
+   "bonne": "Interdit",
+   "fausses": [
+    "Autorisé avec un seul",
+    "Autorisé si la musique est bonne",
+    "Conseillé",
+    "Autorisé sur autoroute"
+   ],
+   "info": "À vélo aussi, d'ailleurs.",
+   "image": "/visuels/q/e-1f3a7.webp"
+  },
+  {
+   "q": "Combien de feux faut-il allumer dans le brouillard ?",
+   "bonne": "Croisement, et antibrouillard si besoin",
+   "fausses": [
+    "Pleins phares",
+    "Aucun",
+    "Seulement les warnings",
+    "La lumière du plafond"
+   ],
+   "info": "Les pleins phares dans le brouillard, on ne voit plus que du blanc.",
+   "image": "/visuels/q/e-1f32b.webp"
   }
  ]
 }

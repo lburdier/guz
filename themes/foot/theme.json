@@ -355,6 +355,320 @@
     "Timbre"
    ],
    "image": "/visuels/q/foot-25.webp"
+  },
+  {
+   "q": "Quel pays a gagné l'Euro 2016, en France ?",
+   "bonne": "Le Portugal",
+   "fausses": [
+    "La France",
+    "L'Allemagne",
+    "L'Espagne",
+    "Le pays de Galles"
+   ],
+   "info": "Un but d'Eder en prolongation. On ne s'en remet pas.",
+   "image": "/visuels/q/o-fanion-fr.webp"
+  },
+  {
+   "q": "Quel pays a gagné l'Euro 2024 ?",
+   "bonne": "L'Espagne",
+   "fausses": [
+    "L'Angleterre",
+    "L'Allemagne",
+    "La France",
+    "L'Italie"
+   ],
+   "info": "Contre l'Angleterre, à Berlin.",
+   "image": "/visuels/q/o-fanion-de.webp"
+  },
+  {
+   "q": "Quel pays a inventé le football moderne ?",
+   "bonne": "L'Angleterre",
+   "fausses": [
+    "La France",
+    "L'Italie",
+    "Le Brésil",
+    "L'Écosse"
+   ],
+   "info": "Les règles ont été écrites à Londres en 1863.",
+   "image": "/visuels/q/e-26bd.webp",
+   "photo": "ballon-foot"
+  },
+  {
+   "q": "Quel est le score de la finale France-Brésil de 1998 ?",
+   "bonne": "3 à 0",
+   "fausses": [
+    "1 à 0",
+    "2 à 1",
+    "4 à 2",
+    "3 à 2"
+   ],
+   "info": "Et un, et deux…",
+   "image": "/visuels/q/e-1f3c6.webp"
+  },
+  {
+   "q": "Qui entraînait les Bleus champions du monde en 1998 ?",
+   "bonne": "Aimé Jacquet",
+   "fausses": [
+    "Didier Deschamps",
+    "Raymond Domenech",
+    "Michel Platini",
+    "Roger Lemerre"
+   ],
+   "info": "Didier Deschamps, lui, était le capitaine.",
+   "image": "/visuels/q/e-1f4cb.webp"
+  },
+  {
+   "q": "Quel gardien se faisait embrasser le crâne avant chaque match, en 1998 ?",
+   "bonne": "Fabien Barthez",
+   "fausses": [
+    "Bernard Lama",
+    "Hugo Lloris",
+    "Grégory Coupet",
+    "Joël Bats"
+   ],
+   "info": "Par Laurent Blanc.",
+   "image": "/visuels/q/e-1f9e4.webp"
+  },
+  {
+   "q": "Quel joueur a marqué avec « la main de Dieu » en 1986 ?",
+   "bonne": "Diego Maradona",
+   "fausses": [
+    "Pelé",
+    "Michel Platini",
+    "Thierry Henry",
+    "Zico"
+   ],
+   "info": "Et dans le même match, le plus beau but du siècle.",
+   "image": "/visuels/q/e-270b.webp"
+  },
+  {
+   "q": "Quel Brésilien a gagné trois Coupes du monde comme joueur ?",
+   "bonne": "Pelé",
+   "fausses": [
+    "Ronaldo",
+    "Ronaldinho",
+    "Neymar",
+    "Zico"
+   ],
+   "info": "Personne d'autre ne l'a fait.",
+   "image": "/visuels/q/e-1f3c6.webp",
+   "photo": "maracana"
+  },
+  {
+   "q": "De quelle couleur joue l'équipe des Pays-Bas ?",
+   "bonne": "Orange",
+   "fausses": [
+    "Rouge",
+    "Bleu",
+    "Blanc",
+    "Vert"
+   ],
+   "info": "Comme la famille royale, les Orange-Nassau.",
+   "image": "/visuels/q/o-fanion-nl.webp"
+  },
+  {
+   "q": "Comment s'appelle un tir depuis le coin du terrain ?",
+   "bonne": "Un corner",
+   "fausses": [
+    "Un penalty",
+    "Une touche",
+    "Un coup franc",
+    "Un dribble"
+   ],
+   "info": "En français : coup de pied de coin.",
+   "image": "/visuels/q/e-1f6a9.webp"
+  },
+  {
+   "q": "L'attaquant est trop avancé au moment de la passe. L'arbitre siffle…",
+   "bonne": "Hors-jeu",
+   "fausses": [
+    "Corner",
+    "Penalty",
+    "Main",
+    "Touche"
+   ],
+   "info": "La règle que personne ne sait expliquer à table.",
+   "image": "/visuels/q/e-1f3c1.webp"
+  },
+  {
+   "q": "Deux cartons jaunes, ça fait…",
+   "bonne": "Un carton rouge",
+   "fausses": [
+    "Un carton orange",
+    "Un penalty",
+    "Une amende",
+    "Une remontrance"
+   ],
+   "info": "Et la douche avant les autres.",
+   "image": "/visuels/q/e-1f7e8.webp"
+  },
+  {
+   "q": "Quel club a gagné le plus de Ligues des champions ?",
+   "bonne": "Le Real Madrid",
+   "fausses": [
+    "Le FC Barcelone",
+    "Le Bayern Munich",
+    "L'AC Milan",
+    "Liverpool"
+   ],
+   "info": "Le Milan AC vient juste après.",
+   "image": "/visuels/q/e-1f3c6.webp"
+  },
+  {
+   "q": "Dans quel stade joue le PSG ?",
+   "bonne": "Le Parc des Princes",
+   "fausses": [
+    "Le Stade de France",
+    "Le Vélodrome",
+    "Roland-Garros",
+    "Bercy"
+   ],
+   "info": "Il est au ras du périphérique.",
+   "image": "/visuels/q/e-1f3df.webp"
+  },
+  {
+   "q": "Quel club français gagne la Ligue des champions en 1993 ?",
+   "bonne": "L'Olympique de Marseille",
+   "fausses": [
+    "Le PSG",
+    "Monaco",
+    "Lyon",
+    "Bordeaux"
+   ],
+   "info": "D'un coup de tête de Basile Boli.",
+   "image": "/visuels/q/e-1f3c6.webp"
+  },
+  {
+   "q": "Un « retourné », c'est un tir…",
+   "bonne": "Dos au but, en l'air",
+   "fausses": [
+    "Avec le talon",
+    "De très loin",
+    "De la tête",
+    "Du genou"
+   ],
+   "info": "Très beau. Ou très douloureux.",
+   "image": "/visuels/q/e-1f938.webp"
+  },
+  {
+   "q": "Une « panenka », c'est…",
+   "bonne": "Un penalty tout doux, en cloche",
+   "fausses": [
+    "Une passe en retrait",
+    "Une faute",
+    "Un but contre son camp",
+    "Un maillot"
+   ],
+   "info": "Inventée par un Tchèque en 1976.",
+   "image": "/visuels/q/e-1f945.webp"
+  },
+  {
+   "q": "Mettre le ballon en « pleine lucarne », c'est viser…",
+   "bonne": "Le coin en haut du but",
+   "fausses": [
+    "Le gardien",
+    "La fenêtre du voisin",
+    "Le poteau",
+    "Le milieu"
+   ],
+   "info": "Là où dort l'araignée.",
+   "image": "/visuels/q/e-1f945.webp"
+  },
+  {
+   "q": "Combien de Coupes du monde la France a-t-elle gagnées ?",
+   "bonne": "2",
+   "fausses": [
+    "1",
+    "3",
+    "4",
+    "5"
+   ],
+   "info": "En 1998 et en 2018.",
+   "image": "/visuels/q/e-1f3c6.webp"
+  },
+  {
+   "q": "Combien d'équipes ont joué la Coupe du monde 2026 ?",
+   "bonne": "48",
+   "fausses": [
+    "32",
+    "24",
+    "64",
+    "40"
+   ],
+   "info": "Avant, elles n'étaient que 32.",
+   "image": "/visuels/q/e-1f30e.webp"
+  },
+  {
+   "q": "Dans quels pays s'est jouée la Coupe du monde 2026 ?",
+   "bonne": "États-Unis, Canada, Mexique",
+   "fausses": [
+    "Brésil et Argentine",
+    "Espagne et Portugal",
+    "Qatar",
+    "Japon et Corée"
+   ],
+   "info": "La première à trois pays.",
+   "image": "/visuels/q/e-1f30e.webp"
+  },
+  {
+   "q": "Dans quel club Messi a-t-il joué presque toute sa carrière ?",
+   "bonne": "Le FC Barcelone",
+   "fausses": [
+    "Le Real Madrid",
+    "Le PSG",
+    "Manchester City",
+    "La Juventus"
+   ],
+   "info": "Il y est arrivé à treize ans.",
+   "image": "/visuels/q/e-26bd.webp"
+  },
+  {
+   "q": "Quelle Espagnole a gagné trois Ballons d'or d'affilée ?",
+   "bonne": "Aitana Bonmatí",
+   "fausses": [
+    "Alexia Putellas",
+    "Ada Hegerberg",
+    "Wendie Renard",
+    "Megan Rapinoe"
+   ],
+   "info": "En 2023, 2024 et 2025.",
+   "image": "/visuels/q/e-1f947.webp"
+  },
+  {
+   "q": "Quel entraîneur portugais se surnomme « le Spécial » ?",
+   "bonne": "José Mourinho",
+   "fausses": [
+    "Carlo Ancelotti",
+    "Pep Guardiola",
+    "Arsène Wenger",
+    "Cristiano Ronaldo"
+   ],
+   "info": "Et pas le plus modeste.",
+   "image": "/visuels/q/e-1f9e5.webp"
+  },
+  {
+   "q": "Dans quel stade l'équipe de France joue-t-elle le plus souvent ?",
+   "bonne": "Le Stade de France",
+   "fausses": [
+    "Le Vélodrome",
+    "Le Parc des Princes",
+    "Le Groupama Stadium",
+    "Le Camp Nou"
+   ],
+   "info": "Il est à Saint-Denis.",
+   "image": "/visuels/q/e-1f3df.webp"
+  },
+  {
+   "q": "Qui lance le ballon à la main depuis le bord du terrain ?",
+   "bonne": "Le joueur qui fait la touche",
+   "fausses": [
+    "Le gardien",
+    "L'arbitre",
+    "L'entraîneur",
+    "Le ramasseur de balles"
+   ],
+   "info": "Deux mains, et les deux pieds au sol.",
+   "image": "/visuels/q/e-1f64c.webp"
   }
  ]
 }

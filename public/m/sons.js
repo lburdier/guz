@@ -51,6 +51,8 @@ export function creerSons({ mem, info = {} }) {
       const g = ctx.createGain(), t = ctx.currentTime; g.connect(sortie); g.gain.setValueAtTime(0.8, t); g.gain.setValueAtTime(0.8, t + 0.34); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.58); (BRUITS[id] || BRUITS.classique)((f, d, l, x) => n(f, d, l, { ...x, vers_: g }), (d, l, x) => b(d, l, { ...x, vers_: g })); setTimeout(() => g.disconnect(), 3000);
     },
     glisse() { n(1500, 0, 0.026, { type: 'square', vol: 0.10, filtre: 4200 }); },
+    /** son atout tombe bien : deux notes, et une vibration qu'on ne confond avec rien d'autre */
+    moment() { [784, 1175].forEach((f, i) => n(f, i * 0.11, 0.26, { type: 'sine', vol: 0.24 })); sentir([[30, 0.9], [70, 0], [30, 0.9], [70, 0], [120, 1]]); },
     choisi() { [660, 880, 1320].forEach((f, i) => n(f, i * 0.06, 0.2, { type: 'triangle', vol: 0.16 })); sentir([[18, 0.7], [34, 0], [30, 1]]); },
     jeton(tapis) { [2093, 2637].forEach((f, i) => n(f, i * 0.05, 0.16, { type: 'sine', vol: 0.13 })); if (tapis) { b(0.08, 0.5, { type: 'highpass', freq: 2600, vol: 0.10 }); for (let i = 0; i < 9; i++) n(1800 + Math.random() * 1400, 0.08 + i * 0.045, 0.09, { type: 'sine', vol: 0.09 }); sentir([[40, 0.8], [40, 0], [150, 1]]); } else sentir([[24, 0.8]]); },
     /** les danses : le téléphone vibre en rythme, sans bruit (la musique est à la télé) */

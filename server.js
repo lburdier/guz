@@ -45,31 +45,34 @@ const R = {
   maxJoueurs: 8,
   intro: 11, introMax: 80, choixTheme: 40,
   // la présentation d'Ève : durée maximale de chaque page (la télé passe à la suivante dès qu'Ève a fini de parler)
-  aide: { bonjour: 11, telephone: 13, vitesse: 13, atouts: 14, programme: 12, danse: 11, fin: 8 },
-  annonce: { chrono: 17, roquette: 19, tomates: 19, battle: 20, vraifaux: 17, image: 17, nombre: 18, mise: 18, ballon: 17, echo: 17, dessin: 19, quidenous: 17, feu: 17, pile: 17, defile: 17, vestiaire: 17, derby: 17, baratin: 20, soucoupe: 18 }, scores: 8, lectureAudio: 1.5,
+  aide: { bonjour: 11, telephone: 17, vitesse: 13, atouts: 19, programme: 12, danse: 11, fin: 8 },
+  // le tutoriel de chaque manche : la télé dit quand il est fini, ces durées ne servent que si elle ne répond plus
+  annonce: { chrono: 34, roquette: 38, tomates: 36, battle: 44, vraifaux: 34, image: 34, nombre: 34, mise: 34, ballon: 34, echo: 34, dessin: 36, quidenous: 34, feu: 34, pile: 34, defile: 34, vestiaire: 34, derby: 34, baratin: 36, soucoupe: 36 }, scores: 8, lectureAudio: 1.5,
+  depart: 3.4, instant: 16,
   lecture: (t) => Math.max(2.5, Math.min(5.6, 0.7 + t.length * 0.056)),          // Guz finit de lire la question, puis les réponses s'ouvrent
   chrono: { n: 5, texte: 15, audio: 22, resultat: 6 },
-  roquette: { fusees: 2, meche: [24, 38], mecheAudio: [44, 64], texte: 12, audio: 20, bonus: 50, malus: 300, cible: 7, rate: 2.8, boom: 6.5, transfert: 2 },
-  tomates: { n: 5, texte: 15, audio: 25, reponse: 7, gain: 200, vol: 150, malus: 100, cible: 7, resultat: 7.4 },
-  battle: { max: 14, texte: 10, audio: 16, resultat: 5, base: 40, bonus: 60 },
+  roquette: { fusees: [3, 3, 3, 4], vies: 2, faute: 3.5, meche: [24, 36], mecheAudio: [42, 58], presse: [1, 0.86, 0.74, 0.66], texte: 12, audio: 20, bonus: 150, malus: 200, cible: 7, rate: 2.8, boom: 6.8, bilan: 3.4, transfert: 2, intact: 700, debout: 350 },
+  tomates: { n: 5, texte: 15, audio: 25, reponse: 7, gain: 500, vol: 200, malus: 100, cible: 7, resultat: 7.4 },
+  // la bataille : on part tous avec beaucoup d'énergie, les premières erreurs coûtent peu, et chacun a droit à une dernière chance
+  battle: { max: 16, texte: 13, audio: 18, resultat: 5.6, base: 70, bonus: 30, perte: (n) => (n <= 8 ? 12 + 3 * n : 36 + 8 * (n - 8)), lent: (n) => 2 + n, rapide: 6, chance: 10, chanceMax: 12, niveaux: [3, 8] },
   // les manches spéciales
   vraifaux: { n: 8, texte: 7, resultat: 4.6, gain: 200, vitesse: 200, malus: 100 },
   image: { n: 5, texte: 18, resultat: 5 },
   nombre: { n: 4, texte: 18, resultat: 7.5, places: [800, 500, 300, 150], pile: 300 },
-  mise: { n: 4, pari: 10, texte: 13, audio: 22, resultat: 6, mises: [100, 250, 500], pret: 100 },
+  mise: { n: 4, pari: 10, texte: 13, audio: 22, resultat: 6, mises: [100, 250, 500], pret: 100, plafond: 2500 },
   // les épreuves : pas de bonne réponse à savoir, il faut faire quelque chose
   ballon: { n: 3, texte: 13, resultat: 6.6, limite: [15, 44], cadence: 9, fuite: 1.5, repos: 0.7, point: 20, gros: 250, seul: 300 },
   echo: { n: 4, texte: 15, resultat: 5.4, longueurs: [4, 5, 6, 7], note: 0.62, juste: 40, complet: 300, rapide: 200 },
   dessin: { n: 4, texte: 46, resultat: 8, avance: 9, gain: 300, vitesse: 400, artiste: 200 },
   quidenous: { n: 5, texte: 14, resultat: 7.5, gain: 300, elu: 150 },
-  feu: { n: 5, texte: 3, attente: [1.7, 6.4], resultat: 5.8, places: [400, 250, 150, 100, 60], eclair: 150, cale: 100, seul: [[0.24, 500], [0.3, 400], [0.38, 300], [0.55, 200], [99, 100]] },
+  feu: { n: 5, texte: 3, attente: [2.0, 5.6], resultat: 5.8, places: [400, 300, 200, 150, 100, 60], eclair: 150, cale: 100, seul: [[0.24, 500], [0.3, 400], [0.38, 300], [0.55, 200], [99, 100]] },
   pile: { n: 4, texte: 4, resultat: 7.4, visible: 2.4, cibles: [[5, 6], [7, 8], [10], [4, 9, 12]], places: [500, 300, 200, 100, 60], poil: 300 },
   defile: { n: 4, texte: 14, resultat: 7.4, spectacle: [8.5, 9.5, 10.5, 11.5], places: [500, 300, 200, 100, 60], pile: 300 },
   vestiaire: { n: 4, texte: 15, resultat: 6.4, montre: [5.5, 6.5, 7.5, 8.5], objets: [6, 8, 10, 12], gain: 300, vitesse: 500 },
-  derby: { n: 2, texte: 26, resultat: 7, but: 70, cadence: 12, places: [500, 350, 250, 150, 100, 60], guz: 10.5 },
+  derby: { n: 2, texte: 26, resultat: 7, but: 70, cadence: 12, places: [900, 650, 450, 300, 200, 120], guz: 10.5 },
   baratin: { n: 3, ecriture: 50, texte: 26, resultat: 13, vrai: 400, piege: 200 },
-  soucoupe: { n: 2, texte: 17, resultat: 8.4, parSeconde: 30, bonus: 100, rayon: 0.95, grace: 0.30, marge: 0.12 },
-  cadeau: { attente: 14, remise: 17, depart: 6.4, vitrine: 9.4 },      // un gros lot : l'alarme, puis l'arrivée (DONNEES.arrivees), puis le temps de l'admirer
+  soucoupe: { n: 2, texte: 17, resultat: 8.4, parSeconde: 60, bonus: 200, rayon: 0.95, grace: 0.30, marge: 0.12 },
+  cadeau: { attente: 16, remise: 21, depart: 6.4, vitrine: 9.4 },      // un gros lot : l'alarme, puis l'arrivée (DONNEES.arrivees), puis le temps de l'admirer
   gel: 8, volAtout: 150, trajet: 0.15, duel: 0.06, bancoGain: 300, bancoPerte: 150,
 };
 // les manches où tout le monde répond en même temps
@@ -77,8 +80,10 @@ const COLLECTIVES = new Set(['chrono', 'battle', 'vraifaux', 'image', 'nombre', 
 const SANS_THEME = new Set(['battle', 'vraifaux', 'image', 'nombre', 'ballon', 'echo', 'dessin', 'quidenous', 'feu', 'pile', 'defile', 'vestiaire', 'derby', 'baratin', 'soucoupe']);
 // les épreuves, et le nombre de joueurs qu'il faut pour que ça ait un intérêt
 const EPREUVES = { ballon: 1, echo: 1, dessin: 2, quidenous: 3, feu: 1, pile: 1, defile: 1, vestiaire: 1, derby: 1, baratin: 2, soucoupe: 1 }, JOUEURS_MIN = { roquette: 2, tomates: 2, battle: 2, ...EPREUVES };
-const PASSABLES = new Set(['cadeau', 'intro', 'aide', 'annonceManche', 'resultat', 'scores', 'boom', 'transfert']);
-const PHASES_ATOUT = new Set(['choixTheme', 'annonceManche', 'mise', 'question', 'reponseBuzz', 'cible', 'transfert', 'resultat', 'boom', 'scores']);
+const PASSABLES = new Set(['cadeau', 'intro', 'aide', 'annonceManche', 'atouts', 'resultat', 'scores', 'boom', 'transfert']);
+const PHASES_ATOUT = new Set(['choixTheme', 'annonceManche', 'atouts', 'mise', 'question', 'reponseBuzz', 'cible', 'transfert', 'resultat', 'boom', 'scores']);
+// les manches où un atout ne servirait à rien : joué à l'avance, il attend la suivante
+const SANS_EFFET = { moitie: ['vraifaux', 'nombre', 'ballon', 'echo', 'quidenous', 'feu', 'pile', 'defile', 'derby', 'baratin', 'soucoupe'], bazar: ['vraifaux', 'nombre', 'ballon', 'quidenous', 'feu', 'pile', 'defile', 'derby', 'baratin', 'soucoupe'], copie: ['roquette', 'tomates', 'ballon', 'echo', 'feu', 'pile', 'derby', 'baratin', 'soucoupe'], gel: ['baratin', 'soucoupe'] };
 
 // ---------------------------------------------------------------- utilitaires
 const hasard = (a, b) => a + Math.random() * (b - a);
@@ -103,7 +108,10 @@ const SAISON = arg('saison') || process.env.GUZ_SAISON || saisonDuJour();
 
 // ---------------------------------------------------------------- thèmes
 let themes = [];
-let SPECIALES = { vraifaux: [], image: [], nombre: [], dessin: [], quidenous: [], baratin: [] };
+let SPECIALES = { vraifaux: [], image: [], nombre: [], dessin: [], quidenous: [], baratin: [], bataille: [] };
+const MEMOIRE = require('./lib/memoire')(path.join(DOSSIER_DONNEES, 'questions-vues.json'), !MODE_TEST || process.env.GUZ_TEST === 'ecrire');
+/** une question qui n'a pas servi ce soir, et si possible jamais vue sur ce PC */
+function piocher(L) { const libres = L.filter((b) => !etat.utilisees.has(b.id)), b = choisir(MEMOIRE.fraiches(libres.length ? libres : L)); if (b) { etat.utilisees.add(b.id); MEMOIRE.noter(b); } return b; }
 function rechargerThemes() {
   SPECIALES = chargerManches(RACINE);
   themes = chargerThemes(DOSSIER_THEMES);
@@ -188,7 +196,7 @@ const etat = {
   choisisseurId: null, finChoixA: 0,
   porteurId: null, buzzeurId: null, finReponseA: 0,
   cible: null, transfert: null, resultat: null, boom: null, final: null, cadeau: null,
-  mises: {}, finMiseA: 0, proposes: [], aide: null, dessin: [], pause: null,
+  mises: {}, finMiseA: 0, proposes: [], aide: null, dessin: [], pause: null, depart: null, instant: null,
 };
 let compteurQ = Date.now() % 1e8;                       // jamais les mêmes numéros d'un lancement à l'autre : un téléphone resté ouvert confondrait deux questions
 const joueur = (id) => etat.joueurs.find((j) => j.id === id);
@@ -197,7 +205,7 @@ const meneur = () => connectes()[0] || etat.joueurs[0] || null;
 const manche = () => etat.manches[etat.mancheIndex] || null;
 const persoDe = (j) => DONNEES.persos.find((p) => p.id === j.perso) || DONNEES.persos[0];
 
-const atoutDe = (j) => (j.creation && DONNEES.atouts[j.creation.atout] ? j.creation.atout : persoDe(j).atout);
+const atoutDe = (j) => (DONNEES.atouts[j.atoutId] ? j.atoutId : j.creation && DONNEES.atouts[j.creation.atout] ? j.creation.atout : persoDe(j).atout);      // celui qu'il a choisi, sinon celui de son personnage
 
 function etatPublic() {
   const now = Date.now();
@@ -210,23 +218,23 @@ function etatPublic() {
     joueurs: etat.joueurs.map((j) => ({
       id: j.id, nom: j.nom, perso: j.perso, couleur: j.couleur, motif: j.motif, score: j.score, connecte: j.connecte,
       creation: j.creation || null, cv: j.cv || 0, images: Object.keys(j.images || {}),
-      atout: j.atout, gel: j.gelJusqua > now ? j.gelJusqua : 0, bazar: !!j.bazar, caches: j.caches || [],
+      atout: j.atout, atoutId: atoutDe(j), pret: !!j.pret, tenue: !!j.tenue, attente: Object.keys(j.attente || {}), gel: j.gelJusqua > now ? j.gelJusqua : 0, bazar: !!j.bazar, caches: j.caches || [],
       double: !!j.double, banco: !!j.banco, bouclier: !!j.bouclier, chance: !!j.chance, miroir: !!j.miroir, espion: !!j.espion,
-      energie: j.energie, elimine: !!j.elimine, etoiles: Math.min(5, j.serie || 0), verrou: etat.verrouilles.has(j.id), buzzer: j.buzzer || 'classique',
+      energie: j.energie, elimine: !!j.elimine, sauve: !!j.sauve, etoiles: Math.min(5, j.serie || 0), verrou: etat.verrouilles.has(j.id), buzzer: j.buzzer || 'classique',
     })),
-    meneurId: me ? me.id : null,
+    meneurId: me ? me.id : null, depart: etat.depart ? { finA: etat.depart.finA } : undefined, instant: etat.phase === 'atouts' ? etat.instant : undefined, recharges: etat.manches.length ? rechargesDe(etat.manches.length) : undefined,
     reglages: etat.reglages,
     themes: themesJouables().map((t) => Object.assign(themePublic(t), { joue: etat.manches.some((x) => x.themeId === t.id) })),
     manches: etat.manches.map((x) => ({ type: x.type, themeId: x.themeId })),
     mancheIndex: etat.mancheIndex,
-    manche: m && { type: m.type, n: m.n, total: m.total || 0, theme: themePublic(themes.find((t) => t.id === m.themeId)), fusees: m.fusees || 0 },
+    manche: m && { type: m.type, n: m.n, total: m.total || 0, theme: themePublic(themes.find((t) => t.id === m.themeId)), fusees: m.fusees || 0, vies: m.vies || undefined, viesMax: m.vies ? R.roquette.vies : undefined, enjeu: m.type === 'battle' ? R.battle.perte(Math.max(1, m.n + (etat.phase === 'annonceManche' ? 1 : 0))) : undefined },
     ambiance: ambianceDe(etat.phase, m, m && themePublic(themes.find((t) => t.id === (montrerQ && q.themeId || m.themeId))), SAISON),
     choisisseurId: etat.choisisseurId, finChoixA: etat.finChoixA, dureeChoix: ms(R.choixTheme), proposes: etat.phase === 'choixTheme' ? etat.proposes : undefined, survol: etat.phase === 'choixTheme' ? etat.survol : undefined,
-    mises: m && m.type === 'mise' ? (['resultat'].includes(etat.phase) ? etat.mises : Object.fromEntries(Object.keys(etat.mises).map((k) => [k, true]))) : undefined, finMiseA: etat.phase === 'mise' ? etat.finMiseA : undefined, choixMises: R.mise.mises, tapisFaits: m && m.type === 'mise' ? m.tapis || [] : undefined,
+    mises: m && m.type === 'mise' ? (['resultat'].includes(etat.phase) ? etat.mises : Object.fromEntries(Object.keys(etat.mises).map((k) => [k, true]))) : undefined, finMiseA: etat.phase === 'mise' ? etat.finMiseA : undefined, choixMises: R.mise.mises, plafondMise: R.mise.plafond, tapisFaits: m && m.type === 'mise' ? m.tapis || [] : undefined,
     question: montrerQ ? Object.assign({
       uid: q.uid, n: q.n, total: q.total, type: q.type, texte: q.texte, choix: q.choix,
       image: q.image || null, visuel: q.visuel || undefined, theme: themePublic(themes.find((t) => t.id === q.themeId)),
-      audio: q.audio || null, extrait: DUREE, morceau: ['resultat', 'boom'].includes(etat.phase) ? q.morceau || null : null,
+      audio: q.audio || null, depart: q.depart || undefined, extrait: DUREE, morceau: ['resultat', 'boom'].includes(etat.phase) ? q.morceau || null : null,
       ouvreA: q.ouvreA, finA: q.finA, duree: q.duree, nombre: q.nombre || undefined, dite: q.dite || undefined, epreuve: q.epreuve ? epreuvePublique(q) : undefined,
     }, MODE_TEST ? { _bonne: q.bonne, _valeur: q.valeur, _suite: q.suite, _limite: q.limite } : {}) : null,
     repondu: Object.fromEntries(Object.keys(etat.reponses).map((k) => [k, true])),
@@ -263,7 +271,9 @@ function regie() {
 setInterval(() => { if (flux.size) envoyer('pouls', { t: Date.now(), r: revision }); }, POULS).unref();
 // les derniers effets sont numérotés pour Unreal, qui les lit par /api/etat?depuis=N
 const journalFx = [], BAVARDS = new Set(['pompe', 'note', 'trait', 'tele', 'pas', 'ecrit', 'cache']); let numeroFx = 0;
+const PRIX = require('./lib/prix')();      // ce que chacun fait de remarquable, pour les prix de la fin
 const fx = (type, d = {}) => {
+  if (!['accueil', 'final', 'cadeau'].includes(etat.phase)) PRIX.vu(type, d);
   if (!BAVARDS.has(type)) { journalFx.push(Object.assign({ n: ++numeroFx, type }, d)); if (journalFx.length > 60) journalFx.shift(); }
   envoyer('fx', Object.assign({ type }, d));
 };
@@ -299,7 +309,7 @@ function reprendre() {
 }
 function decaler(d) {
   const plus = (o, ...L) => { if (o) for (const k of L) if (o[k]) o[k] += d; }, q = etat.q, m = manche();
-  plus(etat, 'finChoixA', 'finMiseA', 'finReponseA'); plus(etat.cible, 'finA'); plus(etat.cadeau, 'finA', 'ouvertA'); plus(m, 'tapisA'); plus(q, 'ouvreA', 'finA', 'finReelle', 'montreA', 'debutA', 'vertA', 'departA', 'rideauA'); if (q) { plus(q.leurre, 'a'); if (q.pas) for (const p of Object.values(q.pas)) plus(p, 'r', 'fin'); }
+  plus(etat, 'finChoixA', 'finMiseA', 'finReponseA'); plus(etat.instant, 'finA'); plus(etat.cible, 'finA'); plus(etat.cadeau, 'finA', 'ouvertA'); plus(m, 'tapisA'); plus(q, 'ouvreA', 'finA', 'finReelle', 'montreA', 'debutA', 'vertA', 'departA', 'rideauA'); if (q) { plus(q.leurre, 'a'); if (q.pas) for (const p of Object.values(q.pas)) plus(p, 'r', 'fin'); }
   if (q && q.ballons) for (const b of Object.values(q.ballons)) plus(b, 't', 'r'); for (const x of Object.values(etat.reponses)) plus(x, 't'); for (const j of etat.joueurs) plus(j, 'gelJusqua');
 }
 function finPause() {
@@ -319,7 +329,7 @@ function passer() {
 }
 
 // ---------------------------------------------------------------- six épreuves dans leur propre fichier
-const E6 = require('./lib/epreuves')({ R, ms, hasard, choisir, melanger, formulation: (id, L) => formulation(id, L), connectes: () => connectes(), joueur: (id) => joueur(id), gagner: (j, p) => gagner(j, p), perdre: (j, p) => perdre(j, p), erreurBanco: (j) => erreurBanco(j), fx, oui: (x) => oui(x), non: (e) => non(e), planifier, planifierMs, diffuser: () => diffuser(), jeu: () => etat, cle, clore: () => cloreSpeciale(), tempsEcoule: () => tempsEcoule() });
+const E6 = require('./lib/epreuves')({ piocher: (L) => piocher(L), R, ms, hasard, choisir, melanger, formulation: (id, L) => formulation(id, L), connectes: () => connectes(), joueur: (id) => joueur(id), gagner: (j, p) => gagner(j, p), perdre: (j, p) => perdre(j, p), erreurBanco: (j) => erreurBanco(j), fx, oui: (x) => oui(x), non: (e) => non(e), planifier, planifierMs, diffuser: () => diffuser(), jeu: () => etat, cle, clore: () => cloreSpeciale(), tempsEcoule: () => tempsEcoule() });
 // ---------------------------------------------------------------- questions
 // chaque question a plusieurs formulations et une réserve de mauvaises réponses : elle ne revient jamais tout à fait pareille
 const dernieresFormes = new Map();
@@ -340,7 +350,7 @@ function fabriquer(t, b) {
   }
   if (b.deezer) extraitEnLigne(b.deezer).catch(() => {});
   const morceau = { titre: b.titre, artiste: b.artiste, image: imageMorceau(b.titre), source: b.deezer ? 'Deezer' : '' }, graine = Math.round(Math.random() * 1e4) / 1e4;
-  const base = { uid: ++compteurQ, id: b.id, themeId: t.id, type: 'audio', info: '', morceau, audio: (b.deezer ? '/extrait-deezer/' + b.deezer : '/extrait/' + encodeURIComponent(t.id) + '/' + encodeURIComponent(b.fichier)) + '?g=' + graine };
+  const base = { uid: ++compteurQ, id: b.id, themeId: t.id, type: 'audio', info: '', morceau, depart: t.depart, audio: (b.deezer ? '/extrait-deezer/' + b.deezer : '/extrait/' + encodeURIComponent(t.id) + '/' + encodeURIComponent(b.fichier)) + '?g=' + graine };
   const tous = [...melanger(t.pistes.filter((p) => p !== b)), ...melanger(t.leurres).map((l) => decoderPiste(l + '.x'))];
   const reserve = () => melanger(themes.filter((x) => x !== t).flatMap((x) => x.pistes));
   // une fois sur trois, on demande qui chante plutôt que le titre
@@ -385,17 +395,17 @@ function questionEpreuve(m) {
     if (!m.ordre) m.ordre = []; const libres = C.filter((j) => !m.ordre.includes(j.id)), j = choisir(libres.length ? libres : C.filter((x) => x.id !== m.ordre[m.ordre.length - 1])); if (!j || C.length < 2) return null; if (!libres.length) m.ordre = []; m.ordre.push(j.id);
     const q = { ...base, artiste: j.id, texte: `Qu'est-ce que ${j.nom} dessine ?`, dite: formulation('dessin', ['Alors, c\'est quoi, ce chef-d\'œuvre ?', 'Qu\'est-ce que ça peut bien être ?', 'Vous voyez quoi, vous ?']) }; poserMot(q); etat.dessin = []; return q;
   }
-  const tous = SPECIALES.quidenous, libres = tous.filter((x) => !etat.utilisees.has(x.id)), b = choisir(libres.length ? libres : tous); if (!b || C.length < 2) return null; etat.utilisees.add(b.id);
+  const b = C.length < 2 ? null : piocher(SPECIALES.quidenous); if (!b) return null;
   return { ...base, id: b.id, texte: b.q, qui: C.map((j) => j.id), choix: C.map((j) => ({ t: j.nom })) };
 }
 // le mot à dessiner, et trois mots qu'on pourrait confondre avec les premiers traits
 function poserMot(q) {
-  const tous = SPECIALES.dessin, libres = tous.filter((x) => !etat.utilisees.has(x.id)), b = choisir(libres.length ? libres : tous); etat.utilisees.add(b.id);
+  const b = piocher(SPECIALES.dessin);
   const choix = melanger([b.mot, ...melanger(b.proches).slice(0, 3)]); Object.assign(q, { mot: b.mot, choix: choix.map((t) => ({ t })), bonne: choix.indexOf(b.mot) });
 }
 function questionSpeciale(m) {
-  const tous = (SPECIALES[m.type] || []).filter((x) => x.image || !x.photo || PHOTOS.photo(x.photo)), libres = tous.filter((x) => !etat.utilisees.has(x.id)), b = choisir(libres.length ? libres : tous); if (!b) return null;
-  etat.utilisees.add(b.id); const base = { uid: ++compteurQ, id: b.id, themeId: null, type: 'texte', info: b.info || '', image: PHOTOS.photo(b.photo) || b.image };
+  const tous = (SPECIALES[m.type] || []).filter((x) => x.image || !x.photo || PHOTOS.photo(x.photo)), b = piocher(tous); if (!b) return null;
+  const base = { uid: ++compteurQ, id: b.id, themeId: null, type: 'texte', info: b.info || '', image: PHOTOS.photo(b.photo) || b.image };
   if (m.type === 'vraifaux') return { ...base, texte: b.q, choix: [{ t: 'Vrai' }, { t: 'Faux' }], bonne: b.vrai ? 0 : 1 };
   if (m.type === 'nombre') return { ...base, texte: b.q, choix: [], bonne: -1, valeur: b.valeur, nombre: { min: b.min, max: b.max, pas: b.pas, unite: b.unite } };
   // image mystère : les mauvaises réponses sont du même genre, sinon la silhouette suffit
@@ -407,12 +417,11 @@ function tirerQuestion(m) {
   if (SPECIALES[m.type]) return questionSpeciale(m);
   let candidats;
   if (m.type === 'battle') {
-    const tous = themesJouables();
-    const ecrites = tous.flatMap((t) => t.questions.map((b) => ({ t, b })));
-    const sons = tous.flatMap((t) => t.pistes.map((b) => ({ t, b })));
-    candidats = ecrites.filter((c) => !etat.utilisees.has(c.b.id));
-    if (!candidats.length) candidats = sons.filter((c) => !etat.utilisees.has(c.b.id));
-    if (!candidats.length) candidats = ecrites.length ? ecrites : sons;
+    // la bataille a ses propres questions, pour tout le monde, de plus en plus dures ; celles des thèmes ne viennent qu'en renfort
+    const [a, b_] = R.battle.niveaux, niveau = m.n < a ? 1 : m.n < b_ ? 2 : 3, L = SPECIALES.bataille.filter((x) => x.niveau === niveau && !etat.utilisees.has(x.id));
+    if (L.length) { const b = piocher(L), q = b && fabriquer({ id: null }, b); if (q) return q; }
+    const tous = themesJouables(), ecrites = tous.filter((t) => t.pourTous).flatMap((t) => t.questions.map((b) => ({ t, b }))), secours = ecrites.length ? ecrites : tous.flatMap((t) => [...t.questions, ...t.pistes].map((b) => ({ t, b })));
+    candidats = secours.filter((c) => !etat.utilisees.has(c.b.id)); if (!candidats.length) candidats = secours;
   } else {
     const t = themes.find((x) => x.id === m.themeId);
     if (!t) return null;
@@ -421,9 +430,10 @@ function tirerQuestion(m) {
     candidats = libres.length ? libres : tous;
     if (candidats.length > 1) candidats = candidats.filter((c) => c.b.id !== m.derniere);
   }
-  for (const c of melanger(candidats)) {
+  const fraiches = new Set(MEMOIRE.fraiches(candidats.map((c) => c.b)));
+  for (const c of [...melanger(candidats.filter((x) => fraiches.has(x.b))), ...melanger(candidats.filter((x) => !fraiches.has(x.b)))]) {
     const q = fabriquer(c.t, c.b);
-    if (q) { etat.utilisees.add(c.b.id); m.derniere = c.b.id; return q; }
+    if (q) { etat.utilisees.add(c.b.id); MEMOIRE.noter(c.b); m.derniere = c.b.id; return q; }
   }
   return null;
 }
@@ -447,7 +457,7 @@ function ouvrirQuestion() {
   if (m.total && m.n >= m.total) return finManche();
   if (m.type === 'roquette') {
     const p = joueur(etat.porteurId);
-    if (!p || !p.connecte) { const c = connectes(); if (!c.length) return finManche(); etat.porteurId = choisir(c).id; }
+    if (!p || !p.connecte || viesDe(m, p) < 1) { const c = enJeu(m); if (!c.length) return finManche(); etat.porteurId = choisir(c).id; }
   }
   if (m.type === 'mise' && !m.misee) return ouvrirMises(m);
   m.misee = false;
@@ -468,7 +478,7 @@ function ouvrirQuestion() {
   etat.phase = 'question';
   for (const j of etat.joueurs) {
     const a = j.attente; j.attente = {};
-    for (const e of Object.keys(a)) effetSurQuestion(j, e);
+    for (const e of Object.keys(a)) if ((SANS_EFFET[e] || []).includes(m.type) || (q.epreuve && e === 'copie' && !['quidenous', 'dessin', 'vestiaire', 'defile'].includes(q.epreuve))) j.attente[e] = true; else effetSurQuestion(j, e);
   }
   planifierMs(q.finReelle - Date.now() + ms(R.trajet), tempsEcoule);
   diffuser();
@@ -487,7 +497,7 @@ function tempsEcoule() {
 
 // points : atouts « double » et « banco »
 // les étoiles des cartes : une par bonne réponse d'affilée, cinq au plus ; une erreur les éteint
-function serie(j, ok) { if (j) j.serie = ok ? (j.serie || 0) + 1 : 0; }
+function serie(j, ok) { if (!j) return; j.serie = ok ? (j.serie || 0) + 1 : 0; if (ok) { const r = etat.reponses[j.id], q = etat.q; PRIX.serie(j.id, j.serie); PRIX.bon(j.id, r && q && manche() && COLLECTIVES.has(manche().type) ? (r.t - q.ouvreA) / ms(1) : 0); } else if (etat.q && (!COLLECTIVES.has((manche() || {}).type) || etat.reponses[j.id])) PRIX.faux(j.id); }
 function gagner(j, pts) {
   if (pts <= 0) return 0;
   if (j.double) { pts *= 2; j.double = false; }
@@ -508,6 +518,7 @@ function erreurBanco(j) {
 
 function reveler(resultats, sec, suite, extra) {
   if (manche() && COLLECTIVES.has(manche().type) && !EPREUVES[manche().type]) for (const [id, x] of Object.entries(resultats)) serie(joueur(id), x.ok);      // les épreuves ne font pas perdre ses étoiles
+  else for (const [id, x] of Object.entries(resultats)) PRIX.epreuve(id, x);
   etat.resultat = Object.assign({ bonne: etat.q.bonne, resultats, info: etat.q.info || '', duree: ms(sec) }, extra || {});
   etat.phase = 'resultat';
   planifier(sec, suite || ouvrirQuestion);
@@ -536,7 +547,7 @@ function ouvrirMises(m) {
   planifier(R.mise.pari, fermerMises); diffuser();
 }
 // ce qu'un joueur peut miser : ses points, et la maison en prête 100 à ceux qui n'ont plus rien
-const plafond = (j) => Math.max(R.mise.pret, j.score);
+const plafond = (j) => Math.max(R.mise.pret, Math.min(R.mise.plafond, j.score));      // un tapis ne ruine personne, et ne fait pas gagner la partie à lui seul
 function fermerMises() {
   annuler(); const m = manche(); if (!m || etat.phase !== 'mise') return;
   for (const j of connectes()) if (etat.mises[j.id] == null) etat.mises[j.id] = R.mise.pret;      // qui n'a rien dit mise le minimum
@@ -544,6 +555,7 @@ function fermerMises() {
 }
 function miser(j, v) {
   if (etat.phase !== 'mise') return non('Les mises sont fermées.');
+  if (etat.mises[j.id] != null) return oui();                                          // déjà misé : une mise renvoyée par le wifi ne doit pas repousser la question
   const m = manche(), tapis = v === 'tapis'; if (!m.tapis) m.tapis = [];
   if (tapis && m.tapis.includes(j.id)) return non('Un seul tapis par manche !');      // sinon les scores doublent à chaque question
   const x = tapis ? plafond(j) : Number(v); if (!Number.isFinite(x) || x < R.mise.pret || x > plafond(j)) return non('Tu n\'as pas assez de points pour miser ça.');
@@ -640,35 +652,41 @@ function estimer(j, valeur, quand = Date.now()) {
 function nouvelleMeche(m) {
   const t = themes.find((x) => x.id === m.themeId);
   const audio = t && !t.questions.length;
-  const [a, b] = audio ? R.roquette.mecheAudio : R.roquette.meche;
-  m.meche = ms(hasard(a, b));
+  const [a, b] = audio ? R.roquette.mecheAudio : R.roquette.meche, presse = R.roquette.presse[Math.min(m.tour || 0, R.roquette.presse.length - 1)];      // chaque roquette brûle un peu plus vite que la précédente
+  m.meche = ms(hasard(a, b) * presse);
 }
+// la Roquette : deux vies chacun. Plus de vie, on regarde les autres
+const viesDe = (m, j) => (m.vies ? (m.vies[j.id] == null ? (m.vies[j.id] = R.roquette.vies) : m.vies[j.id]) : 1);
+const enJeu = (m) => connectes().filter((j) => viesDe(m, j) > 0);
 function bruler() {
   const q = etat.q, m = manche();
   if (!q || q.brulee) return;
   q.brulee = true;
-  m.meche -= Math.max(0, Math.min(Date.now(), q.finReelle) - q.ouvreA);
+  m.meche -= Math.max(ms(1.6), Math.min(Date.now(), q.finReelle) - q.ouvreA);      // au moins un peu à chaque question : entre joueurs très rapides, elle n'exploserait jamais
 }
 function rateRoquette(choix) {
   const p = joueur(etat.porteurId);
-  const perte = p && choix >= 0 ? erreurBanco(p) : 0;
+  const perte = p && choix >= 0 ? erreurBanco(p) : 0, m = manche(); if (choix >= 0) m.meche = Math.max(ms(0.8), m.meche - ms(R.roquette.faute));      // une mauvaise réponse brûle un bout de mèche
   serie(p, false); fx('faux', { id: etat.porteurId });
   reveler({ [etat.porteurId]: { choix, ok: false, gain: -perte } }, R.roquette.rate, ouvrirQuestion, { court: true });
 }
 function boom() {
   annuler();
   const m = manche(), j = joueur(etat.porteurId);
-  let perte = 0, protege = false;
+  let perte = 0, protege = false, vies = null;
   if (j) {
-    if (j.bouclier) { j.bouclier = false; protege = true; } else perte = perdre(j, R.roquette.malus);
+    vies = viesDe(m, j);
+    if (j.bouclier) { j.bouclier = false; protege = true; } else { perte = perdre(j, R.roquette.malus); vies = m.vies[j.id] = Math.max(0, vies - 1); }
   }
-  etat.boom = { victimeId: j ? j.id : null, malus: perte, protege, bonne: etat.q ? etat.q.bonne : -1 };
+  m.fusees--; m.tour = (m.tour || 0) + 1;
+  const reste = enJeu(m), fini = m.fusees <= 0 || reste.length <= 1, primes = {};
+  if (fini) for (const x of reste) { const g = viesDe(m, x) >= R.roquette.vies ? R.roquette.intact : R.roquette.debout; x.score += g; primes[x.id] = g; }      // ceux qui tiennent encore debout sont payés
+  etat.boom = { victimeId: j ? j.id : null, malus: perte, protege, vies, grille: vies === 0, fini, primes: fini ? primes : undefined, bonne: etat.q ? etat.q.bonne : -1 };
   etat.phase = 'boom';
-  fx('boom', { id: j ? j.id : null, protege });
-  m.fusees--;
-  planifier(R.roquette.boom, () => {
-    if (m.fusees <= 0) return finManche();
-    const autres = connectes().filter((x) => !j || x.id !== j.id);
+  fx('boom', { id: j ? j.id : null, protege, vies, fini });
+  planifier(R.roquette.boom + (fini ? R.roquette.bilan : 0), () => {
+    if (fini) return finManche();
+    const autres = enJeu(m).filter((x) => !j || x.id !== j.id);
     const suivant = autres.length ? choisir(autres) : j;
     if (!suivant) return finManche();
     etat.porteurId = suivant.id;
@@ -729,12 +747,12 @@ function revelerTomates(gagnant, cible, perte, gain, miroir) {
 
 // ---- choix d'une cible (roquette à renvoyer, tomate à lancer)
 function demanderCible(j, raison, gain) {
-  const autres = connectes().filter((x) => x.id !== j.id);
+  const visables = () => (raison === 'roquette' ? enJeu(manche()) : connectes()).filter((x) => x.id !== j.id), autres = visables();
   if (!autres.length) return raison === 'roquette' ? ouvrirQuestion() : revelerTomates(j, null, 0, gain);
   const sec = raison === 'roquette' ? R.roquette.cible : R.tomates.cible;
   etat.cible = { id: j.id, raison, finA: Date.now() + ms(sec), gain: gain || 0 };
   etat.phase = 'cible';
-  planifier(sec, () => appliquerCible(j, choisir(connectes().filter((x) => x.id !== j.id).concat(autres))));
+  planifier(sec, () => { const L = visables(); appliquerCible(j, choisir(L.length ? L : autres)); });
   diffuser();
 }
 function appliquerCible(j, c) {
@@ -765,7 +783,7 @@ function appliquerCible(j, c) {
 function preparerBattle(m) {
   const max = Math.max(1, ...connectes().map((j) => j.score));
   for (const j of etat.joueurs) {
-    if (j.connecte) { j.energie = R.battle.base + Math.round((R.battle.bonus * j.score) / max); j.elimine = false; }
+    j.sauve = false; if (j.connecte) { j.energie = R.battle.base + Math.round((R.battle.bonus * j.score) / max); j.elimine = false; }
     else { j.energie = 0; j.elimine = true; }
   }
   m.total = R.battle.max;
@@ -780,13 +798,16 @@ function cloreBattle() {
   for (const j of vivants) {
     const r = etat.reponses[j.id];
     const ok = !!r && r.choix === q.bonne;
-    res[j.id] = { choix: r ? r.choix : -1, ok, gain: ok ? 0 : -(16 + 4 * n), avant: j.energie };
+    res[j.id] = { choix: r ? r.choix : -1, ok, gain: ok ? 0 : -R.battle.perte(n), avant: j.energie };
     if (ok) bons.push({ j, t: r.t });
   }
   bons.sort((a, b) => a.t - b.t);
-  if (bons.length) { res[bons[0].j.id].gain = 5; res[bons[0].j.id].rapide = true; }
-  if (bons.length >= 2) { const l = bons[bons.length - 1].j; res[l.id].gain = -(4 + 2 * n); res[l.id].lent = true; }
-  for (const j of vivants) j.energie = Math.max(0, Math.min(100, j.energie + res[j.id].gain));
+  if (bons.length) { res[bons[0].j.id].gain = R.battle.rapide; res[bons[0].j.id].rapide = true; }
+  if (bons.length >= 3 && n >= 3) { const l = bons[bons.length - 1].j; res[l.id].gain = -R.battle.lent(n); res[l.id].lent = true; }      // le plus lent ne perd qu'un peu, et seulement quand on est nombreux à savoir
+  for (const j of vivants) {
+    j.energie = Math.max(0, Math.min(100, j.energie + res[j.id].gain));
+    if (j.energie <= 0 && !j.sauve && n <= R.battle.chanceMax) { j.sauve = true; j.energie = R.battle.chance; res[j.id].sauve = true; fx('sauve', { id: j.id }); }      // la dernière chance : une seule, et elle ne tient qu'à un fil
+  }
   let sortis = vivants.filter((j) => j.energie <= 0);
   if (sortis.length && sortis.length === vivants.length) {
     const survivant = sortis.slice().sort((a, b) => res[b.id].avant - res[a.id].avant || b.score - a.score)[0];
@@ -796,17 +817,29 @@ function cloreBattle() {
   sortis.sort((a, b) => res[a.id].avant - res[b.id].avant || a.score - b.score);
   for (const j of sortis) { j.elimine = true; m.ordre.push(j.id); res[j.id].elimine = true; fx('elimine', { id: j.id }); }
   const restants = etat.joueurs.filter((j) => !j.elimine);
-  const fini = restants.length <= 1 || m.n >= m.total;
-  reveler(res, R.battle.resultat, fini ? finManche : ouvrirQuestion, { battle: true });
+  const fini = restants.length <= 1 || m.n >= m.total, duel = !fini && restants.length === 2 && !m.duel && etat.joueurs.filter((j) => j.energie != null).length > 2;
+  if (duel) m.duel = restants.map((j) => j.id);
+  reveler(res, R.battle.resultat + (sortis.length ? 2.2 : vivants.some((j) => res[j.id].sauve) ? 1.4 : 0) + (duel ? 3.8 : 0), fini ? finManche : ouvrirQuestion, { battle: true, duel: duel ? m.duel : undefined });
 }
 
 // ---------------------------------------------------------------- déroulé
+const enumerer = (L) => (L.length < 2 ? L.join('') : L.slice(0, -1).join(', ') + ' et ' + L[L.length - 1]);
+/** le meneur veut lancer : on attend ceux qui ne sont pas prêts, sauf s'il insiste. Puis trois, deux, un : le temps de ranger les tenues */
+function demanderDepart(j, force) {
+  if (etat.depart) return oui();
+  rechargerThemes(); if (!themesJouables().length) return non('Aucun thème jouable dans le dossier « themes ».');
+  if (!connectes().length) return non('Il faut au moins un joueur.');
+  const L = connectes().filter((x) => x !== j && !x.pret); if (L.length && !force) return Object.assign(non(`On attend ${enumerer(L.map((x) => x.nom))}.`), { attend: L.map((x) => x.id) });
+  if (!composer(connectes().length, etat.reglages.nb, true).length) return lancer();                  // lancer() dira ce qui ne va pas
+  etat.depart = { finA: Date.now() + ms(R.depart) }; planifier(R.depart, () => { etat.depart = null; const r = lancer(); if (!r.ok) { fx('refus', { e: r.e }); diffuser(); } });
+  fx('depart3', {}); diffuser(); return oui();
+}
 function lancer() {
-  oublierPause(); rechargerThemes();
+  oublierPause(); rechargerThemes(); etat.depart = null;
   if (!themesJouables().length) return non('Aucun thème jouable dans le dossier « themes ».');
   if (!connectes().length) return non('Il faut au moins un joueur.');
   etat.utilisees = new Set();
-  for (const j of etat.joueurs) reinitJoueur(j);
+  PRIX.vider(); for (const j of etat.joueurs) reinitJoueur(j);
   const types = composer(connectes().length, etat.reglages.nb); if (!types.length) return non(connectes().length < 2 ? 'Seul, aucun des mini-jeux gardés ne peut se jouer. Remets-en un.' : 'Aucun des mini-jeux gardés ne peut se jouer. Remets-en un.');
   etat.manches = types.map((type) => ({ type, themeId: null, n: 0, total: 0 }));
   etat.mancheIndex = -1;
@@ -819,7 +852,7 @@ function lancer() {
 }
 // ---- la présentation : Ève montre comment on joue sur le grand mur, une page après l'autre
 function pageAide(i) {
-  const express = etat.reglages.nb <= 2, seul = connectes().length < 2, pages = ['bonjour', 'telephone', 'vitesse', 'atouts', 'programme', ...(express ? [] : ['danse']), 'fin'].filter((p) => !(seul && p === 'atouts'));
+  const express = etat.reglages.nb <= 2, seul = connectes().length < 2, pages = ['bonjour', 'telephone', 'atouts', ...(express ? [] : ['programme']), 'fin'].filter((p) => !(seul && p === 'atouts'));
   if (i >= pages.length) { etat.aide = null; etat.reglages.aide = false; return mancheSuivante(); }      // vue une fois : la partie suivante démarre tout de suite, sauf si on la redemande
   etat.phase = 'aide'; etat.aide = { page: pages[i], n: i + 1, total: pages.length };
   planifier(R.aide[pages[i]], () => pageAide(i + 1));
@@ -829,7 +862,7 @@ function pageAide(i) {
 let recentes = [];
 const NB_MANCHES = { express: 2, complete: 5, marathon: 8 }, MAX_MANCHES = 15, formatDe = (nb) => Object.keys(NB_MANCHES).find((k) => NB_MANCHES[k] === nb) || 'libre-' + nb;
 /** le menu pour n joueurs : le Chrono pour commencer, la Battle pour finir, et entre les deux on alterne attaque, épreuve et savoir */
-function composer(n, nb) {
+function composer(n, nb, essai) {
   if (process.env.GUZ_MANCHES) return process.env.GUZ_MANCHES.split(',');
   const seul = n < 2, non_ = new Set(etat.reglages.exclus), pret = (t) => !non_.has(t) && (!SPECIALES[t] || SPECIALES[t].length >= 6) && n >= (JOUEURS_MIN[t] || 1), ancien = (t) => recentes.lastIndexOf(t);
   const F = { attaque: ['roquette', 'tomates'].filter(pret), jeu: Object.keys(EPREUVES).filter(pret), savoir: ['vraifaux', 'image', 'nombre', 'mise', ...(nb > 8 ? ['chrono'] : [])].filter(pret) };
@@ -843,10 +876,26 @@ function composer(n, nb) {
     const L = F[tour.shift()], neuves = L.filter((t) => !combien(t)), reste = Object.values(F).flat().some((t) => !combien(t)); if (!neuves.length && reste) continue;      // une famille épuisée laisse la place, tant qu'il reste des manches jamais vues
     const t = tirer(neuves.length ? neuves : L); if (t === menu[menu.length - 1] && Object.values(F).flat().length > 1) continue; menu.push(t);
   }
-  recentes = [...recentes, ...menu.filter((t) => t !== 'chrono')].slice(-12); return [...menu, ...fin];
+  if (!essai) recentes = [...recentes, ...menu.filter((t) => t !== 'chrono')].slice(-12); return [...menu, ...fin];
 }
 function reinitJoueur(j) {
-  Object.assign(j, { score: 0, serie: 0, atout: true, gelJusqua: 0, bazar: false, caches: [], attente: {}, double: false, banco: false, bouclier: false, chance: false, miroir: false, espion: false, energie: null, elimine: false });
+  Object.assign(j, { score: 0, serie: 0, atout: true, gelJusqua: 0, bazar: false, caches: [], attente: {}, double: false, banco: false, bouclier: false, chance: false, miroir: false, espion: false, energie: null, elimine: false, sauve: false, pret: false, tenue: false });
+}
+// ---- les atouts reviennent toutes les trois manches : on peut donc s'en servir sans attendre
+const rechargesDe = (nb) => { const L = []; for (let i = 3; i < nb - 1; i += 3) L.push(i); return L; }, instantsDe = (nb) => (nb > 2 ? [...new Set([1, ...rechargesDe(nb)])] : nb === 2 ? [1] : []);
+let suiteInstant = null;
+/** l'instant atout : avant une manche, chacun voit le sien en grand et décide. Il le joue, ou il le garde */
+function instantAtout(suite) {
+  const suivante = etat.manches[etat.mancheIndex + 1], C = connectes(), recharge = rechargesDe(etat.manches.length).includes(etat.mancheIndex + 1), rendus = [];
+  if (recharge) for (const j of C) if (!j.atout) { j.atout = true; rendus.push(j.id); }
+  const L = C.filter((j) => j.atout && (!suivante || suivante.type !== 'battle' || DONNEES.atouts[atoutDe(j)].battle)); if (C.length < 2 || !L.length || !suivante) return suite();
+  etat.q = null; etat.resultat = null; etat.instant = { finA: Date.now() + ms(R.instant), duree: ms(R.instant), pour: L.map((j) => j.id), faits: {}, rendus, suivante: suivante.type }; etat.phase = 'atouts'; suiteInstant = suite;
+  planifier(R.instant, finInstant); if (rendus.length) fx('recharge', { ids: rendus }); diffuser();
+}
+function finInstant() { const f = suiteInstant; suiteInstant = null; etat.instant = null; if (f) f(); }
+function choisirInstant(j, quoi) {
+  const I = etat.instant; if (etat.phase !== 'atouts' || !I || !I.pour.includes(j.id) || I.faits[j.id]) return false; I.faits[j.id] = quoi;
+  if (I.pour.every((id) => I.faits[id] || !(joueur(id) || {}).connecte)) planifier(quoi === 'garde' ? 1.2 : 3.4, finInstant); diffuser(); return true;      // tout le monde a décidé : le temps de voir le dernier coup
 }
 
 function mancheSuivante() {
@@ -901,14 +950,13 @@ function annoncer(m) {
   if (EPREUVES[m.type]) m.total = m.type === 'dessin' ? Math.min(R.dessin.n, Math.max(2, connectes().length)) : R[m.type].n;
   else if (SPECIALES[m.type]) m.total = Math.max(1, Math.min(R[m.type].n, SPECIALES[m.type].length));
   if (m.type === 'roquette') {
-    m.fusees = R.roquette.fusees;
-    const c = connectes();
+    const c = connectes(); m.fusees = R.roquette.fusees[Math.min(R.roquette.fusees.length - 1, Math.max(0, c.length - 2))]; m.tour = 0; m.vies = Object.fromEntries(c.map((j) => [j.id, R.roquette.vies]));
     const max = Math.max(...c.map((j) => j.score));
     etat.porteurId = choisir(c.filter((j) => j.score === max)).id;
     nouvelleMeche(m);
   }
   etat.phase = 'annonceManche';
-  planifier(R.annonce[etat.manches[etat.mancheIndex].type] || 9, ouvrirQuestion);
+  planifier([...flux].some((f) => f.pid === 'tv') ? R.annonce[m.type] || 9 : Math.min(18, R.annonce[m.type] || 9), ouvrirQuestion);
   diffuser();
 }
 function finManche() {
@@ -918,7 +966,7 @@ function finManche() {
   etat.porteurId = null; etat.buzzeurId = null;
   if (!m || m.type === 'battle' || etat.mancheIndex >= etat.manches.length - 1) return finPartie();
   etat.phase = 'scores';
-  planifier(R.scores, mancheSuivante);
+  planifier(R.scores, instantsDe(etat.manches.length).includes(etat.mancheIndex + 1) ? () => instantAtout(mancheSuivante) : mancheSuivante);
   diffuser();
 }
 function finPartie() {
@@ -932,6 +980,7 @@ function finPartie() {
     ordre = [...vivants, ...sortis, ...reste];
   } else ordre = etat.joueurs.slice().sort((x, y) => y.score - x.score);
   etat.final = { battle: !!b, classement: ordre.map((j, i) => ({ id: j.id, nom: j.nom, perso: j.perso, couleur: j.couleur, motif: j.motif, score: j.score, rang: i + 1 })) };
+  etat.final.prix = PRIX.decerner(ordre.filter((j) => j.connecte).map((j) => j.id), Object.fromEntries(ordre.map((j) => [j.id, j.score])));
   if (ordre.length) {
     const ancien = recordDe(etat.reglages.format), top = etat.final.classement.reduce((a, c) => (!a || c.score > a.score ? c : a), null);
     if (ancien && top && top.score > ancien.score) etat.final.record = { id: top.id, nom: top.nom, score: top.score, avant: ancien.score };
@@ -952,22 +1001,24 @@ function chanceGros() {
   const d = new Date(), fete = (d.getMonth() === 11 && d.getDate() === 31) || (d.getMonth() === 0 && d.getDate() === 1); return Math.min(0.6, fete ? 0.18 + 0.12 * sans : 0.07 + 0.045 * sans);
 }
 function annoncerCadeau(j, ordre) {
-  const r = profils.tirer(j.code, SAISON, chanceGros());
-  if (r.gros && parties.length) { parties[parties.length - 1].gros = r.id; if (!MODE_TEST || process.env.GUZ_TEST === 'ecrire') ecrireParties(parties); }
-  etat.cadeau = { id: j.id, finA: Date.now() + ms(R.cadeau.attente), ouvert: false, objet: null, _objet: r.id, _contre: ordre.slice(1).map((x) => x.nom) };
+  // trois boîtes, trois objets tirés d'avance : c'est vraiment lui qui choisit, et on lui montre ensuite ce qu'il a laissé
+  const L = []; while (L.length < 3) { const r = profils.tirer(j.code, SAISON, chanceGros(), L); if (!r) break; L.push(r.id); }
+  etat.cadeau = { id: j.id, finA: Date.now() + ms(R.cadeau.attente), ouvert: false, objet: null, boites: L.length, choix: null, autres: null, _boites: L, _contre: ordre.slice(1).map((x) => x.nom) };
   etat.phase = 'cadeau';
-  planifier(R.cadeau.attente, ouvrirCadeau);
+  planifier(R.cadeau.attente, () => ouvrirCadeau());
   diffuser();
 }
-function ouvrirCadeau() {
+function ouvrirCadeau(n) {
   annuler();
   const c = etat.cadeau, j = c && joueur(c.id);
   if (!c || c.ouvert) return;
+  c.choix = Number.isInteger(n) && n >= 0 && n < c._boites.length ? n : Math.floor(Math.random() * c._boites.length); c._objet = c._boites[c.choix];
+  if (DONNEES.recompenses.some((x) => x.id === c._objet && x.gros) && parties.length) { parties[parties.length - 1].gros = c._objet; if (!MODE_TEST || process.env.GUZ_TEST === 'ecrire') ecrireParties(parties); }
   const t = { id: c._objet, date: new Date().toISOString(), contre: c._contre, score: j ? j.score : 0 };
   const lot = DONNEES.recompenses.find((x) => x.id === c._objet), dure = lot && lot.gros ? R.cadeau.depart + (DONNEES.arrivees[lot.gros.arrivee] || 5) + R.cadeau.vitrine : R.cadeau.remise;
-  Object.assign(c, { ouvert: true, objet: c._objet, ouvertA: Date.now(), duree: ms(dure), tresor: t });
+  Object.assign(c, { ouvert: true, objet: c._objet, autres: c._boites.map((id, i) => ({ n: i, objet: id })).filter((x) => x.n !== c.choix), ouvertA: Date.now(), duree: ms(dure), tresor: t });
   if (j && j.code) profils.donner(j.code, t);
-  fx('cadeau', { id: c.id, objet: c.objet });
+  fx('cadeau', { id: c.id, objet: c.objet, choix: c.choix, autres: c.autres });
   planifier(dure, montrerFinal);
   diffuser();
 }
@@ -975,7 +1026,7 @@ function retourAccueil() {
   annuler(); oublierPause();
   etat.joueurs = etat.joueurs.filter((j) => j.connecte);
   for (const j of etat.joueurs) reinitJoueur(j);
-  Object.assign(etat, { phase: 'accueil', aide: null, mises: {}, manches: [], mancheIndex: -1, q: null, resultat: null, final: null, cadeau: null, boom: null, cible: null, transfert: null, porteurId: null, buzzeurId: null, choisisseurId: null });
+  Object.assign(etat, { phase: 'accueil', depart: null, instant: null, aide: null, mises: {}, manches: [], mancheIndex: -1, q: null, resultat: null, final: null, cadeau: null, boom: null, cible: null, transfert: null, porteurId: null, buzzeurId: null, choisisseurId: null });
   rechargerThemes();
   diffuser();
 }
@@ -1055,6 +1106,7 @@ function nettoyerProfil(m, j) {
   if (Number.isInteger(m.couleur) && m.couleur >= 0 && m.couleur < DONNEES.couleurs.length) p.couleur = m.couleur;
   if (Number.isInteger(m.motif) && m.motif >= 0 && m.motif < DONNEES.motifs.length) p.motif = m.motif;
   if (DONNEES.buzzers.some((x) => x.id === m.buzzer)) p.buzzer = m.buzzer;
+  if (m.atoutId !== undefined) p.atoutId = DONNEES.atouts[m.atoutId] ? m.atoutId : null;
   if (m.creation !== undefined) { p.creation = nettoyerCreation(m.creation); if (p.creation) p.perso = p.creation.comme; }
   return p;
 }
@@ -1075,7 +1127,7 @@ function rejoindre(m) {
     id: crypto.randomBytes(5).toString('hex'), nom: p.nom, v: !!m.v, sursis: 0,
     perso: p.perso || choisir(DONNEES.persos).id,
     couleur: p.couleur != null ? p.couleur : (libres.length ? libres[0] : 0),
-    motif: p.motif || 0, connecte: false, creation: p.creation || null, cv: 0, images: {}, buzzer: p.buzzer || 'classique',
+    motif: p.motif || 0, connecte: false, creation: p.creation || null, cv: 0, images: {}, buzzer: p.buzzer || 'classique', atoutId: p.atoutId || null,
     code: profils.accorder(m.code, p.nom, m.tresors).code,
   };
   reinitJoueur(j);
@@ -1145,8 +1197,8 @@ function utiliserAtout(j, cibleId) {
   if (!PHASES_ATOUT.has(etat.phase)) return non('Pas maintenant.');
   if (enBattle && !def.battle) return non('Cet atout ne marche pas pendant la battle.');
   if (enBattle && j.elimine) return non('Tu es éliminé.');
-  const INUTILES = { moitie: ['vraifaux', 'nombre', 'ballon', 'echo', 'quidenous', 'feu', 'pile', 'defile', 'derby', 'baratin', 'soucoupe'], bazar: ['vraifaux', 'nombre', 'ballon', 'quidenous', 'feu', 'pile', 'defile', 'derby', 'baratin', 'soucoupe'], copie: ['roquette', 'tomates', 'ballon', 'echo', 'mise', 'feu', 'pile', 'derby', 'baratin', 'soucoupe'], gel: ['baratin', 'soucoupe'] };
-  if (m && (INUTILES[idAtout] || []).includes(m.type) && !(idAtout === 'copie' && m.type === 'mise' && etat.phase === 'question')) return non('Cet atout ne servirait à rien ici. Garde-le.');
+  if (etat.phase === 'atouts' && etat.instant.faits[j.id]) return non('Tu as déjà choisi.');
+  if (m && etat.phase !== 'atouts' && ((SANS_EFFET[idAtout] || []).includes(m.type) || (idAtout === 'copie' && m.type === 'mise' && etat.phase !== 'question'))) return non('Cet atout ne servirait à rien ici. Garde-le.');
   let c = null;
   if (def.cible) {
     c = joueur(cibleId);
@@ -1156,7 +1208,7 @@ function utiliserAtout(j, cibleId) {
   if (c && c.bouclier) {
     c.bouclier = false;
     fx('bouclier', { id: c.id, de: j.id, atout: idAtout });
-    diffuser();
+    if (!choisirInstant(j, 'joue')) diffuser();
     return oui({ bloque: true });
   }
   // un miroir renvoie l'attaque à celui qui l'a lancée
@@ -1172,7 +1224,7 @@ function utiliserAtout(j, cibleId) {
   else if (idAtout === 'bouclier') j.bouclier = true;
   else if (idAtout === 'chance') j.chance = true;
   fx('atout', { de: de.id, a: sur ? sur.id : null, atout: idAtout, retour: de !== j || undefined });
-  diffuser();
+  if (!choisirInstant(j, 'joue')) diffuser();
   return oui(de !== j ? { retour: true } : {});
 }
 
@@ -1197,7 +1249,7 @@ function agir(m) {
     case 'profil': {
       if (!j) return non();
       if (etat.phase !== 'accueil') return non('On ne change plus de tenue pendant la partie.');
-      Object.assign(j, nettoyerProfil(m, j));
+      Object.assign(j, nettoyerProfil(m, j)); j.tenue = false;
       diffuser();
       return oui();
     }
@@ -1216,7 +1268,7 @@ function agir(m) {
     }
     case 'ouvrirCadeau':
       if (etat.phase !== 'cadeau' || !etat.cadeau || etat.cadeau.ouvert || !(tv || (j && j.id === etat.cadeau.id))) return non('Pas maintenant.');
-      ouvrirCadeau();
+      ouvrirCadeau(m.n == null ? undefined : Number(m.n));
       return oui();
     case 'reglage':
       if (!chef || etat.phase !== 'accueil') return non('Réservé au meneur, avant la partie.');
@@ -1233,7 +1285,14 @@ function agir(m) {
     case 'lancer':
       if (!chef) return non('Seul le meneur lance la partie.');
       if (etat.phase !== 'accueil') return non('La partie est déjà lancée.');
-      return lancer();
+      return demanderDepart(j, !!m.force);
+    case 'pret':                                          // en salle d'attente : chacun dit quand il est prêt
+      if (!j || etat.phase !== 'accueil') return non('La partie a déjà commencé.'); if (j.pret !== !!m.oui) { j.pret = !!m.oui; if (j.pret) j.tenue = false; fx('pret', { id: j.id, oui: j.pret, tous: connectes().every((x) => x.pret) || undefined }); diffuser(); } return oui();
+    case 'tenue':                                         // il est en train de s'habiller : la télé le dit, et on l'attend
+      if (!j || etat.phase !== 'accueil') return non(); if (!!j.tenue !== !!m.oui) { j.tenue = !!m.oui; if (j.tenue) j.pret = false; diffuser(); } return oui();
+    case 'choisirAtout':                                  // on part avec l'atout qu'on veut, pas seulement celui du personnage
+      if (!j || etat.phase !== 'accueil') return non('On choisit son atout avant la partie.'); if (m.id != null && !DONNEES.atouts[m.id]) return non('Atout inconnu.'); j.atoutId = m.id || null; diffuser(); return oui();
+    case 'garder': return j && choisirInstant(j, 'garde') ? oui() : non('Pas maintenant.');
     case 'theme':
       if (!(tv || chef || j.id === etat.choisisseurId)) return non('Ce n\'est pas à toi de choisir.');
       return choisirTheme(m.themeId);
@@ -1250,6 +1309,7 @@ function agir(m) {
       if (!j || etat.phase !== 'cible' || !etat.cible || etat.cible.id !== j.id) return non('Pas maintenant.');
       const c = joueur(m.cibleId);
       if (!c || c.id === j.id || !c.connecte) return non('Choisis un adversaire.');
+      if (etat.cible.raison === 'roquette' && viesDe(manche(), c) < 1) return non(`${c.nom} n'a plus de vie.`);
       appliquerCible(j, c);
       return oui();
     }

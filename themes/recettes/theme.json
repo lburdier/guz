@@ -4,6 +4,7 @@
  "couleur": "#FFD23F",
  "ordre": 55,
  "description": "Recettes de Noël et recettes tout court. Qui est le vrai chef de la maison ?",
+ "pourTous": true,
  "questions": [
   {
    "q": "Quels sont les trois ingrédients de base d'une pâte à crêpes ?",
@@ -461,6 +462,310 @@
     "Souffler dessus"
    ],
    "image": "/visuels/q/recettes-27.webp"
+  },
+  {
+   "q": "Avec quoi fait-on le houmous ?",
+   "bonne": "Des pois chiches",
+   "fausses": [
+    "Des lentilles",
+    "Des haricots",
+    "De l'aubergine",
+    "Du maïs"
+   ],
+   "info": "Et de la purée de sésame.",
+   "image": "/visuels/q/e-1f959.webp"
+  },
+  {
+   "q": "Quelle herbe met-on dans le pesto ?",
+   "bonne": "Du basilic",
+   "fausses": [
+    "Du persil",
+    "De la menthe",
+    "Du thym",
+    "De la coriandre"
+   ],
+   "info": "Avec des pignons, du parmesan et de l'huile d'olive.",
+   "image": "/visuels/q/e-1f35d.webp",
+   "photo": "spaghetti"
+  },
+  {
+   "q": "Quelle viande met-on dans la blanquette ?",
+   "bonne": "Du veau",
+   "fausses": [
+    "Du bœuf",
+    "Du porc",
+    "Du poulet",
+    "Du canard"
+   ],
+   "info": "Blanche, comme la sauce.",
+   "image": "/visuels/q/e-1f372.webp"
+  },
+  {
+   "q": "De quoi est fait le tofu ?",
+   "bonne": "De soja",
+   "fausses": [
+    "De lait",
+    "De riz",
+    "De blé",
+    "De pois"
+   ],
+   "info": "C'est du lait de soja caillé.",
+   "image": "/visuels/q/e-1f962.webp"
+  },
+  {
+   "q": "Quelle est la base du gaspacho ?",
+   "bonne": "La tomate",
+   "fausses": [
+    "Le concombre",
+    "La courgette",
+    "La carotte",
+    "Le poivron vert"
+   ],
+   "info": "Une soupe qui se boit froide.",
+   "image": "/visuels/q/e-1f963.webp"
+  },
+  {
+   "q": "Avec quoi fait-on la polenta ?",
+   "bonne": "Du maïs",
+   "fausses": [
+    "Du blé",
+    "Du riz",
+    "Du sarrasin",
+    "De la pomme de terre"
+   ],
+   "info": "En farine ou en semoule.",
+   "image": "/visuels/q/e-1f944.webp"
+  },
+  {
+   "q": "Couper des légumes « en julienne », c'est les couper…",
+   "bonne": "En fins bâtonnets",
+   "fausses": [
+    "En gros cubes",
+    "En rondelles",
+    "En purée",
+    "En deux"
+   ],
+   "info": "En tout petits cubes, c'est la brunoise.",
+   "image": "/visuels/q/e-1f52a.webp"
+  },
+  {
+   "q": "« Une noix de beurre », ça veut dire…",
+   "bonne": "Un petit morceau",
+   "fausses": [
+    "Une plaquette",
+    "Du beurre aux noix",
+    "Une cuillère à soupe rase",
+    "Un gramme"
+   ],
+   "info": "De la taille d'une noix.",
+   "image": "/visuels/q/e-1f9c8.webp"
+  },
+  {
+   "q": "« Faire revenir » des oignons, c'est…",
+   "bonne": "Les dorer dans un peu de matière grasse",
+   "fausses": [
+    "Les remettre au frigo",
+    "Les bouillir",
+    "Les couper une deuxième fois",
+    "Les mariner"
+   ],
+   "info": "Jusqu'à ce qu'ils deviennent brillants.",
+   "image": "/visuels/q/e-1f9c5.webp"
+  },
+  {
+   "q": "Avec quoi fait-on la chantilly ?",
+   "bonne": "De la crème et du sucre",
+   "fausses": [
+    "Du lait et du beurre",
+    "Des blancs d'œufs",
+    "Du yaourt",
+    "Du mascarpone et du sel"
+   ],
+   "info": "La crème doit être bien froide, et bien grasse.",
+   "image": "/visuels/q/e-1f370.webp"
+  },
+  {
+   "q": "Une ganache, c'est du chocolat et…",
+   "bonne": "De la crème",
+   "fausses": [
+    "De l'eau",
+    "Du café",
+    "De la farine",
+    "Du lait en poudre"
+   ],
+   "info": "On la verse chaude sur le chocolat.",
+   "image": "/visuels/q/e-1f36b.webp"
+  },
+  {
+   "q": "Avec quoi fait-on une meringue ?",
+   "bonne": "Des blancs d'œufs et du sucre",
+   "fausses": [
+    "Des jaunes d'œufs et du lait",
+    "De la crème et du miel",
+    "De la farine et du beurre",
+    "Du sucre et de l'eau"
+   ],
+   "info": "Et un four très doux, très longtemps.",
+   "image": "/visuels/q/e-1f9c1.webp"
+  },
+  {
+   "q": "Les macarons se font avec de la poudre…",
+   "bonne": "D'amandes",
+   "fausses": [
+    "De noisettes",
+    "De lait",
+    "De riz",
+    "De coco"
+   ],
+   "info": "Et beaucoup de patience.",
+   "image": "/visuels/q/e-1f36c.webp",
+   "photo": "macarons"
+  },
+  {
+   "q": "Une livre, au marché, c'est combien de grammes ?",
+   "bonne": "500",
+   "fausses": [
+    "250",
+    "750",
+    "1 000",
+    "400"
+   ],
+   "info": "Une demi-livre, c'est 250.",
+   "image": "/visuels/q/e-2696.webp"
+  },
+  {
+   "q": "D'où vient le cassoulet ?",
+   "bonne": "Du Sud-Ouest",
+   "fausses": [
+    "D'Alsace",
+    "De Bretagne",
+    "Du Nord",
+    "De Savoie"
+   ],
+   "info": "Castelnaudary, Toulouse et Carcassonne se disputent encore.",
+   "image": "/visuels/q/e-1f372.webp"
+  },
+  {
+   "q": "D'où vient la choucroute garnie ?",
+   "bonne": "D'Alsace",
+   "fausses": [
+    "De Normandie",
+    "De Provence",
+    "D'Auvergne",
+    "Du Pays basque"
+   ],
+   "info": "C'est du chou fermenté.",
+   "image": "/visuels/q/e-1f32d.webp"
+  },
+  {
+   "q": "Quel gâteau trempe-t-on dans le rhum ?",
+   "bonne": "Le baba",
+   "fausses": [
+    "Le mille-feuille",
+    "L'opéra",
+    "Le financier",
+    "Le quatre-quarts"
+   ],
+   "info": "Inventé pour un ancien roi de Pologne qui vivait en Lorraine.",
+   "image": "/visuels/q/e-1f370.webp"
+  },
+  {
+   "q": "Quel piment vient du Pays basque ?",
+   "bonne": "Le piment d'Espelette",
+   "fausses": [
+    "Le jalapeño",
+    "Le piment oiseau",
+    "Le paprika",
+    "Le tabasco"
+   ],
+   "info": "On le fait sécher sur les façades.",
+   "image": "/visuels/q/e-1f336.webp"
+  },
+  {
+   "q": "Dans la sauce béarnaise, quelle herbe met-on ?",
+   "bonne": "De l'estragon",
+   "fausses": [
+    "Du basilic",
+    "De la menthe",
+    "De l'aneth",
+    "Du romarin"
+   ],
+   "info": "Avec du beurre et des jaunes d'œufs.",
+   "image": "/visuels/q/e-1f969.webp"
+  },
+  {
+   "q": "Quel fruit met-on dans un vrai clafoutis ?",
+   "bonne": "Des cerises",
+   "fausses": [
+    "Des pommes",
+    "Des bananes",
+    "Des kiwis",
+    "Des framboises"
+   ],
+   "info": "Avec les noyaux, disent les anciens.",
+   "image": "/visuels/q/e-1f967.webp"
+  },
+  {
+   "q": "Quatre-quarts : combien d'ingrédients à poids égal ?",
+   "bonne": "4",
+   "fausses": [
+    "2",
+    "3",
+    "5",
+    "6"
+   ],
+   "info": "Farine, sucre, beurre, œufs.",
+   "image": "/visuels/q/e-1f370.webp"
+  },
+  {
+   "q": "Que farcit-on pour faire des « petits farcis » niçois ?",
+   "bonne": "La tomate et la courgette",
+   "fausses": [
+    "Le chou-fleur",
+    "La betterave",
+    "Le radis",
+    "Le navet"
+   ],
+   "info": "Et aussi l'oignon et le poivron.",
+   "image": "/visuels/q/e-1f37d.webp"
+  },
+  {
+   "q": "Combien de temps faut-il pour un œuf dur ?",
+   "bonne": "10 minutes",
+   "fausses": [
+    "3 minutes",
+    "5 minutes",
+    "20 minutes",
+    "1 minute"
+   ],
+   "info": "Trois minutes, c'est à la coque.",
+   "image": "/visuels/q/e-1f95a.webp",
+   "photo": "oeuf-coque"
+  },
+  {
+   "q": "Quel ingrédient donne sa couleur noire au risotto noir ?",
+   "bonne": "L'encre de seiche",
+   "fausses": [
+    "Les olives",
+    "La truffe",
+    "Le charbon",
+    "Le réglisse"
+   ],
+   "info": "Et aux dents aussi, pendant une heure.",
+   "image": "/visuels/q/e-1f35a.webp"
+  },
+  {
+   "q": "Qu'est-ce qu'on ajoute à une eau de cuisson pour les pâtes ?",
+   "bonne": "Du gros sel",
+   "fausses": [
+    "De l'huile",
+    "Du vinaigre",
+    "Du sucre",
+    "Du citron"
+   ],
+   "info": "L'huile ne sert à rien : elle reste à la surface.",
+   "image": "/visuels/q/e-1f35d.webp",
+   "photo": "spaghetti"
   }
  ]
 }

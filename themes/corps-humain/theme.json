@@ -11,6 +11,7 @@
   ],
   "motif": "bulles"
  },
+ "pourTous": true,
  "questions": [
   {
    "q": "Quel est le plus grand organe du corps ?",
@@ -404,6 +405,284 @@
     "19"
    ],
    "image": "/visuels/q/corps-humain-26.webp"
+  },
+  {
+   "q": "Où se trouve l'humérus ?",
+   "bonne": "Dans le bras",
+   "fausses": [
+    "Dans la jambe",
+    "Dans le dos",
+    "Dans la main",
+    "Dans le crâne"
+   ],
+   "info": "Entre l'épaule et le coude.",
+   "image": "/visuels/q/e-1f9b4.webp"
+  },
+  {
+   "q": "Quel organe nous donne le sens de l'équilibre ?",
+   "bonne": "L'oreille interne",
+   "fausses": [
+    "L'œil",
+    "Le nez",
+    "La colonne vertébrale",
+    "Le pied"
+   ],
+   "info": "C'est elle qui se trompe en voiture.",
+   "image": "/visuels/q/e-1f938.webp"
+  },
+  {
+   "q": "Où sont fabriqués les globules rouges ?",
+   "bonne": "Dans la moelle osseuse",
+   "fausses": [
+    "Dans le cœur",
+    "Dans le foie",
+    "Dans les poumons",
+    "Dans la rate"
+   ],
+   "info": "Deux millions par seconde.",
+   "image": "/visuels/q/e-1fa78.webp"
+  },
+  {
+   "q": "Sucré, salé, acide, amer… et le cinquième goût ?",
+   "bonne": "L'umami",
+   "fausses": [
+    "Le piquant",
+    "Le gras",
+    "Le métallique",
+    "Le fumé"
+   ],
+   "info": "C'est le goût du bouillon et du parmesan.",
+   "image": "/visuels/q/e-1f445.webp"
+  },
+  {
+   "q": "Un bleu sur la peau, c'est…",
+   "bonne": "Du sang sous la peau",
+   "fausses": [
+    "De l'encre",
+    "Une allergie",
+    "Un muscle froissé",
+    "De l'eau"
+   ],
+   "info": "Il change de couleur en guérissant.",
+   "image": "/visuels/q/e-1f915.webp"
+  },
+  {
+   "q": "Quel muscle donne le hoquet ?",
+   "bonne": "Le diaphragme",
+   "fausses": [
+    "Le cœur",
+    "La langue",
+    "L'estomac",
+    "Le biceps"
+   ],
+   "info": "Il se contracte sans demander.",
+   "image": "/visuels/q/e-1f62e.webp"
+  },
+  {
+   "q": "Combien mesure l'intestin grêle, déplié ?",
+   "bonne": "6 mètres environ",
+   "fausses": [
+    "1 mètre",
+    "2 mètres",
+    "15 mètres",
+    "30 mètres"
+   ],
+   "info": "Plié avec beaucoup de soin.",
+   "image": "/visuels/q/e-1f4cf.webp"
+  },
+  {
+   "q": "Le corps humain est surtout fait…",
+   "bonne": "D'eau",
+   "fausses": [
+    "De muscles",
+    "D'os",
+    "De graisse",
+    "De sang"
+   ],
+   "info": "Environ 60 % chez un adulte.",
+   "image": "/visuels/q/e-1f9cd.webp"
+  },
+  {
+   "q": "Quelle partie du corps n'a pas d'os ?",
+   "bonne": "La langue",
+   "fausses": [
+    "Le pouce",
+    "La cheville",
+    "Le cou",
+    "Le nez"
+   ],
+   "info": "Mais elle a dix-sept muscles.",
+   "image": "/visuels/q/e-1f9b4.webp"
+  },
+  {
+   "q": "Saignement de nez : que fait-on ?",
+   "bonne": "On penche la tête en avant et on pince",
+   "fausses": [
+    "On penche la tête en arrière",
+    "On se couche",
+    "On éternue",
+    "On met de la glace dans la bouche"
+   ],
+   "info": "En arrière, on avale le sang.",
+   "image": "/visuels/q/e-1f443.webp"
+  },
+  {
+   "q": "Combien de temps faut-il se laver les mains ?",
+   "bonne": "30 secondes",
+   "fausses": [
+    "5 secondes",
+    "2 minutes",
+    "10 minutes",
+    "1 seconde"
+   ],
+   "info": "Deux fois « Joyeux anniversaire » dans sa tête.",
+   "image": "/visuels/q/e-1f9fc.webp"
+  },
+  {
+   "q": "Quelqu'un s'étouffe et ne peut plus parler. D'abord…",
+   "bonne": "Cinq claques dans le dos",
+   "fausses": [
+    "Un verre d'eau",
+    "On attend",
+    "On le couche",
+    "On lui bouche le nez"
+   ],
+   "info": "Puis les compressions sur le ventre, et on appelle le 15.",
+   "image": "/visuels/q/e-26d1.webp"
+  },
+  {
+   "q": "Que mesure-t-on en décibels ?",
+   "bonne": "Le bruit",
+   "fausses": [
+    "La chaleur",
+    "La lumière",
+    "Le poids",
+    "La vitesse"
+   ],
+   "info": "À partir de 85, l'oreille souffre.",
+   "image": "/visuels/q/e-1f4e2.webp"
+  },
+  {
+   "q": "Que soigne un ORL ?",
+   "bonne": "Le nez, la gorge et les oreilles",
+   "fausses": [
+    "Les os",
+    "Les dents",
+    "Les yeux",
+    "Les pieds"
+   ],
+   "info": "Trois lettres, trois spécialités.",
+   "image": "/visuels/q/e-1fa7a.webp"
+  },
+  {
+   "q": "Où se trouve le talon d'Achille ?",
+   "bonne": "À l'arrière de la cheville",
+   "fausses": [
+    "Au genou",
+    "Au coude",
+    "Au poignet",
+    "Au menton"
+   ],
+   "info": "C'est le tendon le plus solide du corps.",
+   "image": "/visuels/q/e-1f3c3.webp"
+  },
+  {
+   "q": "Que fait l'adrénaline ?",
+   "bonne": "Elle accélère le cœur",
+   "fausses": [
+    "Elle endort",
+    "Elle donne faim",
+    "Elle fait pousser les cheveux",
+    "Elle refroidit le corps"
+   ],
+   "info": "C'est elle dans le grand huit.",
+   "image": "/visuels/q/e-1f3a2.webp"
+  },
+  {
+   "q": "Combien de fois cligne-t-on des yeux par minute, à peu près ?",
+   "bonne": "15",
+   "fausses": [
+    "2",
+    "5",
+    "60",
+    "100"
+   ],
+   "info": "Beaucoup moins devant un écran.",
+   "image": "/visuels/q/e-1f441.webp",
+   "photo": "oeil"
+  },
+  {
+   "q": "Avec quoi sent-on qu'on a froid ?",
+   "bonne": "La peau",
+   "fausses": [
+    "Les os",
+    "Le sang",
+    "Les cheveux",
+    "Les dents"
+   ],
+   "info": "Elle a des capteurs partout.",
+   "image": "/visuels/q/e-1f976.webp"
+  },
+  {
+   "q": "Quel sens perd-on souvent avec un gros rhume ?",
+   "bonne": "L'odorat",
+   "fausses": [
+    "La vue",
+    "L'ouïe",
+    "Le toucher",
+    "L'équilibre"
+   ],
+   "info": "Et du coup, tout a le même goût.",
+   "image": "/visuels/q/e-1f927.webp"
+  },
+  {
+   "q": "Combien de doigts de pied avons-nous ?",
+   "bonne": "10",
+   "fausses": [
+    "8",
+    "12",
+    "5",
+    "20"
+   ],
+   "info": "Et le petit trouve toujours le coin du lit.",
+   "image": "/visuels/q/e-1f9b6.webp"
+  },
+  {
+   "q": "Comment s'appelle l'os de la cuisse ?",
+   "bonne": "Le fémur",
+   "fausses": [
+    "Le radius",
+    "Le péroné",
+    "Le sternum",
+    "Le cubitus"
+   ],
+   "info": "Il est plus solide que du béton.",
+   "image": "/visuels/q/e-1f9b5.webp"
+  },
+  {
+   "q": "Quelle est la partie dure et blanche qui recouvre les dents ?",
+   "bonne": "L'émail",
+   "fausses": [
+    "L'ivoire",
+    "La nacre",
+    "Le calcaire",
+    "La corne"
+   ],
+   "info": "La matière la plus dure du corps.",
+   "image": "/visuels/q/e-1f9b7.webp"
+  },
+  {
+   "q": "Quand la pupille s'agrandit-elle ?",
+   "bonne": "Dans le noir",
+   "fausses": [
+    "En plein soleil",
+    "Quand on dort",
+    "Quand on mange",
+    "Jamais"
+   ],
+   "info": "Pour laisser entrer plus de lumière.",
+   "image": "/visuels/q/e-1f441.webp",
+   "photo": "oeil"
   }
  ]
 }

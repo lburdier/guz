@@ -1,39 +1,875 @@
 {
-  "nom": "Finis la phrase",
-  "emoji": "🗣️",
-  "couleur": "#23B5A0",
-  "ordre": 41,
-  "description": "Les expressions de Mamie, à compléter.",
-  "ambiance": {"couleurs": ["#23B5A0", "#FFC93C"], "motif": "rayons"},
-  "questions": [
-    {"q": "Qui vole un œuf vole…", "variantes": ["On commence petit : « Qui vole un œuf vole… »"], "bonne": "Un bœuf", "fausses": ["Une poule", "Un fermier", "Une omelette", "Deux œufs", "Le panier"], "image": "/visuels/q/proverbes-01.webp"},
-    {"q": "L'habit ne fait pas…", "variantes": ["Ne juge pas trop vite : « L'habit ne fait pas… »"], "bonne": "Le moine", "fausses": ["Le roi", "Le client", "Le voisin", "Le printemps", "La mode"], "image": "/visuels/q/proverbes-02.webp"},
-    {"q": "Il ne faut pas vendre la peau de l'ours avant de…", "variantes": ["Pas trop vite ! « Il ne faut pas vendre la peau de l'ours avant de… »"], "bonne": "L'avoir tué", "fausses": ["L'avoir vu", "L'avoir lavé", "L'avoir pesé", "L'avoir réveillé", "Lui demander"], "image": "/visuels/q/proverbes-03.webp"},
-    {"q": "Tant va la cruche à l'eau…", "variantes": ["À force d'insister : « Tant va la cruche à l'eau… »"], "bonne": "Qu'à la fin elle se casse", "fausses": ["Qu'elle est pleine", "Qu'elle apprend à nager", "Qu'on a soif", "Qu'il pleut", "Qu'elle rouille"], "image": "/visuels/q/proverbes-04.webp"},
-    {"q": "Petit à petit, l'oiseau…", "variantes": ["Un peu de patience : « Petit à petit, l'oiseau… »"], "bonne": "Fait son nid", "fausses": ["Prend l'avion", "Devient grand", "Mange le chat", "Perd ses plumes", "Change d'avis"], "image": "/visuels/q/proverbes-05.webp"},
-    {"q": "Quand le chat n'est pas là…", "variantes": ["Le prof est sorti : « Quand le chat n'est pas là… »"], "bonne": "Les souris dansent", "fausses": ["Le chien dort", "On ferme la porte", "Le lait déborde", "Les oiseaux chantent", "Il est ailleurs"], "image": "/visuels/q/proverbes-06.webp"},
-    {"q": "Pierre qui roule…", "variantes": ["Lui, il ne tient pas en place : « Pierre qui roule… »"], "bonne": "N'amasse pas mousse", "fausses": ["Fait des étincelles", "Va loin", "Freine tard", "Finit à l'eau", "Perd son permis"], "image": "/visuels/q/proverbes-07.webp"},
-    {"q": "Après la pluie…", "variantes": ["Courage : « Après la pluie… »"], "bonne": "Le beau temps", "fausses": ["L'inondation", "Les escargots", "La boue", "Le parapluie", "La rentrée"], "image": "/visuels/q/proverbes-08.webp"},
-    {"q": "L'appétit vient…", "variantes": ["Encore une part ? « L'appétit vient… »"], "bonne": "En mangeant", "fausses": ["En dormant", "À midi", "Sans prévenir", "Du frigo", "De loin"], "image": "/visuels/q/proverbes-09.webp"},
-    {"q": "Avoir un chat dans la gorge, c'est être…", "variantes": ["« Hum, hum… pardon, j'ai un chat dans la gorge. » Il est…"], "bonne": "Enroué", "fausses": ["Allergique", "Affamé", "Amoureux", "Vexé", "Pressé"], "image": "/visuels/q/proverbes-10.webp"},
-    {"q": "On lui a posé un lapin. Ça veut dire qu'on…", "variantes": ["Une heure sous la pluie, et personne : on lui a posé un lapin, donc on…"], "bonne": "N'est pas venu", "fausses": ["Lui a offert un animal", "L'a invité au resto", "Lui a fait peur", "L'a coiffé", "Lui a menti sur son âge"], "image": "/visuels/q/proverbes-11.webp"},
-    {"q": "« Tombé dans les pommes », ça veut dire…", "variantes": ["Il a vu une piqûre et il est tombé dans les pommes. Il s'est…"], "bonne": "Évanoui", "fausses": ["Endormi au verger", "Mis au régime", "Énervé", "Perdu", "Marié"], "image": "/visuels/q/proverbes-12.webp"},
-    {"q": "Il pleut des…", "variantes": ["Pas la peine de sortir : « Il pleut des… »"], "bonne": "Cordes", "fausses": ["Clous", "Seaux", "Grenouilles", "Casseroles", "Perles"], "image": "/visuels/q/proverbes-13.webp"},
-    {"q": "Donner sa langue au…", "variantes": ["Tu ne trouves pas la réponse ? « Tu donnes ta langue au… »"], "bonne": "Chat", "fausses": ["Chien", "Loup", "Voisin", "Perroquet", "Dentiste"], "image": "/visuels/q/proverbes-14.webp"},
-    {"q": "Avoir le cafard, c'est être…", "variantes": ["Dimanche soir, il pleut, il a le cafard. Il est…"], "bonne": "Triste", "fausses": ["Riche", "Malade", "Content", "En retard", "Curieux"], "image": "/visuels/q/proverbes-15.webp"},
-    {"q": "Quand il met son grain de sel, il…", "variantes": ["Personne ne lui a rien demandé, mais il met son grain de sel. Il…"], "bonne": "Donne son avis", "fausses": ["Cuisine mal", "Rembourse", "Pleure", "Part en courant", "Range la cuisine"], "image": "/visuels/q/proverbes-16.webp"},
-    {"q": "« Les carottes sont cuites », ça veut dire…", "variantes": ["5 à 0 à la 80e minute : « Les carottes sont cuites. » Donc…"], "bonne": "C'est fini, trop tard", "fausses": ["C'est l'heure de manger", "C'est très facile", "C'est trop chaud", "C'est réussi", "C'est gratuit"], "image": "/visuels/q/proverbes-17.webp"},
-    {"q": "Avoir un poil dans la main, c'est être…", "variantes": ["Il a un sacré poil dans la main : il est…"], "bonne": "Paresseux", "fausses": ["Adroit", "Généreux", "Maladroit", "Sale", "Bricoleur"], "image": "/visuels/q/proverbes-18.webp"},
-    {"q": "Chercher midi à…", "variantes": ["Ne te complique pas la vie : « Tu cherches midi à… »"], "bonne": "Quatorze heures", "fausses": ["Minuit", "Marseille", "La montre", "Onze heures", "Sa porte"], "image": "/visuels/q/proverbes-19.webp"},
-    {"q": "Rira bien…", "variantes": ["On verra à la fin : « Rira bien… »"], "bonne": "Qui rira le dernier", "fausses": ["Qui rira le premier", "Qui paiera", "Qui aura des dents", "Qui se tait", "Qui rira tout seul"], "image": "/visuels/q/proverbes-20.webp"},
-    {"q": "Qui va à la chasse…", "variantes": ["Il s'est levé du canapé, dommage : « Qui va à la chasse… »"], "bonne": "Perd sa place", "fausses": ["Trouve un lapin", "Rentre tard", "Mange bien", "Se mouille", "Prend froid"], "image": "/visuels/q/proverbes-21.webp"},
-    {"q": "Mieux vaut tard…", "variantes": ["Tu arrives au dessert : « Mieux vaut tard… »"], "bonne": "Que jamais", "fausses": ["Que tôt", "Que mal", "Qu'en avance", "Que demain", "Que rien"], "image": "/visuels/q/proverbes-22.webp"},
-    {"q": "Coûter les yeux de la…", "variantes": ["C'est hors de prix : « Ça coûte les yeux de la… »"], "bonne": "Tête", "fausses": ["Banque", "Reine", "Voisine", "Poupée", "Lune"], "image": "/visuels/q/proverbes-23.webp"},
-    {"q": "Se lever du pied…", "variantes": ["De mauvaise humeur dès 7 h : « Il s'est levé du pied… »"], "bonne": "Gauche", "fausses": ["Droit", "De nez", "De table", "Froid", "Marin"], "image": "/visuels/q/proverbes-24.webp"},
-    {"q": "Noyer le…", "variantes": ["Il parle d'autre chose pour ne pas répondre : « Il noie le… »"], "bonne": "Poisson", "fausses": ["Chat", "Capitaine", "Chagrin", "Pastis", "Moteur"], "image": "/visuels/q/proverbes-25.webp"},
-    {"q": "Raconter des…", "variantes": ["Ne le crois pas : « Il raconte des… »"], "bonne": "Salades", "fausses": ["Tomates", "Carottes", "Fromages", "Bananes", "Navets"], "image": "/visuels/q/proverbes-26.webp"},
-    {"q": "Avec la main verte, on est doué pour…", "variantes": ["Chez elle, même les cactus fleurissent. Elle a la main verte, donc elle est douée pour…"], "bonne": "Jardiner", "fausses": ["Peindre", "Tricher", "Cuisiner", "Bricoler", "Compter"], "image": "/visuels/q/proverbes-27.webp"},
-    {"q": "Mettre la charrue avant…", "variantes": ["Tu vas trop vite : « Tu mets la charrue avant… »"], "bonne": "Les bœufs", "fausses": ["Les chevaux", "Le tracteur", "La récolte", "Le champ", "Les poules"], "image": "/visuels/q/proverbes-28.webp"},
-    {"q": "C'est l'hôpital qui se moque de…", "variantes": ["« Regarde qui parle ! C'est l'hôpital qui se moque de… »"], "bonne": "La Charité", "fausses": ["La clinique", "L'infirmière", "La pharmacie", "L'école", "La santé"], "image": "/visuels/q/proverbes-29.webp"}
-  ]
+ "nom": "Finis la phrase",
+ "emoji": "🗣️",
+ "couleur": "#23B5A0",
+ "ordre": 41,
+ "description": "Les expressions de Mamie, à compléter.",
+ "ambiance": {
+  "couleurs": [
+   "#23B5A0",
+   "#FFC93C"
+  ],
+  "motif": "rayons"
+ },
+ "pourTous": true,
+ "questions": [
+  {
+   "q": "Qui vole un œuf vole…",
+   "variantes": [
+    "On commence petit : « Qui vole un œuf vole… »"
+   ],
+   "bonne": "Un bœuf",
+   "fausses": [
+    "Une poule",
+    "Un fermier",
+    "Une omelette",
+    "Deux œufs",
+    "Le panier"
+   ],
+   "image": "/visuels/q/proverbes-01.webp"
+  },
+  {
+   "q": "L'habit ne fait pas…",
+   "variantes": [
+    "Ne juge pas trop vite : « L'habit ne fait pas… »"
+   ],
+   "bonne": "Le moine",
+   "fausses": [
+    "Le roi",
+    "Le client",
+    "Le voisin",
+    "Le printemps",
+    "La mode"
+   ],
+   "image": "/visuels/q/proverbes-02.webp"
+  },
+  {
+   "q": "Il ne faut pas vendre la peau de l'ours avant de…",
+   "variantes": [
+    "Pas trop vite ! « Il ne faut pas vendre la peau de l'ours avant de… »"
+   ],
+   "bonne": "L'avoir tué",
+   "fausses": [
+    "L'avoir vu",
+    "L'avoir lavé",
+    "L'avoir pesé",
+    "L'avoir réveillé",
+    "Lui demander"
+   ],
+   "image": "/visuels/q/proverbes-03.webp"
+  },
+  {
+   "q": "Tant va la cruche à l'eau…",
+   "variantes": [
+    "À force d'insister : « Tant va la cruche à l'eau… »"
+   ],
+   "bonne": "Qu'à la fin elle se casse",
+   "fausses": [
+    "Qu'elle est pleine",
+    "Qu'elle apprend à nager",
+    "Qu'on a soif",
+    "Qu'il pleut",
+    "Qu'elle rouille"
+   ],
+   "image": "/visuels/q/proverbes-04.webp"
+  },
+  {
+   "q": "Petit à petit, l'oiseau…",
+   "variantes": [
+    "Un peu de patience : « Petit à petit, l'oiseau… »"
+   ],
+   "bonne": "Fait son nid",
+   "fausses": [
+    "Prend l'avion",
+    "Devient grand",
+    "Mange le chat",
+    "Perd ses plumes",
+    "Change d'avis"
+   ],
+   "image": "/visuels/q/proverbes-05.webp"
+  },
+  {
+   "q": "Quand le chat n'est pas là…",
+   "variantes": [
+    "Le prof est sorti : « Quand le chat n'est pas là… »"
+   ],
+   "bonne": "Les souris dansent",
+   "fausses": [
+    "Le chien dort",
+    "On ferme la porte",
+    "Le lait déborde",
+    "Les oiseaux chantent",
+    "Il est ailleurs"
+   ],
+   "image": "/visuels/q/proverbes-06.webp"
+  },
+  {
+   "q": "Pierre qui roule…",
+   "variantes": [
+    "Lui, il ne tient pas en place : « Pierre qui roule… »"
+   ],
+   "bonne": "N'amasse pas mousse",
+   "fausses": [
+    "Fait des étincelles",
+    "Va loin",
+    "Freine tard",
+    "Finit à l'eau",
+    "Perd son permis"
+   ],
+   "image": "/visuels/q/proverbes-07.webp"
+  },
+  {
+   "q": "Après la pluie…",
+   "variantes": [
+    "Courage : « Après la pluie… »"
+   ],
+   "bonne": "Le beau temps",
+   "fausses": [
+    "L'inondation",
+    "Les escargots",
+    "La boue",
+    "Le parapluie",
+    "La rentrée"
+   ],
+   "image": "/visuels/q/proverbes-08.webp"
+  },
+  {
+   "q": "L'appétit vient…",
+   "variantes": [
+    "Encore une part ? « L'appétit vient… »"
+   ],
+   "bonne": "En mangeant",
+   "fausses": [
+    "En dormant",
+    "À midi",
+    "Sans prévenir",
+    "Du frigo",
+    "De loin"
+   ],
+   "image": "/visuels/q/proverbes-09.webp"
+  },
+  {
+   "q": "Avoir un chat dans la gorge, c'est être…",
+   "variantes": [
+    "« Hum, hum… pardon, j'ai un chat dans la gorge. » Il est…"
+   ],
+   "bonne": "Enroué",
+   "fausses": [
+    "Allergique",
+    "Affamé",
+    "Amoureux",
+    "Vexé",
+    "Pressé"
+   ],
+   "image": "/visuels/q/proverbes-10.webp"
+  },
+  {
+   "q": "On lui a posé un lapin. Ça veut dire qu'on…",
+   "variantes": [
+    "Une heure sous la pluie, et personne : on lui a posé un lapin, donc on…"
+   ],
+   "bonne": "N'est pas venu",
+   "fausses": [
+    "Lui a offert un animal",
+    "L'a invité au resto",
+    "Lui a fait peur",
+    "L'a coiffé",
+    "Lui a menti sur son âge"
+   ],
+   "image": "/visuels/q/proverbes-11.webp"
+  },
+  {
+   "q": "« Tombé dans les pommes », ça veut dire…",
+   "variantes": [
+    "Il a vu une piqûre et il est tombé dans les pommes. Il s'est…"
+   ],
+   "bonne": "Évanoui",
+   "fausses": [
+    "Endormi au verger",
+    "Mis au régime",
+    "Énervé",
+    "Perdu",
+    "Marié"
+   ],
+   "image": "/visuels/q/proverbes-12.webp"
+  },
+  {
+   "q": "Il pleut des…",
+   "variantes": [
+    "Pas la peine de sortir : « Il pleut des… »"
+   ],
+   "bonne": "Cordes",
+   "fausses": [
+    "Clous",
+    "Seaux",
+    "Grenouilles",
+    "Casseroles",
+    "Perles"
+   ],
+   "image": "/visuels/q/proverbes-13.webp"
+  },
+  {
+   "q": "Donner sa langue au…",
+   "variantes": [
+    "Tu ne trouves pas la réponse ? « Tu donnes ta langue au… »"
+   ],
+   "bonne": "Chat",
+   "fausses": [
+    "Chien",
+    "Loup",
+    "Voisin",
+    "Perroquet",
+    "Dentiste"
+   ],
+   "image": "/visuels/q/proverbes-14.webp"
+  },
+  {
+   "q": "Avoir le cafard, c'est être…",
+   "variantes": [
+    "Dimanche soir, il pleut, il a le cafard. Il est…"
+   ],
+   "bonne": "Triste",
+   "fausses": [
+    "Riche",
+    "Malade",
+    "Content",
+    "En retard",
+    "Curieux"
+   ],
+   "image": "/visuels/q/proverbes-15.webp"
+  },
+  {
+   "q": "Quand il met son grain de sel, il…",
+   "variantes": [
+    "Personne ne lui a rien demandé, mais il met son grain de sel. Il…"
+   ],
+   "bonne": "Donne son avis",
+   "fausses": [
+    "Cuisine mal",
+    "Rembourse",
+    "Pleure",
+    "Part en courant",
+    "Range la cuisine"
+   ],
+   "image": "/visuels/q/proverbes-16.webp"
+  },
+  {
+   "q": "« Les carottes sont cuites », ça veut dire…",
+   "variantes": [
+    "5 à 0 à la 80e minute : « Les carottes sont cuites. » Donc…"
+   ],
+   "bonne": "C'est fini, trop tard",
+   "fausses": [
+    "C'est l'heure de manger",
+    "C'est très facile",
+    "C'est trop chaud",
+    "C'est réussi",
+    "C'est gratuit"
+   ],
+   "image": "/visuels/q/proverbes-17.webp"
+  },
+  {
+   "q": "Avoir un poil dans la main, c'est être…",
+   "variantes": [
+    "Il a un sacré poil dans la main : il est…"
+   ],
+   "bonne": "Paresseux",
+   "fausses": [
+    "Adroit",
+    "Généreux",
+    "Maladroit",
+    "Sale",
+    "Bricoleur"
+   ],
+   "image": "/visuels/q/proverbes-18.webp"
+  },
+  {
+   "q": "Chercher midi à…",
+   "variantes": [
+    "Ne te complique pas la vie : « Tu cherches midi à… »"
+   ],
+   "bonne": "Quatorze heures",
+   "fausses": [
+    "Minuit",
+    "Marseille",
+    "La montre",
+    "Onze heures",
+    "Sa porte"
+   ],
+   "image": "/visuels/q/proverbes-19.webp"
+  },
+  {
+   "q": "Rira bien…",
+   "variantes": [
+    "On verra à la fin : « Rira bien… »"
+   ],
+   "bonne": "Qui rira le dernier",
+   "fausses": [
+    "Qui rira le premier",
+    "Qui paiera",
+    "Qui aura des dents",
+    "Qui se tait",
+    "Qui rira tout seul"
+   ],
+   "image": "/visuels/q/proverbes-20.webp"
+  },
+  {
+   "q": "Qui va à la chasse…",
+   "variantes": [
+    "Il s'est levé du canapé, dommage : « Qui va à la chasse… »"
+   ],
+   "bonne": "Perd sa place",
+   "fausses": [
+    "Trouve un lapin",
+    "Rentre tard",
+    "Mange bien",
+    "Se mouille",
+    "Prend froid"
+   ],
+   "image": "/visuels/q/proverbes-21.webp"
+  },
+  {
+   "q": "Mieux vaut tard…",
+   "variantes": [
+    "Tu arrives au dessert : « Mieux vaut tard… »"
+   ],
+   "bonne": "Que jamais",
+   "fausses": [
+    "Que tôt",
+    "Que mal",
+    "Qu'en avance",
+    "Que demain",
+    "Que rien"
+   ],
+   "image": "/visuels/q/proverbes-22.webp"
+  },
+  {
+   "q": "Coûter les yeux de la…",
+   "variantes": [
+    "C'est hors de prix : « Ça coûte les yeux de la… »"
+   ],
+   "bonne": "Tête",
+   "fausses": [
+    "Banque",
+    "Reine",
+    "Voisine",
+    "Poupée",
+    "Lune"
+   ],
+   "image": "/visuels/q/proverbes-23.webp"
+  },
+  {
+   "q": "Se lever du pied…",
+   "variantes": [
+    "De mauvaise humeur dès 7 h : « Il s'est levé du pied… »"
+   ],
+   "bonne": "Gauche",
+   "fausses": [
+    "Droit",
+    "De nez",
+    "De table",
+    "Froid",
+    "Marin"
+   ],
+   "image": "/visuels/q/proverbes-24.webp"
+  },
+  {
+   "q": "Noyer le…",
+   "variantes": [
+    "Il parle d'autre chose pour ne pas répondre : « Il noie le… »"
+   ],
+   "bonne": "Poisson",
+   "fausses": [
+    "Chat",
+    "Capitaine",
+    "Chagrin",
+    "Pastis",
+    "Moteur"
+   ],
+   "image": "/visuels/q/proverbes-25.webp"
+  },
+  {
+   "q": "Raconter des…",
+   "variantes": [
+    "Ne le crois pas : « Il raconte des… »"
+   ],
+   "bonne": "Salades",
+   "fausses": [
+    "Tomates",
+    "Carottes",
+    "Fromages",
+    "Bananes",
+    "Navets"
+   ],
+   "image": "/visuels/q/proverbes-26.webp"
+  },
+  {
+   "q": "Avec la main verte, on est doué pour…",
+   "variantes": [
+    "Chez elle, même les cactus fleurissent. Elle a la main verte, donc elle est douée pour…"
+   ],
+   "bonne": "Jardiner",
+   "fausses": [
+    "Peindre",
+    "Tricher",
+    "Cuisiner",
+    "Bricoler",
+    "Compter"
+   ],
+   "image": "/visuels/q/proverbes-27.webp"
+  },
+  {
+   "q": "Mettre la charrue avant…",
+   "variantes": [
+    "Tu vas trop vite : « Tu mets la charrue avant… »"
+   ],
+   "bonne": "Les bœufs",
+   "fausses": [
+    "Les chevaux",
+    "Le tracteur",
+    "La récolte",
+    "Le champ",
+    "Les poules"
+   ],
+   "image": "/visuels/q/proverbes-28.webp"
+  },
+  {
+   "q": "C'est l'hôpital qui se moque de…",
+   "variantes": [
+    "« Regarde qui parle ! C'est l'hôpital qui se moque de… »"
+   ],
+   "bonne": "La Charité",
+   "fausses": [
+    "La clinique",
+    "L'infirmière",
+    "La pharmacie",
+    "L'école",
+    "La santé"
+   ],
+   "image": "/visuels/q/proverbes-29.webp"
+  },
+  {
+   "q": "Chat échaudé…",
+   "bonne": "Craint l'eau froide",
+   "fausses": [
+    "Ne dort que d'un œil",
+    "Mange deux fois",
+    "Revient toujours",
+    "Sort ses griffes"
+   ],
+   "info": "Une fois brûlé, on se méfie de tout.",
+   "image": "/visuels/q/e-1f431.webp"
+  },
+  {
+   "q": "Les bons comptes font…",
+   "bonne": "Les bons amis",
+   "fausses": [
+    "Les bons repas",
+    "Les riches",
+    "Les longues nuits",
+    "Les bons voisins"
+   ],
+   "info": "Alors, qui doit encore cinq euros à qui ?",
+   "image": "/visuels/q/e-1f9ee.webp"
+  },
+  {
+   "q": "Il n'y a pas de fumée…",
+   "bonne": "Sans feu",
+   "fausses": [
+    "Sans cheminée",
+    "Sans barbecue",
+    "Sans pompier",
+    "Sans mystère"
+   ],
+   "info": "Une rumeur a souvent un petit fond de vrai.",
+   "image": "/visuels/q/e-1f4a8.webp"
+  },
+  {
+   "q": "Un tiens vaut mieux que…",
+   "bonne": "Deux tu l'auras",
+   "fausses": [
+    "Trois peut-être",
+    "Cent promesses",
+    "Un autre demain",
+    "Dix je t'aime"
+   ],
+   "info": "Ce qu'on a déjà, on l'a.",
+   "image": "/visuels/q/e-1f932.webp"
+  },
+  {
+   "q": "L'argent ne fait pas…",
+   "bonne": "Le bonheur",
+   "fausses": [
+    "Le moine",
+    "Le printemps",
+    "Les amis",
+    "Le voyage"
+   ],
+   "info": "Mais il paie la pizza.",
+   "image": "/visuels/q/e-1f4b0.webp"
+  },
+  {
+   "q": "La nuit porte…",
+   "bonne": "Conseil",
+   "fausses": [
+    "Malheur",
+    "Un pyjama",
+    "La lune",
+    "Ses secrets"
+   ],
+   "info": "On décide mieux après avoir dormi.",
+   "image": "/visuels/q/e-1f319.webp"
+  },
+  {
+   "q": "Chose promise…",
+   "bonne": "Chose due",
+   "fausses": [
+    "Chose oubliée",
+    "Chose prise",
+    "Chose finie",
+    "Chose rêvée"
+   ],
+   "info": "Et tout le monde a entendu.",
+   "image": "/visuels/q/e-1f91d.webp"
+  },
+  {
+   "q": "Jamais deux…",
+   "bonne": "Sans trois",
+   "fausses": [
+    "Sans un",
+    "Sans raison",
+    "Dans la même journée",
+    "Au même endroit"
+   ],
+   "info": "La première fois, c'est un hasard.",
+   "image": "/visuels/q/e-270c.webp"
+  },
+  {
+   "q": "Loin des yeux…",
+   "bonne": "Loin du cœur",
+   "fausses": [
+    "Près du nez",
+    "Loin des mains",
+    "Près du cœur",
+    "Loin des oreilles"
+   ],
+   "info": "Alors, appelle ta grand-mère.",
+   "image": "/visuels/q/e-1f440.webp"
+  },
+  {
+   "q": "C'est en forgeant qu'on…",
+   "bonne": "Devient forgeron",
+   "fausses": [
+    "Se brûle les doigts",
+    "Gagne sa vie",
+    "Fait du bruit",
+    "Apprend la patience"
+   ],
+   "info": "Il faut s'entraîner, quoi.",
+   "image": "/visuels/q/e-1f528.webp"
+  },
+  {
+   "q": "Quand on parle du loup…",
+   "bonne": "On en voit la queue",
+   "fausses": [
+    "Il a faim",
+    "Il se cache",
+    "Les moutons dorment",
+    "On ferme la porte"
+   ],
+   "info": "Et justement, il sonne à la porte.",
+   "image": "/visuels/q/e-1f43a.webp"
+  },
+  {
+   "q": "À cheval donné, on ne regarde pas…",
+   "bonne": "Les dents",
+   "fausses": [
+    "La selle",
+    "L'âge",
+    "Les sabots",
+    "La crinière"
+   ],
+   "info": "On ne critique pas un cadeau.",
+   "image": "/visuels/q/e-1f434.webp",
+   "photo": "cheval"
+  },
+  {
+   "q": "L'union fait…",
+   "bonne": "La force",
+   "fausses": [
+    "La fête",
+    "Le bonheur",
+    "La paix",
+    "Les petits ruisseaux"
+   ],
+   "info": "C'est aussi la devise de la Belgique.",
+   "image": "/visuels/q/e-1f465.webp"
+  },
+  {
+   "q": "Il faut battre le fer…",
+   "bonne": "Pendant qu'il est chaud",
+   "fausses": [
+    "Avec un marteau",
+    "Avant le dîner",
+    "Jusqu'au soir",
+    "Sans se presser"
+   ],
+   "info": "On agit tant que c'est le bon moment.",
+   "image": "/visuels/q/e-2692.webp"
+  },
+  {
+   "q": "La parole est d'argent, et le silence est…",
+   "bonne": "D'or",
+   "fausses": [
+    "De plomb",
+    "De marbre",
+    "De bronze",
+    "De glace"
+   ],
+   "info": "Guz n'a jamais compris ce proverbe.",
+   "image": "/visuels/q/e-1f92b.webp"
+  },
+  {
+   "q": "Une hirondelle ne fait pas…",
+   "bonne": "Le printemps",
+   "fausses": [
+    "Son nid",
+    "Le beau temps",
+    "L'été indien",
+    "La pluie"
+   ],
+   "info": "Un seul signe ne suffit pas.",
+   "image": "/visuels/q/e-1f426.webp"
+  },
+  {
+   "q": "Tel père…",
+   "bonne": "Tel fils",
+   "fausses": [
+    "Telle mère",
+    "Tel chien",
+    "Tel nez",
+    "Telle maison"
+   ],
+   "info": "Ça se vérifie surtout à table.",
+   "image": "/visuels/q/e-1f468-200d-1f466.webp"
+  },
+  {
+   "q": "On ne peut pas avoir le beurre et…",
+   "bonne": "L'argent du beurre",
+   "fausses": [
+    "La confiture",
+    "La crémière",
+    "Le pain",
+    "La vache"
+   ],
+   "info": "Il faut choisir.",
+   "image": "/visuels/q/e-1f9c8.webp"
+  },
+  {
+   "q": "Au royaume des aveugles…",
+   "bonne": "Les borgnes sont rois",
+   "fausses": [
+    "Il fait toujours nuit",
+    "Les chiens commandent",
+    "On n'a pas de miroir",
+    "Les sourds sont princes"
+   ],
+   "info": "Un seul œil, et déjà le patron.",
+   "image": "/visuels/q/e-1f576.webp"
+  },
+  {
+   "q": "Avoir les dents longues, c'est être…",
+   "bonne": "Ambitieux",
+   "fausses": [
+    "Affamé",
+    "Vieux",
+    "Menteur",
+    "Vampire"
+   ],
+   "info": "Et pas besoin d'appareil dentaire.",
+   "image": "/visuels/q/e-1f9b7.webp"
+  },
+  {
+   "q": "Avoir un cœur d'artichaut, c'est…",
+   "bonne": "Tomber amoureux tout le temps",
+   "fausses": [
+    "Être très gentil",
+    "Aimer les légumes",
+    "Être malade",
+    "Ne rien ressentir"
+   ],
+   "info": "Une feuille pour tout le monde.",
+   "image": "/visuels/q/e-1f49a.webp",
+   "photo": "artichaut"
+  },
+  {
+   "q": "« Prendre la mouche », c'est…",
+   "bonne": "Se vexer",
+   "fausses": [
+    "Attraper un rhume",
+    "Partir vite",
+    "Pêcher",
+    "Avoir de la chance"
+   ],
+   "info": "Souvent pour pas grand-chose.",
+   "image": "/visuels/q/e-1fab0.webp"
+  },
+  {
+   "q": "Avoir la langue bien pendue, c'est…",
+   "bonne": "Parler beaucoup",
+   "fausses": [
+    "Être assoiffé",
+    "Tirer la langue",
+    "Parler anglais",
+    "Zozoter"
+   ],
+   "info": "On en connaît tous un. Ou une.",
+   "image": "/visuels/q/e-1f445.webp"
+  },
+  {
+   "q": "« Tirer les vers du nez » à quelqu'un, c'est…",
+   "bonne": "Le faire parler",
+   "fausses": [
+    "Le moucher",
+    "Le soigner",
+    "Le faire rire",
+    "Le chatouiller"
+   ],
+   "info": "Et ça n'a rien de dégoûtant, finalement.",
+   "image": "/visuels/q/e-1fab1.webp"
+  },
+  {
+   "q": "On ne peut pas être au four et…",
+   "bonne": "Au moulin",
+   "fausses": [
+    "À la cuisine",
+    "Au lit",
+    "Au jardin",
+    "À la fenêtre"
+   ],
+   "info": "Deux endroits à la fois, c'est impossible.",
+   "image": "/visuels/q/e-1f525.webp"
+  },
+  {
+   "q": "« Passer une nuit blanche », c'est…",
+   "bonne": "Ne pas dormir",
+   "fausses": [
+    "Dormir dans la neige",
+    "Rêver de mariage",
+    "Dormir très bien",
+    "Regarder la lune"
+   ],
+   "info": "Et le lendemain, on est tout gris.",
+   "image": "/visuels/q/e-1f6cc.webp"
+  },
+  {
+   "q": "Avoir une araignée au plafond, c'est…",
+   "bonne": "Être un peu fou",
+   "fausses": [
+    "Avoir une maison sale",
+    "Avoir peur de tout",
+    "Être célibataire",
+    "Être distrait"
+   ],
+   "info": "Le plafond, c'est la tête.",
+   "image": "/visuels/q/e-1f577.webp"
+  },
+  {
+   "q": "« Se mettre sur son trente-et-un », c'est…",
+   "bonne": "Bien s'habiller",
+   "fausses": [
+    "Fêter le Nouvel An",
+    "Se coucher tard",
+    "Se mettre au régime",
+    "Faire le ménage"
+   ],
+   "info": "On n'est pas sûr de savoir d'où ça vient.",
+   "image": "/visuels/q/e-1f454.webp"
+  },
+  {
+   "q": "« Rouler quelqu'un dans la farine », c'est…",
+   "bonne": "Le tromper",
+   "fausses": [
+    "Le consoler",
+    "L'aider à cuisiner",
+    "Le faire tomber",
+    "Le déguiser"
+   ],
+   "info": "Comme un poisson, juste avant la poêle.",
+   "image": "/visuels/q/e-1f33e.webp"
+  },
+  {
+   "q": "Jeter l'argent par…",
+   "bonne": "Les fenêtres",
+   "fausses": [
+    "La porte",
+    "Terre",
+    "Habitude",
+    "Dessus l'épaule"
+   ],
+   "info": "Personne n'a jamais su sous laquelle attendre.",
+   "image": "/visuels/q/e-1f4b8.webp"
+  },
+  {
+   "q": "Faire d'une pierre…",
+   "bonne": "Deux coups",
+   "fausses": [
+    "Une maison",
+    "Un lit",
+    "Trois murs",
+    "Un oreiller"
+   ],
+   "info": "Deux résultats pour un seul effort.",
+   "image": "/visuels/q/e-1faa8.webp"
+  },
+  {
+   "q": "Ménager la chèvre et…",
+   "bonne": "Le chou",
+   "fausses": [
+    "Le loup",
+    "Le berger",
+    "Le fromage",
+    "La barrière"
+   ],
+   "info": "Ne fâcher personne. Bon courage.",
+   "image": "/visuels/q/e-1f410.webp"
+  },
+  {
+   "q": "Ne réveillez pas le chat…",
+   "bonne": "Qui dort",
+   "fausses": [
+    "Du voisin",
+    "Avant midi",
+    "Sans croquettes",
+    "Le dimanche"
+   ],
+   "info": "Laissons les vieilles histoires tranquilles.",
+   "image": "/visuels/q/e-1f408.webp"
+  },
+  {
+   "q": "Avoir du pain sur la planche, c'est…",
+   "bonne": "Avoir beaucoup de travail",
+   "fausses": [
+    "Être riche",
+    "Faire un pique-nique",
+    "Avoir bien mangé",
+    "Être boulanger"
+   ],
+   "info": "Au boulot.",
+   "image": "/visuels/q/e-1f35e.webp",
+   "photo": "pain"
+  },
+  {
+   "q": "« Mettre les pieds dans le plat », c'est…",
+   "bonne": "Dire ce qu'il ne fallait pas",
+   "fausses": [
+    "Mal se tenir à table",
+    "Cuisiner mal",
+    "Marcher vite",
+    "Se laver"
+   ],
+   "info": "Un grand classique des repas de famille.",
+   "image": "/visuels/q/e-1f9b6.webp"
+  }
+ ]
 }

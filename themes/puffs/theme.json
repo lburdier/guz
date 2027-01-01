@@ -1,27 +1,406 @@
 {
-  "nom": "Puffs : la face cachée",
-  "emoji": "💨",
-  "couleur": "#C77DFF",
-  "ordre": 45,
-  "description": "Ce que cachent les cigarettes électroniques jetables. Sources : ministère de la Santé.",
-  "questions": [
-    {"q": "Une « puff », c'est quoi exactement ?", "variantes": ["Petit tube coloré au goût bonbon : une puff, c'est…"], "bonne": "Une cigarette électronique jetable", "fausses": ["Un bonbon qui pétille", "Un inhalateur pour l'asthme", "Une chicha de poche rechargeable", "Un désodorisant", "Un briquet", "Un surligneur"], "image": "/visuels/q/puffs-01.webp"},
-    {"q": "Depuis quand la vente de puffs est-elle interdite en France ?", "variantes": ["En France, vendre des puffs est interdit depuis…"], "bonne": "Février 2025", "fausses": ["Janvier 2020", "Septembre 2022", "Elle est toujours autorisée", "Juillet 2018", "Mars 2015", "Décembre 2010"], "image": "/visuels/q/puffs-02.webp"},
-    {"q": "Quelle substance des puffs rend accro ?", "variantes": ["Dans une puff, ce qui crée la dépendance, c'est…"], "bonne": "La nicotine", "fausses": ["Le sucre", "La caféine", "Le menthol", "La vanille", "L'eau", "Le colorant"], "info": "Le ministère de la Santé la décrit comme « fortement addictive ».", "image": "/visuels/q/puffs-03.webp"},
-    {"q": "Pourquoi la nicotine est-elle plus risquée pour un ado que pour un adulte ?", "variantes": ["Chez un ado, la nicotine fait plus de dégâts parce que…"], "bonne": "Son cerveau est encore en plein développement", "fausses": ["Ses poumons sont plus petits", "Il respire plus vite", "Elle ne présente aucun risque pour un ado", "Il mange plus de bonbons", "Il dort moins", "Il court plus"], "info": "Elle peut nuire à l'attention et à l'apprentissage.", "image": "/visuels/q/puffs-04.webp"},
-    {"q": "Qu'y a-t-il dans la batterie d'une puff ?", "variantes": ["La batterie d'une puff contient un métal précieux pour l'industrie :"], "bonne": "Du lithium", "fausses": ["Du charbon", "De l'eau salée", "De l'huile", "De l'or", "Du plastique fondu", "Du sable"], "image": "/visuels/q/puffs-05.webp"},
-    {"q": "Quel taux de nicotine maximum la loi autorise-t-elle dans un produit de vapotage ?", "variantes": ["En France, un liquide à vapoter ne peut pas dépasser…"], "bonne": "20 mg par ml", "fausses": ["2 mg par ml", "200 mg par ml", "Il n'y a pas de limite", "50 mg par ml", "100 mg par ml", "1 g par ml"], "image": "/visuels/q/puffs-06.webp"},
-    {"q": "Qu'est-ce qui rend les puffs si attirantes pour les jeunes ?", "variantes": ["Pourquoi les puffs plaisent-elles autant aux ados ?"], "bonne": "Leurs couleurs vives et leurs goûts sucrés", "fausses": ["Elles sont remboursées", "Elles se vendent en pharmacie", "Elles rendent plus fort en sport", "Elles aident à réviser", "Elles rechargent le téléphone", "Elles sont recommandées par l'école"], "image": "/visuels/q/puffs-07.webp"},
-    {"q": "Ce qu'on inhale avec une puff, c'est…", "variantes": ["Le « nuage » d'une puff, en vrai, c'est…"], "bonne": "Un aérosol qui peut contenir nicotine et substances toxiques", "fausses": ["De la simple vapeur d'eau", "De l'oxygène parfumé", "De l'air chaud, rien de plus", "Du sucre glace", "Du parfum pour la maison", "De la brume de mer"], "image": "/visuels/q/puffs-08.webp"},
-    {"q": "Pourquoi les puffs posent-elles aussi un problème pour la planète ?", "variantes": ["Une fois vide, la puff devient un problème parce que…"], "bonne": "Jetables, elles laissent plastique, métaux et lithium", "fausses": ["Elles consomment trop d'eau", "Elles font trop de bruit", "Elles attirent les moustiques", "Elles réchauffent les océans", "Elles éblouissent les oiseaux", "Elles sont trop lourdes"], "image": "/visuels/q/puffs-09.webp"},
-    {"q": "En anglais, « puff » veut dire…", "variantes": ["Le mot « puff » vient de l'anglais. Il signifie…"], "bonne": "Une bouffée", "fausses": ["Un nuage", "Un pétard", "Un bisou", "Un coussin", "Un tuyau", "Un bonbon"], "image": "/visuels/q/puffs-10.webp"},
-    {"q": "À qui la vente de produits de vapotage est-elle interdite en France ?", "variantes": ["Un vendeur doit refuser de vendre une cigarette électronique…"], "bonne": "Aux mineurs", "fausses": ["Aux plus de 60 ans", "Aux conducteurs", "À personne", "Aux sportifs", "Aux touristes", "Aux gauchers"], "image": "/visuels/q/puffs-11.webp"},
-    {"q": "D'après le ministère de la Santé, vapoter peut mener vers…", "variantes": ["Pour un jeune, commencer par la puff peut conduire vers…"], "bonne": "Le tabac", "fausses": ["Un meilleur sommeil", "De meilleures notes", "Un meilleur souffle", "Une carrière de chanteur", "Une peau parfaite", "Le marathon"], "image": "/visuels/q/puffs-12.webp"},
-    {"q": "Que sait-on des effets du vapotage à long terme ?", "variantes": ["Vapoter pendant trente ans, ça fait quoi ?"], "bonne": "Ils ne sont pas encore pleinement connus", "fausses": ["Il n'y en a aucun, c'est prouvé", "Ils disparaissent en une semaine", "Ils ne concernent que les fumeurs", "Ils rendent plus fort", "Ils sont tous bons", "Ils s'arrêtent à la majorité"], "image": "/visuels/q/puffs-13.webp"},
-    {"q": "Où ne faut-il surtout pas jeter une puff ?", "variantes": ["Puff vide à la main : quel est le pire endroit où la jeter ?"], "bonne": "Dans la poubelle ordinaire, sa batterie peut prendre feu", "fausses": ["Dans un bac de recyclage pour appareils électriques", "En déchetterie", "Dans un point de collecte de piles", "Chez un revendeur qui la reprend", "Dans une borne de tri d'appareils"], "image": "/visuels/q/puffs-14.webp"},
-    {"q": "Quel numéro gratuit aide à arrêter la nicotine en France ?", "variantes": ["Besoin d'un coup de main pour décrocher ? Tabac info service, c'est le…"], "bonne": "39 89", "fausses": ["112", "36 15", "118 218", "17", "30 20", "10 10"], "image": "/visuels/q/puffs-15.webp"},
-    {"q": "En combien de temps la nicotine inhalée atteint-elle le cerveau ?", "variantes": ["Une bouffée, et la nicotine arrive au cerveau en…"], "bonne": "Quelques secondes", "fausses": ["Une heure", "Une journée", "Dix minutes", "Une semaine", "Elle n'y arrive jamais", "Une nuit de sommeil"], "image": "/visuels/q/puffs-16.webp"},
-    {"q": "Un pote insiste pour que tu essaies sa puff. Le plus efficace ?", "variantes": ["On te tend une puff en soirée. Tu n'en veux pas. Tu…"], "bonne": "Dis non, sans avoir à te justifier", "fausses": ["Inventes un rendez-vous chez le roi", "Fais semblant de t'évanouir", "Prends une seule bouffée pour faire plaisir", "Achètes la tienne pour être tranquille", "Changes de pays", "Vapotes en cachette"], "image": "/visuels/q/puffs-17.webp"},
-    {"q": "Comment reconnaît-on une dépendance à la nicotine ?", "variantes": ["Laquelle de ces situations est un signe de dépendance ?"], "bonne": "On devient irritable dès qu'on n'en a plus", "fausses": ["On a envie de lire", "On court plus vite", "On dort comme un bébé", "On oublie complètement d'y penser", "On mémorise mieux ses cours", "On n'a jamais envie de recommencer"], "image": "/visuels/q/puffs-18.webp"}
-  ]
+ "nom": "Puffs : la face cachée",
+ "emoji": "💨",
+ "couleur": "#C77DFF",
+ "ordre": 45,
+ "description": "Ce que cachent les cigarettes électroniques jetables. Sources : ministère de la Santé.",
+ "questions": [
+  {
+   "q": "Une « puff », c'est quoi exactement ?",
+   "variantes": [
+    "Petit tube coloré au goût bonbon : une puff, c'est…"
+   ],
+   "bonne": "Une cigarette électronique jetable",
+   "fausses": [
+    "Un bonbon qui pétille",
+    "Un inhalateur pour l'asthme",
+    "Une chicha de poche rechargeable",
+    "Un désodorisant",
+    "Un briquet",
+    "Un surligneur"
+   ],
+   "image": "/visuels/q/puffs-01.webp"
+  },
+  {
+   "q": "Depuis quand la vente de puffs est-elle interdite en France ?",
+   "variantes": [
+    "En France, vendre des puffs est interdit depuis…"
+   ],
+   "bonne": "Février 2025",
+   "fausses": [
+    "Janvier 2020",
+    "Septembre 2022",
+    "Elle est toujours autorisée",
+    "Juillet 2018",
+    "Mars 2015",
+    "Décembre 2010"
+   ],
+   "image": "/visuels/q/puffs-02.webp"
+  },
+  {
+   "q": "Quelle substance des puffs rend accro ?",
+   "variantes": [
+    "Dans une puff, ce qui crée la dépendance, c'est…"
+   ],
+   "bonne": "La nicotine",
+   "fausses": [
+    "Le sucre",
+    "La caféine",
+    "Le menthol",
+    "La vanille",
+    "L'eau",
+    "Le colorant"
+   ],
+   "info": "Le ministère de la Santé la décrit comme « fortement addictive ».",
+   "image": "/visuels/q/puffs-03.webp"
+  },
+  {
+   "q": "Pourquoi la nicotine est-elle plus risquée pour un ado que pour un adulte ?",
+   "variantes": [
+    "Chez un ado, la nicotine fait plus de dégâts parce que…"
+   ],
+   "bonne": "Son cerveau est encore en plein développement",
+   "fausses": [
+    "Ses poumons sont plus petits",
+    "Il respire plus vite",
+    "Elle ne présente aucun risque pour un ado",
+    "Il mange plus de bonbons",
+    "Il dort moins",
+    "Il court plus"
+   ],
+   "info": "Elle peut nuire à l'attention et à l'apprentissage.",
+   "image": "/visuels/q/puffs-04.webp"
+  },
+  {
+   "q": "Qu'y a-t-il dans la batterie d'une puff ?",
+   "variantes": [
+    "La batterie d'une puff contient un métal précieux pour l'industrie :"
+   ],
+   "bonne": "Du lithium",
+   "fausses": [
+    "Du charbon",
+    "De l'eau salée",
+    "De l'huile",
+    "De l'or",
+    "Du plastique fondu",
+    "Du sable"
+   ],
+   "image": "/visuels/q/puffs-05.webp"
+  },
+  {
+   "q": "Quel taux de nicotine maximum la loi autorise-t-elle dans un produit de vapotage ?",
+   "variantes": [
+    "En France, un liquide à vapoter ne peut pas dépasser…"
+   ],
+   "bonne": "20 mg par ml",
+   "fausses": [
+    "2 mg par ml",
+    "200 mg par ml",
+    "Il n'y a pas de limite",
+    "50 mg par ml",
+    "100 mg par ml",
+    "1 g par ml"
+   ],
+   "image": "/visuels/q/puffs-06.webp"
+  },
+  {
+   "q": "Qu'est-ce qui rend les puffs si attirantes pour les jeunes ?",
+   "variantes": [
+    "Pourquoi les puffs plaisent-elles autant aux ados ?"
+   ],
+   "bonne": "Leurs couleurs vives et leurs goûts sucrés",
+   "fausses": [
+    "Elles sont remboursées",
+    "Elles se vendent en pharmacie",
+    "Elles rendent plus fort en sport",
+    "Elles aident à réviser",
+    "Elles rechargent le téléphone",
+    "Elles sont recommandées par l'école"
+   ],
+   "image": "/visuels/q/puffs-07.webp"
+  },
+  {
+   "q": "Ce qu'on inhale avec une puff, c'est…",
+   "variantes": [
+    "Le « nuage » d'une puff, en vrai, c'est…"
+   ],
+   "bonne": "Un aérosol qui peut contenir nicotine et substances toxiques",
+   "fausses": [
+    "De la simple vapeur d'eau",
+    "De l'oxygène parfumé",
+    "De l'air chaud, rien de plus",
+    "Du sucre glace",
+    "Du parfum pour la maison",
+    "De la brume de mer"
+   ],
+   "image": "/visuels/q/puffs-08.webp"
+  },
+  {
+   "q": "Pourquoi les puffs posent-elles aussi un problème pour la planète ?",
+   "variantes": [
+    "Une fois vide, la puff devient un problème parce que…"
+   ],
+   "bonne": "Jetables, elles laissent plastique, métaux et lithium",
+   "fausses": [
+    "Elles consomment trop d'eau",
+    "Elles font trop de bruit",
+    "Elles attirent les moustiques",
+    "Elles réchauffent les océans",
+    "Elles éblouissent les oiseaux",
+    "Elles sont trop lourdes"
+   ],
+   "image": "/visuels/q/puffs-09.webp"
+  },
+  {
+   "q": "En anglais, « puff » veut dire…",
+   "variantes": [
+    "Le mot « puff » vient de l'anglais. Il signifie…"
+   ],
+   "bonne": "Une bouffée",
+   "fausses": [
+    "Un nuage",
+    "Un pétard",
+    "Un bisou",
+    "Un coussin",
+    "Un tuyau",
+    "Un bonbon"
+   ],
+   "image": "/visuels/q/puffs-10.webp"
+  },
+  {
+   "q": "À qui la vente de produits de vapotage est-elle interdite en France ?",
+   "variantes": [
+    "Un vendeur doit refuser de vendre une cigarette électronique…"
+   ],
+   "bonne": "Aux mineurs",
+   "fausses": [
+    "Aux plus de 60 ans",
+    "Aux conducteurs",
+    "À personne",
+    "Aux sportifs",
+    "Aux touristes",
+    "Aux gauchers"
+   ],
+   "image": "/visuels/q/puffs-11.webp"
+  },
+  {
+   "q": "D'après le ministère de la Santé, vapoter peut mener vers…",
+   "variantes": [
+    "Pour un jeune, commencer par la puff peut conduire vers…"
+   ],
+   "bonne": "Le tabac",
+   "fausses": [
+    "Un meilleur sommeil",
+    "De meilleures notes",
+    "Un meilleur souffle",
+    "Une carrière de chanteur",
+    "Une peau parfaite",
+    "Le marathon"
+   ],
+   "image": "/visuels/q/puffs-12.webp"
+  },
+  {
+   "q": "Que sait-on des effets du vapotage à long terme ?",
+   "variantes": [
+    "Vapoter pendant trente ans, ça fait quoi ?"
+   ],
+   "bonne": "Ils ne sont pas encore pleinement connus",
+   "fausses": [
+    "Il n'y en a aucun, c'est prouvé",
+    "Ils disparaissent en une semaine",
+    "Ils ne concernent que les fumeurs",
+    "Ils rendent plus fort",
+    "Ils sont tous bons",
+    "Ils s'arrêtent à la majorité"
+   ],
+   "image": "/visuels/q/puffs-13.webp"
+  },
+  {
+   "q": "Où ne faut-il surtout pas jeter une puff ?",
+   "variantes": [
+    "Puff vide à la main : quel est le pire endroit où la jeter ?"
+   ],
+   "bonne": "Dans la poubelle ordinaire, sa batterie peut prendre feu",
+   "fausses": [
+    "Dans un bac de recyclage pour appareils électriques",
+    "En déchetterie",
+    "Dans un point de collecte de piles",
+    "Chez un revendeur qui la reprend",
+    "Dans une borne de tri d'appareils"
+   ],
+   "image": "/visuels/q/puffs-14.webp"
+  },
+  {
+   "q": "Quel numéro gratuit aide à arrêter la nicotine en France ?",
+   "variantes": [
+    "Besoin d'un coup de main pour décrocher ? Tabac info service, c'est le…"
+   ],
+   "bonne": "39 89",
+   "fausses": [
+    "112",
+    "36 15",
+    "118 218",
+    "17",
+    "30 20",
+    "10 10"
+   ],
+   "image": "/visuels/q/puffs-15.webp"
+  },
+  {
+   "q": "En combien de temps la nicotine inhalée atteint-elle le cerveau ?",
+   "variantes": [
+    "Une bouffée, et la nicotine arrive au cerveau en…"
+   ],
+   "bonne": "Quelques secondes",
+   "fausses": [
+    "Une heure",
+    "Une journée",
+    "Dix minutes",
+    "Une semaine",
+    "Elle n'y arrive jamais",
+    "Une nuit de sommeil"
+   ],
+   "image": "/visuels/q/puffs-16.webp"
+  },
+  {
+   "q": "Un pote insiste pour que tu essaies sa puff. Le plus efficace ?",
+   "variantes": [
+    "On te tend une puff en soirée. Tu n'en veux pas. Tu…"
+   ],
+   "bonne": "Dis non, sans avoir à te justifier",
+   "fausses": [
+    "Inventes un rendez-vous chez le roi",
+    "Fais semblant de t'évanouir",
+    "Prends une seule bouffée pour faire plaisir",
+    "Achètes la tienne pour être tranquille",
+    "Changes de pays",
+    "Vapotes en cachette"
+   ],
+   "image": "/visuels/q/puffs-17.webp"
+  },
+  {
+   "q": "Comment reconnaît-on une dépendance à la nicotine ?",
+   "variantes": [
+    "Laquelle de ces situations est un signe de dépendance ?"
+   ],
+   "bonne": "On devient irritable dès qu'on n'en a plus",
+   "fausses": [
+    "On a envie de lire",
+    "On court plus vite",
+    "On dort comme un bébé",
+    "On oublie complètement d'y penser",
+    "On mémorise mieux ses cours",
+    "On n'a jamais envie de recommencer"
+   ],
+   "image": "/visuels/q/puffs-18.webp"
+  },
+  {
+   "q": "Une forte envie de nicotine, ça passe au bout de…",
+   "bonne": "Trois à cinq minutes",
+   "fausses": [
+    "Deux heures",
+    "Une journée",
+    "Dix secondes",
+    "Une semaine"
+   ],
+   "info": "Alors on s'occupe les mains, et on attend.",
+   "image": "/visuels/q/e-23f3.webp"
+  },
+  {
+   "q": "Pour laisser passer une envie, on conseille de…",
+   "bonne": "Boire un verre d'eau et bouger",
+   "fausses": [
+    "Dormir douze heures",
+    "Manger très salé",
+    "Retenir sa respiration",
+    "Serrer les dents"
+   ],
+   "info": "Et d'en parler à quelqu'un.",
+   "image": "/visuels/q/e-1f4ad.webp"
+  },
+  {
+   "q": "Quel pays a interdit les puffs juste avant la France ?",
+   "bonne": "La Belgique",
+   "fausses": [
+    "L'Espagne",
+    "La Suisse",
+    "L'Italie",
+    "L'Allemagne"
+   ],
+   "info": "Le 1er janvier 2025.",
+   "image": "/visuels/q/o-fanion-eu.webp"
+  },
+  {
+   "q": "Faire de la publicité pour des cigarettes électroniques, en France, c'est…",
+   "bonne": "Interdit",
+   "fausses": [
+    "Autorisé le soir",
+    "Autorisé sur Internet",
+    "Obligatoire",
+    "Autorisé en été"
+   ],
+   "info": "Même déguisée, chez un influenceur.",
+   "image": "/visuels/q/e-1f4fa.webp"
+  },
+  {
+   "q": "Que fait la nicotine au cœur ?",
+   "bonne": "Elle le fait battre plus vite",
+   "fausses": [
+    "Elle le repose",
+    "Elle le muscle",
+    "Elle le refroidit",
+    "Rien du tout"
+   ],
+   "info": "Et la tension monte aussi.",
+   "image": "/visuels/q/e-2764.webp"
+  },
+  {
+   "q": "De quelle plante vient la nicotine ?",
+   "bonne": "Du tabac",
+   "fausses": [
+    "Du thé",
+    "De la menthe",
+    "Du café",
+    "Du houblon"
+   ],
+   "info": "La plante s'en sert contre les insectes.",
+   "image": "/visuels/q/e-1f331.webp"
+  },
+  {
+   "q": "Vapoter dans un lycée, c'est…",
+   "bonne": "Interdit",
+   "fausses": [
+    "Autorisé dans la cour",
+    "Autorisé aux toilettes",
+    "Autorisé pour les terminales",
+    "Autorisé à la cantine"
+   ],
+   "info": "Dedans comme dehors.",
+   "image": "/visuels/q/e-1f3eb.webp"
+  },
+  {
+   "q": "Une puff finie, on la rapporte…",
+   "bonne": "Dans un point de collecte",
+   "fausses": [
+    "Dans la forêt",
+    "Dans le bac à verre",
+    "Au jardin",
+    "Dans les toilettes"
+   ],
+   "info": "Au magasin, ou à la déchetterie.",
+   "image": "/visuels/q/e-267b.webp"
+  },
+  {
+   "q": "Quand un jeune arrête la nicotine, il retrouve…",
+   "bonne": "Son souffle",
+   "fausses": [
+    "Ses dents de lait",
+    "Un billet de cent euros",
+    "Dix centimètres",
+    "L'accent du Sud"
+   ],
+   "info": "Et ses sous, aussi.",
+   "image": "/visuels/q/e-1f32c.webp"
+  }
+ ]
 }

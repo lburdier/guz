@@ -53,7 +53,7 @@ npm start
 
 ## Une partie
 
-Le premier arrivé lance la partie depuis son téléphone : express (8 minutes), complète (25 minutes) ou marathon (45 minutes), ou à la carte, de 1 à 15 manches, sans les mini-jeux qu'on n'aime pas. L'émission s'ouvre sur l'entrée des candidats, chacun à sa façon : en soucoupe, en scooter ou en limousine rose. Guz présente, Ève explique les règles avant chaque manche. Celui qui choisit le thème fait défiler les affiches sur son téléphone, et la télé montre celle qu'il regarde.
+Chacun choisit son personnage et se dit prêt. Le premier arrivé lance la partie depuis son téléphone : express (8 minutes), complète (25 minutes) ou marathon (45 minutes), ou à la carte, de 1 à 15 manches, sans les mini-jeux qu'on n'aime pas. L'émission s'ouvre sur l'entrée des candidats, chacun à sa façon : en soucoupe, en scooter ou en limousine rose. Guz présente, et avant chaque nouvelle manche Ève montre à la télé un téléphone qui joue, pour que tout le monde voie le geste. À la fin, chacun repart avec son prix de la soirée. Celui qui choisit le thème fait défiler les affiches sur son téléphone, et la télé montre celle qu'il regarde.
 
 | | |
 |---|---|
@@ -63,7 +63,7 @@ Le premier arrivé lance la partie depuis son téléphone : express (8 minutes),
 | Manche | Principe |
 |---|---|
 | Le Chrono | Tout le monde répond. Plus on est rapide, plus on marque. |
-| La Roquette | Bonne réponse : on la renvoie sur qui on veut. Elle finit par exploser sur quelqu'un. |
+| La Roquette | Bonne réponse : on la renvoie sur qui on veut. Elle finit par exploser sur quelqu'un, et chacun n'a que deux vies. |
 | Les Tomates | Le premier qui buzze répond, puis choisit sa cible. |
 | Vrai ou Faux | Huit affirmations à la suite. |
 | L'Image mystère | Une image floue devient nette peu à peu. |
@@ -80,7 +80,7 @@ Le premier arrivé lance la partie depuis son téléphone : express (8 minutes),
 | Le Derby | Une course de canards : une patte, puis l'autre. |
 | Le Baratin | On invente une fausse réponse, puis on cherche la vraie. |
 | La Soucoupe | Dehors, on marque. Sous le rayon, on disparaît. |
-| La Battle | Les points deviennent de l'énergie. Le dernier debout gagne et ouvre un cadeau. |
+| La Battle | Les points deviennent de l'énergie, et chacun a une dernière chance. Le dernier debout gagne. |
 
 ## Regarder le plateau depuis sa place
 
@@ -92,10 +92,10 @@ Le plus simple reste un câble HDMI entre le PC et la télé. Par le wifi : inst
 
 ## Dans la boîte
 
-- 20 personnages, chacun avec sa voix, ses répliques et un atout à jouer une fois par partie. On peut aussi créer le sien sur le téléphone : il est en grand sur son podium, on le tourne et on s'en approche avec les doigts.
+- 20 personnages, chacun avec sa voix, ses répliques et un atout qui revient toutes les trois manches. On peut aussi créer le sien sur le téléphone : il est en grand sur son podium, on le tourne et on s'en approche avec les doigts.
 - 34 thèmes : culture générale, cinéma, jeux vidéo, mangas, foot, drapeaux, rébus en émojis, code de la route, recettes, actu, Noël, Nouvel An, blind tests…
-- 713 questions, avec des réponses fausses tirées au hasard à chaque partie, plus 86 vrai ou faux, 298 images mystère, 52 nombres à deviner, 111 mots à dessiner, 74 votes et 50 questions improbables pour Le Baratin.
-- 2 454 phrases dites par Guz, Ève et les personnages.
+- 1 410 questions, avec des réponses fausses tirées au hasard à chaque partie, plus 152 questions de plus en plus dures pour la Battle finale, 164 vrai ou faux, 386 images mystère, 100 nombres à deviner, 191 mots à dessiner, 134 votes et 98 questions improbables pour Le Baratin. Le jeu retient celles qu'il a déjà posées, d'une soirée à l'autre.
+- 2 767 phrases dites par Guz, Ève et les personnages.
 - 12 buzzers et 16 danses.
 - Un décor qui change avec le thème et la saison, et un compte à rebours le 31 décembre.
 
@@ -103,7 +103,7 @@ Le plus simple reste un câble HDMI entre le PC et la télé. Par le wifi : inst
 
 ## La collection
 
-Le gagnant de chaque partie ouvre un cadeau : un objet en 3D parmi 62, du cactus de compagnie à la couronne légendaire. L'appli Android les garde tous et les montre sans le PC. Les objets qui restent à gagner apparaissent en silhouette.
+Le gagnant de chaque partie choisit une boîte sur trois : un objet en 3D parmi 62, du cactus de compagnie à la couronne légendaire. L'appli Android les garde tous et les montre sans le PC. Les objets qui restent à gagner apparaissent en silhouette.
 
 Parfois, la boîte est vide. L'alarme sonne et l'un des 60 gros lots arrive tout seul sur le plateau : une monoplace sort du tunnel et dérape, un avion de ligne fait le tour de la salle, une cuisine équipée se monte pièce par pièce, un yacht surfe sur une vague. C'est rare, mais la chance monte à chaque partie qui n'en a pas donné.
 

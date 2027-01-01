@@ -22,7 +22,7 @@ export async function creerVoix({ son, bouche = () => {} }) {
   }
   /** qui : 'guz', 'eve' ou l'identifiant d'un perso ; de : le joueur dont la bouche bouge. Rend la durée en secondes, 0 sans voix. */
   async function dire(qui, texte, { de = qui, delai = 0, canal = qui === 'guz' || qui === 'eve' ? 'plateau' : 'joueurs' } = {}) {
-    const u = F[`${qui}|${texte}`], ctx = son.ctx(); if (!ctx || coupees || son.estMuet()) return 0; if (!u) return secours(texte, de);
+    const u = F[`${qui}|${texte}`], ctx = son.ctx(); if (!ctx || coupees || son.estMuet()) return 0; if (!u) { if (qui === 'guz' || qui === 'eve') { perdues++; return 0; } return secours(texte, de); }      // Guz et Ève se taisent plutôt que de prendre la voix du PC : le sous-titre reste
     let b; try { b = await charger(u); } catch { return 0; }
     taire(canal); if (canal === 'plateau') { const j = parlent.get('joueurs'); if (j) j.g.gain.setTargetAtTime(j.g.gain.value * 0.28, ctx.currentTime + delai, 0.12); }      // Guz prend la parole : le joueur qui finit sa phrase passe derrière lui
     const src = ctx.createBufferSource(), an = ctx.createAnalyser(), g = ctx.createGain(); src.buffer = b.b; an.fftSize = 512; g.gain.value = (canal === 'joueurs' ? 1.0 : 1.1) * b.gain; src.connect(an); an.connect(g); g.connect(son.sortie());

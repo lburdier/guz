@@ -1,42 +1,1170 @@
 {
-  "nom": "Drapeau de qui ?",
-  "emoji": "🚩",
-  "couleur": "#FF5A4E",
-  "ordre": 41,
-  "description": "Des drapeaux, et zéro indice.",
-  "ambiance": {"couleurs": ["#2C7BE8", "#FF5A4E"], "motif": "globe"},
-  "questions": [
-    {"q": "À quel pays est ce drapeau ?", "variantes": ["C'est le drapeau de quel pays ?", "Ce drapeau, il vient d'où ?"], "visuel": true, "bonne": "Le Japon", "fausses": ["La Corée du Sud", "La Chine", "Le Vietnam", "La Thaïlande", "Le Bangladesh", "Taïwan"], "image": "/visuels/q/drapeaux-01.webp"},
-    {"q": "C'est le drapeau de quel pays ?", "variantes": ["À quel pays est ce drapeau ?", "Ce drapeau, il vient d'où ?"], "visuel": true, "bonne": "Le Canada", "fausses": ["Le Danemark", "La Suisse", "Le Pérou", "L'Autriche", "Le Liban", "L'Islande"], "image": "/visuels/q/drapeaux-02.webp"},
-    {"q": "Ce drapeau, il vient d'où ?", "variantes": ["À quel pays est ce drapeau ?", "C'est le drapeau de quel pays ?"], "visuel": true, "bonne": "Le Brésil", "fausses": ["Le Portugal", "La Colombie", "L'Argentine", "La Jamaïque", "Le Mexique", "L'Équateur"], "image": "/visuels/q/drapeaux-03.webp"},
-    {"q": "À quel pays est ce drapeau ?", "variantes": ["C'est le drapeau de quel pays ?", "Ce drapeau, il vient d'où ?"], "visuel": true, "bonne": "La Suisse", "fausses": ["Le Danemark", "L'Autriche", "La Géorgie", "L'Angleterre", "La Norvège", "Le Canada"], "image": "/visuels/q/drapeaux-04.webp"},
-    {"q": "C'est le drapeau de quel pays ?", "variantes": ["À quel pays est ce drapeau ?", "Ce drapeau, il vient d'où ?"], "visuel": true, "bonne": "L'Italie", "fausses": ["L'Irlande", "Le Mexique", "La Hongrie", "La Côte d'Ivoire", "La Bulgarie", "Le Portugal"], "image": "/visuels/q/drapeaux-05.webp"},
-    {"q": "Ce drapeau, il vient d'où ?", "variantes": ["À quel pays est ce drapeau ?", "C'est le drapeau de quel pays ?"], "visuel": true, "bonne": "L'Allemagne", "fausses": ["La Belgique", "L'Ouganda", "L'Autriche", "L'Espagne", "La Lituanie", "Les Pays-Bas"], "image": "/visuels/q/drapeaux-06.webp"},
-    {"q": "À quel pays est ce drapeau ?", "variantes": ["C'est le drapeau de quel pays ?", "Ce drapeau, il vient d'où ?"], "visuel": true, "bonne": "La Belgique", "fausses": ["L'Allemagne", "La Roumanie", "Le Tchad", "L'Espagne", "L'Andorre", "La France"], "image": "/visuels/q/drapeaux-07.webp"},
-    {"q": "C'est le drapeau de quel pays ?", "variantes": ["À quel pays est ce drapeau ?", "Ce drapeau, il vient d'où ?"], "visuel": true, "bonne": "L'Espagne", "fausses": ["Le Portugal", "L'Andorre", "La Colombie", "Le Pérou", "L'Équateur", "Le Mexique"], "image": "/visuels/q/drapeaux-08.webp"},
-    {"q": "Ce drapeau, il vient d'où ?", "variantes": ["À quel pays est ce drapeau ?", "C'est le drapeau de quel pays ?"], "visuel": true, "bonne": "Le Portugal", "fausses": ["L'Italie", "Le Maroc", "Le Brésil", "L'Espagne", "Le Burkina Faso", "La Bulgarie"], "image": "/visuels/q/drapeaux-09.webp"},
-    {"q": "À quel pays est ce drapeau ?", "variantes": ["C'est le drapeau de quel pays ?", "Ce drapeau, il vient d'où ?"], "visuel": true, "bonne": "Le Royaume-Uni", "fausses": ["L'Australie", "La Nouvelle-Zélande", "Les États-Unis", "La Norvège", "L'Islande", "La France"], "image": "/visuels/q/drapeaux-10.webp"},
-    {"q": "C'est le drapeau de quel pays ?", "variantes": ["À quel pays est ce drapeau ?", "Ce drapeau, il vient d'où ?"], "visuel": true, "bonne": "La Suède", "fausses": ["La Finlande", "La Norvège", "L'Ukraine", "Le Danemark", "L'Islande", "Le Kazakhstan"], "image": "/visuels/q/drapeaux-11.webp"},
-    {"q": "Ce drapeau, il vient d'où ?", "variantes": ["À quel pays est ce drapeau ?", "C'est le drapeau de quel pays ?"], "visuel": true, "bonne": "La Norvège", "fausses": ["L'Islande", "Le Danemark", "La Suède", "La Finlande", "Le Royaume-Uni", "Les Pays-Bas"], "image": "/visuels/q/drapeaux-12.webp"},
-    {"q": "À quel pays est ce drapeau ?", "variantes": ["C'est le drapeau de quel pays ?", "Ce drapeau, il vient d'où ?"], "visuel": true, "bonne": "La Finlande", "fausses": ["La Grèce", "La Suède", "L'Islande", "Israël", "L'Estonie", "La Norvège"], "image": "/visuels/q/drapeaux-13.webp"},
-    {"q": "C'est le drapeau de quel pays ?", "variantes": ["À quel pays est ce drapeau ?", "Ce drapeau, il vient d'où ?"], "visuel": true, "bonne": "Le Danemark", "fausses": ["La Suisse", "L'Angleterre", "La Norvège", "L'Autriche", "La Pologne", "La Géorgie"], "image": "/visuels/q/drapeaux-14.webp"},
-    {"q": "Ce drapeau, il vient d'où ?", "variantes": ["À quel pays est ce drapeau ?", "C'est le drapeau de quel pays ?"], "visuel": true, "bonne": "La Grèce", "fausses": ["L'Uruguay", "Israël", "La Finlande", "Le Honduras", "L'Argentine", "Chypre"], "image": "/visuels/q/drapeaux-15.webp"},
-    {"q": "À quel pays est ce drapeau ?", "variantes": ["C'est le drapeau de quel pays ?", "Ce drapeau, il vient d'où ?"], "visuel": true, "bonne": "La Turquie", "fausses": ["La Tunisie", "L'Algérie", "Le Pakistan", "Le Maroc", "L'Azerbaïdjan", "La Chine"], "image": "/visuels/q/drapeaux-16.webp"},
-    {"q": "C'est le drapeau de quel pays ?", "variantes": ["À quel pays est ce drapeau ?", "Ce drapeau, il vient d'où ?"], "visuel": true, "bonne": "L'Algérie", "fausses": ["Le Pakistan", "La Tunisie", "La Turquie", "Le Nigéria", "L'Arabie saoudite", "La Libye"], "image": "/visuels/q/drapeaux-17.webp"},
-    {"q": "Ce drapeau, il vient d'où ?", "variantes": ["À quel pays est ce drapeau ?", "C'est le drapeau de quel pays ?"], "visuel": true, "bonne": "Le Maroc", "fausses": ["La Tunisie", "Le Vietnam", "L'Algérie", "La Chine", "Le Portugal", "L'Égypte"], "image": "/visuels/q/drapeaux-18.webp"},
-    {"q": "À quel pays est ce drapeau ?", "variantes": ["C'est le drapeau de quel pays ?", "Ce drapeau, il vient d'où ?"], "visuel": true, "bonne": "La Tunisie", "fausses": ["La Turquie", "Le Maroc", "La Libye", "L'Égypte", "L'Algérie", "La Suisse"], "image": "/visuels/q/drapeaux-19.webp"},
-    {"q": "C'est le drapeau de quel pays ?", "variantes": ["À quel pays est ce drapeau ?", "Ce drapeau, il vient d'où ?"], "visuel": true, "bonne": "Le Sénégal", "fausses": ["Le Mali", "La Guinée", "Le Cameroun", "Le Ghana", "Le Bénin", "L'Éthiopie"], "image": "/visuels/q/drapeaux-20.webp"},
-    {"q": "Ce drapeau, il vient d'où ?", "variantes": ["À quel pays est ce drapeau ?", "C'est le drapeau de quel pays ?"], "visuel": true, "bonne": "Le Cameroun", "fausses": ["Le Sénégal", "La Guinée", "Le Ghana", "Le Mali", "Le Togo", "L'Éthiopie"], "image": "/visuels/q/drapeaux-21.webp"},
-    {"q": "À quel pays est ce drapeau ?", "variantes": ["C'est le drapeau de quel pays ?", "Ce drapeau, il vient d'où ?"], "visuel": true, "bonne": "La Côte d'Ivoire", "fausses": ["L'Irlande", "L'Italie", "L'Inde", "Le Niger", "Le Mexique", "Le Nigéria"], "image": "/visuels/q/drapeaux-22.webp"},
-    {"q": "C'est le drapeau de quel pays ?", "variantes": ["À quel pays est ce drapeau ?", "Ce drapeau, il vient d'où ?"], "visuel": true, "bonne": "La Jamaïque", "fausses": ["Le Brésil", "L'Afrique du Sud", "La Tanzanie", "Trinité-et-Tobago", "Le Ghana", "Cuba"], "image": "/visuels/q/drapeaux-23.webp"},
-    {"q": "Ce drapeau, il vient d'où ?", "variantes": ["À quel pays est ce drapeau ?", "C'est le drapeau de quel pays ?"], "visuel": true, "bonne": "L'Argentine", "fausses": ["L'Uruguay", "Le Honduras", "La Grèce", "Le Guatemala", "Israël", "Le Nicaragua"], "image": "/visuels/q/drapeaux-24.webp"},
-    {"q": "À quel pays est ce drapeau ?", "variantes": ["C'est le drapeau de quel pays ?", "Ce drapeau, il vient d'où ?"], "visuel": true, "bonne": "La Corée du Sud", "fausses": ["Le Japon", "La Corée du Nord", "Taïwan", "La Mongolie", "Le Vietnam", "La Chine"], "image": "/visuels/q/drapeaux-25.webp"},
-    {"q": "C'est le drapeau de quel pays ?", "variantes": ["À quel pays est ce drapeau ?", "Ce drapeau, il vient d'où ?"], "visuel": true, "bonne": "L'Inde", "fausses": ["Le Niger", "La Côte d'Ivoire", "L'Irlande", "L'Iran", "Le Bangladesh", "Le Népal"], "image": "/visuels/q/drapeaux-26.webp"},
-    {"q": "Ce drapeau, il vient d'où ?", "variantes": ["À quel pays est ce drapeau ?", "C'est le drapeau de quel pays ?"], "visuel": true, "bonne": "Le Népal", "fausses": ["Le Bhoutan", "Le Sri Lanka", "La Mongolie", "Le Tibet", "La Birmanie", "Le Laos"], "image": "/visuels/q/drapeaux-27.webp"},
-    {"q": "À quel pays est ce drapeau ?", "variantes": ["C'est le drapeau de quel pays ?", "Ce drapeau, il vient d'où ?"], "visuel": true, "bonne": "L'Afrique du Sud", "fausses": ["Le Zimbabwe", "Le Kenya", "La Jamaïque", "Le Ghana", "L'Angola", "Le Mozambique"], "image": "/visuels/q/drapeaux-28.webp"},
-    {"q": "C'est le drapeau de quel pays ?", "variantes": ["À quel pays est ce drapeau ?", "Ce drapeau, il vient d'où ?"], "visuel": true, "bonne": "L'Ukraine", "fausses": ["La Suède", "Le Kazakhstan", "La Bosnie-Herzégovine", "La Roumanie", "La Colombie", "Le Kosovo"], "image": "/visuels/q/drapeaux-29.webp"},
-    {"q": "Ce drapeau, il vient d'où ?", "variantes": ["À quel pays est ce drapeau ?", "C'est le drapeau de quel pays ?"], "visuel": true, "bonne": "Le Mexique", "fausses": ["L'Italie", "La Hongrie", "L'Équateur", "La Bolivie", "Le Pérou", "L'Espagne"], "image": "/visuels/q/drapeaux-30.webp"},
-    {"q": "À quel pays est ce drapeau ?", "variantes": ["C'est le drapeau de quel pays ?", "Ce drapeau, il vient d'où ?"], "visuel": true, "bonne": "Le Liban", "fausses": ["L'Autriche", "Le Pérou", "La Tunisie", "Le Canada", "La Syrie", "La Jordanie"], "image": "/visuels/q/drapeaux-31.webp"},
-    {"q": "C'est le drapeau de quel pays ?", "variantes": ["À quel pays est ce drapeau ?", "Ce drapeau, il vient d'où ?"], "visuel": true, "bonne": "Les États-Unis", "fausses": ["Le Libéria", "La Malaisie", "L'Australie", "Le Royaume-Uni", "Cuba", "Le Chili"], "image": "/visuels/q/drapeaux-32.webp"}
-  ]
+ "nom": "Drapeau de qui ?",
+ "emoji": "🚩",
+ "couleur": "#FF5A4E",
+ "ordre": 41,
+ "description": "Des drapeaux, et zéro indice.",
+ "ambiance": {
+  "couleurs": [
+   "#2C7BE8",
+   "#FF5A4E"
+  ],
+  "motif": "globe"
+ },
+ "questions": [
+  {
+   "q": "À quel pays est ce drapeau ?",
+   "variantes": [
+    "C'est le drapeau de quel pays ?",
+    "Ce drapeau, il vient d'où ?"
+   ],
+   "visuel": true,
+   "bonne": "Le Japon",
+   "fausses": [
+    "La Corée du Sud",
+    "La Chine",
+    "Le Vietnam",
+    "La Thaïlande",
+    "Le Bangladesh",
+    "Taïwan"
+   ],
+   "image": "/visuels/q/drapeaux-01.webp"
+  },
+  {
+   "q": "C'est le drapeau de quel pays ?",
+   "variantes": [
+    "À quel pays est ce drapeau ?",
+    "Ce drapeau, il vient d'où ?"
+   ],
+   "visuel": true,
+   "bonne": "Le Canada",
+   "fausses": [
+    "Le Danemark",
+    "La Suisse",
+    "Le Pérou",
+    "L'Autriche",
+    "Le Liban",
+    "L'Islande"
+   ],
+   "image": "/visuels/q/drapeaux-02.webp"
+  },
+  {
+   "q": "Ce drapeau, il vient d'où ?",
+   "variantes": [
+    "À quel pays est ce drapeau ?",
+    "C'est le drapeau de quel pays ?"
+   ],
+   "visuel": true,
+   "bonne": "Le Brésil",
+   "fausses": [
+    "Le Portugal",
+    "La Colombie",
+    "L'Argentine",
+    "La Jamaïque",
+    "Le Mexique",
+    "L'Équateur"
+   ],
+   "image": "/visuels/q/drapeaux-03.webp"
+  },
+  {
+   "q": "À quel pays est ce drapeau ?",
+   "variantes": [
+    "C'est le drapeau de quel pays ?",
+    "Ce drapeau, il vient d'où ?"
+   ],
+   "visuel": true,
+   "bonne": "La Suisse",
+   "fausses": [
+    "Le Danemark",
+    "L'Autriche",
+    "La Géorgie",
+    "L'Angleterre",
+    "La Norvège",
+    "Le Canada"
+   ],
+   "image": "/visuels/q/drapeaux-04.webp"
+  },
+  {
+   "q": "C'est le drapeau de quel pays ?",
+   "variantes": [
+    "À quel pays est ce drapeau ?",
+    "Ce drapeau, il vient d'où ?"
+   ],
+   "visuel": true,
+   "bonne": "L'Italie",
+   "fausses": [
+    "L'Irlande",
+    "Le Mexique",
+    "La Hongrie",
+    "La Côte d'Ivoire",
+    "La Bulgarie",
+    "Le Portugal"
+   ],
+   "image": "/visuels/q/drapeaux-05.webp"
+  },
+  {
+   "q": "Ce drapeau, il vient d'où ?",
+   "variantes": [
+    "À quel pays est ce drapeau ?",
+    "C'est le drapeau de quel pays ?"
+   ],
+   "visuel": true,
+   "bonne": "L'Allemagne",
+   "fausses": [
+    "La Belgique",
+    "L'Ouganda",
+    "L'Autriche",
+    "L'Espagne",
+    "La Lituanie",
+    "Les Pays-Bas"
+   ],
+   "image": "/visuels/q/drapeaux-06.webp"
+  },
+  {
+   "q": "À quel pays est ce drapeau ?",
+   "variantes": [
+    "C'est le drapeau de quel pays ?",
+    "Ce drapeau, il vient d'où ?"
+   ],
+   "visuel": true,
+   "bonne": "La Belgique",
+   "fausses": [
+    "L'Allemagne",
+    "La Roumanie",
+    "Le Tchad",
+    "L'Espagne",
+    "L'Andorre",
+    "La France"
+   ],
+   "image": "/visuels/q/drapeaux-07.webp"
+  },
+  {
+   "q": "C'est le drapeau de quel pays ?",
+   "variantes": [
+    "À quel pays est ce drapeau ?",
+    "Ce drapeau, il vient d'où ?"
+   ],
+   "visuel": true,
+   "bonne": "L'Espagne",
+   "fausses": [
+    "Le Portugal",
+    "L'Andorre",
+    "La Colombie",
+    "Le Pérou",
+    "L'Équateur",
+    "Le Mexique"
+   ],
+   "image": "/visuels/q/drapeaux-08.webp"
+  },
+  {
+   "q": "Ce drapeau, il vient d'où ?",
+   "variantes": [
+    "À quel pays est ce drapeau ?",
+    "C'est le drapeau de quel pays ?"
+   ],
+   "visuel": true,
+   "bonne": "Le Portugal",
+   "fausses": [
+    "L'Italie",
+    "Le Maroc",
+    "Le Brésil",
+    "L'Espagne",
+    "Le Burkina Faso",
+    "La Bulgarie"
+   ],
+   "image": "/visuels/q/drapeaux-09.webp"
+  },
+  {
+   "q": "À quel pays est ce drapeau ?",
+   "variantes": [
+    "C'est le drapeau de quel pays ?",
+    "Ce drapeau, il vient d'où ?"
+   ],
+   "visuel": true,
+   "bonne": "Le Royaume-Uni",
+   "fausses": [
+    "L'Australie",
+    "La Nouvelle-Zélande",
+    "Les États-Unis",
+    "La Norvège",
+    "L'Islande",
+    "La France"
+   ],
+   "image": "/visuels/q/drapeaux-10.webp"
+  },
+  {
+   "q": "C'est le drapeau de quel pays ?",
+   "variantes": [
+    "À quel pays est ce drapeau ?",
+    "Ce drapeau, il vient d'où ?"
+   ],
+   "visuel": true,
+   "bonne": "La Suède",
+   "fausses": [
+    "La Finlande",
+    "La Norvège",
+    "L'Ukraine",
+    "Le Danemark",
+    "L'Islande",
+    "Le Kazakhstan"
+   ],
+   "image": "/visuels/q/drapeaux-11.webp"
+  },
+  {
+   "q": "Ce drapeau, il vient d'où ?",
+   "variantes": [
+    "À quel pays est ce drapeau ?",
+    "C'est le drapeau de quel pays ?"
+   ],
+   "visuel": true,
+   "bonne": "La Norvège",
+   "fausses": [
+    "L'Islande",
+    "Le Danemark",
+    "La Suède",
+    "La Finlande",
+    "Le Royaume-Uni",
+    "Les Pays-Bas"
+   ],
+   "image": "/visuels/q/drapeaux-12.webp"
+  },
+  {
+   "q": "À quel pays est ce drapeau ?",
+   "variantes": [
+    "C'est le drapeau de quel pays ?",
+    "Ce drapeau, il vient d'où ?"
+   ],
+   "visuel": true,
+   "bonne": "La Finlande",
+   "fausses": [
+    "La Grèce",
+    "La Suède",
+    "L'Islande",
+    "Israël",
+    "L'Estonie",
+    "La Norvège"
+   ],
+   "image": "/visuels/q/drapeaux-13.webp"
+  },
+  {
+   "q": "C'est le drapeau de quel pays ?",
+   "variantes": [
+    "À quel pays est ce drapeau ?",
+    "Ce drapeau, il vient d'où ?"
+   ],
+   "visuel": true,
+   "bonne": "Le Danemark",
+   "fausses": [
+    "La Suisse",
+    "L'Angleterre",
+    "La Norvège",
+    "L'Autriche",
+    "La Pologne",
+    "La Géorgie"
+   ],
+   "image": "/visuels/q/drapeaux-14.webp"
+  },
+  {
+   "q": "Ce drapeau, il vient d'où ?",
+   "variantes": [
+    "À quel pays est ce drapeau ?",
+    "C'est le drapeau de quel pays ?"
+   ],
+   "visuel": true,
+   "bonne": "La Grèce",
+   "fausses": [
+    "L'Uruguay",
+    "Israël",
+    "La Finlande",
+    "Le Honduras",
+    "L'Argentine",
+    "Chypre"
+   ],
+   "image": "/visuels/q/drapeaux-15.webp"
+  },
+  {
+   "q": "À quel pays est ce drapeau ?",
+   "variantes": [
+    "C'est le drapeau de quel pays ?",
+    "Ce drapeau, il vient d'où ?"
+   ],
+   "visuel": true,
+   "bonne": "La Turquie",
+   "fausses": [
+    "La Tunisie",
+    "L'Algérie",
+    "Le Pakistan",
+    "Le Maroc",
+    "L'Azerbaïdjan",
+    "La Chine"
+   ],
+   "image": "/visuels/q/drapeaux-16.webp"
+  },
+  {
+   "q": "C'est le drapeau de quel pays ?",
+   "variantes": [
+    "À quel pays est ce drapeau ?",
+    "Ce drapeau, il vient d'où ?"
+   ],
+   "visuel": true,
+   "bonne": "L'Algérie",
+   "fausses": [
+    "Le Pakistan",
+    "La Tunisie",
+    "La Turquie",
+    "Le Nigéria",
+    "L'Arabie saoudite",
+    "La Libye"
+   ],
+   "image": "/visuels/q/drapeaux-17.webp"
+  },
+  {
+   "q": "Ce drapeau, il vient d'où ?",
+   "variantes": [
+    "À quel pays est ce drapeau ?",
+    "C'est le drapeau de quel pays ?"
+   ],
+   "visuel": true,
+   "bonne": "Le Maroc",
+   "fausses": [
+    "La Tunisie",
+    "Le Vietnam",
+    "L'Algérie",
+    "La Chine",
+    "Le Portugal",
+    "L'Égypte"
+   ],
+   "image": "/visuels/q/drapeaux-18.webp"
+  },
+  {
+   "q": "À quel pays est ce drapeau ?",
+   "variantes": [
+    "C'est le drapeau de quel pays ?",
+    "Ce drapeau, il vient d'où ?"
+   ],
+   "visuel": true,
+   "bonne": "La Tunisie",
+   "fausses": [
+    "La Turquie",
+    "Le Maroc",
+    "La Libye",
+    "L'Égypte",
+    "L'Algérie",
+    "La Suisse"
+   ],
+   "image": "/visuels/q/drapeaux-19.webp"
+  },
+  {
+   "q": "C'est le drapeau de quel pays ?",
+   "variantes": [
+    "À quel pays est ce drapeau ?",
+    "Ce drapeau, il vient d'où ?"
+   ],
+   "visuel": true,
+   "bonne": "Le Sénégal",
+   "fausses": [
+    "Le Mali",
+    "La Guinée",
+    "Le Cameroun",
+    "Le Ghana",
+    "Le Bénin",
+    "L'Éthiopie"
+   ],
+   "image": "/visuels/q/drapeaux-20.webp"
+  },
+  {
+   "q": "Ce drapeau, il vient d'où ?",
+   "variantes": [
+    "À quel pays est ce drapeau ?",
+    "C'est le drapeau de quel pays ?"
+   ],
+   "visuel": true,
+   "bonne": "Le Cameroun",
+   "fausses": [
+    "Le Sénégal",
+    "La Guinée",
+    "Le Ghana",
+    "Le Mali",
+    "Le Togo",
+    "L'Éthiopie"
+   ],
+   "image": "/visuels/q/drapeaux-21.webp"
+  },
+  {
+   "q": "À quel pays est ce drapeau ?",
+   "variantes": [
+    "C'est le drapeau de quel pays ?",
+    "Ce drapeau, il vient d'où ?"
+   ],
+   "visuel": true,
+   "bonne": "La Côte d'Ivoire",
+   "fausses": [
+    "L'Irlande",
+    "L'Italie",
+    "L'Inde",
+    "Le Niger",
+    "Le Mexique",
+    "Le Nigéria"
+   ],
+   "image": "/visuels/q/drapeaux-22.webp"
+  },
+  {
+   "q": "C'est le drapeau de quel pays ?",
+   "variantes": [
+    "À quel pays est ce drapeau ?",
+    "Ce drapeau, il vient d'où ?"
+   ],
+   "visuel": true,
+   "bonne": "La Jamaïque",
+   "fausses": [
+    "Le Brésil",
+    "L'Afrique du Sud",
+    "La Tanzanie",
+    "Trinité-et-Tobago",
+    "Le Ghana",
+    "Cuba"
+   ],
+   "image": "/visuels/q/drapeaux-23.webp"
+  },
+  {
+   "q": "Ce drapeau, il vient d'où ?",
+   "variantes": [
+    "À quel pays est ce drapeau ?",
+    "C'est le drapeau de quel pays ?"
+   ],
+   "visuel": true,
+   "bonne": "L'Argentine",
+   "fausses": [
+    "L'Uruguay",
+    "Le Honduras",
+    "La Grèce",
+    "Le Guatemala",
+    "Israël",
+    "Le Nicaragua"
+   ],
+   "image": "/visuels/q/drapeaux-24.webp"
+  },
+  {
+   "q": "À quel pays est ce drapeau ?",
+   "variantes": [
+    "C'est le drapeau de quel pays ?",
+    "Ce drapeau, il vient d'où ?"
+   ],
+   "visuel": true,
+   "bonne": "La Corée du Sud",
+   "fausses": [
+    "Le Japon",
+    "La Corée du Nord",
+    "Taïwan",
+    "La Mongolie",
+    "Le Vietnam",
+    "La Chine"
+   ],
+   "image": "/visuels/q/drapeaux-25.webp"
+  },
+  {
+   "q": "C'est le drapeau de quel pays ?",
+   "variantes": [
+    "À quel pays est ce drapeau ?",
+    "Ce drapeau, il vient d'où ?"
+   ],
+   "visuel": true,
+   "bonne": "L'Inde",
+   "fausses": [
+    "Le Niger",
+    "La Côte d'Ivoire",
+    "L'Irlande",
+    "L'Iran",
+    "Le Bangladesh",
+    "Le Népal"
+   ],
+   "image": "/visuels/q/drapeaux-26.webp"
+  },
+  {
+   "q": "Ce drapeau, il vient d'où ?",
+   "variantes": [
+    "À quel pays est ce drapeau ?",
+    "C'est le drapeau de quel pays ?"
+   ],
+   "visuel": true,
+   "bonne": "Le Népal",
+   "fausses": [
+    "Le Bhoutan",
+    "Le Sri Lanka",
+    "La Mongolie",
+    "Le Tibet",
+    "La Birmanie",
+    "Le Laos"
+   ],
+   "image": "/visuels/q/drapeaux-27.webp"
+  },
+  {
+   "q": "À quel pays est ce drapeau ?",
+   "variantes": [
+    "C'est le drapeau de quel pays ?",
+    "Ce drapeau, il vient d'où ?"
+   ],
+   "visuel": true,
+   "bonne": "L'Afrique du Sud",
+   "fausses": [
+    "Le Zimbabwe",
+    "Le Kenya",
+    "La Jamaïque",
+    "Le Ghana",
+    "L'Angola",
+    "Le Mozambique"
+   ],
+   "image": "/visuels/q/drapeaux-28.webp"
+  },
+  {
+   "q": "C'est le drapeau de quel pays ?",
+   "variantes": [
+    "À quel pays est ce drapeau ?",
+    "Ce drapeau, il vient d'où ?"
+   ],
+   "visuel": true,
+   "bonne": "L'Ukraine",
+   "fausses": [
+    "La Suède",
+    "Le Kazakhstan",
+    "La Bosnie-Herzégovine",
+    "La Roumanie",
+    "La Colombie",
+    "Le Kosovo"
+   ],
+   "image": "/visuels/q/drapeaux-29.webp"
+  },
+  {
+   "q": "Ce drapeau, il vient d'où ?",
+   "variantes": [
+    "À quel pays est ce drapeau ?",
+    "C'est le drapeau de quel pays ?"
+   ],
+   "visuel": true,
+   "bonne": "Le Mexique",
+   "fausses": [
+    "L'Italie",
+    "La Hongrie",
+    "L'Équateur",
+    "La Bolivie",
+    "Le Pérou",
+    "L'Espagne"
+   ],
+   "image": "/visuels/q/drapeaux-30.webp"
+  },
+  {
+   "q": "À quel pays est ce drapeau ?",
+   "variantes": [
+    "C'est le drapeau de quel pays ?",
+    "Ce drapeau, il vient d'où ?"
+   ],
+   "visuel": true,
+   "bonne": "Le Liban",
+   "fausses": [
+    "L'Autriche",
+    "Le Pérou",
+    "La Tunisie",
+    "Le Canada",
+    "La Syrie",
+    "La Jordanie"
+   ],
+   "image": "/visuels/q/drapeaux-31.webp"
+  },
+  {
+   "q": "C'est le drapeau de quel pays ?",
+   "variantes": [
+    "À quel pays est ce drapeau ?",
+    "Ce drapeau, il vient d'où ?"
+   ],
+   "visuel": true,
+   "bonne": "Les États-Unis",
+   "fausses": [
+    "Le Libéria",
+    "La Malaisie",
+    "L'Australie",
+    "Le Royaume-Uni",
+    "Cuba",
+    "Le Chili"
+   ],
+   "image": "/visuels/q/drapeaux-32.webp"
+  },
+  {
+   "q": "À quel pays est ce drapeau ?",
+   "variantes": [
+    "C'est le drapeau de quel pays ?",
+    "Ce drapeau, il vient d'où ?"
+   ],
+   "visuel": true,
+   "bonne": "L'Australie",
+   "fausses": [
+    "La Nouvelle-Zélande",
+    "Le Royaume-Uni",
+    "Les Fidji",
+    "L'Islande"
+   ],
+   "info": "La Croix du Sud, et le drapeau anglais dans un coin.",
+   "image": "/visuels/q/drapeaux-33.webp"
+  },
+  {
+   "q": "C'est le drapeau de quel pays ?",
+   "variantes": [
+    "À quel pays est ce drapeau ?",
+    "Ce drapeau, il vient d'où ?"
+   ],
+   "visuel": true,
+   "bonne": "La Chine",
+   "fausses": [
+    "Le Vietnam",
+    "La Turquie",
+    "Le Japon",
+    "L'Albanie"
+   ],
+   "info": "Une grande étoile, et quatre petites.",
+   "image": "/visuels/q/drapeaux-34.webp"
+  },
+  {
+   "q": "Ce drapeau, il vient d'où ?",
+   "variantes": [
+    "À quel pays est ce drapeau ?",
+    "C'est le drapeau de quel pays ?"
+   ],
+   "visuel": true,
+   "bonne": "Le Vietnam",
+   "fausses": [
+    "La Chine",
+    "Le Maroc",
+    "La Somalie",
+    "Le Laos"
+   ],
+   "info": "Une seule étoile jaune au milieu.",
+   "image": "/visuels/q/drapeaux-35.webp"
+  },
+  {
+   "q": "À quel pays est ce drapeau ?",
+   "variantes": [
+    "C'est le drapeau de quel pays ?",
+    "Ce drapeau, il vient d'où ?"
+   ],
+   "visuel": true,
+   "bonne": "Les Pays-Bas",
+   "fausses": [
+    "La France",
+    "La Russie",
+    "La Croatie",
+    "La Slovénie"
+   ],
+   "info": "Le rouge était orange, autrefois.",
+   "image": "/visuels/q/drapeaux-36.webp"
+  },
+  {
+   "q": "C'est le drapeau de quel pays ?",
+   "variantes": [
+    "À quel pays est ce drapeau ?",
+    "Ce drapeau, il vient d'où ?"
+   ],
+   "visuel": true,
+   "bonne": "L'Irlande",
+   "fausses": [
+    "L'Italie",
+    "L'Inde",
+    "Le Niger",
+    "La Hongrie"
+   ],
+   "info": "Le blanc, c'est la paix entre les deux autres.",
+   "image": "/visuels/q/drapeaux-37.webp"
+  },
+  {
+   "q": "Ce drapeau, il vient d'où ?",
+   "variantes": [
+    "À quel pays est ce drapeau ?",
+    "C'est le drapeau de quel pays ?"
+   ],
+   "visuel": true,
+   "bonne": "La Pologne",
+   "fausses": [
+    "L'Autriche",
+    "Le Danemark",
+    "Le Pérou",
+    "La Suisse"
+   ],
+   "info": "Attention, à l'envers, c'est l'Indonésie.",
+   "image": "/visuels/q/drapeaux-38.webp"
+  },
+  {
+   "q": "À quel pays est ce drapeau ?",
+   "variantes": [
+    "C'est le drapeau de quel pays ?",
+    "Ce drapeau, il vient d'où ?"
+   ],
+   "visuel": true,
+   "bonne": "L'Autriche",
+   "fausses": [
+    "La Lettonie",
+    "Le Pérou",
+    "Le Danemark",
+    "La Pologne"
+   ],
+   "info": "Un des plus vieux drapeaux du monde.",
+   "image": "/visuels/q/drapeaux-39.webp"
+  },
+  {
+   "q": "C'est le drapeau de quel pays ?",
+   "variantes": [
+    "À quel pays est ce drapeau ?",
+    "Ce drapeau, il vient d'où ?"
+   ],
+   "visuel": true,
+   "bonne": "La Croatie",
+   "fausses": [
+    "La Serbie",
+    "La Slovaquie",
+    "Les Pays-Bas",
+    "La Slovénie"
+   ],
+   "info": "Le damier, comme sur les maillots de foot.",
+   "image": "/visuels/q/drapeaux-40.webp"
+  },
+  {
+   "q": "Ce drapeau, il vient d'où ?",
+   "variantes": [
+    "À quel pays est ce drapeau ?",
+    "C'est le drapeau de quel pays ?"
+   ],
+   "visuel": true,
+   "bonne": "L'Islande",
+   "fausses": [
+    "La Norvège",
+    "La Finlande",
+    "Le Royaume-Uni",
+    "Les îles Féroé"
+   ],
+   "info": "La Norvège, avec les couleurs inversées.",
+   "image": "/visuels/q/drapeaux-41.webp"
+  },
+  {
+   "q": "À quel pays est ce drapeau ?",
+   "variantes": [
+    "C'est le drapeau de quel pays ?",
+    "Ce drapeau, il vient d'où ?"
+   ],
+   "visuel": true,
+   "bonne": "Chypre",
+   "fausses": [
+    "Malte",
+    "Le Kosovo",
+    "La Géorgie",
+    "Israël"
+   ],
+   "info": "L'île elle-même est dessinée sur le drapeau.",
+   "image": "/visuels/q/drapeaux-42.webp"
+  },
+  {
+   "q": "C'est le drapeau de quel pays ?",
+   "variantes": [
+    "À quel pays est ce drapeau ?",
+    "Ce drapeau, il vient d'où ?"
+   ],
+   "visuel": true,
+   "bonne": "Le Vatican",
+   "fausses": [
+    "L'Espagne",
+    "Andorre",
+    "Saint-Marin",
+    "Le Bhoutan"
+   ],
+   "info": "Il est carré, avec les clés de saint Pierre.",
+   "image": "/visuels/q/drapeaux-43.webp"
+  },
+  {
+   "q": "Ce drapeau, il vient d'où ?",
+   "variantes": [
+    "À quel pays est ce drapeau ?",
+    "C'est le drapeau de quel pays ?"
+   ],
+   "visuel": true,
+   "bonne": "L'Écosse",
+   "fausses": [
+    "La Finlande",
+    "La Grèce",
+    "L'Islande",
+    "L'Angleterre"
+   ],
+   "info": "La croix de saint André.",
+   "image": "/visuels/q/drapeaux-44.webp"
+  },
+  {
+   "q": "À quel pays est ce drapeau ?",
+   "variantes": [
+    "C'est le drapeau de quel pays ?",
+    "Ce drapeau, il vient d'où ?"
+   ],
+   "visuel": true,
+   "bonne": "Le pays de Galles",
+   "fausses": [
+    "Le Bhoutan",
+    "L'Écosse",
+    "L'Angleterre",
+    "La Hongrie"
+   ],
+   "info": "Un dragon rouge. Difficile de faire mieux.",
+   "image": "/visuels/q/drapeaux-45.webp"
+  },
+  {
+   "q": "C'est le drapeau de quel pays ?",
+   "variantes": [
+    "À quel pays est ce drapeau ?",
+    "Ce drapeau, il vient d'où ?"
+   ],
+   "visuel": true,
+   "bonne": "L'Albanie",
+   "fausses": [
+    "Le Monténégro",
+    "La Serbie",
+    "La Turquie",
+    "Le Maroc"
+   ],
+   "info": "Un aigle à deux têtes.",
+   "image": "/visuels/q/drapeaux-46.webp"
+  },
+  {
+   "q": "Ce drapeau, il vient d'où ?",
+   "variantes": [
+    "À quel pays est ce drapeau ?",
+    "C'est le drapeau de quel pays ?"
+   ],
+   "visuel": true,
+   "bonne": "La Géorgie",
+   "fausses": [
+    "L'Angleterre",
+    "La Suisse",
+    "Malte",
+    "Le Danemark"
+   ],
+   "info": "Cinq croix rouges.",
+   "image": "/visuels/q/drapeaux-47.webp"
+  },
+  {
+   "q": "À quel pays est ce drapeau ?",
+   "variantes": [
+    "C'est le drapeau de quel pays ?",
+    "Ce drapeau, il vient d'où ?"
+   ],
+   "visuel": true,
+   "bonne": "La Roumanie",
+   "fausses": [
+    "Andorre",
+    "La Belgique",
+    "La Colombie",
+    "La Moldavie"
+   ],
+   "info": "Bleu, jaune, rouge.",
+   "image": "/visuels/q/drapeaux-48.webp"
+  },
+  {
+   "q": "C'est le drapeau de quel pays ?",
+   "variantes": [
+    "À quel pays est ce drapeau ?",
+    "Ce drapeau, il vient d'où ?"
+   ],
+   "visuel": true,
+   "bonne": "La République tchèque",
+   "fausses": [
+    "La Slovaquie",
+    "La Pologne",
+    "La Russie",
+    "La Slovénie"
+   ],
+   "info": "Un triangle bleu qui pousse le blanc et le rouge.",
+   "image": "/visuels/q/drapeaux-49.webp"
+  },
+  {
+   "q": "Ce drapeau, il vient d'où ?",
+   "variantes": [
+    "À quel pays est ce drapeau ?",
+    "C'est le drapeau de quel pays ?"
+   ],
+   "visuel": true,
+   "bonne": "Israël",
+   "fausses": [
+    "La Grèce",
+    "L'Argentine",
+    "Le Honduras",
+    "La Finlande"
+   ],
+   "info": "L'étoile de David entre deux bandes bleues.",
+   "image": "/visuels/q/drapeaux-50.webp"
+  },
+  {
+   "q": "À quel pays est ce drapeau ?",
+   "variantes": [
+    "C'est le drapeau de quel pays ?",
+    "Ce drapeau, il vient d'où ?"
+   ],
+   "visuel": true,
+   "bonne": "L'Arabie saoudite",
+   "fausses": [
+    "Le Pakistan",
+    "L'Algérie",
+    "La Libye",
+    "L'Iran"
+   ],
+   "info": "Un texte et un sabre.",
+   "image": "/visuels/q/drapeaux-51.webp"
+  },
+  {
+   "q": "C'est le drapeau de quel pays ?",
+   "variantes": [
+    "À quel pays est ce drapeau ?",
+    "Ce drapeau, il vient d'où ?"
+   ],
+   "visuel": true,
+   "bonne": "L'Égypte",
+   "fausses": [
+    "L'Irak",
+    "La Syrie",
+    "Le Yémen",
+    "Le Soudan"
+   ],
+   "info": "Un aigle doré au milieu.",
+   "image": "/visuels/q/drapeaux-52.webp"
+  },
+  {
+   "q": "Ce drapeau, il vient d'où ?",
+   "variantes": [
+    "À quel pays est ce drapeau ?",
+    "C'est le drapeau de quel pays ?"
+   ],
+   "visuel": true,
+   "bonne": "Le Kenya",
+   "fausses": [
+    "Le Malawi",
+    "L'Éthiopie",
+    "L'Ouganda",
+    "L'Afrique du Sud"
+   ],
+   "info": "Un bouclier et deux lances massaïs.",
+   "image": "/visuels/q/drapeaux-53.webp"
+  },
+  {
+   "q": "À quel pays est ce drapeau ?",
+   "variantes": [
+    "C'est le drapeau de quel pays ?",
+    "Ce drapeau, il vient d'où ?"
+   ],
+   "visuel": true,
+   "bonne": "Le Ghana",
+   "fausses": [
+    "La Guinée",
+    "Le Cameroun",
+    "La Bolivie",
+    "L'Éthiopie"
+   ],
+   "info": "L'étoile noire, comme le surnom de l'équipe de foot.",
+   "image": "/visuels/q/drapeaux-54.webp"
+  },
+  {
+   "q": "C'est le drapeau de quel pays ?",
+   "variantes": [
+    "À quel pays est ce drapeau ?",
+    "Ce drapeau, il vient d'où ?"
+   ],
+   "visuel": true,
+   "bonne": "Madagascar",
+   "fausses": [
+    "Le Bénin",
+    "Oman",
+    "La Bulgarie",
+    "L'Italie"
+   ],
+   "info": "Blanc, rouge et vert.",
+   "image": "/visuels/q/drapeaux-55.webp"
+  },
+  {
+   "q": "Ce drapeau, il vient d'où ?",
+   "variantes": [
+    "À quel pays est ce drapeau ?",
+    "C'est le drapeau de quel pays ?"
+   ],
+   "visuel": true,
+   "bonne": "Le Chili",
+   "fausses": [
+    "Le Texas",
+    "Cuba",
+    "Le Panama",
+    "La Tchéquie"
+   ],
+   "info": "On le confond avec celui du Texas.",
+   "image": "/visuels/q/drapeaux-56.webp"
+  },
+  {
+   "q": "À quel pays est ce drapeau ?",
+   "variantes": [
+    "C'est le drapeau de quel pays ?",
+    "Ce drapeau, il vient d'où ?"
+   ],
+   "visuel": true,
+   "bonne": "Cuba",
+   "fausses": [
+    "Porto Rico",
+    "Le Chili",
+    "Les États-Unis",
+    "Le Panama"
+   ],
+   "info": "Une étoile seule, sur un triangle rouge.",
+   "image": "/visuels/q/drapeaux-57.webp"
+  },
+  {
+   "q": "C'est le drapeau de quel pays ?",
+   "variantes": [
+    "À quel pays est ce drapeau ?",
+    "Ce drapeau, il vient d'où ?"
+   ],
+   "visuel": true,
+   "bonne": "L'Uruguay",
+   "fausses": [
+    "L'Argentine",
+    "La Grèce",
+    "Le Honduras",
+    "Le Salvador"
+   ],
+   "info": "Avec un soleil qui a un visage.",
+   "image": "/visuels/q/drapeaux-58.webp"
+  },
+  {
+   "q": "Ce drapeau, il vient d'où ?",
+   "variantes": [
+    "À quel pays est ce drapeau ?",
+    "C'est le drapeau de quel pays ?"
+   ],
+   "visuel": true,
+   "bonne": "La Colombie",
+   "fausses": [
+    "L'Équateur",
+    "Le Venezuela",
+    "La Roumanie",
+    "L'Arménie"
+   ],
+   "info": "La moitié du drapeau est jaune.",
+   "image": "/visuels/q/drapeaux-59.webp"
+  },
+  {
+   "q": "À quel pays est ce drapeau ?",
+   "variantes": [
+    "C'est le drapeau de quel pays ?",
+    "Ce drapeau, il vient d'où ?"
+   ],
+   "visuel": true,
+   "bonne": "Le Qatar",
+   "fausses": [
+    "Bahreïn",
+    "La Lettonie",
+    "Le Koweït",
+    "Monaco"
+   ],
+   "info": "Couleur prune, et très, très long.",
+   "image": "/visuels/q/drapeaux-60.webp"
+  },
+  {
+   "q": "C'est le drapeau de quel pays ?",
+   "variantes": [
+    "À quel pays est ce drapeau ?",
+    "Ce drapeau, il vient d'où ?"
+   ],
+   "visuel": true,
+   "bonne": "Le Pakistan",
+   "fausses": [
+    "La Turquie",
+    "L'Algérie",
+    "L'Arabie saoudite",
+    "Les Maldives"
+   ],
+   "info": "Un croissant et une étoile sur du vert.",
+   "image": "/visuels/q/drapeaux-61.webp"
+  },
+  {
+   "q": "Ce drapeau, il vient d'où ?",
+   "variantes": [
+    "À quel pays est ce drapeau ?",
+    "C'est le drapeau de quel pays ?"
+   ],
+   "visuel": true,
+   "bonne": "Le Sri Lanka",
+   "fausses": [
+    "L'Inde",
+    "Le Bhoutan",
+    "Le Bangladesh",
+    "Le Cambodge"
+   ],
+   "info": "Un lion qui tient une épée.",
+   "image": "/visuels/q/drapeaux-62.webp"
+  },
+  {
+   "q": "À quel pays est ce drapeau ?",
+   "variantes": [
+    "C'est le drapeau de quel pays ?",
+    "Ce drapeau, il vient d'où ?"
+   ],
+   "visuel": true,
+   "bonne": "Le Cambodge",
+   "fausses": [
+    "La Thaïlande",
+    "Le Laos",
+    "Le Népal",
+    "La Birmanie"
+   ],
+   "info": "Le temple d'Angkor au milieu.",
+   "image": "/visuels/q/drapeaux-63.webp"
+  },
+  {
+   "q": "C'est le drapeau de quel pays ?",
+   "variantes": [
+    "À quel pays est ce drapeau ?",
+    "Ce drapeau, il vient d'où ?"
+   ],
+   "visuel": true,
+   "bonne": "Le Bhoutan",
+   "fausses": [
+    "Le pays de Galles",
+    "La Chine",
+    "Le Sri Lanka",
+    "Le Népal"
+   ],
+   "info": "Le pays du dragon.",
+   "image": "/visuels/q/drapeaux-64.webp"
+  },
+  {
+   "q": "Ce drapeau, il vient d'où ?",
+   "variantes": [
+    "À quel pays est ce drapeau ?",
+    "C'est le drapeau de quel pays ?"
+   ],
+   "visuel": true,
+   "bonne": "Les Philippines",
+   "fausses": [
+    "La Tchéquie",
+    "Cuba",
+    "Taïwan",
+    "Le Chili"
+   ],
+   "info": "En temps de guerre, on le retourne.",
+   "image": "/visuels/q/drapeaux-65.webp"
+  },
+  {
+   "q": "À quel pays est ce drapeau ?",
+   "variantes": [
+    "C'est le drapeau de quel pays ?",
+    "Ce drapeau, il vient d'où ?"
+   ],
+   "visuel": true,
+   "bonne": "L'Indonésie",
+   "fausses": [
+    "La Pologne",
+    "Singapour",
+    "L'Autriche",
+    "La Malaisie"
+   ],
+   "info": "Le même que Monaco, en un peu plus long.",
+   "image": "/visuels/q/drapeaux-66.webp"
+  }
+ ]
 }

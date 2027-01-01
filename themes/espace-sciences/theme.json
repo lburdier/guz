@@ -11,6 +11,7 @@
   ],
   "motif": "espace"
  },
+ "pourTous": true,
  "questions": [
   {
    "q": "Combien de planètes compte le système solaire ?",
@@ -440,6 +441,306 @@
    ],
    "image": "/visuels/q/espace-sciences-27.webp",
    "photo": "ampoule"
+  },
+  {
+   "q": "Comment s'appelle notre galaxie ?",
+   "bonne": "La Voie lactée",
+   "fausses": [
+    "Andromède",
+    "Orion",
+    "La Grande Ourse",
+    "Le Système solaire"
+   ],
+   "info": "On la voit les nuits sans lune.",
+   "image": "/visuels/q/e-1f30c.webp",
+   "photo": "voie-lactee"
+  },
+  {
+   "q": "Une année-lumière, c'est une…",
+   "bonne": "Distance",
+   "fausses": [
+    "Durée",
+    "Vitesse",
+    "Température",
+    "Puissance"
+   ],
+   "info": "Près de dix mille milliards de kilomètres.",
+   "image": "/visuels/q/e-1f4a1.webp"
+  },
+  {
+   "q": "Qui a marché le premier sur la Lune ?",
+   "bonne": "Neil Armstrong",
+   "fausses": [
+    "Buzz Aldrin",
+    "Youri Gagarine",
+    "Michael Collins",
+    "John Glenn"
+   ],
+   "info": "Michael Collins, lui, est resté dans la capsule.",
+   "image": "/visuels/q/e-1f315.webp",
+   "photo": "empreinte-lune"
+  },
+  {
+   "q": "Quel Français est allé deux fois dans la Station spatiale ?",
+   "bonne": "Thomas Pesquet",
+   "fausses": [
+    "Patrick Baudry",
+    "Jean-Jacques Favier",
+    "Philippe Perrin",
+    "Michel Tognini"
+   ],
+   "info": "Il y a joué du saxophone.",
+   "image": "/visuels/q/e-1f468-200d-1f680.webp",
+   "photo": "iss"
+  },
+  {
+   "q": "En combien de temps la Station spatiale fait-elle le tour de la Terre ?",
+   "bonne": "90 minutes",
+   "fausses": [
+    "24 heures",
+    "12 heures",
+    "1 semaine",
+    "10 minutes"
+   ],
+   "info": "Les astronautes voient seize levers de soleil par jour.",
+   "image": "/visuels/q/e-1f6f0.webp",
+   "photo": "iss"
+  },
+  {
+   "q": "Quelle planète est la plus loin du Soleil ?",
+   "bonne": "Neptune",
+   "fausses": [
+    "Uranus",
+    "Saturne",
+    "Jupiter",
+    "Mars"
+   ],
+   "info": "Son année dure 165 ans.",
+   "image": "/visuels/q/e-1f52d.webp"
+  },
+  {
+   "q": "Qu'est-ce qu'une étoile filante ?",
+   "bonne": "Une poussière qui brûle dans l'air",
+   "fausses": [
+    "Une étoile qui tombe",
+    "Une comète",
+    "Un satellite",
+    "Un avion"
+   ],
+   "info": "Souvent plus petite qu'un grain de riz.",
+   "image": "/visuels/q/e-1f320.webp"
+  },
+  {
+   "q": "Qu'est-ce qui provoque les marées ?",
+   "bonne": "La Lune",
+   "fausses": [
+    "Le vent",
+    "Les volcans",
+    "Les baleines",
+    "La rotation des courants"
+   ],
+   "info": "Et un peu le Soleil aussi.",
+   "image": "/visuels/q/e-1f30a.webp",
+   "photo": "vague-mer"
+  },
+  {
+   "q": "Pendant une éclipse de Soleil, qu'est-ce qui passe devant ?",
+   "bonne": "La Lune",
+   "fausses": [
+    "La Terre",
+    "Vénus",
+    "Un nuage",
+    "Mars"
+   ],
+   "info": "Elle est 400 fois plus petite, mais 400 fois plus près.",
+   "image": "/visuels/q/e-2600.webp",
+   "photo": "soleil"
+  },
+  {
+   "q": "Quel gaz fait monter les ballons de fête ?",
+   "bonne": "L'hélium",
+   "fausses": [
+    "L'oxygène",
+    "L'azote",
+    "Le gaz carbonique",
+    "Le butane"
+   ],
+   "info": "Il est plus léger que l'air.",
+   "image": "/visuels/q/e-1f388.webp"
+  },
+  {
+   "q": "Quel est le matériau naturel le plus dur ?",
+   "bonne": "Le diamant",
+   "fausses": [
+    "L'acier",
+    "Le granit",
+    "Le marbre",
+    "L'or"
+   ],
+   "info": "Seul un diamant raye un diamant.",
+   "image": "/visuels/q/e-1f528.webp"
+  },
+  {
+   "q": "Qu'est-ce qui rend les feuilles vertes ?",
+   "bonne": "La chlorophylle",
+   "fausses": [
+    "La sève",
+    "Le soleil",
+    "L'eau",
+    "La pluie"
+   ],
+   "info": "En automne, elle s'en va, et les autres couleurs apparaissent.",
+   "image": "/visuels/q/e-1f33f.webp",
+   "photo": "foret"
+  },
+  {
+   "q": "Quel robot roule sur Mars depuis 2021 ?",
+   "bonne": "Perseverance",
+   "fausses": [
+    "Philae",
+    "Hubble",
+    "Voyager",
+    "Spoutnik"
+   ],
+   "info": "Il a même emmené un petit hélicoptère.",
+   "image": "/visuels/q/e-1f916.webp",
+   "photo": "mars"
+  },
+  {
+   "q": "Quel savant est jugé pour avoir dit que la Terre tourne ?",
+   "bonne": "Galilée",
+   "fausses": [
+    "Newton",
+    "Copernic",
+    "Einstein",
+    "Darwin"
+   ],
+   "info": "« Et pourtant, elle tourne. »",
+   "image": "/visuels/q/e-1f52d.webp"
+  },
+  {
+   "q": "Quel Russe a rangé les éléments dans un tableau ?",
+   "bonne": "Mendeleïev",
+   "fausses": [
+    "Tchaïkovski",
+    "Pavlov",
+    "Gagarine",
+    "Tolstoï"
+   ],
+   "info": "Il a même laissé des cases vides pour ceux qu'on ne connaissait pas.",
+   "image": "/visuels/q/e-1f9ea.webp"
+  },
+  {
+   "q": "Quel animal était Dolly, le premier mammifère cloné à partir d'un adulte ?",
+   "bonne": "Une brebis",
+   "fausses": [
+    "Une vache",
+    "Une souris",
+    "Une chienne",
+    "Une chèvre"
+   ],
+   "info": "En Écosse, en 1996.",
+   "image": "/visuels/q/e-1f9ec.webp"
+  },
+  {
+   "q": "Quelle échelle mesure la force des tremblements de terre ?",
+   "bonne": "L'échelle de Richter",
+   "fausses": [
+    "L'échelle de Beaufort",
+    "L'échelle Celsius",
+    "L'échelle de Scoville",
+    "L'échelle du Kelvin"
+   ],
+   "info": "Beaufort, c'est le vent. Scoville, c'est le piment.",
+   "image": "/visuels/q/e-1f3da.webp"
+  },
+  {
+   "q": "Quelle couche de l'atmosphère arrête une partie des ultraviolets ?",
+   "bonne": "La couche d'ozone",
+   "fausses": [
+    "La couche de nuages",
+    "La stratosphère basse",
+    "La couche de neige",
+    "La troposphère"
+   ],
+   "info": "Le trou est en train de se refermer.",
+   "image": "/visuels/q/e-1f30d.webp",
+   "photo": "terre"
+  },
+  {
+   "q": "Quand l'eau devient de la vapeur, ça s'appelle…",
+   "bonne": "L'évaporation",
+   "fausses": [
+    "La fusion",
+    "La condensation",
+    "La solidification",
+    "La filtration"
+   ],
+   "info": "La fusion, c'est un glaçon qui fond.",
+   "image": "/visuels/q/e-2668.webp"
+  },
+  {
+   "q": "Quelle planète a une énorme tempête plus large que la Terre ?",
+   "bonne": "Jupiter",
+   "fausses": [
+    "Saturne",
+    "Vénus",
+    "Mars",
+    "Mercure"
+   ],
+   "info": "Elle souffle depuis au moins 150 ans.",
+   "image": "/visuels/q/e-1f300.webp"
+  },
+  {
+   "q": "Qui a découvert les rayons X ?",
+   "bonne": "Wilhelm Röntgen",
+   "fausses": [
+    "Marie Curie",
+    "Thomas Edison",
+    "Louis Pasteur",
+    "Isaac Newton"
+   ],
+   "info": "La première radio montre la main de sa femme.",
+   "image": "/visuels/q/e-1f9b4.webp"
+  },
+  {
+   "q": "Combien de faces de la Lune voit-on depuis la Terre ?",
+   "bonne": "Une seule",
+   "fausses": [
+    "Deux",
+    "Trois",
+    "Quatre",
+    "Ça dépend du mois"
+   ],
+   "info": "Elle nous montre toujours la même.",
+   "image": "/visuels/q/e-1f315.webp",
+   "photo": "lune"
+  },
+  {
+   "q": "De quel côté se lève le Soleil ?",
+   "bonne": "À l'est",
+   "fausses": [
+    "À l'ouest",
+    "Au nord",
+    "Au sud",
+    "Ça change tous les jours"
+   ],
+   "info": "Et il se couche à l'ouest.",
+   "image": "/visuels/q/e-1f305.webp",
+   "photo": "lever-soleil"
+  },
+  {
+   "q": "Quel instrument sert à voir les microbes ?",
+   "bonne": "Le microscope",
+   "fausses": [
+    "Le télescope",
+    "Le périscope",
+    "La loupe",
+    "Le stéthoscope"
+   ],
+   "info": "Le stéthoscope, c'est pour écouter le cœur.",
+   "image": "/visuels/q/e-1f9a0.webp",
+   "photo": "petri"
   }
  ]
 }

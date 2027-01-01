@@ -11,6 +11,7 @@
   ],
   "motif": "horloge"
  },
+ "pourTous": true,
  "questions": [
   {
    "q": "Quelle année pour la bataille de Marignan ?",
@@ -439,6 +440,320 @@
    ],
    "image": "/visuels/q/histoire-27.webp",
    "photo": "maison-anne-frank"
+  },
+  {
+   "q": "Qui se couronne empereur des Français en 1804 ?",
+   "bonne": "Napoléon Bonaparte",
+   "fausses": [
+    "Louis XVI",
+    "Robespierre",
+    "Charles X",
+    "Napoléon III"
+   ],
+   "info": "À Notre-Dame, devant le pape.",
+   "image": "/visuels/q/e-1f451.webp"
+  },
+  {
+   "q": "Quelle prison est prise le 14 juillet 1789 ?",
+   "bonne": "La Bastille",
+   "fausses": [
+    "La Conciergerie",
+    "Le Temple",
+    "La Santé",
+    "Le Châtelet"
+   ],
+   "info": "Il n'y restait que sept prisonniers.",
+   "image": "/visuels/q/e-1f513.webp"
+  },
+  {
+   "q": "Quelle reine d'Égypte a séduit Jules César ?",
+   "bonne": "Cléopâtre",
+   "fausses": [
+    "Néfertiti",
+    "Hatchepsout",
+    "Isis",
+    "Théodora"
+   ],
+   "info": "Puis Marc Antoine.",
+   "image": "/visuels/q/o-pyramides.webp",
+   "photo": "gizeh"
+  },
+  {
+   "q": "Quel peuple a inventé les Jeux olympiques ?",
+   "bonne": "Les Grecs",
+   "fausses": [
+    "Les Romains",
+    "Les Égyptiens",
+    "Les Perses",
+    "Les Gaulois"
+   ],
+   "info": "À Olympie, en 776 avant Jésus-Christ.",
+   "image": "/visuels/q/e-1f3c5.webp"
+  },
+  {
+   "q": "Quel navigateur lance le premier tour du monde, en 1519 ?",
+   "bonne": "Magellan",
+   "fausses": [
+    "Christophe Colomb",
+    "Jacques Cartier",
+    "Vasco de Gama",
+    "James Cook"
+   ],
+   "info": "Il est mort en route. Son équipage a fini sans lui.",
+   "image": "/visuels/q/e-26f5.webp"
+  },
+  {
+   "q": "Quel Français débarque au Canada en 1534 ?",
+   "bonne": "Jacques Cartier",
+   "fausses": [
+    "Samuel de Champlain",
+    "La Pérouse",
+    "Surcouf",
+    "Bougainville"
+   ],
+   "info": "Un Malouin.",
+   "image": "/visuels/q/o-fanion-ca.webp"
+  },
+  {
+   "q": "Quelle maladie tue un tiers des Européens au XIVe siècle ?",
+   "bonne": "La peste noire",
+   "fausses": [
+    "Le choléra",
+    "La grippe",
+    "La variole",
+    "Le typhus"
+   ],
+   "info": "Transportée par les puces des rats.",
+   "image": "/visuels/q/e-1f400.webp"
+  },
+  {
+   "q": "Quel roi de France appelle-t-on « Saint Louis » ?",
+   "bonne": "Louis IX",
+   "fausses": [
+    "Louis XI",
+    "Louis XII",
+    "Louis XIV",
+    "Louis VI"
+   ],
+   "info": "Il rendait la justice sous un chêne.",
+   "image": "/visuels/q/e-1f333.webp"
+  },
+  {
+   "q": "Comment s'appelle le casque d'un chevalier ?",
+   "bonne": "Un heaume",
+   "fausses": [
+    "Un haubert",
+    "Un écu",
+    "Une cuirasse",
+    "Un gantelet"
+   ],
+   "info": "Le haubert, c'est la cotte de mailles.",
+   "image": "/visuels/q/e-1f6e1.webp"
+  },
+  {
+   "q": "Comment surnommait-on les soldats français de 14-18 ?",
+   "bonne": "Les poilus",
+   "fausses": [
+    "Les grognards",
+    "Les maquisards",
+    "Les fantassins bleus",
+    "Les hussards"
+   ],
+   "info": "Les grognards, c'étaient ceux de Napoléon.",
+   "image": "/visuels/q/e-1fa96.webp"
+  },
+  {
+   "q": "Quelle ville japonaise reçoit la première bombe atomique ?",
+   "bonne": "Hiroshima",
+   "fausses": [
+    "Nagasaki",
+    "Tokyo",
+    "Kyoto",
+    "Osaka"
+   ],
+   "info": "Le 6 août 1945.",
+   "image": "/visuels/q/o-fanion-jp.webp"
+  },
+  {
+   "q": "Qui a unifié la Résistance française en 1943 ?",
+   "bonne": "Jean Moulin",
+   "fausses": [
+    "Pierre Brossolette",
+    "Lucie Aubrac",
+    "Philippe Leclerc",
+    "Jean Jaurès"
+   ],
+   "info": "Il repose au Panthéon.",
+   "image": "/visuels/q/e-1f4fb.webp"
+  },
+  {
+   "q": "Quel ministre rend l'école gratuite et obligatoire vers 1881 ?",
+   "bonne": "Jules Ferry",
+   "fausses": [
+    "Jean Jaurès",
+    "Léon Blum",
+    "Georges Clemenceau",
+    "Victor Hugo"
+   ],
+   "info": "Beaucoup d'écoles portent son nom.",
+   "image": "/visuels/q/e-1f3eb.webp"
+  },
+  {
+   "q": "En quelle année la France abolit-elle définitivement l'esclavage ?",
+   "bonne": "1848",
+   "fausses": [
+    "1789",
+    "1804",
+    "1870",
+    "1905"
+   ],
+   "info": "Un décret porté par Victor Schœlcher.",
+   "image": "/visuels/q/e-26d3.webp"
+  },
+  {
+   "q": "Quel peuple du Nord arrivait en drakkar ?",
+   "bonne": "Les Vikings",
+   "fausses": [
+    "Les Huns",
+    "Les Francs",
+    "Les Celtes",
+    "Les Saxons"
+   ],
+   "info": "Ils ont donné leur nom à la Normandie : les hommes du Nord.",
+   "image": "/visuels/q/e-26f5.webp",
+   "photo": "oseberg"
+  },
+  {
+   "q": "Quel roi d'Angleterre a eu six femmes ?",
+   "bonne": "Henri VIII",
+   "fausses": [
+    "Charles Ier",
+    "Richard Cœur de Lion",
+    "Édouard VII",
+    "Guillaume le Conquérant"
+   ],
+   "info": "Deux ont perdu la tête. Pour de vrai.",
+   "image": "/visuels/q/e-1f48d.webp"
+  },
+  {
+   "q": "Quel animal a nourri Romulus et Rémus ?",
+   "bonne": "Une louve",
+   "fausses": [
+    "Une ourse",
+    "Une chèvre",
+    "Une vache",
+    "Une lionne"
+   ],
+   "info": "Les deux frères de la légende de Rome.",
+   "image": "/visuels/q/e-1f37c.webp"
+  },
+  {
+   "q": "Quel président américain abolit l'esclavage ?",
+   "bonne": "Abraham Lincoln",
+   "fausses": [
+    "George Washington",
+    "Thomas Jefferson",
+    "John F. Kennedy",
+    "Ulysses Grant"
+   ],
+   "info": "En 1865.",
+   "image": "/visuels/q/o-fanion-us.webp"
+  },
+  {
+   "q": "Qui est le premier président des États-Unis ?",
+   "bonne": "George Washington",
+   "fausses": [
+    "Abraham Lincoln",
+    "Benjamin Franklin",
+    "Thomas Jefferson",
+    "John Adams"
+   ],
+   "info": "Il avait un dentier, mais pas en bois.",
+   "image": "/visuels/q/e-1f3a9.webp"
+  },
+  {
+   "q": "Qui mène l'Inde à l'indépendance sans violence ?",
+   "bonne": "Gandhi",
+   "fausses": [
+    "Nehru",
+    "Bouddha",
+    "Mandela",
+    "Indira Gandhi"
+   ],
+   "info": "En 1947.",
+   "image": "/visuels/q/o-fanion-in.webp"
+  },
+  {
+   "q": "Quelle centrale nucléaire explose en 1986 ?",
+   "bonne": "Tchernobyl",
+   "fausses": [
+    "Fukushima",
+    "Three Mile Island",
+    "Cattenom",
+    "Zaporijjia"
+   ],
+   "info": "Fukushima, c'était en 2011.",
+   "image": "/visuels/q/e-2622.webp"
+  },
+  {
+   "q": "Dans quelle grotte de Dordogne voit-on des taureaux préhistoriques ?",
+   "bonne": "Lascaux",
+   "fausses": [
+    "Chauvet",
+    "Cosquer",
+    "Altamira",
+    "Pech Merle"
+   ],
+   "info": "Quatre adolescents l'ont découverte en 1940.",
+   "image": "/visuels/q/e-1f402.webp"
+  },
+  {
+   "q": "Quel cardinal dirigeait la France avec Louis XIII ?",
+   "bonne": "Richelieu",
+   "fausses": [
+    "Mazarin",
+    "Colbert",
+    "Fouquet",
+    "Talleyrand"
+   ],
+   "info": "Le méchant des Trois Mousquetaires.",
+   "image": "/visuels/q/e-1f4dc.webp"
+  },
+  {
+   "q": "Qui porte la loi qui autorise l'avortement en 1975 ?",
+   "bonne": "Simone Veil",
+   "fausses": [
+    "Simone de Beauvoir",
+    "Édith Cresson",
+    "Marie Curie",
+    "Françoise Giroud"
+   ],
+   "info": "Elle est au Panthéon depuis 2018.",
+   "image": "/visuels/q/e-2696.webp"
+  },
+  {
+   "q": "Quel empereur romain aurait nommé son cheval consul ?",
+   "bonne": "Caligula",
+   "fausses": [
+    "Néron",
+    "Auguste",
+    "Hadrien",
+    "Jules César"
+   ],
+   "info": "Le cheval s'appelait Incitatus.",
+   "image": "/visuels/q/e-1f40e.webp"
+  },
+  {
+   "q": "Quel chevalier appelait-on « sans peur et sans reproche » ?",
+   "bonne": "Bayard",
+   "fausses": [
+    "Roland",
+    "Lancelot",
+    "Du Guesclin",
+    "Godefroy de Bouillon"
+   ],
+   "info": "Il venait du Dauphiné.",
+   "image": "/visuels/q/e-2694.webp"
   }
  ]
 }

@@ -129,6 +129,12 @@ export function creerSon(saison = 'aucune') {
     cale() { [0, 0.15, 0.31].forEach((d, i) => { note(120 - 24 * i, d, 0.12, { type: 'sawtooth', vers: 62 - 12 * i, vol: 0.24, filtre: 700 }); bruit(d, 0.09, { type: 'lowpass', freq: 420, vol: 0.16 }); }); bruit(0.46, 0.5, { type: 'bandpass', freq: 1500, vers: 420, q: 0.8, vol: 0.09, attaque: 0.05 }); },
     rideau(ouvre) { bruit(0, 0.55, { type: 'bandpass', freq: ouvre ? 2600 : 900, vers: ouvre ? 800 : 2800, q: 0.8, vol: 0.18, attaque: 0.10 }); for (let i = 0; i < 7; i++) note(1900 + 130 * i, i * 0.055, 0.05, { type: 'sine', vol: 0.03 }); },
     clapot() { const f = 420 + Math.random() * 260; note(f, 0, 0.09, { type: 'sine', vers: f * 1.9, vol: 0.10 }); bruit(0, 0.07, { type: 'bandpass', freq: 1300, vers: 500, q: 1, vol: 0.05 }); },
+    coeur() { note(62, 0, 0.17, { type: 'sine', vers: 40, vol: 0.75 }); bruit(0, 0.06, { type: 'lowpass', freq: 220, vol: 0.20 }); note(55, 0.25, 0.20, { type: 'sine', vers: 36, vol: 0.55 }); },
+    /** il tombe dans la trappe : un sifflet à coulisse, puis le matelas */
+    chute() { note(1320, 0.05, 0.95, { type: 'sine', vers: 175, vol: 0.20 }); note(1334, 0.06, 0.95, { type: 'triangle', vers: 178, vol: 0.06 }); bruit(1.02, 0.32, { type: 'lowpass', freq: 620, vers: 70, vol: 0.55 }); note(96, 1.02, 0.36, { type: 'sine', vers: 32, vol: 0.6 }); for (let i = 0; i < 3; i++) note(210 - 40 * i, 1.16 + i * 0.11, 0.09, { type: 'sine', vers: 300 - 50 * i, vol: 0.08 - 0.02 * i }); },
+    duel() { bruit(0, 0.9, { freq: 1500, vers: 80, vol: 0.5 }); [98, 147, 196].forEach((f) => note(f, 0, 1.3, { type: 'sawtooth', vol: 0.13, filtre: 900 })); note(49, 0, 1.4, { type: 'sine', vers: 40, vol: 0.5 }); },
+    couronne() { [1047, 1319, 1568, 2093].forEach((f, i) => { note(f, i * 0.085, 0.5, { type: 'sine', vol: 0.11 }); note(f * 2, i * 0.085 + 0.02, 0.3, { type: 'sine', vol: 0.03 }); }); },
+    eteindre() { for (let i = 0; i < 3; i++) { note(140 - 22 * i, i * 0.24, 0.16, { type: 'square', vers: 60, vol: 0.16, filtre: 500 }); bruit(i * 0.24, 0.05, { type: 'highpass', freq: 2500, vol: 0.14 }); } },
     roulement() { for (let i = 0; i < 14; i++) bruit(i * 0.05, 0.05, { type: 'highpass', freq: 2500, vol: 0.12 + i * 0.012 }); },
   };
 
@@ -241,7 +247,7 @@ export function creerSon(saison = 'aucune') {
     const max = o.duree || 20, graine = Number((/[?&]g=([\d.]+)/.exec(url) || [])[1]) || 0;
     extraitActif = true; murmure(); bornes = null; audio.loop = false;
     const caler = audio.onloadedmetadata = () => {
-      const d = audio.duration, entier = isFinite(d) && d > max + 6;                // le PC n'a pas pu couper ce format : on se place au milieu et on arrête à temps
+      const d = audio.duration, coupe = /^\/extrait\/.*\.(mp3|wav)(\?|$)/i.test(url), entier = !coupe && isFinite(d) && d > max + 6;      // déjà coupé par le PC : il commence à zéro ; les autres formats arrivent entiers, on se place au milieu et on arrête à temps
       const a = entier && o.depart !== 'debut' ? Math.min(d - max - 2, d * (0.12 + 0.45 * graine)) : 0;
       if (a) audio.currentTime = a; bornes = { fin: a + Math.min(max, isFinite(d) ? d - a : max), sort: false }; fondu(1, 0.5);
     };

@@ -1,6 +1,6 @@
-GUZ 2.3 — ce qui est vérifié, ce qui ne l'est pas
+GUZ 3.0 — ce qui est vérifié, ce qui ne l'est pas
 ==================================================
-Version du 31 décembre 2026. Tout a été essayé sur une machine sans carte graphique, sans vrai téléphone et sans
+Version du 1er janvier 2027. Tout a été essayé sur une machine sans carte graphique, sans vrai téléphone et sans
 haut-parleur.
 
 
@@ -8,46 +8,31 @@ VÉRIFIÉ
 -------
 1. Des robots jouent des parties entières (node tests/partie-auto.js)
    9 parties sur 9 menées jusqu'au podium sans anomalie : 1 à 8 joueurs, formats express, complet et marathon.
-   Les douze manches y passent toutes. Une seule bonne réponse parmi les choix, jamais le titre d'une chanson dévoilé
-   avant la fin de l'extrait, le nombre à trouver et les mises des autres jamais visibles, et à chaque fin un cadeau
-   rangé dans le profil du gagnant.
-2. La synchro des téléphones et de la télé, avec un faux réseau qui se bloque quand on veut :
-   deux jeux ouverts en même temps, le nouveau ferme les anciens et prend leur place ; une liaison muette est repérée en
-   2 secondes et rétablie en 6 ; dix secondes sans aucun réseau, puis retour en 4 secondes, avec ses points ; une place
-   reprise depuis un autre téléphone ; la pause et la reprise depuis le PC et depuis le téléphone du meneur.
-   Le ballon : 21 coups de pompe sur 21 comptés, dont 13 pendant que le réseau était bloqué.
-   Le code : les 65 536 adresses d'un wifi de maison donnent chacune un code qui ramène au bon PC.
-   Le nombre de manches : de 1 à 15, à 1, 2, 3 et 8 joueurs, la partie se compose toujours correctement.
-3. L'écran de chargement et le générique, image par image. Une image du décor qui n'arrive pas est redemandée, au lieu de
-   laisser la télé dans le noir.
-4. L'image de la télé, comparée avant et après sur les mêmes plans, à la taille de ta fenêtre (1910 × 902) : plateau,
-   Guz et Ève, joueurs de près, groupes, tribunes, vue d'ensemble, cadeau, dans les trois qualités (touche G).
-   Le réglage automatique de la finesse a été essayé sur douze situations simulées (carte rapide, juste, à-coups,
-   chargements). Si la carte graphique perd l'image (veille, pilote relancé), elle revient toute seule.
-5. Le téléphone, sur captures d'un navigateur au format mobile, du petit écran (360 × 640) au grand : casting, atelier,
-   salle d'attente, choix du thème, questions, résultats, collection. Les gestes sur le personnage : tourner, écarter
-   deux doigts, taper deux fois, passer au suivant, plein écran.
-   Le tactile, avec de vrais événements de doigt et un processeur ralenti quatre fois : 14 réponses sur 14 arrivent au PC
-   (6 sur 14 avec la 2.1), que le doigt glisse, qu'il reste, qu'un autre soit posé ou que la question vienne de s'ouvrir.
-   Le prénom : tapé avec le clavier du jeu quand celui du téléphone ne vient pas, et avec un clavier qui s'ouvre.
-6. Le choix du thème : la télé et les autres téléphones montrent l'affiche regardée par celui qui choisit.
-7. Les questions : chaque image, chaque réponse et chaque objet 3D existent, et aucune image ne montre la réponse.
-8. Les voix : les 1 631 phrases sont là, sur les vrais fichiers de ton PC.
-9. L'appli Android 2.3 : la page de la collection, sur captures (vide, remplie, petit écran), le partage d'un objet, la
-   recherche d'une partie, et l'entrée par le code ou par un lien d'invitation. Le fichier est construit, aligné et signé avec la même clé que les versions d'avant : il
-   s'installe par-dessus.
-10. La version Windows (essayée pour la 2.0) : le fichier zip se lance avec son propre Node.js, et la touche U télécharge,
-   vérifie, remplace et redémarre, avec un faux GitHub ; les profils restent en place.
+   Les dix-neuf manches y passent. Une seule bonne réponse parmi les choix, jamais le titre d'une chanson dévoilé avant la fin
+   de l'extrait, le nombre à trouver, les mises des autres et le contenu des trois boîtes jamais visibles avant l'heure, la
+   partie qui attend ceux qui ne sont pas prêts, des vies et une énergie toujours dans leurs bornes, un prix différent des
+   autres pour chacun, et à chaque fin un cadeau rangé dans le profil du gagnant.
+2. Ce que rapporte chaque manche, mesuré sur ces parties : de 250 points en moyenne aux Tomates à 3 000 au Chrono et à
+   L'Image mystère. La plupart des mini-jeux sont entre 1 000 et 2 400.
+3. Une partie longue avec la télé et deux téléphones affichés en vrai, pour guetter la moindre erreur.
+4. Les nouvelles scènes, image par image : l'ouverture de chaque manche, l'entrée des combattants, la dernière chance, la trappe,
+   le duel, la couronne, l'instant atout, les trois boîtes, les gros lots, les prix de la soirée, et les tutoriels.
+5. Les questions : chaque image et chaque objet 3D existent, pas deux fois la même question dans un thème, des réponses assez courtes pour tenir sur un
+   téléphone. Les 591 nouvelles images ont été regardées une par une.
+6. La salle d'attente : le bouton « Je suis prêt », et le téléphone qui ne reste plus dans la tenue quand la partie démarre.
+7. Les extraits musicaux : 20 secondes entières. Avant, la télé sautait au milieu et on n'entendait que la fin.
+8. Le téléphone, sur captures d'un navigateur au format mobile, du petit écran (360 × 640) au grand.
+9. D'avant, et toujours bon : la synchro des téléphones et de la télé avec un faux réseau qui se bloque, le tactile avec un
+   processeur ralenti quatre fois, le code d'invitation, la reprise d'une place, la pause.
 
 
 PAS VÉRIFIÉ
 -----------
+- Les nouvelles voix à l'oreille : elles se téléchargent au prochain lancement du jeu, et personne ne les a encore entendues.
+- Les nouvelles questions des thèmes, de Vrai ou Faux, du Juste Nombre, du Baratin et de Qui de nous n'ont pas encore de voix :
+  Guz les présente d'une phrase, et on les lit à l'écran.
 - La fluidité sur ton PC. Le jeu la note tout seul dans donnees/image.json pendant que tu joues.
-- L'appli 2.3 sur un vrai téléphone : le clavier, les gestes au bord de l'écran, la fluidité de la 3D, la force des vibrations.
-- Les sons du téléphone à l'oreille : ils sont fabriqués par calcul, leur volume est réglé sans les entendre.
-- La fermeture d'un ancien GUZ sous Windows : essayée sous Linux seulement. Si une vieille fenêtre noire reste ouverte, ferme-la.
-- Le son à l'oreille : les volumes des voix, des buzzers et de la musique ensemble, et le jeu des voix.
-- Le vrai Deezer : jamais joint depuis la machine d'essai.
-- Tes vrais mp3 : seuls des fichiers fabriqués ont été découpés.
-- L'équilibre des manches : réglé sur des robots, pas sur des humains.
+- L'appli sur un vrai téléphone : le clavier, les gestes au bord de l'écran, la force des vibrations.
+- Le vrai Deezer et tes vrais mp3 : jamais joints ni entendus depuis la machine d'essai.
+- L'équilibre des manches : réglé sur tes remarques et sur des robots.
 - La version Unreal : elle n'a pas ces nouveautés.

@@ -419,6 +419,343 @@
     "Ne jamais sauter"
    ],
    "image": "/visuels/q/jeux-video-27.webp"
+  },
+  {
+   "q": "Quel est le jeu vidéo le plus vendu au monde ?",
+   "bonne": "Minecraft",
+   "fausses": [
+    "GTA 5",
+    "Fortnite",
+    "Mario Kart 8",
+    "Wii Sports"
+   ],
+   "info": "Plus de 300 millions d'exemplaires.",
+   "image": "/visuels/q/e-1f3ae.webp"
+  },
+  {
+   "q": "Quel est le métier de Mario ?",
+   "bonne": "Plombier",
+   "fausses": [
+    "Cuisinier",
+    "Maçon",
+    "Pompier",
+    "Électricien"
+   ],
+   "info": "Dans son tout premier jeu, il était charpentier.",
+   "image": "/visuels/q/e-1f344.webp"
+  },
+  {
+   "q": "Comment s'appelle le dinosaure vert de Mario ?",
+   "bonne": "Yoshi",
+   "fausses": [
+    "Toad",
+    "Bowser",
+    "Wario",
+    "Rex"
+   ],
+   "info": "Il avale tout ce qui passe.",
+   "image": "/visuels/q/e-1f996.webp"
+  },
+  {
+   "q": "Que mange Mario pour grandir ?",
+   "bonne": "Un champignon",
+   "fausses": [
+    "Une pizza",
+    "Une fleur",
+    "Une étoile",
+    "Une pomme"
+   ],
+   "info": "Ne pas essayer en forêt.",
+   "image": "/visuels/q/e-2b06.webp"
+  },
+  {
+   "q": "Quel gorille lance des tonneaux ?",
+   "bonne": "Donkey Kong",
+   "fausses": [
+    "King Kong",
+    "Diddy",
+    "Winston",
+    "Bowser"
+   ],
+   "info": "Dès 1981.",
+   "image": "/visuels/q/e-1f6e2.webp"
+  },
+  {
+   "q": "Que ramasse Sonic en courant ?",
+   "bonne": "Des anneaux",
+   "fausses": [
+    "Des pièces",
+    "Des bananes",
+    "Des étoiles",
+    "Des diamants"
+   ],
+   "info": "Et il les perd tous au premier choc.",
+   "image": "/visuels/q/e-1f4a8.webp"
+  },
+  {
+   "q": "Quel savant moustachu poursuit Sonic ?",
+   "bonne": "Le docteur Eggman",
+   "fausses": [
+    "Le docteur Wily",
+    "Wario",
+    "Le professeur Chen",
+    "Neo Cortex"
+   ],
+   "info": "Appelé aussi Robotnik.",
+   "image": "/visuels/q/e-1f978.webp"
+  },
+  {
+   "q": "Qui est le grand méchant de Zelda ?",
+   "bonne": "Ganon",
+   "fausses": [
+    "Bowser",
+    "Sephiroth",
+    "Wario",
+    "Ridley"
+   ],
+   "info": "Il revient toujours.",
+   "image": "/visuels/q/e-1f5e1.webp"
+  },
+  {
+   "q": "Comment s'appelle le royaume de Zelda ?",
+   "bonne": "Hyrule",
+   "fausses": [
+    "Azeroth",
+    "Tamriel",
+    "Kanto",
+    "Midgar"
+   ],
+   "info": "Il faut le sauver une fois par jeu.",
+   "image": "/visuels/q/e-1f3f0.webp"
+  },
+  {
+   "q": "Dans Minecraft, avec quoi construit-on le portail du Nether ?",
+   "bonne": "De l'obsidienne",
+   "fausses": [
+    "Du diamant",
+    "De la glace",
+    "De l'or",
+    "Du bois"
+   ],
+   "info": "Et un briquet.",
+   "image": "/visuels/q/e-1f525.webp"
+  },
+  {
+   "q": "Quelle console se joue sur la télé et dans les mains ?",
+   "bonne": "La Nintendo Switch",
+   "fausses": [
+    "La Xbox One",
+    "La PlayStation 4",
+    "La Wii",
+    "La Dreamcast"
+   ],
+   "info": "Clac.",
+   "image": "/visuels/q/e-1f4fa.webp"
+  },
+  {
+   "q": "Qui fabrique la Xbox ?",
+   "bonne": "Microsoft",
+   "fausses": [
+    "Sony",
+    "Nintendo",
+    "Sega",
+    "Apple"
+   ],
+   "info": "Sony, c'est la PlayStation.",
+   "image": "/visuels/q/e-1f3ae.webp"
+  },
+  {
+   "q": "Dans quelle ville se passe GTA 5 ?",
+   "bonne": "Los Santos",
+   "fausses": [
+    "Liberty City",
+    "Vice City",
+    "San Fierro",
+    "Gotham"
+   ],
+   "info": "Une copie de Los Angeles, panneaux compris.",
+   "image": "/visuels/q/e-1f334.webp"
+  },
+  {
+   "q": "Combien de héros joue-t-on dans GTA 5 ?",
+   "bonne": "3",
+   "fausses": [
+    "1",
+    "2",
+    "4",
+    "5"
+   ],
+   "info": "Michael, Franklin et Trevor. Surtout, méfiez-vous de Trevor.",
+   "image": "/visuels/q/e-1f697.webp"
+  },
+  {
+   "q": "Dans quel jeu imite-t-on un danseur à l'écran ?",
+   "bonne": "Just Dance",
+   "fausses": [
+    "Guitar Hero",
+    "Fortnite",
+    "Rock Band",
+    "Beat Saber"
+   ],
+   "info": "Un jeu français, fait par Ubisoft.",
+   "image": "/visuels/q/e-1f57a.webp"
+  },
+  {
+   "q": "Dans Animal Crossing, à qui doit-on toujours de l'argent ?",
+   "bonne": "À Tom Nook",
+   "fausses": [
+    "À Kéké",
+    "À Marie",
+    "À Resetti",
+    "À Bowser"
+   ],
+   "info": "Un raton laveur dans l'immobilier.",
+   "image": "/visuels/q/e-1f3dd.webp"
+  },
+  {
+   "q": "Dans The Last of Us, qu'est-ce qui transforme les gens en monstres ?",
+   "bonne": "Un champignon",
+   "fausses": [
+    "Un virus de labo",
+    "Une morsure de vampire",
+    "Une plante",
+    "Un sort"
+   ],
+   "info": "Le cordyceps existe vraiment, chez les fourmis.",
+   "image": "/visuels/q/e-1f9df.webp"
+  },
+  {
+   "q": "Quelle boule rose avale ses ennemis ?",
+   "bonne": "Kirby",
+   "fausses": [
+    "Rondoudou",
+    "Yoshi",
+    "Pac-Man",
+    "Toad"
+   ],
+   "info": "Et prend leurs pouvoirs.",
+   "image": "/visuels/q/e-1f338.webp"
+  },
+  {
+   "q": "Combien de joueurs sautent du bus dans une partie normale de Fortnite ?",
+   "bonne": "100",
+   "fausses": [
+    "50",
+    "20",
+    "64",
+    "200"
+   ],
+   "info": "Il ne peut en rester qu'un.",
+   "image": "/visuels/q/e-1fa82.webp",
+   "photo": "parachute"
+  },
+  {
+   "q": "Un « RPG », c'est un jeu…",
+   "bonne": "De rôle",
+   "fausses": [
+    "De rapidité",
+    "De course",
+    "De réflexion",
+    "De plateau"
+   ],
+   "info": "On y passe cent heures à ranger son sac.",
+   "image": "/visuels/q/e-1f9d9.webp"
+  },
+  {
+   "q": "Un « easter egg », dans un jeu, c'est…",
+   "bonne": "Un secret caché",
+   "fausses": [
+    "Un bonus payant",
+    "Un bug",
+    "Un œuf à lancer",
+    "Un niveau raté"
+   ],
+   "info": "Le plus célèbre se cachait dans un vieux jeu Atari.",
+   "image": "/visuels/q/e-1f95a.webp"
+  },
+  {
+   "q": "Dans Rocket League, on joue au foot avec…",
+   "bonne": "Des voitures",
+   "fausses": [
+    "Des fusées",
+    "Des robots",
+    "Des chevaux",
+    "Des patins"
+   ],
+   "info": "Et on rate le ballon de très loin.",
+   "image": "/visuels/q/e-26bd.webp"
+  },
+  {
+   "q": "Quel jeu de 1972 imite le ping-pong ?",
+   "bonne": "Pong",
+   "fausses": [
+    "Tetris",
+    "Pac-Man",
+    "Space Invaders",
+    "Snake"
+   ],
+   "info": "Deux traits et un carré. Et c'était génial.",
+   "image": "/visuels/q/e-1f4fa.webp"
+  },
+  {
+   "q": "Qui les Angry Birds attaquent-ils ?",
+   "bonne": "Des cochons verts",
+   "fausses": [
+    "Des chats",
+    "Des chasseurs",
+    "Des singes",
+    "Des robots"
+   ],
+   "info": "Ils avaient volé les œufs.",
+   "image": "/visuels/q/e-1f426.webp"
+  },
+  {
+   "q": "Dans Candy Crush, que faut-il aligner ?",
+   "bonne": "Trois bonbons",
+   "fausses": [
+    "Quatre fruits",
+    "Cinq pièces",
+    "Deux cœurs",
+    "Six cubes"
+   ],
+   "info": "Le jeu préféré des salles d'attente.",
+   "image": "/visuels/q/e-1f4f1.webp"
+  },
+  {
+   "q": "Quel animal est Crash, avec son pantalon bleu ?",
+   "bonne": "Un bandicoot",
+   "fausses": [
+    "Un renard",
+    "Un blaireau",
+    "Un raton laveur",
+    "Un kangourou"
+   ],
+   "info": "Un petit marsupial d'Australie.",
+   "image": "/visuels/q/e-1f4e6.webp"
+  },
+  {
+   "q": "Quel jeu français, fait à Montpellier, a été élu jeu de l'année 2025 ?",
+   "bonne": "Clair Obscur : Expedition 33",
+   "fausses": [
+    "Assassin's Creed Shadows",
+    "Rayman",
+    "Dishonored",
+    "A Plague Tale"
+   ],
+   "info": "Par un tout petit studio.",
+   "image": "/visuels/q/o-fanion-fr.webp"
+  },
+  {
+   "q": "Quel petit héros d'Ubisoft n'a ni bras ni jambes ?",
+   "bonne": "Rayman",
+   "fausses": [
+    "Sonic",
+    "Crash",
+    "Spyro",
+    "Kirby"
+   ],
+   "info": "Ses mains et ses pieds flottent tout seuls.",
+   "image": "/visuels/q/e-1f44b.webp"
   }
  ]
 }

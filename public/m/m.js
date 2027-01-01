@@ -18,6 +18,11 @@ import { codeDe } from '/commun/code.js';
 import { guetterSite, nomDuSite } from '/commun/site.js';
 import { creerSons } from '/m/sons.js';
 import { aJour } from '/commun/version.js';
+import { creerEssai } from '/commun/essai.js';
+import { momentAtout } from '/commun/moment.js';
+import { creerSalle } from '/m/salle.js';
+// « ?demo » : la télé montre ce téléphone pendant les explications. Il ne joue pas, ne parle pas au PC, ne garde rien et reste muet.
+const DEMO = new URLSearchParams(location.search).has('demo') && window.parent !== window;
 const OEIL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.4 12S6 5.6 12 5.6 21.6 12 21.6 12 18 18.4 12 18.4 2.4 12 2.4 12z"/><circle cx="12" cy="12" r="3.1"/></svg>';
 const VISEUR = '<svg class="viseur" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="31"/><path d="M50 4v24M50 72v24M4 50h24M72 50h24"/></svg>';
 
@@ -25,8 +30,8 @@ const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/ ([?!:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const mem = {
   // dans l'appli Android, tout est gardé par l'appli elle-même ; sinon par le navigateur
-  lire(k) { try { if (window.GuzAppli) { const v = window.GuzAppli.lire(k); if (v) return v; } return localStorage.getItem(k); } catch { return null; } },
-  ecrire(k, v) { try { if (window.GuzAppli) window.GuzAppli.ecrire(k, v == null ? '' : String(v)); } catch { /* ancien téléphone */ } try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch { /* stockage indisponible */ } },
+  lire(k) { if (DEMO) return k === 'guz-sons' ? 'non' : null; try { if (window.GuzAppli) { const v = window.GuzAppli.lire(k); if (v) return v; } return localStorage.getItem(k); } catch { return null; } },
+  ecrire(k, v) { if (DEMO) return; try { if (window.GuzAppli) window.GuzAppli.ecrire(k, v == null ? '' : String(v)); } catch { /* ancien téléphone */ } try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch { /* stockage indisponible */ } },
 };
 const D = await (await fetch('/commun/persos.json')).json();
 const info = await fetch('/api/info').then((r) => r.json()).catch(() => ({ saison: 'aucune' })); if (!aJour(info)) await new Promise(() => {});
@@ -37,27 +42,6 @@ const LETTRES = 'ABCD';
 const NOMS = { chrono: 'Le Chrono', roquette: 'La Roquette', tomates: 'Les Tomates', battle: 'La Battle finale', vraifaux: 'Vrai ou Faux', image: 'L\'Image mystère', nombre: 'Le Juste Nombre', mise: 'Les Enchères', ballon: 'Ça va péter', echo: 'L\'Écho', dessin: 'Le Gribouillage', quidenous: 'Qui de nous ?', feu: 'Feu vert', pile: 'Pile poil', defile: 'Le Défilé', vestiaire: 'Le Vestiaire', derby: 'Le Derby', baratin: 'Le Baratin', soucoupe: 'La Soucoupe' };
 const COLLECTIF = new Set(['chrono', 'battle', 'vraifaux', 'image', 'mise', 'dessin', 'quidenous', 'vestiaire', 'baratin']);
 const SANS_BARRE = new Set(['feu', 'pile', 'soucoupe']);                                        // la barre de temps y donnerait la réponse
-const REGLES = {
-  chrono: 'Tout le monde répond. Plus tu es rapide, plus tu marques.',
-  roquette: 'Si elle est sur toi, réponds juste pour la renvoyer. Quand elle explose, son porteur perd 300 points.',
-  tomates: 'Buzze le premier. Bonne réponse : tu arroses qui tu veux.',
-  battle: 'Tes points deviennent ton énergie. Chaque erreur en coûte. Le dernier debout gagne.',
-  vraifaux: 'Vrai ou faux ? Réponds vite. Une erreur coûte 100 points.',
-  image: 'L\'image devient nette petit à petit. Réponds tôt pour marquer plus.',
-  nombre: 'Règle ton nombre et valide. Les plus proches marquent, avec un bonus si tu tombes pile.',
-  mise: 'Mise avant de voir la question. Bonne réponse, tu gagnes ta mise. Sinon, tu la perds.',
-  ballon: 'Tapote pour gonfler ton ballon. Le plus gros gagne. S\'il éclate, tu n\'as rien.',
-  echo: 'Regarde les couleurs s\'allumer, retiens l\'ordre, et refais-le ici.',
-  dessin: 'Un joueur dessine avec le doigt. Les autres devinent, le plus vite possible.',
-  quidenous: 'Vote pour l\'un de vous. Si tu votes comme la majorité, tu gagnes 300 points.',
-  feu: 'Appuie quand le feu passe au vert. Trop tôt, tu cales, et ça coûte 100 points.',
-  pile: 'Arrête le chrono au bon moment, sans le voir. Le plus près marque le plus.',
-  defile: 'Compte les bons objets qui passent à la télé, puis règle ton nombre ici.',
-  vestiaire: 'Retiens l\'étagère. Le rideau tombe, un objet disparaît : lequel ?',
-  derby: 'Tape une patte, puis l\'autre, le plus vite possible. Deux fois la même, tu trébuches.',
-  baratin: 'Invente une fausse réponse, puis trouve la vraie. Piéger quelqu\'un rapporte 200.',
-  soucoupe: 'Dehors, tu marques. Garde le doigt appuyé pour te cacher avant le rayon.',
-};
 const PHASES_ATOUT = new Set(['choixTheme', 'annonceManche', 'mise', 'question', 'reponseBuzz', 'cible', 'transfert', 'resultat', 'boom', 'scores']);
 
 let pid = mem.lire('guz-pid');
@@ -69,7 +53,7 @@ profil = {
   perso: D.persos.some((p) => p.id === profil.perso) ? profil.perso : D.persos[Math.floor(Math.random() * D.persos.length)].id,
   couleur: Number.isInteger(profil.couleur) && profil.couleur < D.couleurs.length ? profil.couleur : -1,
   motif: Number.isInteger(profil.motif) && profil.motif < D.motifs.length ? profil.motif : 0,
-  buzzer: D.buzzers.some((b) => b.id === profil.buzzer) ? profil.buzzer : 'classique',
+  buzzer: D.buzzers.some((b) => b.id === profil.buzzer) ? profil.buzzer : 'classique', atoutId: D.atouts[profil.atoutId] ? profil.atoutId : undefined,
 };
 let couleurChoisie = profil.couleur >= 0 && !!profil.libre;   // true si le joueur a changé la couleur du perso lui-même
 if (!couleurChoisie) profil.couleur = D.persos.find((p) => p.id === profil.perso).couleur;
@@ -81,12 +65,14 @@ let etat = null, edition = false, envoi = null, versionVue = null, enVol = null;
 const liaison = creerLiaison({
   pid: () => pid, battre: true, surFx: (f) => reagir(f), surCoupure: (oui) => { coupure(oui); if (!oui && regard) regard.reprendre(); }, autres: { scene: (s) => { if (regard) regard.entendre(s); } },
   surEtat(avant, e) {
-    etat = e; if (versionVue && e.version !== versionVue) { location.reload(); return; } versionVue = e.version;                 // le jeu vient d'être mis à jour sur le PC
+    if (versionVue && e.version !== versionVue) { location.reload(); return; } versionVue = e.version;                 // le jeu vient d'être mis à jour sur le PC
+    if (essai.actif) { vrai = e; if (['accueil', 'annonceManche'].includes(e.phase) && !e.depart && !e.pause && e.joueurs.some((j) => j.id === pid)) return; fermerEssai(); }      // la vraie partie reprend la main
+    etat = e;
     if (envoi && (!e.question || e.question.uid !== envoi.uid)) envoi = null; if (enVol && !['resultat', 'question', 'reponseBuzz', 'cible'].includes(e.phase)) enVol = null;
     rendre(); ouvrirAlHeure(); suivreSons(avant, e);
   },
 });
-const maintenant = liaison.maintenant;
+const maintenant = DEMO ? () => { const g = window.parent.guz, T = window.parent.guzTuto; if (T && T.maintenant) return T.maintenant(); return g && g.liaison ? g.liaison.maintenant() : Date.now(); } : liaison.maintenant;
 
 // ---------------------------------------------------------------- petits outils
 let minuterieToast = null;
@@ -127,7 +113,16 @@ async function reglerJeux(L) { const avant = exclusDe(etat); if (L.length >= Obj
 function majBuzzer() { const z = $('#mon-buzzer'); if (z) html(z, `<button class="apercu-buzzer" data-a="essai-buzzer" aria-label="Écouter">${dessinBuzzer(unBuzzer(D, profil.buzzer))}</button>` + coffre.carrousel(profil.buzzer)); }
 const coffre = creerCoffre({ D, info, mem, act: (a, x) => act(a, x), toast: (t) => toast(t), monBuzzer, choisirBuzzer, jouer: (id) => { sons.eveiller(); setTimeout(() => sons.S.buzzer(id), 0); } });
 
+// ---- l'essai : on joue à un mini-jeu pour de faux, sur les vrais écrans. Le vrai état attend dans `vrai`.
+const POUR_DE_FAUX = new Set(['atout', 'repondre', 'estimer', 'miser', 'buzz', 'cibler', 'pompe', 'note', 'feu', 'stop', 'pas', 'cacher', 'ecrire', 'mot', 'trait']);
+let vrai = null, filEssai = 0;
+const essai = creerEssai({ reel: () => vrai || etat, moi: () => pid, maintenant: () => liaison.maintenant() });
+function poserEssai() { etat = essai.etat; if (envoi && (!etat.question || etat.question.uid !== envoi.uid)) envoi = null; rendre(); ouvrirAlHeure(); }
+function ouvrirEssai(type) { if (!etat || DEMO) return; if (!essai.actif) vrai = etat; if (!essai.demarrer(type)) { vrai = null; return; } fermerFeuille(); envoi = null; clearInterval(filEssai); filEssai = setInterval(() => { if (essai.actif && essai.avancer(false)) poserEssai(); }, 60); poserEssai(); }
+function fermerEssai() { if (!essai.actif) return; clearInterval(filEssai); essai.arreter(); etat = vrai; vrai = null; envoi = null; sons.arreterMeche(); }
 async function act(a, extra, silencieux, options) {
+  if (DEMO) { const T = window.parent.guzTuto; return T ? T.agir(a, extra || {}) : { ok: false }; }
+  if (essai.actif && POUR_DE_FAUX.has(a)) { const r = essai.agir(a, extra || {}); poserEssai(); return r; }
   const j = await liaison.agir(a, extra, options);
   if (!j.ok && !silencieux) { if (j.perdu) toast('Le PC du jeu ne répond pas.'); else if (j.e) toast(j.e); }
   return j;
@@ -269,7 +264,7 @@ async function entrer(neuf) {
     if (r.ok) { envoyerPhotos(); edition = false; montrer('jeu'); rendre(); } else majFiche();
     return;
   }
-  const r = await act('rejoindre', { nom: profil.nom, perso: profil.perso, couleur: profil.couleur, motif: profil.motif, creation: profil.creation, buzzer: profil.buzzer, code: coffre.code, tresors: coffre.tresors, neuf: neuf === true || undefined });
+  const r = await act('rejoindre', { nom: profil.nom, perso: profil.perso, couleur: profil.couleur, motif: profil.motif, creation: profil.creation, buzzer: profil.buzzer, atoutId: profil.atoutId || undefined, code: coffre.code, tresors: coffre.tresors, neuf: neuf === true || undefined });
   if (r.place) { majFiche(); feuillePlaces([r.place], true); return; }
   if (!r.ok) { majFiche(); return; }
   envoyerPhotos(r.pid); sinstaller(r);
@@ -293,13 +288,20 @@ function feuillePlaces(L, memeNom) {
 }
 
 // ---------------------------------------------------------------- vues de la partie
+let sortieTenue = 0;
+/** la partie commence pendant qu'il s'habille : sa tenue du moment est enregistrée, et il retrouve sa manette quoi qu'il arrive */
+function quitterTenue(e) {
+  const fermer = () => { clearTimeout(sortieTenue); sortieTenue = 0; if (!edition) return; edition = false; fermerFeuille(); montrer('jeu'); cleEcran = ''; rendre(); };
+  if (!e.depart) { fermer(); toast('La partie a commencé !'); return; } if (sortieTenue) return;
+  sortieTenue = setTimeout(fermer, Math.max(300, e.depart.finA - liaison.maintenant() - 250)); toast('La partie commence : on garde cette tenue.'); if (!$('#nom').value.trim()) $('#nom').value = profil.nom || (e.joueurs.find((j) => j.id === pid) || {}).nom || 'Joueur'; entrer().then(() => { if (!edition) { clearTimeout(sortieTenue); sortieTenue = 0; } }).catch(() => {});
+}
 const attente = (titre, texte) => `<p class="grand">${titre}</p>${texte ? `<p class="note">${texte}</p>` : ''}`;
 // le personnage d'un joueur, du casting ou sur mesure
 function ficheDe(j) {
-  const p = D.persos.find((x) => x.id === j.perso) || D.persos[0], c = j.creation, a = D.atouts[c ? c.atout : p.atout];
+  const p = D.persos.find((x) => x.id === j.perso) || D.persos[0], c = j.creation, a = D.atouts[j.atoutId] || D.atouts[c ? c.atout : p.atout];
   const im = (k) => (c && j.images.includes(k) ? `/creation/${j.id}/${k}?v=${j.cv}` : `/visuels/persos/${p.id}_${k}.webp`);
   const l = Object.assign({}, p.lignes); if (c && c.cri) { l.entre = [c.cri]; l.gagne = [c.cri]; }
-  return { nom: c ? c.nom || j.nom : p.nom, lignes: l, atout: a, atoutNom: c ? a.nom : p.atoutNom, tete: im('tete'), carte: im('carte') };
+  return { nom: c ? c.nom || j.nom : p.nom, lignes: l, atout: a, atoutNom: c || (j.atoutId && j.atoutId !== p.atout) ? a.nom : p.atoutNom, tete: im('tete'), carte: im('carte') };
 }
 // les thèmes proposés à la télé d'abord, puis tous les autres
 function themesRanges(e) { const P = e.proposes || [], la = e.themes.filter((t) => P.includes(t.id)), reste = e.themes.filter((t) => !P.includes(t.id)); return [...la.filter((t) => !t.joue), ...reste.filter((t) => !t.joue), ...e.themes.filter((t) => t.joue)]; }
@@ -348,6 +350,7 @@ function reponses(q, moi, actifs, choisie) {
 }
 
 // les touches de danse : elles font bouger son personnage sur la télé quand on n'a rien à répondre
+const salle = creerSalle({ D, esc, ic, nu, ficheDe, moiId: () => pid, coffre, dessinBuzzer: () => dessinBuzzer(unBuzzer(D, monBuzzer()), false), monBuzzer: () => unBuzzer(D, monBuzzer()).nom, duree: (n) => duree(n), resumeJeux, horsJeu, MANCHES, NOMS, enumerer: (L) => enumerer(L), maintenant: () => liaison.maintenant() });
 const danses = (titre = 'Fais danser ton perso') => `<div class="danses"><p>${titre}</p><div>${D.danses.map((d) => `<button data-a="danse" data-id="${d.id}" style="--c:${d.c}" aria-label="${esc(d.nom)}"><i></i><span>${esc(d.nom)}</span></button>`).join('')}</div></div>`;
 const epreuves = creerEpreuves({ sons, flash: () => flash('flash-faux'), act: (a, x, s, o) => act(a, x, s, o), secouer: () => liaison.brancher(), maintenant, vibrer, esc, nu, D, ficheDe, moiId: () => pid, toast, rendre: () => rendre(), html });
 const PEUT_DANSER = new Set(['accueil', 'intro', 'aide', 'choixTheme', 'annonceManche', 'transfert', 'resultat', 'boom', 'scores', 'cadeau', 'final']);
@@ -365,7 +368,8 @@ function vue(e, moi) {
   const h = scene_(e, moi), q = e.question;
   const libre = e.phase === 'question' && q && (e.repondu[pid] || moi.verrou || moi.elimine), cible = e.phase === 'choixTheme' && e.choisisseurId === pid;
   if (cible || (e.phase === 'cadeau' && e.cadeau && e.cadeau.id === pid)) return h;
-  if (e.phase === 'accueil') return h.replace('<div class="raccourcis">', ALLER + danses() + '<div class="raccourcis">');
+  if (e.phase === 'accueil') return e.depart ? h : h.replace('<div class="raccourcis trois">', danses() + '<div class="raccourcis trois">');
+  if (e.phase === 'atouts' || e.essai) return h;
   return PEUT_DANSER.has(e.phase) || libre ? h + ALLER + danses(libre ? 'En attendant, danse !' : 'Fais danser ton perso') : h;
 }
 // le Juste Nombre : le curseur garde sa place même quand l'écran se redessine
@@ -387,25 +391,12 @@ function scene_(e, moi) {
   const barre = (fin, duree) => `<div class="barre"><i data-fin="${fin}" data-duree="${duree}"></i></div>`;
 
   switch (e.phase) {
-    case 'accueil': {
-      const p = ficheDe(moi);
-      const f = e.reglages.nb || 5;
-      return `<img class="ma-carte" src="${p.carte}" alt=""><p class="grand jaune">Tu es sur le plateau</p>
-        <p class="ma-replique">« ${esc(p.lignes.entre[pid.charCodeAt(0) % p.lignes.entre.length])} »</p>
-        <p class="note">Tu joues <b>${esc(p.nom)}</b>. ${chef ? 'Tu es le meneur : c\'est toi qui lances la partie.' : 'Le meneur lance la partie quand tout le monde est là.'}</p>
-        <div class="joueurs">${e.joueurs.map((j) => `<span><i style="background:${D.couleurs[j.couleur]}"></i>${esc(j.nom)}</span>`).join('')}</div>
-        ${chef ? `<div class="manches vitre"><div class="pas"><button data-a="nb-moins" aria-label="Une manche de moins" ${f > 1 ? '' : 'aria-disabled="true"'}>−</button><p><b>${f}</b> manche${f > 1 ? 's' : ''}<small>environ ${duree(f)}</small></p><button data-a="nb-plus" aria-label="Une manche de plus" ${f < 15 ? '' : 'aria-disabled="true"'}>+</button></div>
-            <div class="raccourcis-nb">${[[2, 'Express'], [5, 'Normale'], [8, 'Longue'], [10, 'Dix']].map(([n, t]) => `<button data-a="nb" data-nb="${n}" aria-pressed="${f === n}">${t}</button>`).join('')}</div></div>
-          <button class="bascule jeux" data-a="jeux"><span><b>Mini-jeux</b><small>${resumeJeux(e)}</small></span><em class="piles">${Object.keys(NOMS).filter((t) => !horsJeu(e, t)).slice(0, 4).map((t) => `<img src="${MANCHES[t]}" alt="">`).join('')}</em></button>
-          <button class="bascule" data-a="aide" data-v="${e.reglages.aide ? 0 : 1}" role="switch" aria-checked="${!!e.reglages.aide}"><span><b>Ève explique les règles</b><small>Une minute, au début de la partie</small></span><i></i></button>
-          <button class="bouton gros rouge" data-a="lancer">Lancer la partie</button>` : ''}
-        <div class="raccourcis"><button data-a="collection"><img src="/visuels/r/couronne.webp" alt=""><span><b>Ma collection</b><small>${coffre.combien()} sur ${D.recompenses.length}</small></span></button><button data-a="buzzers">${dessinBuzzer(unBuzzer(D, monBuzzer()), false)}<span><b>Mon buzzer</b><small>${esc(unBuzzer(D, monBuzzer()).nom)}</small></span></button></div>
-        <button class="bouton discret" data-a="modifier">Changer de personnage ou de tenue</button><button class="bouton discret" data-a="inviter">Inviter quelqu'un avec un code</button>${coffre.lienAppli()}`;
-    }
+    case 'accueil': return salle.accueil(e, moi);
+    case 'atouts': return salle.instant(e, moi);
     case 'intro':
       return (presente ? attente('C\'est toi !', 'Toute la salle te regarde. Souris.') : attente('C\'est parti !', 'Regarde la télé.')) + (chef ? '<button class="bouton discret" data-a="passer">Passer l\'intro</button>' : '');
     case 'aide': {
-      const P = { bonjour: ['Ève explique tout', 'Regarde la télé, ça dure une minute.'], telephone: ['Ton téléphone, c\'est ton buzzer', 'La question est à la télé, les réponses sont ici.'], vitesse: ['Réponds vite', 'Plus tu es rapide, plus tu marques.'], atouts: [`Ton atout : ${esc(ficheDe(moi).atoutNom)}`, `${esc(ficheDe(moi).atout.desc)} Une seule fois par partie.`], programme: ['Au programme', 'Ève remontre la règle avant chaque manche.'], danse: ['Rien à faire ? Danse !', 'Les touches sont juste en dessous. Essaie.'], fin: ['À toi de jouer', ''] }[e.aide ? e.aide.page : 'bonjour'] || ['Regarde la télé', ''];
+      const P = { bonjour: ['Ève explique tout', 'Regarde la télé, ça dure une minute.'], telephone: ['Ton téléphone, c\'est ton buzzer', 'La question est à la télé, les réponses sont ici.'], vitesse: ['Réponds vite', 'Plus tu es rapide, plus tu marques.'], atouts: [`Ton atout : ${esc(ficheDe(moi).atoutNom)}`, `${esc(ficheDe(moi).atout.desc)} Il clignote quand c'est le bon moment.`], programme: ['Au programme', 'Ève remontre la règle avant chaque manche.'], danse: ['Rien à faire ? Danse !', 'Les touches sont juste en dessous. Essaie.'], fin: ['À toi de jouer', ''] }[e.aide ? e.aide.page : 'bonjour'] || ['Regarde la télé', ''];
       return `<span class="etiquette">Les règles, ${e.aide ? e.aide.n : 1} sur ${e.aide ? e.aide.total : 7}</span><div class="eve-parle"><img src="/visuels/persos/eve_tete.webp" alt=""></div><p class="grand jaune">${P[0]}</p>${P[1] ? `<p class="note">${P[1]}</p>` : ''}${chef ? '<button class="bouton" data-a="passer">Passer les explications</button>' : ''}`;
     }
     case 'choixTheme':
@@ -418,11 +409,11 @@ function scene_(e, moi) {
       }
       { const t = e.themes.find((x) => x.id === e.survol); return attente(`${nomDe(e.choisisseurId)} choisit le thème`, t ? 'Son doigt hésite…' : 'Regarde la télé.') + (t ? afficheTheme(t, 'visee seule', 'div') : ''); }
     case 'annonceManche':
-      return `<span class="etiquette">Manche ${e.mancheIndex + 1} sur ${e.manches.length}</span><div class="affiche">${img(MANCHES[m.type])}</div><p class="grand jaune">${NOMS[m.type]}</p><p class="note">${REGLES[m.type]}</p>`;
+      return salle.regle(e, m);
     case 'mise': {
-      const mien = e.mises && e.mises[pid] != null, plafond = Math.max(100, moi.score), T = m.theme ? `<div class="morceau">${img(m.theme.image, 'vignette-theme')}<p><small>Le thème</small><b>${esc(m.theme.nom)}</b></p></div>` : '';
+      const mien = e.mises && e.mises[pid] != null, plafond = Math.max(100, Math.min(e.plafondMise || Infinity, moi.score)), T = m.theme ? `<div class="morceau">${img(m.theme.image, 'vignette-theme')}<p><small>Le thème</small><b>${esc(m.theme.nom)}</b></p></div>` : '';
       if (mien) return `<span class="etiquette">${NOMS.mise}, question ${(m.n || 0) + 1} sur ${m.total}</span>` + attente(pari && pari.v === 'tapis' ? 'Tapis !' : pari && pari.v ? `Tu mises ${pari.v}` : 'C\'est misé', 'La question arrive.') + T;
-      return `<span class="etiquette">${NOMS.mise}, question ${(m.n || 0) + 1} sur ${m.total}</span><p class="grand jaune">Tu mises combien ?</p>${barre(e.finMiseA, 10000 / e.vitesse)}${T}<div class="jetons">${e.choixMises.map((v) => `<button class="jeton" data-a="miser" data-v="${v}" ${v <= plafond ? '' : 'disabled'}><b>${v}</b></button>`).join('')}<button class="jeton tapis" data-a="miser" data-v="tapis" ${(e.tapisFaits || []).includes(pid) ? 'disabled' : ''}><b>Tapis</b><small>${(e.tapisFaits || []).includes(pid) ? 'Déjà fait' : plafond}</small></button></div><p class="note">${moi.score < 100 ? 'Tu n\'as plus rien : la maison te prête 100.' : 'Un seul tapis par manche. Sans réponse, tu mises 100.'}</p>`;
+      return `<span class="etiquette">${NOMS.mise}, question ${(m.n || 0) + 1} sur ${m.total}</span><p class="grand jaune">Tu mises combien ?</p>${barre(e.finMiseA, 10000 / e.vitesse)}${T}<div class="jetons">${e.choixMises.map((v) => `<button class="jeton" data-a="miser" data-v="${v}" ${v <= plafond ? '' : 'disabled'}><b>${v}</b></button>`).join('')}<button class="jeton tapis" data-a="miser" data-v="tapis" ${(e.tapisFaits || []).includes(pid) ? 'disabled' : ''}><b>Tapis</b><small>${(e.tapisFaits || []).includes(pid) ? 'Déjà fait' : plafond}</small></button></div><p class="note">${moi.score < 100 ? 'Tu n\'as plus rien : la maison te prête 100.' : `Un seul tapis par manche${moi.score > plafond ? `, jusqu'à ${plafond} points` : ''}. Sans réponse, tu mises 100.`}</p>`;
     }
     case 'question': {
       const ouvert = now >= q.ouvreA;
@@ -436,12 +427,12 @@ function scene_(e, moi) {
         if (m.type === 'battle' && moi.elimine) return attente('Tu es éliminé', 'Encourage les autres. Ou siffle-les.');
         const mien = envoi && envoi.uid === q.uid ? envoi.choix : -1;
         const fait = !!e.repondu[pid] || mien >= 0;
-        return entete + barre(q.finA, q.duree) + reponses(q, moi, ouvert && !fait, mien)
+        return (m.type === 'battle' ? salle.energie(e, moi) : entete) + barre(q.finA, q.duree) + reponses(q, moi, ouvert && !fait, mien)
           + `<p class="note">${fait ? 'Réponse envoyée.' : ouvert ? (moi.bazar ? 'Grand bazar : tes boutons valsent !' : m.type === 'image' ? 'Regarde la télé et réponds dès que tu sais.' : m.type === 'vraifaux' ? 'Une erreur coûte 100 points.' : 'Touche la bonne réponse.') : 'Prépare-toi…'}</p>`;
       }
       if (m.type === 'roquette') {
-        if (e.porteurId !== pid) return entete + attente(`La roquette est sur ${nomDe(e.porteurId)}`, 'Croise les doigts pour qu\'elle y reste.');
-        return `<div class="alerte">${nu('roquette')} La roquette est sur toi !</div>` + barre(q.finA, q.duree) + reponses(q, moi, ouvert, -1);
+        if (e.porteurId !== pid) return salle.roquette(e, moi);
+        return salle.surMoi(e, moi) + barre(q.finA, q.duree) + reponses(q, moi, ouvert, -1);
       }
       return entete + barre(q.finA, q.duree)
         + `<div class="zone-buzz"><button class="buzz-choisi" data-a="buzz" aria-label="Buzzer" ${ouvert && !moi.verrou ? '' : 'aria-disabled="true"'}>${dessinBuzzer(unBuzzer(D, monBuzzer()))}</button></div>` + coffre.carrousel(monBuzzer(), 'Change quand tu veux')
@@ -453,8 +444,8 @@ function scene_(e, moi) {
     case 'cible': {
       if (!e.cible || e.cible.id !== pid) return attente(`${nomDe(e.cible && e.cible.id)} choisit sa cible`, 'Fais-toi tout petit.');
       const titre = e.cible.raison === 'roquette' ? 'À qui envoies-tu la roquette ?' : 'Qui se prend la tomate ?';
-      return `<p class="grand menthe">${titre}</p>${barre(e.cible.finA, 7000 / e.vitesse)}<div class="victimes">${e.joueurs.filter((j) => j.id !== pid && j.connecte).map((j) =>
-        `<button class="victime" data-a="cibler" data-id="${j.id}" style="--c:${D.couleurs[j.couleur]}"><b>${j.score}</b><img src="${ficheDe(j).tete}" alt="">${VISEUR}<span class="et">${'★'.repeat(j.etoiles || 0)}</span><span>${esc(j.nom)}</span></button>`).join('')}</div>`;
+      return `<p class="grand menthe">${titre}</p>${barre(e.cible.finA, 7000 / e.vitesse)}<div class="victimes">${e.joueurs.filter((j) => j.id !== pid && j.connecte && !(e.cible.raison === 'roquette' && salle.viesDe(e, j.id) < 1)).map((j) =>
+        `<button class="victime" data-a="cibler" data-id="${j.id}" style="--c:${D.couleurs[j.couleur]}">${e.cible.raison === 'roquette' ? salle.vies(salle.viesDe(e, j.id), e.manche.viesMax || 2) : `<b>${j.score}</b>`}<img src="${ficheDe(j).tete}" alt="">${VISEUR}<span class="et">${'★'.repeat(j.etoiles || 0)}</span><span>${esc(j.nom)}</span></button>`).join('')}</div>`;
     }
     case 'transfert':
       return attente(`La roquette file vers ${nomDe(e.transfert && e.transfert.a)}`, e.transfert && e.transfert.a === pid ? 'C\'est pour toi. Prépare-toi.' : '');
@@ -469,10 +460,10 @@ function scene_(e, moi) {
       if (r.battle) {
         if (!mien) return attente('La battle continue', '') + bonne;
         const signe = mien.gain > 0 ? '+' : '';
-        const titre = mien.elimine ? '<p class="grand rouge">Éliminé !</p>'
+        const titre = mien.elimine ? '<p class="grand rouge">Éliminé !</p>' : mien.sauve ? '<p class="grand rouge">Dernière chance !</p>'
           : mien.ok ? `<p class="grand menthe">${mien.rapide ? 'Le plus rapide !' : mien.lent ? 'Juste, mais le plus lent' : 'Bonne réponse'}</p>`
             : `<p class="grand rouge">${mien.choix < 0 ? 'Trop tard' : 'Raté'}</p>`;
-        return titre + `<p class="chiffre ${mien.gain < 0 ? 'moins' : ''}">${signe}${mien.gain}</p><p class="note">Il te reste <b>${moi.energie}</b> d'énergie.</p>` + bonne;
+        return titre + `<p class="chiffre ${mien.gain < 0 ? 'moins' : ''}">${mien.gain ? signe + mien.gain : ''}</p>` + (mien.elimine ? '<p class="note">Tu peux encore encourager les autres, ou les déconcentrer.</p>' : salle.energie(e, moi)) + (mien.sauve ? '<p class="note">Tu étais à zéro. Tu n\'en auras pas d\'autre.</p>' : '') + bonne;
       }
       if (enVol && mien && mien.tomate) return attente('Attention…', 'Une tomate arrive sur toi.');      // le verdict attend que la tomate touche, sur la télé
       if (!mien) return attente('Réponse', '') + bonne + infoQ;
@@ -480,12 +471,7 @@ function scene_(e, moi) {
       if (mien.ok) return `<p class="grand menthe">Bonne réponse !</p><p class="chiffre">+${mien.gain}</p>` + (q && q.type === 'audio' ? bonne : '') + infoQ;
       return `<p class="grand rouge">${mien.choix < 0 && !mien.rate ? 'Trop tard' : 'Raté'}</p>${mien.gain < 0 ? `<p class="chiffre moins">${mien.gain}</p>` : ''}` + bonne + infoQ;
     }
-    case 'boom':
-      if (e.boom && e.boom.victimeId === pid) {
-        return e.boom.protege ? attente('Ta carapace a tenu !', 'La roquette a explosé sans te coûter un point.')
-          : `<p class="grand rouge">Boum !</p><p class="chiffre moins">−${e.boom.malus}</p>`;
-      }
-      return attente(`Boum sur ${nomDe(e.boom && e.boom.victimeId)}`, 'Ouf, ce n\'était pas toi.');
+    case 'boom': return salle.boom(e, moi);
     case 'scores': {
       const tri = e.joueurs.slice().sort((a, b) => b.score - a.score);
       const rang = tri.findIndex((j) => j.id === pid) + 1;
@@ -493,7 +479,7 @@ function scene_(e, moi) {
     }
     case 'cadeau': {
       const c = e.cadeau, mien = c.id === pid;
-      if (!c.ouvert) return mien ? `<p class="grand jaune">Tu as gagné !</p><button class="boite-cadeau" data-a="ouvrir-cadeau" aria-label="Ouvrir mon cadeau"><span class="couvercle"></span><span class="fond-boite"></span></button><p class="grand">Touche la boîte</p>${barre(c.finA, 14000 / e.vitesse)}` : attente(`${nomDe(c.id)} a gagné`, 'Son cadeau arrive sur le plateau. Regarde la télé.');
+      if (!c.ouvert) return mien ? `<p class="grand jaune">Tu as gagné !</p><p class="grand">Choisis ta boîte</p><div class="trois-boites">${[0, 1, 2].slice(0, c.boites || 1).map((n) => `<button class="boite-cadeau b${n + 1}" data-a="ouvrir-cadeau" data-n="${n}" aria-label="Ouvrir la boîte ${n + 1}"><span class="couvercle"></span><span class="fond-boite"></span><b>${n + 1}</b></button>`).join('')}</div>${barre(c.finA, 16000 / e.vitesse)}<p class="note">Tu verras après ce qu'il y avait dans les autres.</p>` : attente(`${nomDe(c.id)} a gagné`, 'Il reste à choisir une boîte sur trois. Regarde la télé.');
       const x = D.recompenses.find((r) => r.id === c.objet), t = (now - c.ouvertA) * e.vitesse;
       if (x.gros) return vueGros(c, x, t, mien);
       if (!mien || t < 2300) return attente(mien ? 'Regarde la télé !' : `${nomDe(c.id)} ouvre son cadeau`, mien ? 'Guz te l\'apporte.' : 'Tu peux être jaloux.');
@@ -503,30 +489,35 @@ function scene_(e, moi) {
       const c = e.final.classement.find((x) => x.id === pid);
       const titre = !c ? 'Partie terminée' : c.rang === 1 ? 'Tu remportes la partie !' : 'Tu termines ' + c.rang + 'e';
       const p = ficheDe(moi);
-      return `<img class="ma-carte" src="${p.carte}" alt=""><p class="ma-replique">« ${esc(p.lignes[c && c.rang === 1 ? 'gagne' : 'perd'][0])} »</p>` + `<p class="grand jaune">${titre}</p><p class="chiffre">${moi.score}</p><p class="note">points</p><button class="bouton discret" data-a="collection">Voir ma collection</button>`
+      return `<img class="ma-carte" src="${p.carte}" alt=""><p class="ma-replique">« ${esc(p.lignes[c && c.rang === 1 ? 'gagne' : 'perd'][0])} »</p>` + `<p class="grand jaune">${titre}</p><p class="chiffre">${moi.score}</p><p class="note">points</p>${((x) => (x ? `<p class="mon-prix"><small>Ton prix</small><b>${esc(x.nom)}</b><span>${esc(x.dit)}</span></p>` : ''))((e.final.prix || []).find((x) => x.id === pid))}<button class="bouton discret" data-a="collection">Voir ma collection</button>`
         + (chef ? '<button class="bouton gros menthe" data-a="rejouer">Revenir à l\'accueil</button>' : '<p class="note">Le meneur peut relancer une partie.</p>');
     }
     default: return attente('Regarde la télé', '');
   }
 }
 
+let momentVu = '', momentDepuis = 0;
 function pied(e, moi) {
+  if (e.essai && !e.essaiAtout) return DEMO ? '' : salle.piedEssai(e); if (e.phase === 'accueil') return salle.piedAccueil(e, moi); if (['atouts', 'cadeau', 'final'].includes(e.phase)) return '';      // la partie est finie, ou l'atout est déjà en grand
   const p = ficheDe(moi), a = p.atout;
   const enBattle = !!e.manche && e.manche.type === 'battle' && e.phase !== 'final';
   const actif = !e.pause && moi.atout && PHASES_ATOUT.has(e.phase) && !(enBattle && (!a.battle || moi.elimine));
-  const texte = !moi.atout ? 'Déjà utilisé' : e.pause ? 'Après la pause' : enBattle && !a.battle ? 'Pas pendant la battle' : actif ? 'Touche pour l\'utiliser' : 'Ton atout, une fois par partie';
+  const M = actif ? momentAtout(e, moi, maintenant()) : null; signalerMoment(e, M); const retour = !moi.atout && (e.recharges || []).find((k) => k > e.mancheIndex);
+  const texte = !moi.atout ? (retour ? `Joué. Il revient à la manche ${retour + 1}` : 'Déjà joué') : M ? esc(M.mot) : e.pause ? 'Après la pause' : enBattle && !a.battle ? 'Pas pendant la battle' : actif ? 'Touche pour le jouer' : 'Il clignotera au bon moment';
   const badges = [moi.bouclier && 'bouclier', moi.double && 'double', moi.banco && 'banco', moi.chance && 'chance', moi.miroir && 'miroir', moi.espion && 'copie'].filter(Boolean);
-  return `<button class="atout" data-a="atout" ${actif ? '' : 'disabled'}>${ic(a.emoji)}<span><b>${esc(p.atoutNom)}</b><small>${texte}</small></span></button>`
+  return `<button class="atout ${M ? 'moment' : ''} ${M && M.presse ? 'presse-toi' : ''}" data-a="atout" ${M && M.cible ? `data-cible="${M.cible}"` : ''} ${actif ? '' : 'disabled'}>${ic(a.emoji)}<span><b>${M ? 'C\'est le moment !' : esc(p.atoutNom)}</b><small>${texte}</small></span>${M ? '<em>Jouer</em>' : ''}</button>`
     + (badges.length ? `<div class="badges" title="Atouts armés">${badges.map((b) => ic(b)).join('')}</div>` : '');
 }
 
-function ouvrirFeuille(e, moi) {
+/** la première fois dans une manche que son atout tombe bien, le téléphone le fait sentir ; ensuite il se contente de clignoter */
+function signalerMoment(e, M) { if (!M) return; const k = e.mancheIndex + e.manche.type; if (k === momentVu) return; momentVu = k; setTimeout(() => { sons.S.moment(); rejouer($('#pied .atout'), [{ transform: 'scale(1)' }, { transform: 'scale(1.05)', offset: 0.3 }, { transform: 'scale(.99)', offset: 0.6 }, { transform: 'none' }], 620); }, 0); }
+function ouvrirFeuille(e, moi, conseil) {
   const p = ficheDe(moi), a = p.atout;
   const enBattle = !!e.manche && e.manche.type === 'battle';
-  const cibles = e.joueurs.filter((j) => j.id !== pid && j.connecte && !(enBattle && j.elimine));
+  const cibles = e.joueurs.filter((j) => j.id !== pid && j.connecte && !(enBattle && j.elimine)).sort((x, y) => (y.id === conseil) - (x.id === conseil) || (enBattle ? y.energie - x.energie : y.score - x.score));
   let corps;
   if (a.cible) {
-    corps = cibles.length ? `<p>Sur qui ?</p>` + cibles.map((j) => `<button class="bouton cible" data-a="atout-go" data-id="${j.id}"><i class="rond" style="background:${D.couleurs[j.couleur]}"></i>${esc(j.nom)}</button>`).join('')
+    corps = cibles.length ? `<p>Sur qui ?</p><div class="victimes">` + cibles.map((j) => `<button class="victime ${j.id === conseil ? 'conseil' : ''}" data-a="atout-go" data-id="${j.id}" style="--c:${D.couleurs[j.couleur]}"><b>${enBattle ? j.energie : j.score}</b><img src="${ficheDe(j).tete}" alt=""><span>${esc(j.nom)}</span></button>`).join('') + '</div>'
       : '<p>Personne à viser pour l\'instant.</p>';
   } else corps = '<button class="bouton menthe" data-a="atout-go">Utiliser maintenant</button>';
   $('#feuille').innerHTML = `<div class="carte"><h2>${ic(a.emoji)} ${esc(a.nom)}</h2><p>${esc(a.desc)}</p>${corps}<button class="bouton discret" data-a="fermer">Garder pour plus tard</button></div>`;
@@ -541,18 +532,18 @@ function rendre() {
     if (!$('#jeu').hidden) { pid = null; mem.ecrire('guz-pid', null); edition = false; sons.arreterMeche(); $('#hors-ligne').hidden = true; montrer('creation'); toast('Tu n\'es plus dans la partie : entre à nouveau.'); }
     return;
   }
-  if (edition) return;
-  const enBattle = !!e.manche && e.manche.type === 'battle';
+  if (edition) { if (e.phase === 'accueil' && !e.depart) return; quitterTenue(e); if (edition) return; }      // la partie démarre : on garde la tenue qu'il avait sous les yeux, et on lui rend sa manette
+  const enBattle = !!e.manche && e.manche.type === 'battle'; document.body.classList.toggle('salle', e.phase === 'accueil' && !e.essai);
   const score = enVol && scoreVu != null ? scoreVu : moi.score;
-  html($('#tete'), `<span class="logo">GUZ</span><span class="nom">${esc(moi.nom)}</span><span class="score">${enBattle && moi.energie != null ? nu('battle') + ' ' + moi.energie : score + ' pts'}</span><button class="voir-plateau" data-a="regard" aria-label="Voir le plateau depuis ma place">${OEIL}</button><button class="menu-partie" data-a="menu" aria-label="Menu"><i></i><i></i><i></i></button>`);
-  const ecran = $('#vue'), q_ = e.question, k = [e.phase, e.mancheIndex, q_ ? q_.uid : '', e.aide ? e.aide.n : '', e.phase === 'question' && (e.porteurId === pid) + '' + !!moi.elimine, e.phase === 'cadeau' && !!(e.cadeau && e.cadeau.ouvert), e.phase === 'mise' && `${!!(e.mises && e.mises[pid] != null)}${e.manche && e.manche.n}`, e.pause && 'pause' + !!e.pause.finA, !!enVol].join('|'), neuf = k !== cleEcran;
+  html($('#tete'), `<span class="logo">GUZ</span><span class="nom">${esc(moi.nom)}</span><span class="score">${e.essai ? 'Essai' : enBattle && moi.energie != null ? nu('battle') + ' ' + moi.energie : score + ' pts'}</span><button class="voir-plateau" data-a="regard" aria-label="Voir le plateau depuis ma place">${OEIL}</button><button class="menu-partie" data-a="menu" aria-label="Menu"><i></i><i></i><i></i></button>`);
+  const ecran = $('#vue'), q_ = e.question, k = [e.phase, e.mancheIndex, q_ ? q_.uid : '', e.aide ? e.aide.n : '', e.phase === 'question' && (e.porteurId === pid) + '' + !!moi.elimine, e.phase === 'cadeau' && !!(e.cadeau && e.cadeau.ouvert), e.phase === 'mise' && `${!!(e.mises && e.mises[pid] != null)}${e.manche && e.manche.n}`, e.pause && 'pause' + !!e.pause.finA, !!enVol, !!e.depart, !!e.essai, e.phase === 'atouts' && !!(e.instant && e.instant.faits[pid]), e.phase === 'boom' && e.boom && e.boom.victimeId].join('|'), neuf = k !== cleEcran;
   if (neuf) { ecran.replaceChildren(); ecran._h = null; ecranDepuis = performance.now(); }
   const places = moi.bazar && !neuf ? new Map([...ecran.querySelectorAll('.rep[data-choix]')].map((x) => [x.dataset.choix, x.getBoundingClientRect().top])) : null;
   const avant = ecran._h; html(ecran, vue(e, moi)); const change = avant !== ecran._h; if (change) { poserCurseur(); lancerBarres(); } teindreFond(); if (e.phase !== 'choixTheme') survole = null; else if (change || viseLa !== vise) majAffiches(neuf && 'net');
   if (places && places.size && !calme()) for (const x of ecran.querySelectorAll('.rep[data-choix]')) { const y = places.get(x.dataset.choix) - x.getBoundingClientRect().top; if (y) x.animate([{ transform: `translateY(${y}px)` }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.3,1.35,.5,1)' }); }
   if (neuf) { const premier = !cleEcran; cleEcran = k; ecran.classList.remove('theme-pris'); ecran.classList.add('entre'); clearTimeout(finEntree); finEntree = setTimeout(() => ecran.classList.remove('entre'), 1000); if (!premier) arrivee(e, moi, ecran); }
-  { const s = $('#tete .score'); if (s && !enBattle && scoreVu != null && scoreVu !== score) { compter(s, scoreVu, score, 800, (x) => x + ' pts'); sons.S.pieces(score - scoreVu, score > scoreVu); const c = score > scoreVu ? '#7CF2B8' : '#FF9A92'; rejouer(s, [{ transform: 'none' }, { transform: 'scale(1.28)', color: c, offset: 0.3 }, { color: c, offset: 0.75 }, { transform: 'none' }], 700); } scoreVu = score; }
-  $('#pied').hidden = e.phase === 'choixTheme' && e.choisisseurId === pid; html($('#pied'), pied(e, moi)); caler(change || neuf); suivreRegard(e, moi);
+  { const s = $('#tete .score'); if (s && !enBattle && !e.essai && scoreVu != null && scoreVu !== score) { compter(s, scoreVu, score, 800, (x) => x + ' pts'); sons.S.pieces(score - scoreVu, score > scoreVu); const c = score > scoreVu ? '#7CF2B8' : '#FF9A92'; rejouer(s, [{ transform: 'none' }, { transform: 'scale(1.28)', color: c, offset: 0.3 }, { color: c, offset: 0.75 }, { transform: 'none' }], 700); } if (!e.essai) scoreVu = score; }
+  $('#pied').hidden = e.phase === 'atouts' || (e.phase === 'accueil' && !!e.depart) || (e.phase === 'choixTheme' && e.choisisseurId === pid) || (DEMO && !!e.essai && !e.essaiAtout); html($('#pied'), pied(e, moi)); caler(change || neuf); suivreRegard(e, moi);
   const gele = moi.gel > maintenant() && !e.pause, G = $('#gel'); if (G.hidden === gele) { if (!gele && !e.pause && moi.gel <= maintenant()) sons.S.degel(); G.hidden = !gele; }
   if (gele) { const t = 'Encore ' + Math.ceil((moi.gel - maintenant()) / 1000 * (e.vitesse || 1)) + ' secondes sans pouvoir répondre', g = $('#gel-texte'); if (g.textContent !== t) g.textContent = t; }
 }
@@ -677,6 +668,10 @@ function reagir(f) {
     case 'roquetteVers':
       if (moi(f.de)) S.part(); if (moi(f.par || f.a)) plus(560, () => S.approche(0.68 / V));
       if (f.par && moi(f.a)) plus(1950, () => S.approche(0.65 / V)); if (moi(f.a)) plus(f.par ? 2600 : 1250, () => S.attaque()); break;
+    case 'pret': if (!moi(f.id) && f.oui) S.glisse(); if (f.tous && etat.joueurs.length > 1) { toast('Tout le monde est prêt !'); if (etat.meneurId === pid) { S.aToi(); vibrer([40, 60, 120]); } } break;
+    case 'refus': if (f.e) toast(f.e); break;
+    case 'sauve': if (moi(f.id)) { S.attaque(); toast('Dernière chance : tu repars avec 10 d\'énergie.'); } else toast(`${nomDe(f.id)} sauve sa peau, une seule fois.`); break;
+    case 'recharge': if (f.ids.includes(pid)) { S.atout(); } break;
     case 'boom': sons.arreterMeche(); if (moi(f.id) && f.protege) S.carapace(); else S.boum(moi(f.id)); break;
     case 'elimine': if (moi(f.id)) plus(400, S.elimine); break;
     case 'enleve': epreuves.enlever(f, moi(f.id)); break;
@@ -696,9 +691,9 @@ function suivreSons(p, e) {
   if (e.phase === 'annonceManche') S.manche(); if (e.phase === 'choixTheme' && e.choisisseurId === pid) S.aToi(); if (e.phase === 'cible' && e.cible && e.cible.id === pid) S.viser(); if (e.phase === 'mise') S.glisse();
 }
 // le cœur bat dans la main pendant les dernières secondes, tant qu'on n'a pas répondu ; et la reprise se compte
-let battementA = 0, compteVu = 0;
+let battementA = 0, compteVu = 0, departVu = 0;
 function rythme() {
-  const e = etat; if (!e || document.hidden) return; if (e.pause) { if (e.pause.finA) { const k = Math.ceil((e.pause.finA - liaison.heure()) / 1000 * (e.vitesse || 1)); if (k > 0 && k <= 3 && k !== compteVu) { compteVu = k; sons.S.compte(k); } } return; } if (compteVu) { compteVu = 0; sons.S.compte(0); }
+  const e = etat; if (!e || document.hidden) return; if (e.depart) { const k = Math.ceil((e.depart.finA - liaison.maintenant()) / 1000 * (e.vitesse || 1)); if (k > 0 && k <= 3 && k !== departVu) { departVu = k; sons.S.compte(k); } } else departVu = 0; if (e.pause) { if (e.pause.finA) { const k = Math.ceil((e.pause.finA - liaison.heure()) / 1000 * (e.vitesse || 1)); if (k > 0 && k <= 3 && k !== compteVu) { compteVu = k; sons.S.compte(k); } } return; } if (compteVu) { compteVu = 0; sons.S.compte(0); }
   const q = e.phase === 'question' && e.question, m = e.manche; if (!q || !m || maintenant() < q.ouvreA) return; const moi = e.joueurs.find((j) => j.id === pid), reste = (q.finA - maintenant()) * (e.vitesse || 1); if (!moi || moi.elimine || moi.verrou || e.repondu[pid] || (envoi && envoi.uid === q.uid) || m.type === 'roquette' || (q.epreuve && ['ballon', 'dessin', 'feu', 'pile', 'derby', 'baratin', 'soucoupe'].includes(q.epreuve.type)) || moi.gel > maintenant()) return;
   if (reste < 5300 && reste > 250) { const n = performance.now(); if (n - battementA > 560 + reste * 0.075) { battementA = n; sons.S.coeur(1 - reste / 5300); } }
 }
@@ -734,8 +729,8 @@ async function agir(el, appui) {
     case 'entrer': entrer(); break;
     case 'modifier': {
       const moi = etat && etat.joueurs.find((j) => j.id === pid);
-      if (moi) profil = { nom: moi.nom, perso: moi.perso, couleur: moi.couleur, motif: moi.motif, libre: couleurChoisie, creation: moi.creation, buzzer: moi.buzzer };
-      edition = true; montrer('creation'); break;
+      if (moi) profil = { nom: moi.nom, perso: moi.perso, couleur: moi.couleur, motif: moi.motif, libre: couleurChoisie, creation: moi.creation, buzzer: moi.buzzer, atoutId: profil.atoutId };
+      edition = true; montrer('creation'); act('tenue', { oui: true }, true); break;
     }
     case 'nb': act('reglage', { nb: Number(el.dataset.nb) }); vibrer(14); break;
     case 'nb-moins': case 'nb-plus': { if (el.getAttribute('aria-disabled') === 'true') { nonNon(el); break; } const nb = Math.max(1, Math.min(15, (etat.reglages.nb || 5) + (a === 'nb-plus' ? 1 : -1))); etat.reglages.nb = nb; rendre(); act('reglage', { nb }); vibrer(12); break; }
@@ -758,7 +753,7 @@ async function agir(el, appui) {
     case 'jeu': { const t = el.dataset.t, L = exclusDe(etat); vibrer(16); reglerJeux(L.includes(t) ? L.filter((x) => x !== t) : [...L, t]); break; }
     case 'jeux-tous': vibrer(16); reglerJeux([]); break;
     case 'passer': act('passer'); break;
-    case 'lancer': act('lancer'); break;
+    case 'lancer': { if (etat && salle.attendus(etat).length) { const f = $('#feuille'); f.className = ''; f.innerHTML = salle.feuilleLancer(etat); f.hidden = false; vibrer(20); break; } act('lancer'); break; }
     case 'theme': if (!etat || etat.phase !== 'choixTheme') break; sons.S.choisi(); $('#vue').classList.add('theme-pris'); act('theme', { themeId: vise }).then((r) => { if (!r.ok) $('#vue').classList.remove('theme-pris'); }); break;
     case 'theme-voir': if (el.dataset.id !== vise) { vise = el.dataset.id; majAffiches('doux'); } else if (el.classList.contains('affiche-theme')) sons.S.glisse(); break;
     case 'theme-hasard': { const L = [...document.querySelectorAll('.affiches > :not(:has(.joue))')].map((x) => x.dataset.id); if (L.length > 1) { let n; do n = L[Math.floor(Math.random() * L.length)]; while (n === vise); vise = n; vibrer([10, 40, 10, 40, 20]); majAffiches('doux'); } break; }
@@ -774,7 +769,7 @@ async function agir(el, appui) {
     case 'essai-buzzer': coffre.jouerBuzzer(monBuzzer()); vibrer(40); break;
     case 'danse': act('danse', { danse: el.dataset.id }, true, { patient: false }); sons.S.danse(); rejouer(el.querySelector('i'), [{ transform: 'scale(.84)' }, { transform: 'scale(1.12)', offset: 0.45 }, { transform: 'none' }], 340); break;
     case 'collection': coffre.ouvrir(); break;
-    case 'ouvrir-cadeau': vibrer([30, 30, 80]); el.classList.add('ouverte'); act('ouvrirCadeau'); break;
+    case 'ouvrir-cadeau': vibrer([30, 30, 80]); el.classList.add('ouverte'); act('ouvrirCadeau', { n: Number(el.dataset.n) || 0 }); break;
     case 'moins': case 'plus': {                          // on garde le doigt dessus : ça continue, de plus en plus vite
       const s = a === 'plus' ? 1 : -1; decaler(s); if (appui && !appui.fin) { let n = 0, m = setTimeout(function suite() { n++; decaler(s * (n > 45 ? 10 : n > 18 ? 3 : 1)); m = setTimeout(suite, 60); }, 380); appui.fin = () => clearTimeout(m); } break;
     }
@@ -795,7 +790,16 @@ async function agir(el, appui) {
       const r = await reponse; if (collectif && (!r.ok || r.rejoue)) { envoi = null; rendre(); }
       break;
     }
-    case 'atout': { const moi = etat && etat.joueurs.find((j) => j.id === pid); if (moi) ouvrirFeuille(etat, moi); break; }
+    case 'atout': { const moi = etat && etat.joueurs.find((j) => j.id === pid); if (moi) ouvrirFeuille(etat, moi, el.dataset.cible); break; }
+    case 'garder': vibrer(14); act('garder'); break;
+    case 'atouts': { const moi = etat && etat.joueurs.find((j) => j.id === pid); if (!moi) break; const f = $('#feuille'); f.className = ''; f.innerHTML = salle.feuilleAtouts(moi); f.hidden = false; f.dataset.jeux = '1'; break; }
+    case 'atout-choisi': { const id = el.dataset.id, moi = etat && etat.joueurs.find((j) => j.id === pid); if (!moi) break; moi.atoutId = id; document.querySelectorAll('.liste-atouts button').forEach((b) => b.setAttribute('aria-pressed', b === el)); sons.S.choisi(); profil.atoutId = id; const g = lireJSON('guz-profil', {}); g.atoutId = id; mem.ecrire('guz-profil', JSON.stringify(g)); act('choisirAtout', { id }); rendre(); break; }
+    case 'pret': { const moi = etat && etat.joueurs.find((j) => j.id === pid); if (!moi) break; const oui = !moi.pret; moi.pret = oui; if (oui) { sons.S.choisi(); confettis(14); } else vibrer(16); rendre(); act('pret', { oui }); break; }
+    case 'lancer-force': fermerFeuille(); act('lancer', { force: true }); break;
+    case 'essais': { const f = $('#feuille'); f.className = ''; f.innerHTML = salle.feuilleEssais(); f.hidden = false; f.dataset.jeux = '1'; break; }
+    case 'essai': vibrer(16); sons.S.glisse(); ouvrirEssai(el.dataset.t); break;
+    case 'essai-encore': vibrer(12); envoi = null; essai.recommencer(); poserEssai(); break;
+    case 'essai-fin': vibrer(12); fermerEssai(); rendre(); break;
     case 'atout-go': fermerFeuille(); act('atout', { cibleId: el.dataset.id || null }); break;
     case 'fermer': fermerFeuille(); break;
     default: break;
@@ -817,7 +821,8 @@ let dernierRetour = 0;
 window.surRetour = () => { if (regardVoulu && $('#regard').classList.contains('la')) { fermerRegard(); return true; } const v = $('.vitrine [data-c="retour"]'), c = $('#coffre:not([hidden]) [data-c="fermer"]'); if (v) v.click(); else if (c) c.click(); else if (!$('#feuille').hidden) fermerFeuille(); else if (etat && Date.now() - dernierRetour > 2600) { dernierRetour = Date.now(); toast(window.GuzAppli ? 'Encore une fois retour pour revoir ta collection.' : 'Encore une fois retour pour quitter la partie.'); } else return false; return true; };
 // dans le navigateur aussi : un doigt parti du bord de l'écran ne fait plus quitter la page par accident
 if (!window.GuzAppli) { let garde = false; const garder = () => { if (!garde) { garde = true; history.pushState({ guz: 1 }, ''); } }; addEventListener('pointerup', garder); addEventListener('popstate', () => { if (!garde) return; garde = false; if (window.surRetour()) garder(); else history.back(); }); }
-if (pid) {
+if (DEMO) { $('#creation').hidden = true; $('#jeu').hidden = false; document.body.classList.add('en-jeu', 'demo'); teindreFond(); const { creerDoigt } = await import('/m/doigt.js'); window.guzDemo = { ...creerDoigt(), poser(e, id) { if (!e) return; if (envoi && (!e.question || e.question.uid !== envoi.uid)) envoi = null; pid = id; etat = e; rendre(); ouvrirAlHeure(); } }; }
+else if (pid) {
   const r = await act('rejoindre', { code: coffre.code, tresors: coffre.tresors, prete: mem.lire('guz-prete') === '1' || undefined }, true);
   // le PC ne répond pas encore : on garde sa place en tête, et on insiste
   if (r.ok || r.perdu) { if (r.profil) coffre.garder(r.profil); liaison.brancher(); montrer('jeu'); veiller(); if (r.perdu) coupure(true); }

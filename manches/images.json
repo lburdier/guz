@@ -1488,5 +1488,445 @@
   "nom": "Le Sahara vu de l'espace",
   "genre": "nature",
   "photo": "sahara"
+ },
+ {
+  "nom": "Un cheval",
+  "genre": "animal",
+  "image": "/visuels/q/e-1f434.webp"
+ },
+ {
+  "nom": "Une grenouille",
+  "genre": "animal",
+  "image": "/visuels/q/e-1f438.webp"
+ },
+ {
+  "nom": "Un castor",
+  "genre": "animal",
+  "image": "/visuels/q/e-1f9ab.webp"
+ },
+ {
+  "nom": "Une mouffette",
+  "genre": "animal",
+  "image": "/visuels/q/e-1f9a8.webp"
+ },
+ {
+  "nom": "Une vache",
+  "genre": "animal",
+  "image": "/visuels/q/e-1f404.webp"
+ },
+ {
+  "nom": "Une licorne",
+  "genre": "animal",
+  "image": "/visuels/q/e-1f984.webp"
+ },
+ {
+  "nom": "Un singe",
+  "genre": "animal",
+  "image": "/visuels/q/e-1f412.webp"
+ },
+ {
+  "nom": "Un rat",
+  "genre": "animal",
+  "image": "/visuels/q/e-1f400.webp"
+ },
+ {
+  "nom": "Une chèvre",
+  "genre": "animal",
+  "image": "/visuels/q/e-1f410.webp"
+ },
+ {
+  "nom": "Une mouche",
+  "genre": "animal",
+  "image": "/visuels/q/e-1fab0.webp"
+ },
+ {
+  "nom": "Un ver de terre",
+  "genre": "animal",
+  "image": "/visuels/q/e-1fab1.webp"
+ },
+ {
+  "nom": "Un dromadaire",
+  "genre": "animal",
+  "image": "/visuels/q/e-1f42a.webp"
+ },
+ {
+  "nom": "Un aigle",
+  "genre": "animal",
+  "image": "/visuels/q/e-1f985.webp"
+ },
+ {
+  "nom": "Un moustique",
+  "genre": "animal",
+  "image": "/visuels/q/e-1f99f.webp"
+ },
+ {
+  "nom": "Un lézard",
+  "genre": "animal",
+  "image": "/visuels/q/e-1f98e.webp"
+ },
+ {
+  "nom": "Un dragon",
+  "genre": "animal",
+  "image": "/visuels/q/e-1f409.webp"
+ },
+ {
+  "nom": "Un tyrannosaure",
+  "genre": "animal",
+  "image": "/visuels/q/e-1f996.webp"
+ },
+ {
+  "nom": "Une pelote de laine",
+  "genre": "objet",
+  "image": "/visuels/q/e-1f9f6.webp"
+ },
+ {
+  "nom": "Un casque de soldat",
+  "genre": "objet",
+  "image": "/visuels/q/e-1fa96.webp"
+ },
+ {
+  "nom": "Un canapé",
+  "genre": "objet",
+  "image": "/visuels/q/e-1f6cb.webp"
+ },
+ {
+  "nom": "Des baguettes chinoises",
+  "genre": "objet",
+  "image": "/visuels/q/e-1f962.webp"
+ },
+ {
+  "nom": "Un couteau de cuisine",
+  "genre": "objet",
+  "image": "/visuels/q/e-1f52a.webp"
+ },
+ {
+  "nom": "Du savon",
+  "genre": "objet",
+  "image": "/visuels/q/e-1f9fc.webp"
+ },
+ {
+  "nom": "Un stéthoscope",
+  "genre": "objet",
+  "image": "/visuels/q/e-1fa7a.webp"
+ },
+ {
+  "nom": "Une éprouvette",
+  "genre": "objet",
+  "image": "/visuels/q/e-1f9ea.webp"
+ },
+ {
+  "nom": "Un boulier",
+  "genre": "objet",
+  "image": "/visuels/q/e-1f9ee.webp"
+ },
+ {
+  "nom": "Un panneau stop",
+  "genre": "objet",
+  "image": "/visuels/q/e-1f6d1.webp"
+ },
+ {
+  "nom": "Un siège d'avion",
+  "genre": "objet",
+  "image": "/visuels/q/e-1f4ba.webp"
+ },
+ {
+  "nom": "Une clé à molette",
+  "genre": "objet",
+  "image": "/visuels/q/e-1f527.webp"
+ },
+ {
+  "nom": "Un ours en peluche",
+  "genre": "objet",
+  "image": "/visuels/q/e-1f9f8.webp"
+ },
+ {
+  "nom": "Une tente",
+  "genre": "objet",
+  "image": "/visuels/q/e-26fa.webp"
+ },
+ {
+  "nom": "Des skis",
+  "genre": "objet",
+  "image": "/visuels/q/e-1f3bf.webp"
+ },
+ {
+  "nom": "Un cartable",
+  "genre": "objet",
+  "image": "/visuels/q/e-1f392.webp"
+ },
+ {
+  "nom": "Une imprimante",
+  "genre": "objet",
+  "image": "/visuels/q/e-1f5a8.webp"
+ },
+ {
+  "nom": "Un parachute",
+  "genre": "objet",
+  "image": "/visuels/q/e-1fa82.webp"
+ },
+ {
+  "nom": "Un balai",
+  "genre": "objet",
+  "image": "/visuels/q/e-1f9f9.webp"
+ },
+ {
+  "nom": "Une canne à pêche",
+  "genre": "objet",
+  "image": "/visuels/q/e-1f3a3.webp"
+ },
+ {
+  "nom": "Un cadeau",
+  "genre": "objet",
+  "image": "/visuels/q/e-1f381.webp"
+ },
+ {
+  "nom": "Un arc",
+  "genre": "objet",
+  "image": "/visuels/q/e-1f3f9.webp"
+ },
+ {
+  "nom": "Un pétard",
+  "genre": "objet",
+  "image": "/visuels/q/e-1f9e8.webp"
+ },
+ {
+  "nom": "Un téléphone fixe",
+  "genre": "objet",
+  "image": "/visuels/q/e-260e.webp"
+ },
+ {
+  "nom": "Une équerre",
+  "genre": "objet",
+  "image": "/visuels/q/e-1f4d0.webp"
+ },
+ {
+  "nom": "Un masque de plongée",
+  "genre": "objet",
+  "image": "/visuels/q/e-1f93f.webp"
+ },
+ {
+  "nom": "Une ancre",
+  "genre": "objet",
+  "image": "/visuels/q/e-2693.webp"
+ },
+ {
+  "nom": "Un panier en osier",
+  "genre": "objet",
+  "image": "/visuels/q/e-1f9fa.webp"
+ },
+ {
+  "nom": "Une salière",
+  "genre": "objet",
+  "image": "/visuels/q/e-1f9c2.webp"
+ },
+ {
+  "nom": "Des spaghettis",
+  "genre": "nourriture",
+  "image": "/visuels/q/e-1f35d.webp"
+ },
+ {
+  "nom": "Un piment",
+  "genre": "nourriture",
+  "image": "/visuels/q/e-1f336.webp"
+ },
+ {
+  "nom": "Un steak",
+  "genre": "nourriture",
+  "image": "/visuels/q/e-1f969.webp"
+ },
+ {
+  "nom": "Une tarte",
+  "genre": "nourriture",
+  "image": "/visuels/q/e-1f967.webp"
+ },
+ {
+  "nom": "Du chocolat",
+  "genre": "nourriture",
+  "image": "/visuels/q/e-1f36b.webp"
+ },
+ {
+  "nom": "Un oignon",
+  "genre": "nourriture",
+  "image": "/visuels/q/e-1f9c5.webp"
+ },
+ {
+  "nom": "Un hot-dog",
+  "genre": "nourriture",
+  "image": "/visuels/q/e-1f32d.webp"
+ },
+ {
+  "nom": "Un cupcake",
+  "genre": "nourriture",
+  "image": "/visuels/q/e-1f9c1.webp"
+ },
+ {
+  "nom": "Un bol de riz",
+  "genre": "nourriture",
+  "image": "/visuels/q/e-1f35a.webp"
+ },
+ {
+  "nom": "Des cacahuètes",
+  "genre": "nourriture",
+  "image": "/visuels/q/e-1f95c.webp"
+ },
+ {
+  "nom": "Une châtaigne",
+  "genre": "nourriture",
+  "image": "/visuels/q/e-1f330.webp"
+ },
+ {
+  "nom": "Un soda",
+  "genre": "nourriture",
+  "image": "/visuels/q/e-1f964.webp"
+ },
+ {
+  "nom": "Une glace",
+  "genre": "nourriture",
+  "image": "/visuels/q/e-1f366.webp"
+ },
+ {
+  "nom": "Une mandarine",
+  "genre": "nourriture",
+  "image": "/visuels/q/e-1f34a.webp"
+ },
+ {
+  "nom": "Un œuf au plat",
+  "genre": "nourriture",
+  "image": "/visuels/q/e-1f373.webp"
+ },
+ {
+  "nom": "Un bonbon géant",
+  "genre": "nourriture",
+  "image": "/visuels/q/e-1f36d.webp"
+ },
+ {
+  "nom": "Un canoë",
+  "genre": "transport",
+  "image": "/visuels/q/e-1f6f6.webp"
+ },
+ {
+  "nom": "Une locomotive",
+  "genre": "transport",
+  "image": "/visuels/q/e-1f682.webp"
+ },
+ {
+  "nom": "Un camion de pompiers",
+  "genre": "transport",
+  "image": "/visuels/q/e-1f692.webp"
+ },
+ {
+  "nom": "Un taxi",
+  "genre": "transport",
+  "image": "/visuels/q/e-1f695.webp"
+ },
+ {
+  "nom": "Une ambulance",
+  "genre": "transport",
+  "image": "/visuels/q/e-1f691.webp"
+ },
+ {
+  "nom": "Une voiture de course",
+  "genre": "transport",
+  "image": "/visuels/q/e-1f3ce.webp"
+ },
+ {
+  "nom": "Une trottinette",
+  "genre": "transport",
+  "image": "/visuels/q/e-1f6f4.webp"
+ },
+ {
+  "nom": "Une île déserte",
+  "genre": "lieu",
+  "image": "/visuels/q/e-1f3dd.webp"
+ },
+ {
+  "nom": "Un stade",
+  "genre": "lieu",
+  "image": "/visuels/q/e-1f3df.webp"
+ },
+ {
+  "nom": "Un pont dans la nuit",
+  "genre": "lieu",
+  "image": "/visuels/q/e-1f309.webp"
+ },
+ {
+  "nom": "Une usine",
+  "genre": "lieu",
+  "image": "/visuels/q/e-1f3ed.webp"
+ },
+ {
+  "nom": "Un grand huit",
+  "genre": "lieu",
+  "image": "/visuels/q/e-1f3a2.webp"
+ },
+ {
+  "nom": "Un arc-en-ciel",
+  "genre": "nature",
+  "image": "/visuels/q/e-1f308.webp"
+ },
+ {
+  "nom": "Une tulipe",
+  "genre": "nature",
+  "image": "/visuels/q/e-1f337.webp"
+ },
+ {
+  "nom": "Des feuilles mortes",
+  "genre": "nature",
+  "image": "/visuels/q/e-1f342.webp"
+ },
+ {
+  "nom": "Un flocon de neige",
+  "genre": "nature",
+  "image": "/visuels/q/e-2744.webp"
+ },
+ {
+  "nom": "Une étoile filante",
+  "genre": "nature",
+  "image": "/visuels/q/e-1f320.webp"
+ },
+ {
+  "nom": "Un dé",
+  "genre": "jeu",
+  "image": "/visuels/q/e-1f3b2.webp"
+ },
+ {
+  "nom": "Une cible",
+  "genre": "jeu",
+  "image": "/visuels/q/e-1f3af.webp"
+ },
+ {
+  "nom": "Un haut-de-forme",
+  "genre": "vetement",
+  "image": "/visuels/q/e-1f3a9.webp"
+ },
+ {
+  "nom": "Un chapeau de paille",
+  "genre": "vetement",
+  "image": "/visuels/q/e-1f452.webp"
+ },
+ {
+  "nom": "Un kimono de judo",
+  "genre": "vetement",
+  "image": "/visuels/q/e-1f94b.webp"
+ },
+ {
+  "nom": "Un jean",
+  "genre": "vetement",
+  "image": "/visuels/q/e-1f456.webp"
+ },
+ {
+  "nom": "Une tong",
+  "genre": "vetement",
+  "image": "/visuels/q/e-1fa74.webp"
+ },
+ {
+  "nom": "Une casquette",
+  "genre": "vetement",
+  "image": "/visuels/q/e-1f9e2.webp"
+ },
+ {
+  "nom": "Des gants",
+  "genre": "vetement",
+  "image": "/visuels/q/e-1f9e4.webp"
  }
 ]

@@ -1,9 +1,9 @@
 {
  "regles": {
   "chrono": "Tout le monde répond sur son téléphone. Plus t'es rapide, plus tu marques. Simple.",
-  "roquette": "Elle tourne autour de quelqu'un. Bonne réponse, il l'envoie sur qui il veut. Et quand elle explose, moins 300 points.",
+  "roquette": "Elle tourne autour de quelqu'un. Bonne réponse, il l'envoie sur qui il veut. Si elle explose sur vous, vous perdez une vie.",
   "tomates": "Le premier qui buzze répond. S'il a bon, il lance une tomate sur qui il veut. S'il se plante, elle est pour lui.",
-  "battle": "Vos points deviennent votre énergie. Une erreur, ça descend. Être le plus lent, ça descend aussi. Le dernier debout a gagné.",
+  "battle": "Vos points deviennent votre énergie. Une erreur, ça descend. À zéro, une dernière chance. Le dernier debout a gagné.",
   "vraifaux": "J'affirme un truc. Vous dites vrai ou faux. Si vous vous trompez, ça coûte 100 points.",
   "image": "L'image est toute floue, puis elle devient nette. Plus vous répondez tôt, plus ça rapporte.",
   "nombre": "Choisissez un nombre sur votre téléphone. Les plus proches marquent. Et si c'est pile le bon, bonus !",
@@ -354,8 +354,8 @@
   ],
   "feu": [
    "Feu vert ! Ici, le code de la route, c'est moi.",
-   "Vous avez déjà vu un feu bleu ? Moi non plus. Alors on ne démarre pas.",
-   "Attention au départ. Et pas de klaxon, hein, on n'est pas sur le périph'."
+   "Attention au départ. Et pas de klaxon, hein, on n'est pas sur le périph'.",
+   "Rouge, on attend. Vert, on appuie. Mon neveu de quatre ans y arrive très bien."
   ],
   "defile": [
    "Le Défilé ! Ils vont passer un par un. Enfin, un par un… ça va être le bazar.",
@@ -384,8 +384,8 @@
   ],
   "feuCale": [
    "Et ça cale ! Au feu rouge ! Devant tout le monde !",
-   "Bleu, c'est pas vert. Je sais, c'est compliqué.",
-   "Trop tôt ! Moins cent, et un petit tour de honte."
+   "Trop tôt ! Moins cent, et un petit tour de honte.",
+   "C'était rouge ! Rouge ! Comme ta tête, maintenant."
   ],
   "feuRien": [
    "Personne ne démarre ? Vous attendez quoi, que je pousse ?"
@@ -607,6 +607,220 @@
    "Allez, on se décide !",
    "Ça va sonner !",
    "Vite, vite, vite !"
+  ],
+  "tousPrets": [
+   "Tout le monde est prêt ? Menteurs. Allez, on y va !",
+   "Vous êtes tous prêts. Moi, non. Mais personne ne me demande.",
+   "Ah, enfin ! Toutes ces tenues, ça valait le coup. Enfin, presque toutes."
+  ],
+  "atoutRappel": [
+   "Psst. Ton atout clignote.",
+   "Quelqu'un a un atout, là. Je dis ça, je dis rien.",
+   "Ça clignote, sur un téléphone… Ça clignote…",
+   "Un atout qui dort, c'est triste.",
+   "C'est maintenant ou jamais, pour l'atout !"
+  ],
+  "atoutJoue": [
+   "Oh ! Le coup bas !",
+   "Alors ça, c'est petit. J'adore.",
+   "Et bim ! Sans prévenir.",
+   "En famille, en plus.",
+   "Voilà quelqu'un qui a écouté les règles."
+  ],
+  "sauve": [
+   "Dernière chance ! Là, t'as plus droit à l'erreur.",
+   "Encore debout ! Sur un doigt de pied, mais debout.",
+   "C'est ta dernière chance. Respire. Enfin, respire vite.",
+   "Encore une erreur, et c'est la trappe !"
+  ],
+  "elimine": [
+   "Et hop ! À la trappe.",
+   "Au revoir ! Attention à la marche.",
+   "Un de moins. Y a des chips, en bas.",
+   "Plus d'énergie, plus de plancher.",
+   "C'est fini pour toi. Mais quelle belle chute !",
+   "Et ça tombe ! Enfin… on a un peu aidé."
+  ],
+  "eveElimine": [
+   "Ne vous inquiétez pas, il y a un matelas. Je crois.",
+   "J'ai entendu un « aïe ». Donc tout va bien.",
+   "On lui garde une part de gâteau."
+  ],
+  "duel": [
+   "Ils ne sont plus que deux. C'est un duel !",
+   "Deux joueurs, un trophée, et personne pour les séparer.",
+   "Le duel ! Regardez-vous bien. Amicalement. Une dernière fois."
+  ],
+  "combattants": [
+   "Éteignez les lumières ! On va compter les survivants.",
+   "Et voici nos combattants ! Enfin… nos voisins de table.",
+   "Faites entrer les fauves !"
+  ],
+  "eveCombattants": [
+   "Regardez bien vos barres d'énergie. C'est la dernière fois qu'elles sont pleines."
+  ],
+  "tete": [
+   "Oh ! Ça change, tout en haut !",
+   "Et ça passe devant ! Derrière, on fait semblant de sourire.",
+   "La couronne change de tête. Attention aux cheveux.",
+   "Tiens, tiens… C'est qui, tout en haut ?"
+  ],
+  "remontee": [
+   "Mais ça sort d'où, ça ?",
+   "Ça remonte ! Doucement, mais ça remonte.",
+   "C'était tout au fond y a cinq minutes. J'ai rien compris."
+  ],
+  "serre": [
+   "Y a même pas cent points d'écart. Ça sent la bagarre.",
+   "C'est tellement serré que même moi, je transpire."
+  ],
+  "avantBataille": [
+   "Dernière manche avant la bataille. Après, plus d'excuses.",
+   "Encore une manche, et c'est la bataille. Videz vos poches."
+  ],
+  "boites": [
+   "Trois boîtes. Une seule pour toi. Choisis bien.",
+   "La une, la deux, ou la trois ? Moi, je dis rien. Mais la deux fait du bruit.",
+   "Prends ton temps. Enfin… dix secondes.",
+   "Ève a tout emballé les yeux fermés. Bonne chance."
+  ],
+  "boitesPerdues": [
+   "Et t'as failli avoir… ça !",
+   "Alors, dans les autres… Ah. Désolé.",
+   "Bon. On ne va pas se mentir, t'as échappé à quelque chose.",
+   "Regarde ce que tu laisses. Dis-leur au revoir."
+  ],
+  "lecture": [
+   "Celle-là, je vous laisse la lire.",
+   "Alors… Lisez bien.",
+   "Tiens, j'ai pas mes lunettes. Lisez vous-mêmes.",
+   "Attention, celle-là, elle est toute neuve.",
+   "Regardez l'écran. Et pas le chat.",
+   "Concentrez-vous un peu.",
+   "Ah, celle-là, je l'aime bien.",
+   "Je vous préviens, y a un piège. Ou pas.",
+   "Facile. Enfin, moi, j'ai la réponse.",
+   "Question suivante !",
+   "Allez, on lit. Même ceux qui font semblant.",
+   "Hmm… Celle-là va faire des dégâts.",
+   "Lisez jusqu'au bout, hein.",
+   "C'est écrit en gros. Plus d'excuses.",
+   "Oh, elle est jolie, celle-là."
+  ],
+  "eveLecture": [
+   "Lisez bien, c'est écrit en gros.",
+   "À vous. Moi, je sais déjà.",
+   "Celle-là, c'est moi qui l'ai choisie.",
+   "Prenez une seconde pour lire. Juste une."
+  ],
+  "tousBons": [
+   "Tout le monde a bon ! C'est louche.",
+   "Même toi ? Bravo.",
+   "Bon, elle était trop facile. C'est noté."
+  ],
+  "tousFaux": [
+   "Personne ? Mais personne, personne ?",
+   "Zéro bonne réponse. On est où, là ?",
+   "Je vais faire comme si j'avais rien vu."
+  ],
+  "unSeul": [
+   "Une seule bonne réponse ! Les autres, on se réveille.",
+   "Une seule personne l'a. On va en entendre parler pendant dix ans.",
+   "Au moins, quelqu'un suit. Merci."
+  ],
+  "rapide": [
+   "Mais t'as même pas lu la question !",
+   "Mais c'est quoi, ces pouces ?",
+   "Trop vite. Vérifiez son téléphone."
+  ],
+  "eveRegle": [
+   "Voilà. Même Guz a compris.",
+   "C'est tout. Promis.",
+   "Facile. Enfin, à dire.",
+   "À vous. Moi, je regarde.",
+   "Des questions ? Trop tard."
+  ],
+  "eveInstant": [
+   "C'est l'instant atout ! Regardez votre téléphone. Vous le jouez maintenant, ou vous le gardez ?",
+   "Petite pause. Il y a un atout qui dort sur votre téléphone. Qui le réveille ?",
+   "Allez, un petit coup bas, entre amis. C'est le moment de sortir votre atout."
+  ],
+  "eveRecharge": [
+   "Bonne nouvelle : vos atouts sont revenus. Tous. Alors cette fois, on s'en sert.",
+   "J'ai rendu leur atout à tout le monde. Ne me remerciez pas, vengez-vous.",
+   "Atouts rechargés ! Qui a envie d'embêter quelqu'un ?"
+  ],
+  "prixTomate": [
+   "La Tomate d'or ! Pour services rendus à la sauce."
+  ],
+  "prixParatonnerre": [
+   "Le Paratonnerre ! Moi, je me tiens loin."
+  ],
+  "prixEtoiles": [
+   "La Tête dans les étoiles ! Bon retour parmi nous."
+  ],
+  "prixPinocchio": [
+   "Le Nez de Pinocchio ! Tout le monde a mordu."
+  ],
+  "prixPoumon": [
+   "Le Poumon d'acier ! Mes pneus sont à plat, justement."
+  ],
+  "prixFrisson": [
+   "Le Grand Frisson ! Tout sur la table. J'ai tremblé."
+  ],
+  "prixPied": [
+   "Le Pied lourd ! C'était rouge. Rouge !"
+  ],
+  "prixSerie": [
+   "La Grande Série ! Je demande un contrôle."
+  ],
+  "prixEclair": [
+   "L'Éclair ! J'avais même pas fini de lire."
+  ],
+  "prixMachine": [
+   "La Machine ! Cherchez le câble."
+  ],
+  "prixDanse": [
+   "Les Pieds en feu ! Y a un quiz, aussi."
+  ],
+  "prixBras": [
+   "Le Bras long ! Toujours un coup bas d'avance."
+  ],
+  "prixChat": [
+   "Le Chat à neuf vies ! Il en reste huit."
+  ],
+  "prixCol": [
+   "Le Col blanc ! Pas une tache. C'est louche."
+  ],
+  "prixTranquille": [
+   "La Force tranquille ! C'est les pires."
+  ],
+  "prixMascotte": [
+   "La Mascotte ! On t'aime comme ça."
+  ],
+  "prixBonheur": [
+   "Le Porte-bonheur ! Surtout pour les autres."
+  ],
+  "prixFairplay": [
+   "Le Fair-play ! Le sourire, même à la fin."
+  ],
+  "prixTirelire": [
+   "La Tirelire d'or ! Tous ces points, pour ça."
+  ],
+  "prixImagination": [
+   "Le Prix de l'imagination ! Faux, mais beau."
+  ],
+  "prixTortue": [
+   "La Tortue ! Lentement, mais juste."
+  ],
+  "prixGachette": [
+   "La Gâchette ! Le buzzer s'en souvient."
+  ],
+  "prixTimide": [
+   "Le Grand Timide ! Il fallait le dire."
+  ],
+  "prixPublic": [
+   "L'Invité d'honneur ! Vous reprendrez bien une question ?"
   ]
  },
  "aide": {
@@ -623,8 +837,8 @@
    "Répondre juste, c'est bien. Répondre juste et vite, c'est beaucoup mieux. Regardez, les points descendent."
   ],
   "atouts": [
-   "Chacun a un atout. Un seul, pour toute la partie. Geler un copain, lui piquer des points, se protéger… Moi, je volerais.",
-   "En bas de votre téléphone, il y a votre atout. Il marche une seule fois. Alors choisissez bien votre victime."
+   "Chacun a un atout. Geler un copain, lui piquer des points, se protéger… Quand il clignote, c'est le moment de le jouer.",
+   "En bas de votre téléphone, il y a votre atout. S'il clignote, foncez. Et il revient toutes les trois manches."
   ],
   "programme": [
    "Voilà les manches de ce soir. Et pas de panique, avant chacune, je vous remontre comment ça marche.",
@@ -638,27 +852,6 @@
    "Voilà, vous savez tout. Enfin, sauf les réponses. C'est parti !",
    "C'est bon pour moi. Guz, tu peux revenir. Bonne chance à tous !"
   ]
- },
- "reglesEve": {
-  "chrono": "Tout le monde répond en même temps. Le plus rapide marque le plus. Et si vous vous trompez, ça ne coûte rien.",
-  "roquette": "La roquette tourne autour de quelqu'un. S'il a bon, il l'envoie chez un autre. Et quand elle explose, c'est moins 300 points.",
-  "tomates": "Le premier qui buzze répond. S'il a bon, il lance une tomate sur qui il veut. S'il se trompe, elle est pour lui.",
-  "battle": "Vos points deviennent de l'énergie. Une erreur, elle descend. Le plus lent en perd aussi. Le dernier debout a gagné.",
-  "vraifaux": "Guz affirme quelque chose. Vous répondez vrai ou faux, et vite. Mais attention, une erreur coûte 100 points.",
-  "image": "L'image arrive toute floue, et elle devient nette petit à petit. Plus vous répondez tôt, plus ça rapporte.",
-  "nombre": "Vous réglez un nombre sur votre téléphone. Les plus proches marquent. Et si vous tombez pile dessus, il y a un bonus.",
-  "mise": "Vous misez avant de voir la question. Si vous avez bon, vous gagnez votre mise. Sinon, elle s'envole, et je ne rembourse pas.",
-  "ballon": "Vous tapotez l'écran, et votre ballon gonfle. Le plus gros gagne. Personne ne sait quand il éclate, même pas moi. Et si vous vous arrêtez, il fuit.",
-  "echo": "Quatre couleurs s'allument sur le grand mur. Vous retenez l'ordre, et vous le refaites sur votre téléphone. À chaque tour, c'est un peu plus long.",
-  "dessin": "L'un de vous reçoit un mot, et le dessine avec le doigt. Les autres regardent le mur et choisissent la bonne réponse. Et on se moque gentiment.",
-  "quidenous": "On vous pose une question sur vous. Chacun vote pour quelqu'un. Si vous avez voté comme la majorité, vous gagnez 300 points. Et oui, vous pouvez voter pour vous.",
-  "feu": "Gardez le pouce près du bouton, et regardez le feu. Quand il passe au vert, appuyez. Si vous partez trop tôt, vous calez, et ça coûte 100 points. Et le bleu, ça ne compte pas.",
-  "pile": "On vous donne un temps, par exemple sept secondes. Le chrono part, et puis il se cache. À vous d'appuyer au bon moment. Le plus près marque le plus.",
-  "defile": "On vous montre un objet à compter. Après, tout défile en même temps, et c'est un peu le chaos. À la fin, vous réglez votre nombre sur le téléphone.",
-  "vestiaire": "Vous avez quelques secondes pour retenir l'étagère. Le rideau tombe, et un objet s'en va. Retrouvez lequel. Et à la fin, ils changent même de place.",
-  "derby": "Votre téléphone a deux pattes. Vous tapez l'une, puis l'autre, le plus vite possible. Si vous tapez deux fois la même, votre canard trébuche.",
-  "baratin": "On vous pose une question très bizarre. Chacun invente une réponse. Ensuite, vous votez pour celle que vous croyez vraie. 400 points si vous la trouvez, et 200 par personne que vous piégez.",
-  "soucoupe": "Une soucoupe se promène au-dessus de vous. Tant que vous restez dehors, vous marquez des points. Quand elle vise, gardez le doigt appuyé pour vous cacher derrière le pupitre. Si le rayon vous attrape, vous partez avec elle, et vous perdez la moitié."
  },
  "aPlusieurs": [
   "Allez, c'est parti ! Que le meilleur gagne, et que les autres arrêtent de râler.",
@@ -684,6 +877,32 @@
   "Tout le monde à l'abri !",
   "Planquez-vous, elle prend tout le monde !",
   "Tous enlevés ! Je vous signale que j'ai une émission à finir, moi.",
-  "Ils ont pris tout le monde. Et ils les ont rendus. C'est dire."
+  "Ils ont pris tout le monde. Et ils les ont rendus. C'est dire.",
+  "Tout le monde est prêt ? Menteurs. Allez, on y va !",
+  "Vous êtes tous prêts. Moi, non. Mais personne ne me demande.",
+  "Ah, enfin ! Toutes ces tenues, ça valait le coup. Enfin, presque toutes.",
+  "Ils ne sont plus que deux. C'est un duel !",
+  "Deux joueurs, un trophée, et personne pour les séparer.",
+  "Le duel ! Regardez-vous bien. Amicalement. Une dernière fois.",
+  "Éteignez les lumières ! On va compter les survivants.",
+  "Et voici nos combattants ! Enfin… nos voisins de table.",
+  "Faites entrer les fauves !",
+  "Y a même pas cent points d'écart. Ça sent la bagarre.",
+  "C'est tellement serré que même moi, je transpire.",
+  "Tout le monde a bon ! C'est louche.",
+  "Même toi ? Bravo.",
+  "Bon, elle était trop facile. C'est noté.",
+  "Une seule bonne réponse ! Les autres, on se réveille.",
+  "Une seule personne l'a. On va en entendre parler pendant dix ans.",
+  "Au moins, quelqu'un suit. Merci.",
+  "Bonne nouvelle : vos atouts sont revenus. Tous. Alors cette fois, on s'en sert.",
+  "J'ai rendu leur atout à tout le monde. Ne me remerciez pas, vengez-vous.",
+  "Atouts rechargés ! Qui a envie d'embêter quelqu'un ?",
+  "Allez, un petit coup bas, entre amis. C'est le moment de sortir votre atout.",
+  "Et ça passe devant ! Derrière, on fait semblant de sourire.",
+  "Mais ça sort d'où, ça ?",
+  "C'était tout au fond y a cinq minutes. J'ai rien compris.",
+  "En famille, en plus.",
+  "Un de moins. Y a des chips, en bas."
  ]
 }

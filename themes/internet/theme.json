@@ -1,36 +1,673 @@
 {
-  "nom": "Internet, mode d'emploi",
-  "emoji": "📱",
-  "couleur": "#4C8DFF",
-  "ordre": 45,
-  "description": "Mèmes, mots de passe et pièges à éviter.",
-  "ambiance": {"couleurs": ["#4C8DFF", "#2EE6C5"], "motif": "egaliseur"},
-  "questions": [
-    {"q": "Que veut dire LOL, à l'origine ?", "bonne": "Mort de rire", "fausses": ["Longue ligne", "Laisse tomber", "Je t'adore", "Bonne chance", "À plus tard", "Pas de souci"], "info": "En anglais : rire à haute voix.", "image": "/visuels/q/internet-01.webp"},
-    {"q": "Comment s'appelait Google, tout au début ?", "bonne": "BackRub", "fausses": ["Looky", "Big Search", "Yahoo", "Zoogle", "Internet Page", "Farfouille"], "info": "Ça veut dire « massage du dos ». Ils ont bien fait de changer.", "image": "/visuels/q/internet-02.webp"},
-    {"q": "Que voit-on sur la toute première vidéo de YouTube ?", "bonne": "Un homme devant des éléphants", "fausses": ["Un chat qui joue du piano", "Un clip de Madonna", "Un gâteau qui brûle", "Une partie de foot", "Un bébé qui rit", "Une recette de crêpes"], "info": "Au zoo, en 2005. Elle dure dix-neuf secondes.", "image": "/visuels/q/internet-03.webp"},
-    {"q": "Quel est l'animal préféré d'Internet ?", "bonne": "Le chat", "fausses": ["Le poulpe", "La poule", "Le cheval", "Le homard", "La vache", "Le hamster"], "image": "/visuels/q/internet-04.webp"},
-    {"q": "Que veulent dire les trois W au début d'une adresse ?", "bonne": "World Wide Web", "fausses": ["Wi-Fi Web World", "Web World Win", "We Want Web", "Whole Wide Wire", "World Web Work", "Whisky, whisky, whisky"], "image": "/visuels/q/internet-05.webp"},
-    {"q": "Qui a inventé le Web ?", "bonne": "Tim Berners-Lee", "fausses": ["Bill Gates", "Steve Jobs", "Mark Zuckerberg", "Elon Musk", "Jeff Bezos", "Xavier Niel"], "info": "À Genève, en 1989. Et il ne l'a jamais fait payer.", "image": "/visuels/q/internet-06.webp"},
-    {"q": "Dans quel pays est née l'entreprise derrière TikTok ?", "bonne": "La Chine", "fausses": ["Les États-Unis", "Le Japon", "La Corée du Sud", "L'Inde", "La Suède", "Le Canada"], "image": "/visuels/q/internet-07.webp"},
-    {"q": "Comment appelle-t-on quelqu'un qui s'amuse à énerver tout le monde en ligne ?", "bonne": "Un troll", "fausses": ["Un elfe", "Un nain", "Un ogre", "Un lutin", "Un gobelin", "Un dragon"], "image": "/visuels/q/internet-08.webp"},
-    {"q": "Quel est le mot de passe le plus utilisé au monde ?", "bonne": "123456", "fausses": ["azerty", "iloveyou", "0000", "soleil", "chocolat", "qwerty"], "info": "Si c'est le vôtre, on attend, allez le changer.", "image": "/visuels/q/internet-09.webp"},
-    {"q": "Comment s'appelle ce signe ?", "visuel": true, "bonne": "L'arobase", "fausses": ["L'esperluette", "Le dièse", "L'astérisque", "La cédille", "Le tilde", "L'escargot"], "image": "/visuels/q/internet-10.webp"},
-    {"q": "Les Italiens appellent l'arobase « chiocciola ». Ça veut dire quoi ?", "bonne": "Escargot", "fausses": ["Chocolat", "Oreille", "Tire-bouchon", "Spirale", "Cannelloni", "Hameçon"], "image": "/visuels/q/internet-11.webp"},
-    {"q": "En quelle année est sorti le premier iPhone ?", "bonne": "2007", "fausses": ["2001", "2003", "2005", "2010", "2012", "1998"], "image": "/visuels/q/internet-12.webp"},
-    {"q": "Comment s'appelle Twitter, maintenant ?", "bonne": "X", "fausses": ["Z", "Y", "Tweeto", "Musk", "Piou", "T"], "image": "/visuels/q/internet-13.webp"},
-    {"q": "À quel pays appartiennent les adresses qui finissent par point C H ?", "bonne": "La Suisse", "fausses": ["La Chine", "Le Chili", "Chypre", "La Tchéquie", "Le Tchad", "Cuba"], "info": "Pour Confédération helvétique.", "image": "/visuels/q/internet-14.webp"},
-    {"q": "Qu'est-ce qu'un pixel ?", "bonne": "Un point de l'image", "fausses": ["Un petit lutin", "Un virus", "Une prise", "Un type d'écran", "Un câble", "Une couleur"], "image": "/visuels/q/internet-15.webp"},
-    {"q": "Ta banque t'écrit pour te demander ton code secret. Tu fais quoi ?", "bonne": "Rien, c'est une arnaque", "fausses": ["Je l'envoie vite", "J'envoie celui du voisin", "Je le mets en majuscules", "Je demande un reçu", "Je réponds en vers", "Je l'envoie en deux fois"], "info": "Une vraie banque ne le demande jamais.", "image": "/visuels/q/internet-16.webp"},
-    {"q": "Comment appelle-t-on l'arnaque par faux message ?", "bonne": "L'hameçonnage", "fausses": ["Le jardinage", "Le chalutage", "Le jonglage", "Le maquillage", "Le repassage", "Le bricolage"], "info": "En anglais : phishing.", "image": "/visuels/q/internet-17.webp"},
-    {"q": "Que veut dire « scroller » ?", "bonne": "Faire défiler l'écran", "fausses": ["Casser son écran", "Envoyer un cœur", "Bloquer quelqu'un", "Changer de photo", "Prendre un selfie", "Éteindre son téléphone"], "info": "On monterait l'Everest avec le pouce, à force.", "image": "/visuels/q/internet-18.webp"},
-    {"q": "Combien de caractères pouvait contenir un tweet, au début ?", "bonne": "140", "fausses": ["50", "100", "280", "500", "1000", "26"], "info": "Comme un texto, moins la place pour le nom.", "image": "/visuels/q/internet-19.webp"},
-    {"q": "Que veut dire « Wi-Fi », exactement ?", "bonne": "Rien du tout", "fausses": ["Sans fil et fidèle", "Réseau rapide", "Fil invisible", "Onde finlandaise", "Internet facile", "Fibre magique"], "info": "C'est juste un nom de marque, trouvé par une agence.", "image": "/visuels/q/internet-20.webp"},
-    {"q": "Que veut dire « ghoster » quelqu'un ?", "bonne": "Ne plus lui répondre", "fausses": ["Lui faire peur", "L'espionner", "Lui envoyer un cadeau", "Le prendre en photo", "Se moquer de lui", "L'inviter"], "info": "Comme un fantôme : plus personne.", "image": "/visuels/q/internet-21.webp"},
-    {"q": "Que veut dire « POV », sous une vidéo ?", "bonne": "Point de vue", "fausses": ["Pas ouvert, voisin", "Petite offre vidéo", "Pause obligatoire", "Personne ou voiture", "Partie officielle", "Prix à voir"], "image": "/visuels/q/internet-22.webp"},
-    {"q": "Quel petit fichier garde la trace de ta visite sur un site ?", "bonne": "Le cookie", "fausses": ["Le muffin", "Le bonbon", "Le croissant", "La gaufre", "Le nougat", "Le macaron"], "info": "Et on ne peut même pas le manger.", "image": "/visuels/q/internet-23.webp"},
-    {"q": "Comment s'appelle la mascotte d'Android ?", "bonne": "Un petit robot vert", "fausses": ["Un pingouin", "Un renard roux", "Une pomme", "Un panda", "Un éléphant bleu", "Un trombone"], "info": "Son surnom, c'est Bugdroid.", "image": "/visuels/q/internet-24.webp"},
-    {"q": "Que veulent dire les lettres IA ?", "bonne": "Intelligence artificielle", "fausses": ["Internet accéléré", "Image animée", "Invité absent", "Information automatique", "Idée abandonnée", "Interface ancienne"], "info": "Il paraît que certaines fabriquent même des jeux télé.", "image": "/visuels/q/internet-25.webp"},
-    {"q": "Que faut-il faire de son vieux téléphone ?", "bonne": "Le donner à recycler", "fausses": ["Le jeter aux toilettes", "L'enterrer", "Le mettre au four", "Le donner au chien", "Le congeler", "L'envoyer dans l'espace"], "info": "Il contient de l'or, du cuivre et du lithium.", "image": "/visuels/q/internet-26.webp"}
-  ]
+ "nom": "Internet, mode d'emploi",
+ "emoji": "📱",
+ "couleur": "#4C8DFF",
+ "ordre": 45,
+ "description": "Mèmes, mots de passe et pièges à éviter.",
+ "ambiance": {
+  "couleurs": [
+   "#4C8DFF",
+   "#2EE6C5"
+  ],
+  "motif": "egaliseur"
+ },
+ "questions": [
+  {
+   "q": "Que veut dire LOL, à l'origine ?",
+   "bonne": "Mort de rire",
+   "fausses": [
+    "Longue ligne",
+    "Laisse tomber",
+    "Je t'adore",
+    "Bonne chance",
+    "À plus tard",
+    "Pas de souci"
+   ],
+   "info": "En anglais : rire à haute voix.",
+   "image": "/visuels/q/internet-01.webp"
+  },
+  {
+   "q": "Comment s'appelait Google, tout au début ?",
+   "bonne": "BackRub",
+   "fausses": [
+    "Looky",
+    "Big Search",
+    "Yahoo",
+    "Zoogle",
+    "Internet Page",
+    "Farfouille"
+   ],
+   "info": "Ça veut dire « massage du dos ». Ils ont bien fait de changer.",
+   "image": "/visuels/q/internet-02.webp"
+  },
+  {
+   "q": "Que voit-on sur la toute première vidéo de YouTube ?",
+   "bonne": "Un homme devant des éléphants",
+   "fausses": [
+    "Un chat qui joue du piano",
+    "Un clip de Madonna",
+    "Un gâteau qui brûle",
+    "Une partie de foot",
+    "Un bébé qui rit",
+    "Une recette de crêpes"
+   ],
+   "info": "Au zoo, en 2005. Elle dure dix-neuf secondes.",
+   "image": "/visuels/q/internet-03.webp"
+  },
+  {
+   "q": "Quel est l'animal préféré d'Internet ?",
+   "bonne": "Le chat",
+   "fausses": [
+    "Le poulpe",
+    "La poule",
+    "Le cheval",
+    "Le homard",
+    "La vache",
+    "Le hamster"
+   ],
+   "image": "/visuels/q/internet-04.webp"
+  },
+  {
+   "q": "Que veulent dire les trois W au début d'une adresse ?",
+   "bonne": "World Wide Web",
+   "fausses": [
+    "Wi-Fi Web World",
+    "Web World Win",
+    "We Want Web",
+    "Whole Wide Wire",
+    "World Web Work",
+    "Whisky, whisky, whisky"
+   ],
+   "image": "/visuels/q/internet-05.webp"
+  },
+  {
+   "q": "Qui a inventé le Web ?",
+   "bonne": "Tim Berners-Lee",
+   "fausses": [
+    "Bill Gates",
+    "Steve Jobs",
+    "Mark Zuckerberg",
+    "Elon Musk",
+    "Jeff Bezos",
+    "Xavier Niel"
+   ],
+   "info": "À Genève, en 1989. Et il ne l'a jamais fait payer.",
+   "image": "/visuels/q/internet-06.webp"
+  },
+  {
+   "q": "Dans quel pays est née l'entreprise derrière TikTok ?",
+   "bonne": "La Chine",
+   "fausses": [
+    "Les États-Unis",
+    "Le Japon",
+    "La Corée du Sud",
+    "L'Inde",
+    "La Suède",
+    "Le Canada"
+   ],
+   "image": "/visuels/q/internet-07.webp"
+  },
+  {
+   "q": "Comment appelle-t-on quelqu'un qui s'amuse à énerver tout le monde en ligne ?",
+   "bonne": "Un troll",
+   "fausses": [
+    "Un elfe",
+    "Un nain",
+    "Un ogre",
+    "Un lutin",
+    "Un gobelin",
+    "Un dragon"
+   ],
+   "image": "/visuels/q/internet-08.webp"
+  },
+  {
+   "q": "Quel est le mot de passe le plus utilisé au monde ?",
+   "bonne": "123456",
+   "fausses": [
+    "azerty",
+    "iloveyou",
+    "0000",
+    "soleil",
+    "chocolat",
+    "qwerty"
+   ],
+   "info": "Si c'est le vôtre, on attend, allez le changer.",
+   "image": "/visuels/q/internet-09.webp"
+  },
+  {
+   "q": "Comment s'appelle ce signe ?",
+   "visuel": true,
+   "bonne": "L'arobase",
+   "fausses": [
+    "L'esperluette",
+    "Le dièse",
+    "L'astérisque",
+    "La cédille",
+    "Le tilde",
+    "L'escargot"
+   ],
+   "image": "/visuels/q/internet-10.webp"
+  },
+  {
+   "q": "Les Italiens appellent l'arobase « chiocciola ». Ça veut dire quoi ?",
+   "bonne": "Escargot",
+   "fausses": [
+    "Chocolat",
+    "Oreille",
+    "Tire-bouchon",
+    "Spirale",
+    "Cannelloni",
+    "Hameçon"
+   ],
+   "image": "/visuels/q/internet-11.webp"
+  },
+  {
+   "q": "En quelle année est sorti le premier iPhone ?",
+   "bonne": "2007",
+   "fausses": [
+    "2001",
+    "2003",
+    "2005",
+    "2010",
+    "2012",
+    "1998"
+   ],
+   "image": "/visuels/q/internet-12.webp"
+  },
+  {
+   "q": "Comment s'appelle Twitter, maintenant ?",
+   "bonne": "X",
+   "fausses": [
+    "Z",
+    "Y",
+    "Tweeto",
+    "Musk",
+    "Piou",
+    "T"
+   ],
+   "image": "/visuels/q/internet-13.webp"
+  },
+  {
+   "q": "À quel pays appartiennent les adresses qui finissent par point C H ?",
+   "bonne": "La Suisse",
+   "fausses": [
+    "La Chine",
+    "Le Chili",
+    "Chypre",
+    "La Tchéquie",
+    "Le Tchad",
+    "Cuba"
+   ],
+   "info": "Pour Confédération helvétique.",
+   "image": "/visuels/q/internet-14.webp"
+  },
+  {
+   "q": "Qu'est-ce qu'un pixel ?",
+   "bonne": "Un point de l'image",
+   "fausses": [
+    "Un petit lutin",
+    "Un virus",
+    "Une prise",
+    "Un type d'écran",
+    "Un câble",
+    "Une couleur"
+   ],
+   "image": "/visuels/q/internet-15.webp"
+  },
+  {
+   "q": "Ta banque t'écrit pour te demander ton code secret. Tu fais quoi ?",
+   "bonne": "Rien, c'est une arnaque",
+   "fausses": [
+    "Je l'envoie vite",
+    "J'envoie celui du voisin",
+    "Je le mets en majuscules",
+    "Je demande un reçu",
+    "Je réponds en vers",
+    "Je l'envoie en deux fois"
+   ],
+   "info": "Une vraie banque ne le demande jamais.",
+   "image": "/visuels/q/internet-16.webp"
+  },
+  {
+   "q": "Comment appelle-t-on l'arnaque par faux message ?",
+   "bonne": "L'hameçonnage",
+   "fausses": [
+    "Le jardinage",
+    "Le chalutage",
+    "Le jonglage",
+    "Le maquillage",
+    "Le repassage",
+    "Le bricolage"
+   ],
+   "info": "En anglais : phishing.",
+   "image": "/visuels/q/internet-17.webp"
+  },
+  {
+   "q": "Que veut dire « scroller » ?",
+   "bonne": "Faire défiler l'écran",
+   "fausses": [
+    "Casser son écran",
+    "Envoyer un cœur",
+    "Bloquer quelqu'un",
+    "Changer de photo",
+    "Prendre un selfie",
+    "Éteindre son téléphone"
+   ],
+   "info": "On monterait l'Everest avec le pouce, à force.",
+   "image": "/visuels/q/internet-18.webp"
+  },
+  {
+   "q": "Combien de caractères pouvait contenir un tweet, au début ?",
+   "bonne": "140",
+   "fausses": [
+    "50",
+    "100",
+    "280",
+    "500",
+    "1000",
+    "26"
+   ],
+   "info": "Comme un texto, moins la place pour le nom.",
+   "image": "/visuels/q/internet-19.webp"
+  },
+  {
+   "q": "Que veut dire « Wi-Fi », exactement ?",
+   "bonne": "Rien du tout",
+   "fausses": [
+    "Sans fil et fidèle",
+    "Réseau rapide",
+    "Fil invisible",
+    "Onde finlandaise",
+    "Internet facile",
+    "Fibre magique"
+   ],
+   "info": "C'est juste un nom de marque, trouvé par une agence.",
+   "image": "/visuels/q/internet-20.webp"
+  },
+  {
+   "q": "Que veut dire « ghoster » quelqu'un ?",
+   "bonne": "Ne plus lui répondre",
+   "fausses": [
+    "Lui faire peur",
+    "L'espionner",
+    "Lui envoyer un cadeau",
+    "Le prendre en photo",
+    "Se moquer de lui",
+    "L'inviter"
+   ],
+   "info": "Comme un fantôme : plus personne.",
+   "image": "/visuels/q/internet-21.webp"
+  },
+  {
+   "q": "Que veut dire « POV », sous une vidéo ?",
+   "bonne": "Point de vue",
+   "fausses": [
+    "Pas ouvert, voisin",
+    "Petite offre vidéo",
+    "Pause obligatoire",
+    "Personne ou voiture",
+    "Partie officielle",
+    "Prix à voir"
+   ],
+   "image": "/visuels/q/internet-22.webp"
+  },
+  {
+   "q": "Quel petit fichier garde la trace de ta visite sur un site ?",
+   "bonne": "Le cookie",
+   "fausses": [
+    "Le muffin",
+    "Le bonbon",
+    "Le croissant",
+    "La gaufre",
+    "Le nougat",
+    "Le macaron"
+   ],
+   "info": "Et on ne peut même pas le manger.",
+   "image": "/visuels/q/internet-23.webp"
+  },
+  {
+   "q": "Comment s'appelle la mascotte d'Android ?",
+   "bonne": "Un petit robot vert",
+   "fausses": [
+    "Un pingouin",
+    "Un renard roux",
+    "Une pomme",
+    "Un panda",
+    "Un éléphant bleu",
+    "Un trombone"
+   ],
+   "info": "Son surnom, c'est Bugdroid.",
+   "image": "/visuels/q/internet-24.webp"
+  },
+  {
+   "q": "Que veulent dire les lettres IA ?",
+   "bonne": "Intelligence artificielle",
+   "fausses": [
+    "Internet accéléré",
+    "Image animée",
+    "Invité absent",
+    "Information automatique",
+    "Idée abandonnée",
+    "Interface ancienne"
+   ],
+   "info": "Il paraît que certaines fabriquent même des jeux télé.",
+   "image": "/visuels/q/internet-25.webp"
+  },
+  {
+   "q": "Que faut-il faire de son vieux téléphone ?",
+   "bonne": "Le donner à recycler",
+   "fausses": [
+    "Le jeter aux toilettes",
+    "L'enterrer",
+    "Le mettre au four",
+    "Le donner au chien",
+    "Le congeler",
+    "L'envoyer dans l'espace"
+   ],
+   "info": "Il contient de l'or, du cuivre et du lithium.",
+   "image": "/visuels/q/internet-26.webp"
+  },
+  {
+   "q": "Ctrl + C, ça sert à…",
+   "bonne": "Copier",
+   "fausses": [
+    "Coller",
+    "Couper",
+    "Annuler",
+    "Fermer"
+   ],
+   "info": "Et Ctrl + V colle.",
+   "image": "/visuels/q/o-clavier.webp"
+  },
+  {
+   "q": "Ctrl + F, ça sert à…",
+   "bonne": "Chercher un mot",
+   "fausses": [
+    "Fermer",
+    "Faire suivre",
+    "Enregistrer",
+    "Mettre en gras"
+   ],
+   "info": "F comme « find », trouver.",
+   "image": "/visuels/q/o-clavier.webp"
+  },
+  {
+   "q": "Comment appelle-t-on un mot qui commence par # ?",
+   "bonne": "Un hashtag",
+   "fausses": [
+    "Un arobase",
+    "Un lien",
+    "Un pseudo",
+    "Un code"
+   ],
+   "info": "En français, un mot-dièse. Personne ne le dit.",
+   "image": "/visuels/q/e-1f523.webp"
+  },
+  {
+   "q": "Que veut dire « AFK » ?",
+   "bonne": "Je ne suis pas devant mon clavier",
+   "fausses": [
+    "Je suis fatigué",
+    "Attends, j'arrive",
+    "Ami pour toujours",
+    "À fond, les gars"
+   ],
+   "info": "Away from keyboard.",
+   "image": "/visuels/q/e-2328.webp"
+  },
+  {
+   "q": "Un message publicitaire que personne n'a demandé, c'est…",
+   "bonne": "Un spam",
+   "fausses": [
+    "Un scan",
+    "Un post",
+    "Un tweet",
+    "Un patch"
+   ],
+   "info": "Le mot vient d'un pâté en boîte moqué par les Monty Python.",
+   "image": "/visuels/q/e-1f4e7.webp"
+  },
+  {
+   "q": "Lequel contient le plus de choses ?",
+   "bonne": "Un téraoctet",
+   "fausses": [
+    "Un gigaoctet",
+    "Un mégaoctet",
+    "Un kilooctet",
+    "Un octet"
+   ],
+   "info": "Mille gigaoctets. Et c'est déjà plein.",
+   "image": "/visuels/q/e-1f4bd.webp"
+  },
+  {
+   "q": "Quelle encyclopédie tout le monde peut-il corriger ?",
+   "bonne": "Wikipédia",
+   "fausses": [
+    "Larousse",
+    "Universalis",
+    "Google",
+    "Le Robert"
+   ],
+   "info": "Relue par des milliers de bénévoles.",
+   "image": "/visuels/q/e-1f4da.webp"
+  },
+  {
+   "q": "Qui a créé Amazon ?",
+   "bonne": "Jeff Bezos",
+   "fausses": [
+    "Bill Gates",
+    "Elon Musk",
+    "Steve Jobs",
+    "Mark Zuckerberg"
+   ],
+   "info": "Au début, on n'y vendait que des livres.",
+   "image": "/visuels/q/e-1f4e6.webp"
+  },
+  {
+   "q": "Avec qui Steve Wozniak a-t-il créé Apple ?",
+   "bonne": "Steve Jobs",
+   "fausses": [
+    "Bill Gates",
+    "Paul Allen",
+    "Larry Page",
+    "Tim Cook"
+   ],
+   "info": "En 1976, dans une maison de Californie.",
+   "image": "/visuels/q/e-1f3e0.webp"
+  },
+  {
+   "q": "Quelle appli a un fantôme pour logo ?",
+   "bonne": "Snapchat",
+   "fausses": [
+    "Instagram",
+    "WhatsApp",
+    "TikTok",
+    "Discord"
+   ],
+   "info": "Les photos disparaissent, comme lui.",
+   "image": "/visuels/q/e-1f47b.webp"
+  },
+  {
+   "q": "Quelle appli violette sert à regarder des gens jouer en direct ?",
+   "bonne": "Twitch",
+   "fausses": [
+    "TikTok",
+    "YouTube",
+    "Netflix",
+    "Spotify"
+   ],
+   "info": "Et à lire un tchat qui va trop vite.",
+   "image": "/visuels/q/e-1f3ae.webp"
+  },
+  {
+   "q": "Un très bon mot de passe, c'est…",
+   "bonne": "Long, et différent pour chaque site",
+   "fausses": [
+    "Le prénom du chien",
+    "Sa date de naissance",
+    "Court et facile",
+    "Le même partout"
+   ],
+   "info": "Un gestionnaire de mots de passe le retient pour toi.",
+   "image": "/visuels/q/e-1f511.webp"
+  },
+  {
+   "q": "La « double authentification », c'est…",
+   "bonne": "Un code en plus du mot de passe",
+   "fausses": [
+    "Deux ordinateurs",
+    "Deux pseudos",
+    "Taper deux fois son nom",
+    "Un jumeau"
+   ],
+   "info": "Même avec ton mot de passe, le voleur reste dehors.",
+   "image": "/visuels/q/e-1f510.webp"
+  },
+  {
+   "q": "Un « deepfake », c'est…",
+   "bonne": "Une fausse vidéo très réaliste",
+   "fausses": [
+    "Un poisson des abysses",
+    "Un virus",
+    "Un faux site de vente",
+    "Un jeu"
+   ],
+   "info": "Méfie-toi aussi de la voix au téléphone.",
+   "image": "/visuels/q/e-1f3ad.webp"
+  },
+  {
+   "q": "Que veut dire « FAQ » ?",
+   "bonne": "Foire aux questions",
+   "fausses": [
+    "Faire aux quiz",
+    "Fermé au public",
+    "Fichier à quitter",
+    "Formation accélérée"
+   ],
+   "info": "Les réponses que personne ne lit.",
+   "image": "/visuels/q/e-2753.webp"
+  },
+  {
+   "q": "Entre les continents, Internet passe surtout par…",
+   "bonne": "Des câbles sous la mer",
+   "fausses": [
+    "Des satellites",
+    "Des antennes géantes",
+    "La Lune",
+    "Des avions"
+   ],
+   "info": "Il y en a plus d'un million de kilomètres.",
+   "image": "/visuels/q/e-1f30d.webp",
+   "photo": "terre"
+  },
+  {
+   "q": "Un virus qui bloque tes fichiers et réclame de l'argent, c'est…",
+   "bonne": "Un rançongiciel",
+   "fausses": [
+    "Un cookie",
+    "Un pare-feu",
+    "Un moteur de recherche",
+    "Un navigateur"
+   ],
+   "info": "D'où l'intérêt des sauvegardes.",
+   "image": "/visuels/q/e-1f512.webp"
+  },
+  {
+   "q": "Une petite image qui bouge en boucle, c'est…",
+   "bonne": "Un GIF",
+   "fausses": [
+    "Un PDF",
+    "Un MP3",
+    "Un ZIP",
+    "Un lien"
+   ],
+   "info": "Et on se dispute encore sur la prononciation.",
+   "image": "/visuels/q/e-1f5bc.webp"
+  },
+  {
+   "q": "Que fait le « mode avion » ?",
+   "bonne": "Il coupe toutes les ondes du téléphone",
+   "fausses": [
+    "Il le fait vibrer",
+    "Il le charge plus vite",
+    "Il ouvre la carte",
+    "Il réserve un billet"
+   ],
+   "info": "Les vacances en un seul bouton.",
+   "image": "/visuels/q/e-2708.webp"
+  },
+  {
+   "q": "Le « cloud », c'est en vrai…",
+   "bonne": "Les ordinateurs de quelqu'un d'autre",
+   "fausses": [
+    "Un nuage",
+    "Un satellite",
+    "Un disque dur au plafond",
+    "Une antenne"
+   ],
+   "info": "Dans d'immenses hangars.",
+   "image": "/visuels/q/e-2601.webp",
+   "photo": "nuage"
+  },
+  {
+   "q": "Comment s'appelait l'oiseau bleu de Twitter ?",
+   "bonne": "Larry",
+   "fausses": [
+    "Tweety",
+    "Jack",
+    "Coco",
+    "Kevin"
+   ],
+   "info": "En hommage à un joueur de basket, Larry Bird.",
+   "image": "/visuels/q/e-1f426.webp"
+  },
+  {
+   "q": "À quel pays appartiennent les sites qui finissent par « .de » ?",
+   "bonne": "L'Allemagne",
+   "fausses": [
+    "Le Danemark",
+    "La Belgique",
+    "L'Espagne",
+    "Les Pays-Bas"
+   ],
+   "info": "De comme Deutschland.",
+   "image": "/visuels/q/e-1f310.webp"
+  },
+  {
+   "q": "De quelle langue vient le mot « émoji » ?",
+   "bonne": "Du japonais",
+   "fausses": [
+    "De l'anglais",
+    "Du chinois",
+    "Du coréen",
+    "Du grec"
+   ],
+   "info": "E, c'est l'image, et moji, c'est le caractère.",
+   "image": "/visuels/q/e-1f600.webp"
+  },
+  {
+   "q": "Que veut dire « RGPD », ce truc qui parle de cookies partout ?",
+   "bonne": "Une loi qui protège nos données",
+   "fausses": [
+    "Une marque de biscuits",
+    "Un virus",
+    "Un jeu vidéo",
+    "Un réseau social"
+   ],
+   "info": "Elle est européenne, et date de 2018.",
+   "image": "/visuels/q/e-1f36a.webp"
+  },
+  {
+   "q": "Que met-on dans la barre d'adresse pour aller sur un site ?",
+   "bonne": "Son URL",
+   "fausses": [
+    "Son nom de famille",
+    "Un timbre",
+    "Un selfie",
+    "Son RIB"
+   ],
+   "info": "L'adresse, tout simplement.",
+   "image": "/visuels/q/e-1f310.webp"
+  }
+ ]
 }

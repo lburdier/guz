@@ -1,36 +1,679 @@
 {
-  "nom": "Mangas et animes",
-  "emoji": "💥",
-  "couleur": "#FF4B6E",
-  "ordre": 44,
-  "description": "De Dragon Ball à Demon Slayer.",
-  "ambiance": {"couleurs": ["#FF3B5C", "#FFB02E"], "motif": "vitesse"},
-  "questions": [
-    {"q": "Comment s'appelle le héros de One Piece ?", "bonne": "Luffy", "fausses": ["Naruto", "Sanji", "Goku", "Ichigo", "Natsu", "Gon"], "image": "/visuels/q/mangas-01.webp"},
-    {"q": "En quoi est le célèbre chapeau de Luffy ?", "bonne": "En paille", "fausses": ["En cuir", "En laine", "En feutre", "En métal", "En carton", "En jean"], "info": "C'est de là que vient le nom de son équipage.", "image": "/visuels/q/mangas-02.webp"},
-    {"q": "Combien de sabres utilise Zoro, dans One Piece ?", "bonne": "Trois", "fausses": ["Un", "Deux", "Quatre", "Six", "Dix", "Zéro"], "info": "Un dans chaque main, et le dernier entre les dents.", "image": "/visuels/q/mangas-03.webp"},
-    {"q": "Combien de boules de cristal faut-il réunir dans Dragon Ball ?", "bonne": "Sept", "fausses": ["Trois", "Cinq", "Six", "Neuf", "Dix", "Douze"], "info": "Après, on appelle le dragon, et on fait un vœu.", "image": "/visuels/q/mangas-04.webp"},
-    {"q": "Comment s'appelle l'attaque la plus connue de Goku ?", "bonne": "Le Kaméhaméha", "fausses": ["Le Rasengan", "Le Pistolet élastique", "Le Bankai", "Le Tonnerre", "Le Détroit Smash", "L'Ultra Combo"], "image": "/visuels/q/mangas-05.webp"},
-    {"q": "Qui est l'éternel rival de Goku, prince des Saiyans ?", "bonne": "Vegeta", "fausses": ["Piccolo", "Freezer", "Krilin", "Trunks", "Yamcha", "Cell"], "image": "/visuels/q/mangas-06.webp"},
-    {"q": "Qui a créé Dragon Ball ?", "bonne": "Akira Toriyama", "fausses": ["Eiichirō Oda", "Masashi Kishimoto", "Hayao Miyazaki", "Osamu Tezuka", "Naoko Takeuchi", "Tite Kubo"], "info": "Il est mort en 2024, et le monde entier lui a rendu hommage.", "image": "/visuels/q/mangas-07.webp"},
-    {"q": "Quel monstre est enfermé dans le corps de Naruto ?", "bonne": "Un renard à neuf queues", "fausses": ["Un loup géant", "Un dragon bleu", "Un serpent blanc", "Un tigre à dents de sabre", "Un corbeau", "Un ours"], "image": "/visuels/q/mangas-08.webp"},
-    {"q": "Quel est le plat préféré de Naruto ?", "bonne": "Les ramens", "fausses": ["Les sushis", "La pizza", "Les takoyakis", "Le curry", "Les onigiris", "Les crêpes"], "image": "/visuels/q/mangas-09.webp"},
-    {"q": "Naruto rêve de devenir quoi ?", "bonne": "Hokage", "fausses": ["Pirate", "Samouraï", "Cuisinier", "Roi", "Champion de foot", "Professeur"], "info": "Le chef de son village.", "image": "/visuels/q/mangas-10.webp"},
-    {"q": "Dans quel manga un simple carnet permet-il de tuer ?", "bonne": "Death Note", "fausses": ["Bleach", "Tokyo Ghoul", "Monster", "Black Butler", "Parasite", "Bakuman"], "image": "/visuels/q/mangas-11.webp"},
-    {"q": "Dans L'Attaque des Titans, qu'est-ce qui protège les humains ?", "bonne": "D'immenses murs", "fausses": ["Un volcan", "Une rivière", "Un bouclier magique", "Une forêt", "Des robots", "Un dôme de verre"], "image": "/visuels/q/mangas-12.webp"},
-    {"q": "Que porte Nezuko dans la bouche, dans Demon Slayer ?", "bonne": "Un morceau de bambou", "fausses": ["Une rose", "Un sifflet", "Une sucette", "Un os", "Une plume", "Un couteau"], "info": "Pour ne mordre personne.", "image": "/visuels/q/mangas-13.webp"},
-    {"q": "Comment s'appelle le héros de Demon Slayer ?", "bonne": "Tanjiro", "fausses": ["Zenitsu", "Inosuke", "Giyu", "Muzan", "Eren", "Deku"], "image": "/visuels/q/mangas-14.webp"},
-    {"q": "Dans My Hero Academia, comment s'appellent les super-pouvoirs ?", "bonne": "Les Alters", "fausses": ["Les Gemmes", "Les Totems", "Les Chakras", "Les Boosts", "Les Auras", "Les Runes"], "image": "/visuels/q/mangas-15.webp"},
-    {"q": "Quel sport pratiquent Olive et Tom ?", "bonne": "Le football", "fausses": ["Le basket", "Le volley", "Le judo", "Le tennis", "Le baseball", "Le rugby"], "info": "Sur un terrain qui fait à peu près vingt kilomètres.", "image": "/visuels/q/mangas-16.webp"},
-    {"q": "Et dans Haikyu, on joue à quoi ?", "bonne": "Au volley", "fausses": ["Au hand", "Au ping-pong", "Au badminton", "Au foot", "Au bowling", "Au basket"], "image": "/visuels/q/mangas-17.webp"},
-    {"q": "Dans quel sens se lit un manga ?", "bonne": "De droite à gauche", "fausses": ["De bas en haut", "De gauche à droite", "En diagonale", "En partant du milieu", "En spirale", "Les yeux fermés"], "info": "Comme au Japon.", "image": "/visuels/q/mangas-18.webp"},
-    {"q": "Quel studio japonais a fait « Mon voisin Totoro » ?", "bonne": "Le studio Ghibli", "fausses": ["Pixar", "Toei", "Nintendo", "Dreamworks", "Kyoto Animation", "Madhouse"], "image": "/visuels/q/mangas-19.webp"},
-    {"q": "Qui a réalisé « Le Voyage de Chihiro » ?", "bonne": "Hayao Miyazaki", "fausses": ["Akira Toriyama", "Makoto Shinkai", "Satoshi Kon", "Eiichirō Oda", "Akira Kurosawa", "Mamoru Hosoda"], "info": "Il a eu l'Oscar du meilleur film d'animation.", "image": "/visuels/q/mangas-20.webp"},
-    {"q": "Quel Pokémon jaune accompagne toujours Sacha ?", "bonne": "Pikachu", "fausses": ["Salamèche", "Carapuce", "Miaouss", "Psykokwak", "Évoli", "Ronflex"], "image": "/visuels/q/mangas-21.webp"},
-    {"q": "Sailor Moon se bat au nom de quoi ?", "bonne": "De la Lune", "fausses": ["Du Soleil", "De l'amour", "De Mars", "De la paix", "Des étoiles", "Du Japon"], "info": "Et elle te punira !", "image": "/visuels/q/mangas-22.webp"},
-    {"q": "En combien de coups Saitama bat-il ses ennemis, dans One Punch Man ?", "bonne": "Un seul", "fausses": ["Deux", "Trois", "Dix", "Cent", "Mille", "Aucun"], "info": "Du coup, il s'ennuie beaucoup.", "image": "/visuels/q/mangas-23.webp"},
-    {"q": "Que devient le héros de Détective Conan, à cause d'un poison ?", "bonne": "Un enfant", "fausses": ["Un chat", "Un vieillard", "Un fantôme", "Une statue", "Un géant", "Une fille"], "info": "Il a dix-sept ans dans la tête, et six ans dehors.", "image": "/visuels/q/mangas-24.webp"},
-    {"q": "Quel est le métier secret du père, dans Spy x Family ?", "bonne": "Espion", "fausses": ["Assassin", "Cuisinier", "Voleur", "Magicien", "Policier", "Pilote"], "info": "Et la mère est tueuse à gages. Bonne ambiance.", "image": "/visuels/q/mangas-25.webp"},
-    {"q": "Comment appelle-t-on les dessins animés japonais ?", "bonne": "Des animes", "fausses": ["Des sashimis", "Des origamis", "Des haïkus", "Des karaokés", "Des tatamis", "Des kimonos"], "image": "/visuels/q/mangas-26.webp"}
-  ]
+ "nom": "Mangas et animes",
+ "emoji": "💥",
+ "couleur": "#FF4B6E",
+ "ordre": 44,
+ "description": "De Dragon Ball à Demon Slayer.",
+ "ambiance": {
+  "couleurs": [
+   "#FF3B5C",
+   "#FFB02E"
+  ],
+  "motif": "vitesse"
+ },
+ "questions": [
+  {
+   "q": "Comment s'appelle le héros de One Piece ?",
+   "bonne": "Luffy",
+   "fausses": [
+    "Naruto",
+    "Sanji",
+    "Goku",
+    "Ichigo",
+    "Natsu",
+    "Gon"
+   ],
+   "image": "/visuels/q/mangas-01.webp"
+  },
+  {
+   "q": "En quoi est le célèbre chapeau de Luffy ?",
+   "bonne": "En paille",
+   "fausses": [
+    "En cuir",
+    "En laine",
+    "En feutre",
+    "En métal",
+    "En carton",
+    "En jean"
+   ],
+   "info": "C'est de là que vient le nom de son équipage.",
+   "image": "/visuels/q/mangas-02.webp"
+  },
+  {
+   "q": "Combien de sabres utilise Zoro, dans One Piece ?",
+   "bonne": "Trois",
+   "fausses": [
+    "Un",
+    "Deux",
+    "Quatre",
+    "Six",
+    "Dix",
+    "Zéro"
+   ],
+   "info": "Un dans chaque main, et le dernier entre les dents.",
+   "image": "/visuels/q/mangas-03.webp"
+  },
+  {
+   "q": "Combien de boules de cristal faut-il réunir dans Dragon Ball ?",
+   "bonne": "Sept",
+   "fausses": [
+    "Trois",
+    "Cinq",
+    "Six",
+    "Neuf",
+    "Dix",
+    "Douze"
+   ],
+   "info": "Après, on appelle le dragon, et on fait un vœu.",
+   "image": "/visuels/q/mangas-04.webp"
+  },
+  {
+   "q": "Comment s'appelle l'attaque la plus connue de Goku ?",
+   "bonne": "Le Kaméhaméha",
+   "fausses": [
+    "Le Rasengan",
+    "Le Pistolet élastique",
+    "Le Bankai",
+    "Le Tonnerre",
+    "Le Détroit Smash",
+    "L'Ultra Combo"
+   ],
+   "image": "/visuels/q/mangas-05.webp"
+  },
+  {
+   "q": "Qui est l'éternel rival de Goku, prince des Saiyans ?",
+   "bonne": "Vegeta",
+   "fausses": [
+    "Piccolo",
+    "Freezer",
+    "Krilin",
+    "Trunks",
+    "Yamcha",
+    "Cell"
+   ],
+   "image": "/visuels/q/mangas-06.webp"
+  },
+  {
+   "q": "Qui a créé Dragon Ball ?",
+   "bonne": "Akira Toriyama",
+   "fausses": [
+    "Eiichirō Oda",
+    "Masashi Kishimoto",
+    "Hayao Miyazaki",
+    "Osamu Tezuka",
+    "Naoko Takeuchi",
+    "Tite Kubo"
+   ],
+   "info": "Il est mort en 2024, et le monde entier lui a rendu hommage.",
+   "image": "/visuels/q/mangas-07.webp"
+  },
+  {
+   "q": "Quel monstre est enfermé dans le corps de Naruto ?",
+   "bonne": "Un renard à neuf queues",
+   "fausses": [
+    "Un loup géant",
+    "Un dragon bleu",
+    "Un serpent blanc",
+    "Un tigre à dents de sabre",
+    "Un corbeau",
+    "Un ours"
+   ],
+   "image": "/visuels/q/mangas-08.webp"
+  },
+  {
+   "q": "Quel est le plat préféré de Naruto ?",
+   "bonne": "Les ramens",
+   "fausses": [
+    "Les sushis",
+    "La pizza",
+    "Les takoyakis",
+    "Le curry",
+    "Les onigiris",
+    "Les crêpes"
+   ],
+   "image": "/visuels/q/mangas-09.webp"
+  },
+  {
+   "q": "Naruto rêve de devenir quoi ?",
+   "bonne": "Hokage",
+   "fausses": [
+    "Pirate",
+    "Samouraï",
+    "Cuisinier",
+    "Roi",
+    "Champion de foot",
+    "Professeur"
+   ],
+   "info": "Le chef de son village.",
+   "image": "/visuels/q/mangas-10.webp"
+  },
+  {
+   "q": "Dans quel manga un simple carnet permet-il de tuer ?",
+   "bonne": "Death Note",
+   "fausses": [
+    "Bleach",
+    "Tokyo Ghoul",
+    "Monster",
+    "Black Butler",
+    "Parasite",
+    "Bakuman"
+   ],
+   "image": "/visuels/q/mangas-11.webp"
+  },
+  {
+   "q": "Dans L'Attaque des Titans, qu'est-ce qui protège les humains ?",
+   "bonne": "D'immenses murs",
+   "fausses": [
+    "Un volcan",
+    "Une rivière",
+    "Un bouclier magique",
+    "Une forêt",
+    "Des robots",
+    "Un dôme de verre"
+   ],
+   "image": "/visuels/q/mangas-12.webp"
+  },
+  {
+   "q": "Que porte Nezuko dans la bouche, dans Demon Slayer ?",
+   "bonne": "Un morceau de bambou",
+   "fausses": [
+    "Une rose",
+    "Un sifflet",
+    "Une sucette",
+    "Un os",
+    "Une plume",
+    "Un couteau"
+   ],
+   "info": "Pour ne mordre personne.",
+   "image": "/visuels/q/mangas-13.webp"
+  },
+  {
+   "q": "Comment s'appelle le héros de Demon Slayer ?",
+   "bonne": "Tanjiro",
+   "fausses": [
+    "Zenitsu",
+    "Inosuke",
+    "Giyu",
+    "Muzan",
+    "Eren",
+    "Deku"
+   ],
+   "image": "/visuels/q/mangas-14.webp"
+  },
+  {
+   "q": "Dans My Hero Academia, comment s'appellent les super-pouvoirs ?",
+   "bonne": "Les Alters",
+   "fausses": [
+    "Les Gemmes",
+    "Les Totems",
+    "Les Chakras",
+    "Les Boosts",
+    "Les Auras",
+    "Les Runes"
+   ],
+   "image": "/visuels/q/mangas-15.webp"
+  },
+  {
+   "q": "Quel sport pratiquent Olive et Tom ?",
+   "bonne": "Le football",
+   "fausses": [
+    "Le basket",
+    "Le volley",
+    "Le judo",
+    "Le tennis",
+    "Le baseball",
+    "Le rugby"
+   ],
+   "info": "Sur un terrain qui fait à peu près vingt kilomètres.",
+   "image": "/visuels/q/mangas-16.webp"
+  },
+  {
+   "q": "Et dans Haikyu, on joue à quoi ?",
+   "bonne": "Au volley",
+   "fausses": [
+    "Au hand",
+    "Au ping-pong",
+    "Au badminton",
+    "Au foot",
+    "Au bowling",
+    "Au basket"
+   ],
+   "image": "/visuels/q/mangas-17.webp"
+  },
+  {
+   "q": "Dans quel sens se lit un manga ?",
+   "bonne": "De droite à gauche",
+   "fausses": [
+    "De bas en haut",
+    "De gauche à droite",
+    "En diagonale",
+    "En partant du milieu",
+    "En spirale",
+    "Les yeux fermés"
+   ],
+   "info": "Comme au Japon.",
+   "image": "/visuels/q/mangas-18.webp"
+  },
+  {
+   "q": "Quel studio japonais a fait « Mon voisin Totoro » ?",
+   "bonne": "Le studio Ghibli",
+   "fausses": [
+    "Pixar",
+    "Toei",
+    "Nintendo",
+    "Dreamworks",
+    "Kyoto Animation",
+    "Madhouse"
+   ],
+   "image": "/visuels/q/mangas-19.webp"
+  },
+  {
+   "q": "Qui a réalisé « Le Voyage de Chihiro » ?",
+   "bonne": "Hayao Miyazaki",
+   "fausses": [
+    "Akira Toriyama",
+    "Makoto Shinkai",
+    "Satoshi Kon",
+    "Eiichirō Oda",
+    "Akira Kurosawa",
+    "Mamoru Hosoda"
+   ],
+   "info": "Il a eu l'Oscar du meilleur film d'animation.",
+   "image": "/visuels/q/mangas-20.webp"
+  },
+  {
+   "q": "Quel Pokémon jaune accompagne toujours Sacha ?",
+   "bonne": "Pikachu",
+   "fausses": [
+    "Salamèche",
+    "Carapuce",
+    "Miaouss",
+    "Psykokwak",
+    "Évoli",
+    "Ronflex"
+   ],
+   "image": "/visuels/q/mangas-21.webp"
+  },
+  {
+   "q": "Sailor Moon se bat au nom de quoi ?",
+   "bonne": "De la Lune",
+   "fausses": [
+    "Du Soleil",
+    "De l'amour",
+    "De Mars",
+    "De la paix",
+    "Des étoiles",
+    "Du Japon"
+   ],
+   "info": "Et elle te punira !",
+   "image": "/visuels/q/mangas-22.webp"
+  },
+  {
+   "q": "En combien de coups Saitama bat-il ses ennemis, dans One Punch Man ?",
+   "bonne": "Un seul",
+   "fausses": [
+    "Deux",
+    "Trois",
+    "Dix",
+    "Cent",
+    "Mille",
+    "Aucun"
+   ],
+   "info": "Du coup, il s'ennuie beaucoup.",
+   "image": "/visuels/q/mangas-23.webp"
+  },
+  {
+   "q": "Que devient le héros de Détective Conan, à cause d'un poison ?",
+   "bonne": "Un enfant",
+   "fausses": [
+    "Un chat",
+    "Un vieillard",
+    "Un fantôme",
+    "Une statue",
+    "Un géant",
+    "Une fille"
+   ],
+   "info": "Il a dix-sept ans dans la tête, et six ans dehors.",
+   "image": "/visuels/q/mangas-24.webp"
+  },
+  {
+   "q": "Quel est le métier secret du père, dans Spy x Family ?",
+   "bonne": "Espion",
+   "fausses": [
+    "Assassin",
+    "Cuisinier",
+    "Voleur",
+    "Magicien",
+    "Policier",
+    "Pilote"
+   ],
+   "info": "Et la mère est tueuse à gages. Bonne ambiance.",
+   "image": "/visuels/q/mangas-25.webp"
+  },
+  {
+   "q": "Comment appelle-t-on les dessins animés japonais ?",
+   "bonne": "Des animes",
+   "fausses": [
+    "Des sashimis",
+    "Des origamis",
+    "Des haïkus",
+    "Des karaokés",
+    "Des tatamis",
+    "Des kimonos"
+   ],
+   "image": "/visuels/q/mangas-26.webp"
+  },
+  {
+   "q": "Quel pouvoir a Luffy, dans One Piece ?",
+   "bonne": "Son corps est élastique",
+   "fausses": [
+    "Il vole",
+    "Il est invisible",
+    "Il contrôle le feu",
+    "Il lit dans les pensées"
+   ],
+   "info": "À cause d'un fruit du démon.",
+   "image": "/visuels/q/e-1f452.webp"
+  },
+  {
+   "q": "Quel est le rêve de Luffy ?",
+   "bonne": "Devenir le roi des pirates",
+   "fausses": [
+    "Devenir riche",
+    "Retrouver son père",
+    "Devenir ninja",
+    "Ouvrir un restaurant"
+   ],
+   "info": "Et manger de la viande.",
+   "image": "/visuels/q/e-1f4ad.webp"
+  },
+  {
+   "q": "Qui fait la cuisine dans l'équipage de Luffy ?",
+   "bonne": "Sanji",
+   "fausses": [
+    "Zoro",
+    "Usopp",
+    "Brook",
+    "Franky"
+   ],
+   "info": "Il ne se bat qu'avec les pieds, pour protéger ses mains.",
+   "image": "/visuels/q/e-1f373.webp"
+  },
+  {
+   "q": "Quel animal est Chopper, le médecin de One Piece ?",
+   "bonne": "Un renne",
+   "fausses": [
+    "Un raton laveur",
+    "Un ours",
+    "Un chien",
+    "Un tanuki"
+   ],
+   "info": "Tout le monde se trompe, et ça l'énerve.",
+   "image": "/visuels/q/e-1fa7a.webp"
+  },
+  {
+   "q": "Comment s'appelle le vieux maître de Goku, sur son île ?",
+   "bonne": "Tortue Géniale",
+   "fausses": [
+    "Maître Yoda",
+    "Kamé",
+    "Maître Splinter",
+    "Jiraya"
+   ],
+   "info": "Avec sa carapace sur le dos.",
+   "image": "/visuels/q/e-1f3dd.webp"
+  },
+  {
+   "q": "Quand ses cheveux deviennent blonds, Goku est un…",
+   "bonne": "Super Saiyan",
+   "fausses": [
+    "Super Guerrier",
+    "Super Ninja",
+    "Surfeur",
+    "Hokage"
+   ],
+   "info": "Ça peut prendre plusieurs épisodes.",
+   "image": "/visuels/q/e-1f487.webp"
+  },
+  {
+   "q": "Quel tyran a détruit la planète de Goku ?",
+   "bonne": "Freezer",
+   "fausses": [
+    "Cell",
+    "Majin Boo",
+    "Vegeta",
+    "Piccolo"
+   ],
+   "info": "Petit, mais très mauvais.",
+   "image": "/visuels/q/e-2604.webp"
+  },
+  {
+   "q": "Comment s'appelle le premier fils de Goku ?",
+   "bonne": "Gohan",
+   "fausses": [
+    "Goten",
+    "Trunks",
+    "Krilin",
+    "Yamcha"
+   ],
+   "info": "Le même prénom que le grand-père.",
+   "image": "/visuels/q/e-1f476.webp"
+  },
+  {
+   "q": "Qui est le grand rival de Naruto ?",
+   "bonne": "Sasuke",
+   "fausses": [
+    "Sakura",
+    "Gaara",
+    "Kakashi",
+    "Rock Lee"
+   ],
+   "info": "Ils étaient dans la même équipe.",
+   "image": "/visuels/q/e-1f365.webp"
+  },
+  {
+   "q": "Quel professeur de Naruto cache toujours un œil ?",
+   "bonne": "Kakashi",
+   "fausses": [
+    "Iruka",
+    "Jiraya",
+    "Orochimaru",
+    "Gaï"
+   ],
+   "info": "Et il est toujours en retard.",
+   "image": "/visuels/q/e-1f4d6.webp"
+  },
+  {
+   "q": "Dans Death Note, que grignote tout le temps Ryuk ?",
+   "bonne": "Des pommes",
+   "fausses": [
+    "Des bonbons",
+    "Des chips",
+    "Des sushis",
+    "Des os"
+   ],
+   "info": "Le dieu de la mort est en manque.",
+   "image": "/visuels/q/e-1f480.webp"
+  },
+  {
+   "q": "Comment s'appelle le détective qui traque Light, dans Death Note ?",
+   "bonne": "L",
+   "fausses": [
+    "K",
+    "M",
+    "X",
+    "N"
+   ],
+   "info": "Il ne mange que du sucre.",
+   "image": "/visuels/q/e-1f575.webp"
+  },
+  {
+   "q": "Qui essaie toujours de voler Pikachu ?",
+   "bonne": "La Team Rocket",
+   "fausses": [
+    "La Team Aqua",
+    "Les Akatsuki",
+    "La Team Magma",
+    "Les Saiyans"
+   ],
+   "info": "Et ils s'envolent vers d'autres cieux.",
+   "image": "/visuels/q/e-26a1.webp"
+  },
+  {
+   "q": "Comment s'appelle le chat robot bleu venu du futur ?",
+   "bonne": "Doraemon",
+   "fausses": [
+    "Astro Boy",
+    "Hamtaro",
+    "Luna",
+    "Miaouss"
+   ],
+   "info": "Avec une poche sur le ventre, pleine de gadgets.",
+   "image": "/visuels/q/e-1f916.webp"
+  },
+  {
+   "q": "Que cherchent les frères de « Fullmetal Alchemist » ?",
+   "bonne": "La pierre philosophale",
+   "fausses": [
+    "Un trésor",
+    "Leur chien",
+    "Une épée",
+    "Le One Piece"
+   ],
+   "info": "Pour retrouver leurs corps.",
+   "image": "/visuels/q/e-2697.webp"
+  },
+  {
+   "q": "Dans Slam Dunk, on joue…",
+   "bonne": "Au basket",
+   "fausses": [
+    "Au volley",
+    "Au foot",
+    "Au tennis",
+    "Au baseball"
+   ],
+   "info": "Le héros a les cheveux rouges.",
+   "image": "/visuels/q/e-1f4d5.webp"
+  },
+  {
+   "q": "Dans Blue Lock, on cherche…",
+   "bonne": "Le meilleur attaquant du monde",
+   "fausses": [
+    "Un trésor",
+    "Un gardien de but",
+    "Un assassin",
+    "Un cadenas bleu"
+   ],
+   "info": "Trois cents joueurs, un seul gagnant.",
+   "image": "/visuels/q/e-26bd.webp"
+  },
+  {
+   "q": "Quel est l'animal de Seiya, dans « Les Chevaliers du Zodiaque » ?",
+   "bonne": "Pégase",
+   "fausses": [
+    "Le Dragon",
+    "Le Cygne",
+    "Le Phénix",
+    "Le Lion"
+   ],
+   "info": "Les autres, ce sont ses copains.",
+   "image": "/visuels/q/e-1f31f.webp"
+  },
+  {
+   "q": "Quel métier fait Nicky Larson ?",
+   "bonne": "Garde du corps",
+   "fausses": [
+    "Pompier",
+    "Chanteur",
+    "Cuisinier",
+    "Pilote"
+   ],
+   "info": "Surtout quand la cliente est jolie.",
+   "image": "/visuels/q/e-1f306.webp"
+  },
+  {
+   "q": "Dans « Mon voisin Totoro », quel bus vient chercher les filles ?",
+   "bonne": "Le Chatbus",
+   "fausses": [
+    "Le Bus magique",
+    "Un bus à vapeur",
+    "Un dragon",
+    "Un autobus vide"
+   ],
+   "info": "Un chat, douze pattes, et des sièges en fourrure.",
+   "image": "/visuels/q/e-1f333.webp"
+  },
+  {
+   "q": "Dans « Kiki la petite sorcière », quel est son travail ?",
+   "bonne": "Livreuse",
+   "fausses": [
+    "Boulangère",
+    "Coiffeuse",
+    "Infirmière",
+    "Maîtresse d'école"
+   ],
+   "info": "En balai, avec son chat noir.",
+   "image": "/visuels/q/e-1f9f9.webp"
+  },
+  {
+   "q": "Dans « Le Château ambulant », qui fait marcher le château ?",
+   "bonne": "Un petit démon de feu",
+   "fausses": [
+    "Un moteur",
+    "Un dragon",
+    "Des chevaux",
+    "Le vent"
+   ],
+   "info": "Calcifer, et il râle tout le temps.",
+   "image": "/visuels/q/e-1f3f0.webp"
+  },
+  {
+   "q": "Un « otaku », c'est…",
+   "bonne": "Un passionné",
+   "fausses": [
+    "Un professeur",
+    "Un méchant",
+    "Un sabre",
+    "Un dessinateur"
+   ],
+   "info": "De mangas, souvent, mais pas seulement.",
+   "image": "/visuels/q/e-1f4da.webp"
+  },
+  {
+   "q": "Le « cosplay », c'est…",
+   "bonne": "Se déguiser en personnage",
+   "fausses": [
+    "Dessiner très vite",
+    "Chanter un générique",
+    "Jouer aux cartes",
+    "Lire à l'envers"
+   ],
+   "info": "Les plus beaux costumes demandent des mois.",
+   "image": "/visuels/q/e-1f9f5.webp"
+  },
+  {
+   "q": "Dans quel pays le « webtoon » est-il né ?",
+   "bonne": "La Corée du Sud",
+   "fausses": [
+    "Le Japon",
+    "La Chine",
+    "Les États-Unis",
+    "La France"
+   ],
+   "info": "Une BD qui se lit en faisant défiler l'écran.",
+   "image": "/visuels/q/e-1f4f1.webp"
+  },
+  {
+   "q": "Comment s'appelle le héros de « Hunter x Hunter » ?",
+   "bonne": "Gon",
+   "fausses": [
+    "Killua",
+    "Hisoka",
+    "Kurapika",
+    "Leolio"
+   ],
+   "info": "Il cherche son père.",
+   "image": "/visuels/q/e-1f3a3.webp"
+  }
+ ]
 }

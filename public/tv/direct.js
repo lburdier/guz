@@ -1,7 +1,8 @@
 // GUZ — le direct : ce que Guz et Ève disent pendant qu'on joue. Jamais par-dessus quelqu'un, jamais une phrase qui n'aurait pas le temps de finir, et jamais avec la voix de Windows.
+import { momentAtout } from '/commun/moment.js';
 const CHIFFRES = { 4: 'Quatre', 5: 'Cinq', 6: 'Six', 7: 'Sept', 8: 'Huit', 9: 'Neuf', 10: 'Dix', 12: 'Douze' };
 export function creerDirect({ etat, maintenant, voix, plateau, tirer, REPLIQUES: R }) {
-  let minuteries = []; const faites = new Set();
+  let minuteries = [], rappel = 0; const faites = new Set();                     // rappel : combien de questions depuis le dernier « ton atout clignote »
   const arreter = () => { minuteries.forEach(clearTimeout); minuteries = []; };
   const cleDe = (e) => [e.phase, e.mancheIndex, e.question ? e.question.uid + ((e.question.epreuve || {}).etape || '') : e.manche ? e.manche.n : ''].join('|'), la = (cle) => { const e = etat(); return !!e && !e.pause && cleDe(e) === cle; };
   /** L : une liste où piocher, ou la phrase elle-même. Si quelqu'un parle, on attend un peu ; si ça dure, tant pis pour la phrase */
@@ -21,6 +22,9 @@ export function creerDirect({ etat, maintenant, voix, plateau, tirer, REPLIQUES:
       minuteries.push(setTimeout(() => { if (si && !si()) return; faites.add(k); parler(cle, qui, L, fin, maintenant() + attente / V); }, Math.max(0, d)));
     };
     const attendus = () => { const x = etat(); return x.joueurs.filter((j) => j.connecte && !(j.id in x.repondu)).length > 0; }, presse = (chance = 0.4) => { if (q.finA - q.ouvreA > s(9)) a('presse', q.finA - s(4.6), 'guz', R.presse, { chance, si: attendus }); };
+    // quelqu'un a un atout qui tomberait bien maintenant, et il ne le joue pas : on le lui souffle, une question sur trois au plus
+    const bonMoment = () => { const x = etat(), t = maintenant(); return x.phase === 'question' && x.joueurs.some((j) => j.connecte && !j.elimine && momentAtout(x, j, t)); };
+    if (++rappel > 2 && ['chrono', 'mise', 'battle', 'roquette', 'tomates', 'vraifaux', 'image', undefined].includes(type)) a('atout', q.ouvreA + s(1.5), 'guz', R.atoutRappel, { chance: 0.6, attente: 1600, fin: q.finA - s(1.2), si: () => bonMoment() && !(rappel = 0) });
     switch (type) {
       case 'feu': if (E.vertA - q.ouvreA > s(3)) a('attend', q.ouvreA + s(0.9), 'guz', R.feuAttend, { fin: E.vertA - s(0.5) }); break;
       case 'pile': a('but', E.departA - s(1.8), 'eve', CHIFFRES[E.cible] && `${CHIFFRES[E.cible]} secondes, pile.`, { fin: E.departA + s(0.5), attente: 700 }); a('cache', E.cacheA + s(0.3), 'guz', R.pileCache, { chance: 0.6, fin: E.departA + s(E.cible - 0.6) }); break;

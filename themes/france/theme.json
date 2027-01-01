@@ -11,6 +11,7 @@
   ],
   "motif": "route"
  },
+ "pourTous": true,
  "questions": [
   {
    "q": "Quel est le numéro du département de la Drôme ?",
@@ -438,6 +439,310 @@
     "Viaur"
    ],
    "image": "/visuels/q/france-27.webp"
+  },
+  {
+   "q": "Le picodon, c'est…",
+   "bonne": "Un fromage de chèvre",
+   "fausses": [
+    "Un saucisson",
+    "Un gâteau aux noix",
+    "Un vin doux",
+    "Un petit oiseau"
+   ],
+   "info": "La fierté de la Drôme et de l'Ardèche.",
+   "image": "/visuels/q/e-1f9ed.webp"
+  },
+  {
+   "q": "Quel vin pétillant vient de Die, dans la Drôme ?",
+   "bonne": "La clairette",
+   "fausses": [
+    "Le crémant",
+    "Le cerdon",
+    "Le champagne",
+    "La blanquette"
+   ],
+   "info": "Doux, avec un goût de muscat.",
+   "image": "/visuels/q/e-1f37e.webp"
+  },
+  {
+   "q": "Dans quel village drômois a vécu Madame de Sévigné ?",
+   "bonne": "Grignan",
+   "fausses": [
+    "Mirmande",
+    "Saoû",
+    "Crest",
+    "Dieulefit"
+   ],
+   "info": "Elle y est morte en 1696.",
+   "image": "/visuels/q/e-270d.webp"
+  },
+  {
+   "q": "La petite ville de Nyons est célèbre pour ses…",
+   "bonne": "Olives",
+   "fausses": [
+    "Huîtres",
+    "Parapluies",
+    "Dentelles",
+    "Fraises"
+   ],
+   "info": "Elles sont toutes ridées, et c'est normal.",
+   "image": "/visuels/q/e-1f31e.webp"
+  },
+  {
+   "q": "À Valence, « le suisse », c'est aussi…",
+   "bonne": "Un biscuit en forme de bonhomme",
+   "fausses": [
+    "Un couteau",
+    "Une danse",
+    "Un fromage",
+    "Un chapeau"
+   ],
+   "info": "En souvenir des gardes suisses du pape Pie VI.",
+   "image": "/visuels/q/o-fanion-ch.webp"
+  },
+  {
+   "q": "Comment s'appellent les habitants de Valence ?",
+   "bonne": "Les Valentinois",
+   "fausses": [
+    "Les Valençais",
+    "Les Valanciens",
+    "Les Valentins",
+    "Les Valenciens"
+   ],
+   "info": "Les Valenciens, ce sont ceux d'Espagne.",
+   "image": "/visuels/q/e-1f3d9.webp",
+   "photo": "valence"
+  },
+  {
+   "q": "Quel est le numéro du département de l'Ardèche ?",
+   "bonne": "07",
+   "fausses": [
+    "01",
+    "05",
+    "12",
+    "30"
+   ],
+   "info": "Le Rhône la sépare de la Drôme.",
+   "image": "/visuels/q/e-1f6f6.webp"
+  },
+  {
+   "q": "Quel est le numéro du département de l'Isère ?",
+   "bonne": "38",
+   "fausses": [
+    "26",
+    "42",
+    "73",
+    "69"
+   ],
+   "info": "La préfecture, c'est Grenoble.",
+   "image": "/visuels/q/e-1f3d4.webp"
+  },
+  {
+   "q": "Et les Bouches-du-Rhône ?",
+   "bonne": "13",
+   "fausses": [
+    "06",
+    "83",
+    "30",
+    "84"
+   ],
+   "info": "Peuchère.",
+   "image": "/visuels/q/e-26f5.webp",
+   "photo": "vieux-port"
+  },
+  {
+   "q": "Quelle ville fait briller la fête des Lumières, le 8 décembre ?",
+   "bonne": "Lyon",
+   "fausses": [
+    "Lille",
+    "Paris",
+    "Nantes",
+    "Dijon"
+   ],
+   "info": "Des bougies sur toutes les fenêtres.",
+   "image": "/visuels/q/e-1f56f.webp"
+  },
+  {
+   "q": "Quelle ville organise une immense braderie en septembre ?",
+   "bonne": "Lille",
+   "fausses": [
+    "Lyon",
+    "Rouen",
+    "Metz",
+    "Amiens"
+   ],
+   "info": "Et on y mange des moules-frites par tonnes.",
+   "image": "/visuels/q/e-1f6cb.webp"
+  },
+  {
+   "q": "Dans quelle ville se promène un éléphant mécanique géant ?",
+   "bonne": "Nantes",
+   "fausses": [
+    "Bordeaux",
+    "Toulouse",
+    "Angers",
+    "Rennes"
+   ],
+   "info": "Il fait douze mètres de haut.",
+   "image": "/visuels/q/e-1f418.webp"
+  },
+  {
+   "q": "Que fabrique-t-on à Limoges ?",
+   "bonne": "De la porcelaine",
+   "fausses": [
+    "Du nougat",
+    "Des couteaux",
+    "Du parfum",
+    "Des pianos"
+   ],
+   "info": "Pour les assiettes du dimanche.",
+   "image": "/visuels/q/e-1f37d.webp"
+  },
+  {
+   "q": "Que fabrique-t-on à Grasse ?",
+   "bonne": "Du parfum",
+   "fausses": [
+    "De l'huile de moteur",
+    "De la moutarde",
+    "Des savons noirs",
+    "Du chocolat"
+   ],
+   "info": "Au milieu des champs de jasmin et de roses.",
+   "image": "/visuels/q/e-1f338.webp"
+  },
+  {
+   "q": "Quelle ville est célèbre pour sa moutarde ?",
+   "bonne": "Dijon",
+   "fausses": [
+    "Lyon",
+    "Strasbourg",
+    "Orléans",
+    "Beaune"
+   ],
+   "info": "Mais les graines viennent surtout du Canada.",
+   "image": "/visuels/q/e-1f32d.webp"
+  },
+  {
+   "q": "Où se trouve le parc du Puy du Fou ?",
+   "bonne": "En Vendée",
+   "fausses": [
+    "En Bretagne",
+    "En Auvergne",
+    "En Provence",
+    "En Picardie"
+   ],
+   "info": "Avec des gladiateurs et des Vikings.",
+   "image": "/visuels/q/e-2694.webp"
+  },
+  {
+   "q": "Quel volcan endormi domine Clermont-Ferrand ?",
+   "bonne": "Le puy de Dôme",
+   "fausses": [
+    "Le Cantal",
+    "Le Vésuve",
+    "Le puy Mary",
+    "Le Ventoux"
+   ],
+   "info": "Sa dernière colère date d'environ onze mille ans.",
+   "image": "/visuels/q/e-1f30b.webp"
+  },
+  {
+   "q": "Dans quelles gorges du Sud fait-on du canoë sur une eau turquoise ?",
+   "bonne": "Le Verdon",
+   "fausses": [
+    "La Seine",
+    "L'Allier",
+    "La Somme",
+    "L'Oise"
+   ],
+   "info": "Le plus grand canyon d'Europe, ou presque.",
+   "image": "/visuels/q/e-1f6f6.webp"
+  },
+  {
+   "q": "Comment s'appellent les habitants de Saint-Étienne ?",
+   "bonne": "Les Stéphanois",
+   "fausses": [
+    "Les Étiennais",
+    "Les Saint-Étiennois",
+    "Les Stéphaniens",
+    "Les Ligériens"
+   ],
+   "info": "Stéphane et Étienne, c'est le même prénom.",
+   "image": "/visuels/q/e-26bd.webp"
+  },
+  {
+   "q": "Quelle est la plus grande île de France métropolitaine ?",
+   "bonne": "La Corse",
+   "fausses": [
+    "L'île d'Oléron",
+    "Belle-Île",
+    "L'île de Ré",
+    "L'île d'Yeu"
+   ],
+   "info": "On l'appelle aussi l'île de Beauté.",
+   "image": "/visuels/q/e-1f3dd.webp"
+  },
+  {
+   "q": "Quelle montagne au sommet tout nu fait peur aux cyclistes ?",
+   "bonne": "Le mont Ventoux",
+   "fausses": [
+    "Le mont Blanc",
+    "L'Alpe d'Huez",
+    "Le Galibier",
+    "Le Semnoz"
+   ],
+   "info": "On l'appelle aussi le mont Chauve.",
+   "image": "/visuels/q/e-1f6b4.webp",
+   "photo": "peloton"
+  },
+  {
+   "q": "Dans quelle ville se tient le festival de théâtre, tous les mois de juillet ?",
+   "bonne": "Avignon",
+   "fausses": [
+    "Cannes",
+    "Orange",
+    "Aix-en-Provence",
+    "Nîmes"
+   ],
+   "info": "Il y a des affiches jusque sur les réverbères.",
+   "image": "/visuels/q/e-1f3ad.webp"
+  },
+  {
+   "q": "Le canelé est un petit gâteau de…",
+   "bonne": "Bordeaux",
+   "fausses": [
+    "Marseille",
+    "Lyon",
+    "Nancy",
+    "Lille"
+   ],
+   "info": "Croquant dehors, mou dedans, avec du rhum.",
+   "image": "/visuels/q/e-1f9c1.webp"
+  },
+  {
+   "q": "Le calisson est une spécialité de quelle ville ?",
+   "bonne": "Aix-en-Provence",
+   "fausses": [
+    "Montélimar",
+    "Nice",
+    "Avignon",
+    "Valence"
+   ],
+   "info": "Des amandes et du melon confit.",
+   "image": "/visuels/q/e-1f36c.webp"
+  },
+  {
+   "q": "Quelle rivière passe à Romans et à Grenoble ?",
+   "bonne": "L'Isère",
+   "fausses": [
+    "La Drôme",
+    "L'Ardèche",
+    "La Durance",
+    "Le Gier"
+   ],
+   "info": "Elle se jette dans le Rhône juste au nord de Valence.",
+   "image": "/visuels/q/e-1f3de.webp",
+   "photo": "romans"
   }
  ]
 }

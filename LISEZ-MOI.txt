@@ -58,6 +58,8 @@ UNE PARTIE
 Chaque joueur choisit un personnage et la couleur de sa tenue, et tape son prénom. Si le clavier du téléphone ne s'ouvre
 pas, le jeu affiche le sien au bout d'une seconde.
 Le premier arrivé est le meneur : c'est lui qui lance la partie depuis son téléphone.
+Les autres touchent « Je suis prêt » quand leur personnage et leur tenue leur plaisent. Tant qu'il manque quelqu'un, la télé
+dit qui on attend, et la partie ne part pas. Le meneur peut quand même la lancer : ceux qui n'ont pas fini gardent leur tenue.
 
   Partie express     2 manches, environ 8 minutes    une manche rapide, puis la Battle finale
   Partie complète    5 manches, environ 25 minutes   le Chrono, une attaque, un mini-jeu, une manche de savoir, la Battle
@@ -84,15 +86,17 @@ L'émission commence par un générique : la salle s'allume, Guz se trompe de c�
 son caractère : la soucoupe pour Albert Rant, le scooter pour Mamie Wifi, la limousine rose pour Gloria Gloss… Entrée sur le PC,
 ou « Passer l'intro » sur le téléphone du meneur, saute tout.
 
-Ensuite, Ève explique le jeu en une minute sur le grand mur : le téléphone, les points, les atouts, le programme.
-« Passer les explications » sur un téléphone, ou Entrée sur le PC, saute tout. Elle ne le fait qu'une fois : pour la
-partie suivante, rallume « Ève explique les règles » dans la salle d'attente. Avant chaque nouvelle manche, Guz
-l'annonce et Ève en montre la règle, une seule fois par soirée.
+Ensuite, Ève explique le jeu en une minute : le téléphone, l'atout, le programme. « Passer les explications » sur un
+téléphone, ou Entrée sur le PC, saute tout. Elle ne le fait qu'une fois : pour la partie suivante, rallume « Ève explique
+les règles » dans la salle d'attente.
+Avant chaque nouvelle manche, un téléphone apparaît à la télé et montre le geste à faire, avec trois phrases qu'Ève dit en même
+temps. C'est le même écran que dans ta main. Sur le tien, « Essayer, pour de faux » permet de s'entraîner sans rien risquer.
 
 Le Chrono         Tout le monde répond. Plus on est rapide, plus on marque (500 à 1000 points).
-La Roquette       Elle tourne autour d'un joueur. Bonne réponse : il la renvoie sur qui il veut.
-                  Quand elle explose, celui qui l'a perd 300 points. Deux roquettes par manche.
-Les Tomates       Le premier qui buzze répond. Bonne réponse : +200 et il lance une tomate (−150)
+La Roquette       Chacun a deux vies : les cœurs, sur son téléphone et sur son pupitre. Bonne réponse : +150, et on l'envoie à
+                  qui on veut. Quand elle explose, son porteur perd un cœur et 200 points. Plus de cœur, on ne joue plus
+                  cette manche. Ceux qui tiennent jusqu'au bout gagnent 350, ou 700 s'ils n'ont jamais été touchés.
+Les Tomates       Le premier qui buzze répond. Bonne réponse : +500 et il lance une tomate (−200)
                   sur qui il veut. Mauvaise réponse : −100, la tomate est pour lui.
 Vrai ou Faux      Huit affirmations à la suite, deux boutons. +200 à +400 selon la vitesse, −100 si on se trompe.
 L'Image mystère   Une image toute floue devient nette peu à peu. Plus on trouve tôt, plus on marque (300 à 1000).
@@ -106,24 +110,32 @@ Le Gribouillage   Un joueur dessine au doigt sur son téléphone, le dessin appa
                   (300 à 700 points). L'artiste gagne 200 points par personne qui trouve. À partir de 2 joueurs.
 Qui de nous ?     Une question sur vous, un vote. Voter comme la majorité rapporte 300 points, être élu 150.
                   À partir de 3 joueurs.
-Feu vert          Le téléphone devient une pédale. Au vert, on appuie : 400 points pour le premier, 150 de plus sous un
-                  quart de seconde. Trop tôt, on cale (−100). Le bleu, le rose et l'orange ne comptent pas.
+Feu vert          Le téléphone est rouge : on attend. Il passe au vert : on appuie. 400 points pour le premier, puis 300, 200,
+                  150… et 150 de plus sous un quart de seconde. Trop tôt, on cale (−100).
 Pile poil         On arrête le chrono au bon moment, sauf qu'il se cache en route. Le plus près marque 500, puis 300, 200…
                   Pile dessus : 300 de plus.
 Le Défilé         Des objets traversent le grand mur. On n'en compte qu'une sorte, puis on règle son nombre.
 Le Vestiaire      On retient l'étagère, le rideau se ferme, un objet disparaît. Lequel ? 300 à 800 points.
-Le Derby          Une course de canards : une patte, puis l'autre. Deux fois la même, on trébuche.
+Le Derby          Une course de canards : une patte, puis l'autre. Deux fois la même, on trébuche. 900 points au premier, puis
+                  650, 450, 300… Deux courses.
 Le Baratin        On invente une fausse réponse, puis on cherche la vraie. 400 points pour la vraie, 200 par personne
                   piégée. À partir de 2 joueurs.
-La Soucoupe       Dehors, on marque 30 points par seconde. Quand la soucoupe vise, on garde le doigt appuyé pour se cacher.
-                  Si le rayon t'attrape, tu disparais du plateau et tu gardes la moitié. Jamais attrapé : 100 de plus.
+La Soucoupe       Dehors, on marque 60 points par seconde. Quand la soucoupe vise, on garde le doigt appuyé pour se cacher.
+                  Si le rayon t'attrape, tu disparais du plateau et tu gardes la moitié. Jamais attrapé : 200 de plus.
 Les Enchères      On mise avant de voir la question : 100, 250, 500 ou tapis. Bonne réponse, on gagne sa mise ;
-                  sinon on la perd. Un seul tapis par manche. À zéro point, la maison prête 100.
-La Battle         Les points deviennent de l'énergie (le premier part avec 100, les autres moins).
-                  Chaque erreur en coûte, être le plus lent aussi. Le dernier debout gagne la partie.
+                  sinon on la perd. Un seul tapis par manche, 2 500 points au plus. À zéro point, la maison prête 100.
+La Battle         Les points deviennent de l'énergie : 100 pour le premier, au moins 70 pour les autres.
+                  Une erreur en coûte 15, puis un peu plus à chaque question ; le plus rapide en regagne 6. À zéro, chacun a une dernière chance : il repart
+                  avec 10. Les questions sont d'abord faciles, puis de plus en plus dures. Le dernier debout gagne la partie.
 
-À la fin, le gagnant ouvre son cadeau sur son téléphone : la boîte s'ouvre sur le plateau, l'objet monte,
-Guz l'attrape et le lui donne.
+À la fin, le gagnant choisit une boîte sur trois, sur son téléphone. Elle s'ouvre sur le plateau, l'objet monte, Guz l'attrape et
+le lui donne. Puis les deux autres s'ouvrent, pour voir ce qu'il a laissé.
+
+Et chacun repart avec son prix : La Tomate d'or pour la figure la plus arrosée, L'Éclair pour les réponses les plus rapides, Le Nez
+de Pinocchio pour le meilleur menteur… 24 prix en tout, selon ce que tu as vraiment fait pendant la partie.
+
+Les questions déjà posées sont retenues d'une soirée à l'autre (donnees/questions-vues.json) : le jeu prend d'abord celles que
+vous n'avez jamais eues.
 
 Avant le Chrono, la Roquette, les Tomates et les Enchères, un joueur choisit le thème : le meneur d'abord, puis le
 dernier au classement. Sur son téléphone, les 34 thèmes défilent en grandes affiches, avec ce qu'on va y trouver ; la
@@ -148,8 +160,12 @@ Une nouvelle personne peut aussi entrer pendant la partie.
 Si tout le monde a disparu, la partie se met en pause toute seule.
 
 
-LES PERSONNAGES ET LEURS ATOUTS (une fois par partie)
------------------------------------------------------
+LES PERSONNAGES ET LEURS ATOUTS
+-------------------------------
+L'atout est en bas du téléphone. Quand il clignote, c'est le bon moment : on le touche et on vise quelqu'un. Après la première
+manche, puis toutes les trois manches, « L'instant atout » demande à chacun s'il le joue ou s'il le garde. Un atout joué revient
+toutes les trois manches.
+
   Régis Na        Carton à pizza           bloque la prochaine attaque
   Kévin Dor       Disque de platine        ses prochains points gagnés comptent double
   Steeve Vice     Emprunt de véhicule      pique jusqu'à 150 points à un adversaire
@@ -227,9 +243,9 @@ Motifs : rayons, egaliseur, coucher, espace, disco, neige, bulles, globe, route,
 
 LES VOIX
 --------
-Tout le monde parle : Guz lit les questions, Ève commente, et les 20 personnages ont chacun leur voix.
-1 631 phrases ont été dites par ElevenLabs, sur ton compte : toutes les questions, les règles, et les répliques de Guz,
-d'Ève et des personnages. Elles sont dans public/voix-elevenlabs et suivent le jeu partout : rien à télécharger.
+Tout le monde parle : Guz lit les questions, Ève raconte les règles, et les 20 personnages ont chacun leur voix.
+2 767 phrases ont été dites par ElevenLabs, sur ton compte. Elles sont dans public/voix-elevenlabs et suivent le jeu partout.
+Une partie des questions ajoutées par la version 3.0 n'a pas encore sa voix : Guz les présente d'une phrase, et on les lit à l'écran.
 Une question a souvent plusieurs formulations : Guz choisit une de celles qu'il a enregistrées.
 Pour ajouter toi-même d'autres phrases avec ta clé : « Voix-ElevenLabs.bat ». Elle ne s'affiche pas et n'est pas
 enregistrée, et le script annonce le nombre de crédits avant de dépenser quoi que ce soit.
@@ -358,7 +374,8 @@ Un même dossier peut mélanger des questions écrites et des fichiers audio.
 
 
 Les manches spéciales ont leurs propres questions, dans le dossier « manches » : vrai-faux.json, images.json,
-nombres.json, dessins.json (les mots à dessiner) et qui-de-nous.json. Ajoute des lignes sur le même modèle.
+nombres.json, dessins.json (les mots à dessiner), qui-de-nous.json, baratin.json et bataille.json (les questions de la
+Battle finale, avec leur niveau de 1 à 3). Ajoute des lignes sur le même modèle.
 
 
 LA SAISON

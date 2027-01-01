@@ -1,0 +1,2000 @@
+[
+ {
+  "q": "Quel mois n'a que 28 jours, d'habitude ?",
+  "bonne": "Février",
+  "fausses": [
+   "Janvier",
+   "Avril",
+   "Juin",
+   "Novembre"
+  ],
+  "info": "Et 29 les années bissextiles.",
+  "niveau": 1,
+  "image": "/visuels/q/e-1f5d3.webp"
+ },
+ {
+  "q": "Combien de couleurs compte-t-on dans l'arc-en-ciel ?",
+  "bonne": "Sept",
+  "fausses": [
+   "Cinq",
+   "Six",
+   "Neuf",
+   "Douze"
+  ],
+  "info": "Rouge, orange, jaune, vert, bleu, indigo, violet.",
+  "niveau": 1,
+  "image": "/visuels/q/e-1f308.webp"
+ },
+ {
+  "q": "Quel fleuve traverse Paris ?",
+  "bonne": "La Seine",
+  "fausses": [
+   "La Loire",
+   "Le Rhône",
+   "La Garonne",
+   "La Marne"
+  ],
+  "info": "Et elle fait de grands virages.",
+  "niveau": 1,
+  "image": "/visuels/q/o-toureiffel.webp",
+  "photo": "paris-toits"
+ },
+ {
+  "q": "Quel fruit sert à faire le vin ?",
+  "bonne": "Le raisin",
+  "fausses": [
+   "La pomme",
+   "La cerise",
+   "La prune",
+   "La figue"
+  ],
+  "info": "Avec les pommes, c'est du cidre.",
+  "niveau": 1,
+  "image": "/visuels/q/e-1f377.webp"
+ },
+ {
+  "q": "Quel animal a une trompe ?",
+  "bonne": "L'éléphant",
+  "fausses": [
+   "Le rhinocéros",
+   "L'hippopotame",
+   "La girafe",
+   "Le chameau"
+  ],
+  "info": "Elle lui sert de nez, de main et de paille.",
+  "niveau": 1,
+  "image": "/visuels/q/e-1f443.webp"
+ },
+ {
+  "q": "Dans quel pays se trouvent les pyramides de Gizeh ?",
+  "bonne": "L'Égypte",
+  "fausses": [
+   "Le Mexique",
+   "Le Maroc",
+   "L'Irak",
+   "Le Soudan"
+  ],
+  "info": "La plus grande a plus de 4 500 ans.",
+  "niveau": 1,
+  "image": "/visuels/q/e-1f42b.webp",
+  "photo": "gizeh"
+ },
+ {
+  "q": "Quel sport se joue avec une raquette et un volant ?",
+  "bonne": "Le badminton",
+  "fausses": [
+   "Le tennis",
+   "Le squash",
+   "Le ping-pong",
+   "Le padel"
+  ],
+  "info": "Le volant a des plumes, parfois de vraies.",
+  "niveau": 1,
+  "image": "/visuels/q/e-1f3c5.webp"
+ },
+ {
+  "q": "Quel légume fait pleurer quand on le coupe ?",
+  "bonne": "L'oignon",
+  "fausses": [
+   "La carotte",
+   "Le poireau",
+   "Le radis",
+   "Le navet"
+  ],
+  "info": "Il lâche un gaz qui pique les yeux.",
+  "niveau": 1,
+  "image": "/visuels/q/e-1f622.webp"
+ },
+ {
+  "q": "Quelle saison vient juste après l'hiver ?",
+  "bonne": "Le printemps",
+  "fausses": [
+   "L'été",
+   "L'automne",
+   "La mousson"
+  ],
+  "info": "Il commence vers le 20 mars.",
+  "niveau": 1,
+  "image": "/visuels/q/e-2744.webp"
+ },
+ {
+  "q": "Quel oiseau est le symbole de la paix ?",
+  "bonne": "La colombe",
+  "fausses": [
+   "L'aigle",
+   "Le cygne",
+   "La chouette",
+   "Le paon"
+  ],
+  "info": "Souvent avec un rameau d'olivier dans le bec.",
+  "niveau": 1,
+  "image": "/visuels/q/e-262e.webp"
+ },
+ {
+  "q": "Comment s'appelle la maison des abeilles ?",
+  "bonne": "La ruche",
+  "fausses": [
+   "La niche",
+   "Le terrier",
+   "La tanière",
+   "Le clapier"
+  ],
+  "info": "Elles peuvent y vivre à cinquante mille.",
+  "niveau": 1,
+  "image": "/visuels/q/e-1f41d.webp",
+  "photo": "abeille"
+ },
+ {
+  "q": "Que mange-t-on le jour de la Chandeleur ?",
+  "bonne": "Des crêpes",
+  "fausses": [
+   "Des gaufres",
+   "De la galette",
+   "Du chocolat",
+   "Des beignets"
+  ],
+  "info": "C'est le 2 février.",
+  "niveau": 1,
+  "image": "/visuels/q/e-1f56f.webp"
+ },
+ {
+  "q": "Quel animal devient un papillon ?",
+  "bonne": "La chenille",
+  "fausses": [
+   "Le ver de terre",
+   "La coccinelle",
+   "La limace",
+   "Le têtard"
+  ],
+  "info": "Elle se transforme dans sa chrysalide.",
+  "niveau": 1,
+  "image": "/visuels/q/e-1f98b.webp"
+ },
+ {
+  "q": "Combien font 7 fois 8 ?",
+  "bonne": "56",
+  "fausses": [
+   "54",
+   "48",
+   "63",
+   "64"
+  ],
+  "info": "La plus détestée des tables.",
+  "niveau": 1,
+  "image": "/visuels/q/e-1f9ee.webp"
+ },
+ {
+  "q": "Quelle couleur donne un mélange de bleu et de jaune ?",
+  "bonne": "Vert",
+  "fausses": [
+   "Orange",
+   "Violet",
+   "Marron",
+   "Gris"
+  ],
+  "info": "En peinture, oui.",
+  "niveau": 1,
+  "image": "/visuels/q/e-1f3a8.webp"
+ },
+ {
+  "q": "Quelle couleur donne un mélange de rouge et de jaune ?",
+  "bonne": "Orange",
+  "fausses": [
+   "Vert",
+   "Violet",
+   "Marron",
+   "Rose"
+  ],
+  "info": "Comme le fruit.",
+  "niveau": 1,
+  "image": "/visuels/q/e-1f58c.webp"
+ },
+ {
+  "q": "Quel monument scintille chaque soir à Paris ?",
+  "bonne": "La tour Eiffel",
+  "fausses": [
+   "L'Arc de triomphe",
+   "Le Panthéon",
+   "Notre-Dame",
+   "Le Louvre"
+  ],
+  "info": "Cinq minutes au début de chaque heure.",
+  "niveau": 1,
+  "image": "/visuels/q/e-1f303.webp"
+ },
+ {
+  "q": "Quel animal porte sa maison sur son dos ?",
+  "bonne": "L'escargot",
+  "fausses": [
+   "Le hérisson",
+   "Le crapaud",
+   "La limace",
+   "Le lézard"
+  ],
+  "info": "La limace, elle, l'a presque perdue.",
+  "niveau": 1,
+  "image": "/visuels/q/e-1f3e0.webp"
+ },
+ {
+  "q": "Quel plat espagnol mélange riz, safran et fruits de mer ?",
+  "bonne": "La paella",
+  "fausses": [
+   "Le gaspacho",
+   "La tortilla",
+   "Les tapas",
+   "Le risotto"
+  ],
+  "info": "Elle vient de Valence, en Espagne. Pas de la Drôme.",
+  "niveau": 1,
+  "image": "/visuels/q/o-fanion-es.webp"
+ },
+ {
+  "q": "Dans quel conte perd-on une pantoufle de verre ?",
+  "bonne": "Cendrillon",
+  "fausses": [
+   "Blanche-Neige",
+   "La Belle au bois dormant",
+   "Raiponce",
+   "Peau d'âne"
+  ],
+  "info": "À minuit pile.",
+  "niveau": 1,
+  "image": "/visuels/q/e-1f460.webp"
+ },
+ {
+  "q": "Combien de nains vivent avec Blanche-Neige ?",
+  "bonne": "Sept",
+  "fausses": [
+   "Cinq",
+   "Six",
+   "Huit",
+   "Dix"
+  ],
+  "info": "Le septième, on l'oublie toujours : Atchoum.",
+  "niveau": 1,
+  "image": "/visuels/q/e-1f34e.webp",
+  "photo": "pomme"
+ },
+ {
+  "q": "Qui attend le Petit Chaperon rouge dans le lit ?",
+  "bonne": "Le loup",
+  "fausses": [
+   "L'ogre",
+   "Le renard",
+   "La sorcière",
+   "Le chasseur"
+  ],
+  "info": "Que tu as de grandes dents !",
+  "niveau": 1,
+  "image": "/visuels/q/e-1f9fa.webp"
+ },
+ {
+  "q": "Quel pantin voit son nez s'allonger quand il ment ?",
+  "bonne": "Pinocchio",
+  "fausses": [
+   "Guignol",
+   "Polichinelle",
+   "Gnafron",
+   "Buzz l'Éclair"
+  ],
+  "info": "Il a été sculpté par Geppetto.",
+  "niveau": 1,
+  "image": "/visuels/q/e-1f925.webp"
+ },
+ {
+  "q": "Comment s'appelle le meilleur ami d'Astérix ?",
+  "bonne": "Obélix",
+  "fausses": [
+   "Idéfix",
+   "Assurancetourix",
+   "Panoramix",
+   "Abraracourcix"
+  ],
+  "info": "Il est tombé dans la potion quand il était petit.",
+  "niveau": 1,
+  "image": "/visuels/q/e-1f6e1.webp"
+ },
+ {
+  "q": "Comment s'appelle le chien de Tintin ?",
+  "bonne": "Milou",
+  "fausses": [
+   "Idéfix",
+   "Rantanplan",
+   "Pluto",
+   "Médor"
+  ],
+  "info": "Un fox-terrier tout blanc.",
+  "niveau": 1,
+  "image": "/visuels/q/e-1f680.webp"
+ },
+ {
+  "q": "Quel légume adore Popeye ?",
+  "bonne": "Les épinards",
+  "fausses": [
+   "Les brocolis",
+   "Les carottes",
+   "Les choux",
+   "Les haricots"
+  ],
+  "info": "En boîte, et cul sec.",
+  "niveau": 1,
+  "image": "/visuels/q/e-1f4aa.webp"
+ },
+ {
+  "q": "Quelle monnaie utilise-t-on en Allemagne ?",
+  "bonne": "L'euro",
+  "fausses": [
+   "Le mark",
+   "La livre",
+   "Le franc",
+   "La couronne"
+  ],
+  "info": "Le mark, c'était avant 2002.",
+  "niveau": 1,
+  "image": "/visuels/q/o-fanion-de.webp"
+ },
+ {
+  "q": "Quel océan sépare la France de l'Amérique ?",
+  "bonne": "L'Atlantique",
+  "fausses": [
+   "Le Pacifique",
+   "L'Indien",
+   "L'Arctique"
+  ],
+  "info": "Environ six mille kilomètres d'eau.",
+  "niveau": 1,
+  "image": "/visuels/q/e-1f30a.webp",
+  "photo": "vague-mer"
+ },
+ {
+  "q": "Quelle mer borde Marseille ?",
+  "bonne": "La Méditerranée",
+  "fausses": [
+   "La Manche",
+   "L'Adriatique",
+   "La mer du Nord",
+   "La mer Noire"
+  ],
+  "info": "Et elle n'a presque pas de marées.",
+  "niveau": 1,
+  "image": "/visuels/q/e-26f5.webp",
+  "photo": "vieux-port"
+ },
+ {
+  "q": "Quel arbre donne les glands ?",
+  "bonne": "Le chêne",
+  "fausses": [
+   "Le hêtre",
+   "Le platane",
+   "Le sapin",
+   "Le bouleau"
+  ],
+  "info": "Les écureuils et les sangliers adorent.",
+  "niveau": 1,
+  "image": "/visuels/q/e-1f43f.webp",
+  "photo": "ecureuil"
+ },
+ {
+  "q": "Quel vêtement porte un Écossais les jours de fête ?",
+  "bonne": "Un kilt",
+  "fausses": [
+   "Un kimono",
+   "Un poncho",
+   "Un sari",
+   "Un boubou"
+  ],
+  "info": "Et on ne demande pas ce qu'il y a dessous.",
+  "niveau": 1,
+  "image": "/visuels/q/o-fanion-gb-sct.webp"
+ },
+ {
+  "q": "Quelle fleur offre-t-on le 1er mai ?",
+  "bonne": "Le muguet",
+  "fausses": [
+   "La rose",
+   "La jonquille",
+   "Le lilas",
+   "La tulipe"
+  ],
+  "info": "Un porte-bonheur, mais il est toxique.",
+  "niveau": 1,
+  "image": "/visuels/q/e-1f490.webp"
+ },
+ {
+  "q": "Un siècle, c'est combien d'années ?",
+  "bonne": "100",
+  "fausses": [
+   "10",
+   "50",
+   "1 000",
+   "500"
+  ],
+  "info": "Nous sommes au vingt et unième.",
+  "niveau": 1,
+  "image": "/visuels/q/e-23f3.webp"
+ },
+ {
+  "q": "Quel animal est Babar ?",
+  "bonne": "Un éléphant",
+  "fausses": [
+   "Un ours",
+   "Un hippopotame",
+   "Un lion",
+   "Un singe"
+  ],
+  "info": "Avec un beau costume vert.",
+  "niveau": 1,
+  "image": "/visuels/q/e-1f451.webp"
+ },
+ {
+  "q": "Quel instrument joue-t-on avec un archet ?",
+  "bonne": "Le violon",
+  "fausses": [
+   "La guitare",
+   "La flûte",
+   "Le piano",
+   "La harpe"
+  ],
+  "info": "L'archet est tendu de crins de cheval.",
+  "niveau": 1,
+  "image": "/visuels/q/e-1f3bc.webp"
+ },
+ {
+  "q": "Dans quelle ville se trouve Big Ben ?",
+  "bonne": "Londres",
+  "fausses": [
+   "Dublin",
+   "New York",
+   "Édimbourg",
+   "Bruxelles"
+  ],
+  "info": "À l'origine, c'est le nom de la cloche.",
+  "niveau": 1,
+  "image": "/visuels/q/e-1f570.webp",
+  "photo": "big-ben"
+ },
+ {
+  "q": "De quel pays viennent les sushis ?",
+  "bonne": "Le Japon",
+  "fausses": [
+   "La Chine",
+   "La Corée",
+   "La Thaïlande",
+   "Le Vietnam"
+  ],
+  "info": "Du riz, du poisson, et de la patience.",
+  "niveau": 1,
+  "image": "/visuels/q/e-1f363.webp",
+  "photo": "sushi"
+ },
+ {
+  "q": "Quelle chaîne de montagnes sépare la France de l'Espagne ?",
+  "bonne": "Les Pyrénées",
+  "fausses": [
+   "Les Alpes",
+   "Le Jura",
+   "Les Vosges",
+   "Le Massif central"
+  ],
+  "info": "L'Andorre est coincée en plein milieu.",
+  "niveau": 1,
+  "image": "/visuels/q/e-26f0.webp"
+ },
+ {
+  "q": "Qui chante « Allumer le feu » ?",
+  "bonne": "Johnny Hallyday",
+  "fausses": [
+   "Michel Sardou",
+   "Jean-Jacques Goldman",
+   "Florent Pagny",
+   "Patrick Bruel"
+  ],
+  "info": "Que je t'aime aussi, c'est lui.",
+  "niveau": 1,
+  "image": "/visuels/q/e-1f525.webp"
+ },
+ {
+  "q": "Quel chanteur américain faisait le moonwalk ?",
+  "bonne": "Michael Jackson",
+  "fausses": [
+   "Elvis Presley",
+   "Prince",
+   "Stevie Wonder",
+   "James Brown"
+  ],
+  "info": "Il l'a montré à la télé en 1983.",
+  "niveau": 1,
+  "image": "/visuels/q/e-1f57a.webp"
+ },
+ {
+  "q": "Combien de lettres compte notre alphabet ?",
+  "bonne": "26",
+  "fausses": [
+   "24",
+   "25",
+   "28",
+   "30"
+  ],
+  "info": "Six voyelles et vingt consonnes.",
+  "niveau": 1,
+  "image": "/visuels/q/e-1f524.webp"
+ },
+ {
+  "q": "Comment s'appelle le chapeau rond et tout plat des Basques ?",
+  "bonne": "Le béret",
+  "fausses": [
+   "La casquette",
+   "Le bonnet",
+   "Le haut-de-forme",
+   "Le chapeau melon"
+  ],
+  "info": "Il vient plutôt du Béarn, juste à côté.",
+  "niveau": 1,
+  "image": "/visuels/q/e-1f3d4.webp"
+ },
+ {
+  "q": "Quel animal dort tout l'hiver ?",
+  "bonne": "La marmotte",
+  "fausses": [
+   "Le renard",
+   "Le lapin",
+   "Le loup",
+   "Le chamois"
+  ],
+  "info": "Jusqu'à six mois d'affilée.",
+  "niveau": 1,
+  "image": "/visuels/q/e-1f634.webp"
+ },
+ {
+  "q": "Que regarde-t-on pour savoir s'il fait chaud ?",
+  "bonne": "Un thermomètre",
+  "fausses": [
+   "Un baromètre",
+   "Une boussole",
+   "Un compas",
+   "Une balance"
+  ],
+  "info": "Le baromètre, lui, annonce le temps.",
+  "niveau": 1,
+  "image": "/visuels/q/e-2600.webp",
+  "photo": "soleil"
+ },
+ {
+  "q": "Quel homme d'affaires a créé Microsoft ?",
+  "bonne": "Bill Gates",
+  "fausses": [
+   "Steve Jobs",
+   "Elon Musk",
+   "Jeff Bezos",
+   "Mark Zuckerberg"
+  ],
+  "info": "Avec son ami Paul Allen, en 1975.",
+  "niveau": 1,
+  "image": "/visuels/q/e-1f4bb.webp"
+ },
+ {
+  "q": "Dans quelle main tient-on la fourchette, à la française ?",
+  "bonne": "La gauche",
+  "fausses": [
+   "La droite",
+   "Les deux",
+   "Aucune, on mange avec les doigts"
+  ],
+  "info": "Quand on a un couteau, bien sûr.",
+  "niveau": 1,
+  "image": "/visuels/q/e-1f374.webp"
+ },
+ {
+  "q": "Quelle maladie donne des petits boutons rouges qui grattent ?",
+  "bonne": "La varicelle",
+  "fausses": [
+   "La grippe",
+   "L'angine",
+   "L'asthme",
+   "Le rhume"
+  ],
+  "info": "On l'attrape surtout enfant.",
+  "niveau": 1,
+  "image": "/visuels/q/e-1f912.webp"
+ },
+ {
+  "q": "Quel dessin animé raconte l'histoire d'un lionceau ?",
+  "bonne": "Le Roi lion",
+  "fausses": [
+   "Bambi",
+   "Dumbo",
+   "Tarzan",
+   "Madagascar"
+  ],
+  "info": "Il s'appelle Simba.",
+  "niveau": 1,
+  "image": "/visuels/q/e-1f981.webp",
+  "photo": "lion"
+ },
+ {
+  "q": "Quel jour fête-t-on les amoureux ?",
+  "bonne": "Le 14 février",
+  "fausses": [
+   "Le 1er avril",
+   "Le 14 mars",
+   "Le 21 juin",
+   "Le 8 mars"
+  ],
+  "info": "La Saint-Valentin.",
+  "niveau": 1,
+  "image": "/visuels/q/e-1f498.webp"
+ },
+ {
+  "q": "Que colle-t-on dans le dos des gens le 1er avril ?",
+  "bonne": "Un poisson",
+  "fausses": [
+   "Un cœur",
+   "Un papillon",
+   "Une étoile",
+   "Un canard"
+  ],
+  "info": "En papier, de préférence.",
+  "niveau": 1,
+  "image": "/visuels/q/e-1f923.webp"
+ },
+ {
+  "q": "Des noces d'or, c'est combien d'années de mariage ?",
+  "bonne": "50",
+  "fausses": [
+   "25",
+   "40",
+   "60",
+   "75"
+  ],
+  "info": "Vingt-cinq ans, ce sont les noces d'argent.",
+  "niveau": 2,
+  "image": "/visuels/q/e-1f48d.webp"
+ },
+ {
+  "q": "Quel président a fait construire la pyramide du Louvre ?",
+  "bonne": "François Mitterrand",
+  "fausses": [
+   "Jacques Chirac",
+   "Georges Pompidou",
+   "Charles de Gaulle",
+   "Valéry Giscard d'Estaing"
+  ],
+  "info": "Elle a ouvert en 1989.",
+  "niveau": 2,
+  "image": "/visuels/q/e-1f3db.webp"
+ },
+ {
+  "q": "Quel est le plus grand pays du monde ?",
+  "bonne": "La Russie",
+  "fausses": [
+   "Le Canada",
+   "La Chine",
+   "Les États-Unis",
+   "Le Brésil"
+  ],
+  "info": "Presque deux fois plus grand que le deuxième.",
+  "niveau": 2,
+  "image": "/visuels/q/e-1f30d.webp"
+ },
+ {
+  "q": "Quel est le pays le plus peuplé du monde ?",
+  "bonne": "L'Inde",
+  "fausses": [
+   "La Chine",
+   "Les États-Unis",
+   "L'Indonésie",
+   "Le Pakistan"
+  ],
+  "info": "Elle a dépassé la Chine en 2023.",
+  "niveau": 2,
+  "image": "/visuels/q/e-1f465.webp"
+ },
+ {
+  "q": "Quel est le plus petit pays du monde ?",
+  "bonne": "Le Vatican",
+  "fausses": [
+   "Monaco",
+   "Saint-Marin",
+   "Le Liechtenstein",
+   "Malte"
+  ],
+  "info": "Moins d'un demi-kilomètre carré.",
+  "niveau": 2,
+  "image": "/visuels/q/e-1f52c.webp"
+ },
+ {
+  "q": "Qui a peint « Les Nymphéas » ?",
+  "bonne": "Claude Monet",
+  "fausses": [
+   "Paul Cézanne",
+   "Auguste Renoir",
+   "Vincent van Gogh",
+   "Edgar Degas"
+  ],
+  "info": "Des fleurs de son propre jardin, à Giverny.",
+  "niveau": 2,
+  "image": "/visuels/q/e-1f338.webp",
+  "photo": "nympheas"
+ },
+ {
+  "q": "Qui a écrit « Le Petit Prince » ?",
+  "bonne": "Antoine de Saint-Exupéry",
+  "fausses": [
+   "Jules Verne",
+   "Marcel Pagnol",
+   "Victor Hugo",
+   "Albert Camus"
+  ],
+  "info": "Il était aussi pilote d'avion.",
+  "niveau": 2,
+  "image": "/visuels/q/e-1f339.webp"
+ },
+ {
+  "q": "Qui a écrit « Roméo et Juliette » ?",
+  "bonne": "William Shakespeare",
+  "fausses": [
+   "Charles Dickens",
+   "Molière",
+   "Oscar Wilde",
+   "Goethe"
+  ],
+  "info": "L'histoire se passe à Vérone, en Italie.",
+  "niveau": 2,
+  "image": "/visuels/q/e-1f3ad.webp"
+ },
+ {
+  "q": "Qui a écrit « Le Corbeau et le Renard » ?",
+  "bonne": "Jean de La Fontaine",
+  "fausses": [
+   "Molière",
+   "Charles Perrault",
+   "Voltaire",
+   "Jean Racine"
+  ],
+  "info": "Il s'est inspiré d'Ésope, un Grec de l'Antiquité.",
+  "niveau": 2,
+  "image": "/visuels/q/e-1f98a.webp",
+  "photo": "renard"
+ },
+ {
+  "q": "Qui a écrit « Le Malade imaginaire » ?",
+  "bonne": "Molière",
+  "fausses": [
+   "Corneille",
+   "Racine",
+   "Beaumarchais",
+   "Marivaux"
+  ],
+  "info": "Il a fait un malaise sur scène en la jouant.",
+  "niveau": 2,
+  "image": "/visuels/q/e-1f912.webp"
+ },
+ {
+  "q": "En quelle année commence la Seconde Guerre mondiale ?",
+  "bonne": "1939",
+  "fausses": [
+   "1914",
+   "1936",
+   "1941",
+   "1945"
+  ],
+  "info": "En septembre, avec l'invasion de la Pologne.",
+  "niveau": 2,
+  "image": "/visuels/q/e-1f5d3.webp"
+ },
+ {
+  "q": "Quel roi de France est guillotiné en 1793 ?",
+  "bonne": "Louis XVI",
+  "fausses": [
+   "Louis XIV",
+   "Charles X",
+   "Henri IV",
+   "Louis XVIII"
+  ],
+  "info": "Place de la Révolution, l'actuelle Concorde.",
+  "niveau": 2,
+  "image": "/visuels/q/e-1f451.webp"
+ },
+ {
+  "q": "Qui était roi de France à la bataille de Marignan ?",
+  "bonne": "François Ier",
+  "fausses": [
+   "Henri IV",
+   "Louis XIV",
+   "Charles VII",
+   "Saint Louis"
+  ],
+  "info": "En 1515, il avait à peine vingt et un ans.",
+  "niveau": 2,
+  "image": "/visuels/q/e-2694.webp",
+  "photo": "marignan"
+ },
+ {
+  "q": "Combien de zéros dans un million ?",
+  "bonne": "6",
+  "fausses": [
+   "5",
+   "7",
+   "8",
+   "9"
+  ],
+  "info": "Et neuf dans un milliard.",
+  "niveau": 2,
+  "image": "/visuels/q/e-1f4af.webp"
+ },
+ {
+  "q": "Combien font 15 % de 200 ?",
+  "bonne": "30",
+  "fausses": [
+   "15",
+   "20",
+   "35",
+   "45"
+  ],
+  "info": "La moitié de quinze pour cent, ça ferait quinze.",
+  "niveau": 2,
+  "image": "/visuels/q/e-1f522.webp"
+ },
+ {
+  "q": "Combien de degrés mesure un angle droit ?",
+  "bonne": "90",
+  "fausses": [
+   "45",
+   "60",
+   "100",
+   "180"
+  ],
+  "info": "Comme le coin d'une feuille.",
+  "niveau": 2,
+  "image": "/visuels/q/e-1f4d0.webp"
+ },
+ {
+  "q": "Quel nombre s'écrit XL en chiffres romains ?",
+  "bonne": "40",
+  "fausses": [
+   "60",
+   "90",
+   "15",
+   "45"
+  ],
+  "info": "Cinquante moins dix.",
+  "niveau": 2,
+  "image": "/visuels/q/e-1f3db.webp",
+  "photo": "colisee"
+ },
+ {
+  "q": "Combien font 12 fois 12 ?",
+  "bonne": "144",
+  "fausses": [
+   "124",
+   "132",
+   "148",
+   "122"
+  ],
+  "info": "Une « grosse », c'est douze douzaines.",
+  "niveau": 2,
+  "image": "/visuels/q/e-1f522.webp"
+ },
+ {
+  "q": "Quelle vitamine trouve-t-on beaucoup dans les oranges ?",
+  "bonne": "La vitamine C",
+  "fausses": [
+   "La vitamine A",
+   "La vitamine D",
+   "La vitamine K",
+   "La vitamine B12"
+  ],
+  "info": "Mais le kiwi et le poivron en ont encore plus.",
+  "niveau": 2,
+  "image": "/visuels/q/e-1f34a.webp"
+ },
+ {
+  "q": "Quel pays est célèbre pour ses tulipes et ses moulins ?",
+  "bonne": "Les Pays-Bas",
+  "fausses": [
+   "La Belgique",
+   "Le Danemark",
+   "L'Autriche",
+   "La Suède"
+  ],
+  "info": "Un quart du pays est sous le niveau de la mer.",
+  "niveau": 2,
+  "image": "/visuels/q/e-1f337.webp"
+ },
+ {
+  "q": "Dans quel pays se trouve le Taj Mahal ?",
+  "bonne": "L'Inde",
+  "fausses": [
+   "Le Pakistan",
+   "L'Iran",
+   "La Turquie",
+   "Le Népal"
+  ],
+  "info": "Un empereur l'a fait bâtir pour son épouse morte.",
+  "niveau": 2,
+  "image": "/visuels/q/e-1f54c.webp",
+  "photo": "taj-mahal"
+ },
+ {
+  "q": "Dans quelle ville se trouve la Sagrada Familia ?",
+  "bonne": "Barcelone",
+  "fausses": [
+   "Madrid",
+   "Rome",
+   "Lisbonne",
+   "Séville"
+  ],
+  "info": "En travaux depuis 1882.",
+  "niveau": 2,
+  "image": "/visuels/q/e-26ea.webp",
+  "photo": "sagrada"
+ },
+ {
+  "q": "Comment appelle-t-on le médecin des enfants ?",
+  "bonne": "Un pédiatre",
+  "fausses": [
+   "Un podologue",
+   "Un cardiologue",
+   "Un généraliste",
+   "Un psychiatre"
+  ],
+  "info": "Le podologue, c'est pour les pieds.",
+  "niveau": 2,
+  "image": "/visuels/q/e-1f476.webp"
+ },
+ {
+  "q": "Comment appelle-t-on le médecin de la peau ?",
+  "bonne": "Un dermatologue",
+  "fausses": [
+   "Un ophtalmologue",
+   "Un pneumologue",
+   "Un neurologue",
+   "Un urologue"
+  ],
+  "info": "Il surveille les grains de beauté.",
+  "niveau": 2,
+  "image": "/visuels/q/e-1fa7a.webp"
+ },
+ {
+  "q": "Qui étudie les étoiles et les planètes ?",
+  "bonne": "Un astronome",
+  "fausses": [
+   "Un astrologue",
+   "Un géologue",
+   "Un archéologue",
+   "Un physicien nucléaire"
+  ],
+  "info": "L'astrologue, lui, fait des horoscopes.",
+  "niveau": 2,
+  "image": "/visuels/q/e-2728.webp",
+  "photo": "pleiades"
+ },
+ {
+  "q": "Quel artisan travaille le fer chaud sur une enclume ?",
+  "bonne": "Le forgeron",
+  "fausses": [
+   "Le menuisier",
+   "Le tanneur",
+   "Le couvreur",
+   "Le tailleur de pierre"
+  ],
+  "info": "C'est en forgeant qu'on le devient.",
+  "niveau": 2,
+  "image": "/visuels/q/e-1f525.webp"
+ },
+ {
+  "q": "Quelle ville surnomme-t-on « la Grosse Pomme » ?",
+  "bonne": "New York",
+  "fausses": [
+   "Los Angeles",
+   "Londres",
+   "Chicago",
+   "Miami"
+  ],
+  "info": "The Big Apple, en anglais.",
+  "niveau": 2,
+  "image": "/visuels/q/e-1f34e.webp",
+  "photo": "pomme"
+ },
+ {
+  "q": "Quelle ville surnomme-t-on « la Ville éternelle » ?",
+  "bonne": "Rome",
+  "fausses": [
+   "Athènes",
+   "Jérusalem",
+   "Le Caire",
+   "Paris"
+  ],
+  "info": "Tous les chemins y mènent.",
+  "niveau": 2,
+  "image": "/visuels/q/e-1f3db.webp"
+ },
+ {
+  "q": "Combien de temps dure le mandat d'un maire, en France ?",
+  "bonne": "6 ans",
+  "fausses": [
+   "4 ans",
+   "5 ans",
+   "7 ans",
+   "10 ans"
+  ],
+  "info": "Un président, c'est cinq ans.",
+  "niveau": 2,
+  "image": "/visuels/q/e-1f5f3.webp"
+ },
+ {
+  "q": "Quelle est la plus grande île de la Méditerranée ?",
+  "bonne": "La Sicile",
+  "fausses": [
+   "La Corse",
+   "La Sardaigne",
+   "La Crète",
+   "Chypre"
+  ],
+  "info": "La Sardaigne est juste derrière.",
+  "niveau": 2,
+  "image": "/visuels/q/e-1f3dd.webp"
+ },
+ {
+  "q": "Dans quel océan se trouve l'île de la Réunion ?",
+  "bonne": "L'océan Indien",
+  "fausses": [
+   "L'océan Atlantique",
+   "L'océan Pacifique",
+   "L'océan Arctique"
+  ],
+  "info": "À l'est de Madagascar.",
+  "niveau": 2,
+  "image": "/visuels/q/e-1f334.webp"
+ },
+ {
+  "q": "Quel département français se trouve en Amérique du Sud ?",
+  "bonne": "La Guyane",
+  "fausses": [
+   "La Martinique",
+   "Mayotte",
+   "La Guadeloupe",
+   "La Réunion"
+  ],
+  "info": "C'est de là que partent les fusées Ariane.",
+  "niveau": 2,
+  "image": "/visuels/q/e-1f680.webp"
+ },
+ {
+  "q": "Quel dieu grec lance la foudre ?",
+  "bonne": "Zeus",
+  "fausses": [
+   "Poséidon",
+   "Hadès",
+   "Apollon",
+   "Arès"
+  ],
+  "info": "Chez les Romains, c'est Jupiter.",
+  "niveau": 2,
+  "image": "/visuels/q/e-26a1.webp",
+  "photo": "eclair"
+ },
+ {
+  "q": "Quel héros grec avait un talon fragile ?",
+  "bonne": "Achille",
+  "fausses": [
+   "Ulysse",
+   "Hercule",
+   "Ajax",
+   "Persée"
+  ],
+  "info": "Sa mère l'avait trempé dans le Styx en le tenant par le talon.",
+  "niveau": 2,
+  "image": "/visuels/q/e-1f9b6.webp"
+ },
+ {
+  "q": "Quel monstre a des serpents à la place des cheveux ?",
+  "bonne": "Méduse",
+  "fausses": [
+   "Le Minotaure",
+   "La Sirène",
+   "Le Cyclope",
+   "La Chimère"
+  ],
+  "info": "Son regard change les gens en pierre.",
+  "niveau": 2,
+  "image": "/visuels/q/e-1f40d.webp"
+ },
+ {
+  "q": "Quel président américain est assassiné à Dallas en 1963 ?",
+  "bonne": "John F. Kennedy",
+  "fausses": [
+   "Abraham Lincoln",
+   "Richard Nixon",
+   "Ronald Reagan",
+   "Franklin Roosevelt"
+  ],
+  "info": "Lincoln aussi a été assassiné, mais en 1865.",
+  "niveau": 2,
+  "image": "/visuels/q/o-fanion-us.webp"
+ },
+ {
+  "q": "Quelle reine a régné soixante-dix ans sur le Royaume-Uni ?",
+  "bonne": "Elizabeth II",
+  "fausses": [
+   "Victoria",
+   "Marie Stuart",
+   "Elizabeth Ire",
+   "Anne"
+  ],
+  "info": "De 1952 à 2022.",
+  "niveau": 2,
+  "image": "/visuels/q/e-1f478.webp"
+ },
+ {
+  "q": "Quel général a traversé les Alpes avec des éléphants ?",
+  "bonne": "Hannibal",
+  "fausses": [
+   "Jules César",
+   "Alexandre le Grand",
+   "Napoléon",
+   "Scipion"
+  ],
+  "info": "En 218 avant Jésus-Christ, pour attaquer Rome.",
+  "niveau": 2,
+  "image": "/visuels/q/e-1f418.webp",
+  "photo": "elephant"
+ },
+ {
+  "q": "Quel canal relie l'Atlantique au Pacifique ?",
+  "bonne": "Le canal de Panama",
+  "fausses": [
+   "Le canal de Suez",
+   "Le canal du Midi",
+   "Le canal de Corinthe",
+   "Le canal de Kiel"
+  ],
+  "info": "Ouvert en 1914.",
+  "niveau": 2,
+  "image": "/visuels/q/e-1f6a2.webp"
+ },
+ {
+  "q": "Quel détroit sépare l'Espagne du Maroc ?",
+  "bonne": "Gibraltar",
+  "fausses": [
+   "Le Bosphore",
+   "Le Pas-de-Calais",
+   "Ormuz",
+   "Béring"
+  ],
+  "info": "Quatorze kilomètres au plus étroit.",
+  "niveau": 2,
+  "image": "/visuels/q/e-1f30a.webp"
+ },
+ {
+  "q": "Qui a dit « Je pense, donc je suis » ?",
+  "bonne": "René Descartes",
+  "fausses": [
+   "Voltaire",
+   "Platon",
+   "Blaise Pascal",
+   "Jean-Jacques Rousseau"
+  ],
+  "info": "En latin : Cogito, ergo sum.",
+  "niveau": 2,
+  "image": "/visuels/q/e-1f914.webp"
+ },
+ {
+  "q": "Qui a écrit « Germinal » ?",
+  "bonne": "Émile Zola",
+  "fausses": [
+   "Victor Hugo",
+   "Honoré de Balzac",
+   "Guy de Maupassant",
+   "Stendhal"
+  ],
+  "info": "La vie des mineurs du Nord.",
+  "niveau": 2,
+  "image": "/visuels/q/e-26cf.webp"
+ },
+ {
+  "q": "Qui a composé « Les Quatre Saisons » ?",
+  "bonne": "Antonio Vivaldi",
+  "fausses": [
+   "Mozart",
+   "Beethoven",
+   "Jean-Sébastien Bach",
+   "Chopin"
+  ],
+  "info": "On l'entend surtout quand on attend au téléphone.",
+  "niveau": 2,
+  "image": "/visuels/q/e-1f342.webp"
+ },
+ {
+  "q": "Quel animal est le seul mammifère à voler vraiment ?",
+  "bonne": "La chauve-souris",
+  "fausses": [
+   "L'écureuil volant",
+   "Le pélican",
+   "Le manchot",
+   "Le poisson volant"
+  ],
+  "info": "L'écureuil volant, lui, ne fait que planer.",
+  "niveau": 2,
+  "image": "/visuels/q/e-1f319.webp"
+ },
+ {
+  "q": "Quel est le plus grand félin du monde ?",
+  "bonne": "Le tigre",
+  "fausses": [
+   "Le lion",
+   "Le jaguar",
+   "Le léopard",
+   "Le puma"
+  ],
+  "info": "Le tigre de Sibérie peut dépasser 250 kilos.",
+  "niveau": 2,
+  "image": "/visuels/q/e-1f43e.webp"
+ },
+ {
+  "q": "Quel oiseau pond dans le nid des autres ?",
+  "bonne": "Le coucou",
+  "fausses": [
+   "Le merle",
+   "Le pigeon",
+   "Le rouge-gorge",
+   "L'hirondelle"
+  ],
+  "info": "Et son petit pousse les autres œufs dehors.",
+  "niveau": 2,
+  "image": "/visuels/q/e-1f95a.webp"
+ },
+ {
+  "q": "Comment s'appelle la peur des espaces fermés ?",
+  "bonne": "La claustrophobie",
+  "fausses": [
+   "L'agoraphobie",
+   "Le vertige",
+   "L'arachnophobie",
+   "L'hydrophobie"
+  ],
+  "info": "L'agoraphobie, c'est la peur de la foule et des grands espaces.",
+  "niveau": 2,
+  "image": "/visuels/q/e-1f6aa.webp"
+ },
+ {
+  "q": "Qu'étudie un sismologue ?",
+  "bonne": "Les tremblements de terre",
+  "fausses": [
+   "Les volcans",
+   "Les océans",
+   "Les nuages",
+   "Les fossiles"
+  ],
+  "info": "Il lit les secousses sur un sismographe.",
+  "niveau": 2,
+  "image": "/visuels/q/e-1f4c8.webp"
+ },
+ {
+  "q": "Quelle monnaie avait l'Espagne avant l'euro ?",
+  "bonne": "La peseta",
+  "fausses": [
+   "La lire",
+   "L'escudo",
+   "Le peso",
+   "Le mark"
+  ],
+  "info": "La lire, c'était en Italie.",
+  "niveau": 2,
+  "image": "/visuels/q/o-fanion-es.webp"
+ },
+ {
+  "q": "Qui chante « La Bohème » ?",
+  "bonne": "Charles Aznavour",
+  "fausses": [
+   "Jacques Brel",
+   "Georges Brassens",
+   "Gilbert Bécaud",
+   "Yves Montand"
+  ],
+  "info": "Les peintres fauchés de Montmartre, en 1965.",
+  "niveau": 2,
+  "image": "/visuels/q/e-1f3a8.webp"
+ },
+ {
+  "q": "Qui chante « Non, je ne regrette rien » ?",
+  "bonne": "Édith Piaf",
+  "fausses": [
+   "Dalida",
+   "Barbara",
+   "Juliette Gréco",
+   "Mireille Mathieu"
+  ],
+  "info": "On la surnommait la Môme.",
+  "niveau": 2,
+  "image": "/visuels/q/e-1f399.webp"
+ },
+ {
+  "q": "Qui chante « Mistral gagnant » ?",
+  "bonne": "Renaud",
+  "fausses": [
+   "Francis Cabrel",
+   "Alain Souchon",
+   "Jean-Jacques Goldman",
+   "Michel Berger"
+  ],
+  "info": "C'était un bonbon, dans lequel on pouvait gagner.",
+  "niveau": 2,
+  "image": "/visuels/q/e-1f36c.webp"
+ },
+ {
+  "q": "Quel groupe suédois chante « Dancing Queen » ?",
+  "bonne": "ABBA",
+  "fausses": [
+   "Roxette",
+   "Queen",
+   "Boney M.",
+   "Europe"
+  ],
+  "info": "Ils ont gagné l'Eurovision en 1974.",
+  "niveau": 2,
+  "image": "/visuels/q/o-fanion-se.webp"
+ },
+ {
+  "q": "De quelle ville viennent les Beatles ?",
+  "bonne": "Liverpool",
+  "fausses": [
+   "Londres",
+   "Manchester",
+   "Birmingham",
+   "Dublin"
+  ],
+  "info": "John, Paul, George et Ringo.",
+  "niveau": 2,
+  "image": "/visuels/q/e-1f3b8.webp"
+ },
+ {
+  "q": "Quelle romancière a inventé Hercule Poirot ?",
+  "bonne": "Agatha Christie",
+  "fausses": [
+   "J. K. Rowling",
+   "Mary Higgins Clark",
+   "Fred Vargas",
+   "Mary Shelley"
+  ],
+  "info": "Et Miss Marple aussi.",
+  "niveau": 2,
+  "image": "/visuels/q/e-1f575.webp"
+ },
+ {
+  "q": "Quel savant a inventé le vaccin contre la rage ?",
+  "bonne": "Louis Pasteur",
+  "fausses": [
+   "Pierre Curie",
+   "Albert Einstein",
+   "Isaac Newton",
+   "Alexander Fleming"
+  ],
+  "info": "En 1885, sur un petit garçon nommé Joseph Meister.",
+  "niveau": 2,
+  "image": "/visuels/q/e-1f489.webp"
+ },
+ {
+  "q": "Quel Français a inventé l'écriture des aveugles ?",
+  "bonne": "Louis Braille",
+  "fausses": [
+   "Louis Blériot",
+   "Denis Diderot",
+   "Ambroise Paré",
+   "Joseph Niépce"
+  ],
+  "info": "Il a perdu la vue tout petit.",
+  "niveau": 2,
+  "image": "/visuels/q/e-1f9af.webp"
+ },
+ {
+  "q": "Quelle est la planète la plus chaude du système solaire ?",
+  "bonne": "Vénus",
+  "fausses": [
+   "Mercure",
+   "Mars",
+   "Jupiter",
+   "Saturne"
+  ],
+  "info": "Plus de 460 degrés : son air épais garde toute la chaleur.",
+  "niveau": 3,
+  "image": "/visuels/q/e-1f321.webp"
+ },
+ {
+  "q": "Quel alliage obtient-on avec du cuivre et de l'étain ?",
+  "bonne": "Le bronze",
+  "fausses": [
+   "Le laiton",
+   "L'acier",
+   "L'inox",
+   "Le zinc"
+  ],
+  "info": "Avec du zinc, ce serait du laiton.",
+  "niveau": 3,
+  "image": "/visuels/q/e-2692.webp"
+ },
+ {
+  "q": "Quel est le lac le plus profond du monde ?",
+  "bonne": "Le lac Baïkal",
+  "fausses": [
+   "Le lac Victoria",
+   "Le lac Léman",
+   "Le lac Supérieur",
+   "Le lac Titicaca"
+  ],
+  "info": "Plus de 1 600 mètres, en Sibérie.",
+  "niveau": 3,
+  "image": "/visuels/q/e-1f93f.webp"
+ },
+ {
+  "q": "Qui a peint « Le Cri » ?",
+  "bonne": "Edvard Munch",
+  "fausses": [
+   "Vincent van Gogh",
+   "Gustav Klimt",
+   "Salvador Dalí",
+   "Paul Gauguin"
+  ],
+  "info": "Un Norvégien, en 1893.",
+  "niveau": 3,
+  "image": "/visuels/q/e-1f631.webp",
+  "photo": "cri"
+ },
+ {
+  "q": "Qui a peint « Guernica » ?",
+  "bonne": "Pablo Picasso",
+  "fausses": [
+   "Salvador Dalí",
+   "Joan Miró",
+   "Francisco de Goya",
+   "Henri Matisse"
+  ],
+  "info": "Contre le bombardement d'une ville basque en 1937.",
+  "niveau": 3,
+  "image": "/visuels/q/e-1f402.webp"
+ },
+ {
+  "q": "Qui a sculpté « Le Penseur » ?",
+  "bonne": "Auguste Rodin",
+  "fausses": [
+   "Michel-Ange",
+   "Camille Claudel",
+   "Antoine Bourdelle",
+   "Auguste Bartholdi"
+  ],
+  "info": "Bartholdi, lui, a fait la statue de la Liberté.",
+  "niveau": 3,
+  "image": "/visuels/q/e-1f914.webp",
+  "photo": "penseur"
+ },
+ {
+  "q": "Quel élément chimique a pour symbole K ?",
+  "bonne": "Le potassium",
+  "fausses": [
+   "Le krypton",
+   "Le calcium",
+   "Le cobalt",
+   "Le fer"
+  ],
+  "info": "Il y en a dans les bananes.",
+  "niveau": 3,
+  "image": "/visuels/q/e-2697.webp"
+ },
+ {
+  "q": "Quel élément chimique a pour symbole Ag ?",
+  "bonne": "L'argent",
+  "fausses": [
+   "L'or",
+   "L'aluminium",
+   "L'argon",
+   "L'arsenic"
+  ],
+  "info": "Du latin argentum.",
+  "niveau": 3,
+  "image": "/visuels/q/e-1f9ea.webp"
+ },
+ {
+  "q": "Quel est le plus long fleuve d'Europe ?",
+  "bonne": "La Volga",
+  "fausses": [
+   "Le Danube",
+   "Le Rhin",
+   "La Loire",
+   "Le Dniepr"
+  ],
+  "info": "Plus de 3 500 kilomètres, en Russie.",
+  "niveau": 3,
+  "image": "/visuels/q/e-1f3de.webp"
+ },
+ {
+  "q": "Dans quel pays se trouve la ville de Tombouctou ?",
+  "bonne": "Le Mali",
+  "fausses": [
+   "Le Niger",
+   "Le Tchad",
+   "La Mauritanie",
+   "Le Sénégal"
+  ],
+  "info": "La « cité aux 333 saints ».",
+  "niveau": 3,
+  "image": "/visuels/q/e-1f42a.webp"
+ },
+ {
+  "q": "Quelles montagnes séparent l'Europe de l'Asie ?",
+  "bonne": "L'Oural",
+  "fausses": [
+   "Les Alpes",
+   "L'Himalaya",
+   "Les Carpates",
+   "Les Balkans"
+  ],
+  "info": "Elles traversent la Russie du nord au sud.",
+  "niveau": 3,
+  "image": "/visuels/q/e-26f0.webp"
+ },
+ {
+  "q": "Quel philosophe grec est condamné à boire la ciguë ?",
+  "bonne": "Socrate",
+  "fausses": [
+   "Platon",
+   "Aristote",
+   "Diogène",
+   "Épicure"
+  ],
+  "info": "Un poison tiré d'une plante.",
+  "niveau": 3,
+  "image": "/visuels/q/e-2620.webp"
+ },
+ {
+  "q": "Qui a écrit « Madame Bovary » ?",
+  "bonne": "Gustave Flaubert",
+  "fausses": [
+   "Émile Zola",
+   "Stendhal",
+   "Honoré de Balzac",
+   "George Sand"
+  ],
+  "info": "Il a eu un procès pour ça.",
+  "niveau": 3,
+  "image": "/visuels/q/e-1f4d6.webp"
+ },
+ {
+  "q": "Qui a écrit « L'Étranger » ?",
+  "bonne": "Albert Camus",
+  "fausses": [
+   "Jean-Paul Sartre",
+   "André Gide",
+   "Boris Vian",
+   "François Mauriac"
+  ],
+  "info": "Prix Nobel de littérature en 1957.",
+  "niveau": 3,
+  "image": "/visuels/q/e-2600.webp"
+ },
+ {
+  "q": "Qui a composé le « Boléro » ?",
+  "bonne": "Maurice Ravel",
+  "fausses": [
+   "Claude Debussy",
+   "Georges Bizet",
+   "Erik Satie",
+   "Camille Saint-Saëns"
+  ],
+  "info": "Le même rythme pendant un quart d'heure.",
+  "niveau": 3,
+  "image": "/visuels/q/e-1f941.webp"
+ },
+ {
+  "q": "Qui a composé l'opéra « Carmen » ?",
+  "bonne": "Georges Bizet",
+  "fausses": [
+   "Giuseppe Verdi",
+   "Jacques Offenbach",
+   "Charles Gounod",
+   "Gioachino Rossini"
+  ],
+  "info": "L'amour est un oiseau rebelle…",
+  "niveau": 3,
+  "image": "/visuels/q/e-1f339.webp"
+ },
+ {
+  "q": "Quel édit protège les protestants français en 1598 ?",
+  "bonne": "L'édit de Nantes",
+  "fausses": [
+   "L'édit de Milan",
+   "L'édit de Villers-Cotterêts",
+   "Le traité de Troyes",
+   "La Charte"
+  ],
+  "info": "Signé par Henri IV, annulé par Louis XIV.",
+  "niveau": 3,
+  "image": "/visuels/q/e-1f4dc.webp"
+ },
+ {
+  "q": "Qui succède au général de Gaulle en 1969 ?",
+  "bonne": "Georges Pompidou",
+  "fausses": [
+   "Valéry Giscard d'Estaing",
+   "François Mitterrand",
+   "Jacques Chirac",
+   "René Coty"
+  ],
+  "info": "Le centre de Paris porte son nom.",
+  "niveau": 3,
+  "image": "/visuels/q/o-fanion-fr.webp"
+ },
+ {
+  "q": "En quelle année est proclamée la Première République ?",
+  "bonne": "1792",
+  "fausses": [
+   "1789",
+   "1799",
+   "1804",
+   "1848"
+  ],
+  "info": "Trois ans après la prise de la Bastille.",
+  "niveau": 3,
+  "image": "/visuels/q/e-1f4dc.webp"
+ },
+ {
+  "q": "Qui a inventé la dynamite ?",
+  "bonne": "Alfred Nobel",
+  "fausses": [
+   "Thomas Edison",
+   "Louis Pasteur",
+   "Isaac Newton",
+   "Nikola Tesla"
+  ],
+  "info": "Et il a créé les prix Nobel.",
+  "niveau": 3,
+  "image": "/visuels/q/e-1f9e8.webp"
+ },
+ {
+  "q": "Qui dépose le brevet du téléphone en 1876 ?",
+  "bonne": "Alexander Graham Bell",
+  "fausses": [
+   "Samuel Morse",
+   "Thomas Edison",
+   "Guglielmo Marconi",
+   "Nikola Tesla"
+  ],
+  "info": "Le même jour qu'un concurrent, à quelques heures près.",
+  "niveau": 3,
+  "image": "/visuels/q/e-260e.webp"
+ },
+ {
+  "q": "Quel organe fabrique la bile ?",
+  "bonne": "Le foie",
+  "fausses": [
+   "L'estomac",
+   "La rate",
+   "Le pancréas",
+   "Les reins"
+  ],
+  "info": "La vésicule ne fait que la garder au chaud.",
+  "niveau": 3,
+  "image": "/visuels/q/e-1fa7a.webp"
+ },
+ {
+  "q": "Qu'étudie un entomologiste ?",
+  "bonne": "Les insectes",
+  "fausses": [
+   "Les mots",
+   "Les champignons",
+   "Les oiseaux",
+   "Les os"
+  ],
+  "info": "Les oiseaux, c'est l'ornithologue.",
+  "niveau": 3,
+  "image": "/visuels/q/e-1f50e.webp"
+ },
+ {
+  "q": "Quel nombre s'écrit CD en chiffres romains ?",
+  "bonne": "400",
+  "fausses": [
+   "600",
+   "150",
+   "900",
+   "40"
+  ],
+  "info": "Cinq cents moins cent.",
+  "niveau": 3,
+  "image": "/visuels/q/e-1f3db.webp",
+  "photo": "colisee"
+ },
+ {
+  "q": "Quel est le plus haut sommet d'Afrique ?",
+  "bonne": "Le Kilimandjaro",
+  "fausses": [
+   "Le mont Kenya",
+   "Le Toubkal",
+   "Le mont Cameroun",
+   "Le Hoggar"
+  ],
+  "info": "Il y a encore un peu de glace tout en haut.",
+  "niveau": 3,
+  "image": "/visuels/q/e-1f30d.webp"
+ },
+ {
+  "q": "Quel pays compte le plus d'îles au monde ?",
+  "bonne": "La Suède",
+  "fausses": [
+   "Les Philippines",
+   "L'Indonésie",
+   "La Grèce",
+   "Le Japon"
+  ],
+  "info": "Plus de 200 000, presque toutes désertes.",
+  "niveau": 3,
+  "image": "/visuels/q/e-1f3dd.webp"
+ },
+ {
+  "q": "De quelle plante vient la vanille ?",
+  "bonne": "D'une orchidée",
+  "fausses": [
+   "D'un cactus",
+   "D'un palmier",
+   "D'une rose",
+   "D'un bambou"
+  ],
+  "info": "Il faut féconder chaque fleur à la main.",
+  "niveau": 3,
+  "image": "/visuels/q/e-1f366.webp"
+ },
+ {
+  "q": "De quelle fleur vient le safran ?",
+  "bonne": "Du crocus",
+  "fausses": [
+   "De la tulipe",
+   "Du coquelicot",
+   "Du tournesol",
+   "De la jonquille"
+  ],
+  "info": "Il en faut environ 150 pour faire un gramme.",
+  "niveau": 3,
+  "image": "/visuels/q/e-1f958.webp"
+ },
+ {
+  "q": "Qui a inventé Arsène Lupin ?",
+  "bonne": "Maurice Leblanc",
+  "fausses": [
+   "Gaston Leroux",
+   "Georges Simenon",
+   "Alexandre Dumas",
+   "Arthur Conan Doyle"
+  ],
+  "info": "Le gentleman-cambrioleur est né en 1905.",
+  "niveau": 3,
+  "image": "/visuels/q/e-1f3a9.webp"
+ },
+ {
+  "q": "Quel écrivain a inventé le commissaire Maigret ?",
+  "bonne": "Georges Simenon",
+  "fausses": [
+   "Maurice Leblanc",
+   "Frédéric Dard",
+   "Boileau-Narcejac",
+   "Léo Malet"
+  ],
+  "info": "Un Belge, auteur de près de 200 romans.",
+  "niveau": 3,
+  "image": "/visuels/q/e-1f50d.webp"
+ },
+ {
+  "q": "Quelle monnaie utilise-t-on en Pologne ?",
+  "bonne": "Le zloty",
+  "fausses": [
+   "L'euro",
+   "La couronne",
+   "Le forint",
+   "Le leu"
+  ],
+  "info": "Le forint, c'est en Hongrie.",
+  "niveau": 3,
+  "image": "/visuels/q/o-fanion-pl.webp"
+ },
+ {
+  "q": "Comment s'appelle l'étui à flèches d'un archer ?",
+  "bonne": "Un carquois",
+  "fausses": [
+   "Un fourreau",
+   "Un étrier",
+   "Un baudrier",
+   "Un heaume"
+  ],
+  "info": "Le fourreau, c'est pour l'épée.",
+  "niveau": 3,
+  "image": "/visuels/q/e-1f3f9.webp"
+ },
+ {
+  "q": "Combien de cordes a un violon ?",
+  "bonne": "Quatre",
+  "fausses": [
+   "Trois",
+   "Cinq",
+   "Six",
+   "Huit"
+  ],
+  "info": "Sol, ré, la, mi.",
+  "niveau": 3,
+  "image": "/visuels/q/e-1f3bb.webp"
+ },
+ {
+  "q": "Combien de côtes avons-nous, en tout ?",
+  "bonne": "24",
+  "fausses": [
+   "12",
+   "20",
+   "22",
+   "32"
+  ],
+  "info": "Douze paires.",
+  "niveau": 3,
+  "image": "/visuels/q/e-1f9b4.webp"
+ },
+ {
+  "q": "Quelle bataille arrête les Allemands en septembre 1914 ?",
+  "bonne": "La bataille de la Marne",
+  "fausses": [
+   "La bataille de Verdun",
+   "La bataille de la Somme",
+   "La bataille d'Austerlitz",
+   "La bataille de Valmy"
+  ],
+  "info": "Des taxis parisiens y ont amené des soldats.",
+  "niveau": 3,
+  "image": "/visuels/q/e-1f695.webp"
+ },
+ {
+  "q": "Quel écrivain a refusé le prix Nobel en 1964 ?",
+  "bonne": "Jean-Paul Sartre",
+  "fausses": [
+   "Albert Camus",
+   "Boris Vian",
+   "Marcel Pagnol",
+   "Romain Gary"
+  ],
+  "info": "Il refusait toutes les récompenses officielles.",
+  "niveau": 3,
+  "image": "/visuels/q/e-1f3c5.webp"
+ },
+ {
+  "q": "Quel roi a dit « Paris vaut bien une messe », paraît-il ?",
+  "bonne": "Henri IV",
+  "fausses": [
+   "Louis XIV",
+   "François Ier",
+   "Louis XIII",
+   "Charles IX"
+  ],
+  "info": "Il s'est fait catholique pour devenir roi.",
+  "niveau": 3,
+  "image": "/visuels/q/e-26ea.webp"
+ },
+ {
+  "q": "Quelle ville était la capitale du Japon avant Tokyo ?",
+  "bonne": "Kyoto",
+  "fausses": [
+   "Osaka",
+   "Nagasaki",
+   "Hiroshima",
+   "Nara"
+  ],
+  "info": "Jusqu'en 1868.",
+  "niveau": 3,
+  "image": "/visuels/q/o-fanion-jp.webp"
+ },
+ {
+  "q": "Quel pays traverse-t-on pour aller d'Espagne au Portugal ?",
+  "bonne": "Aucun, ils se touchent",
+  "fausses": [
+   "La France",
+   "Andorre",
+   "Gibraltar",
+   "Le Maroc"
+  ],
+  "info": "Plus de 1 200 kilomètres de frontière commune.",
+  "niveau": 3,
+  "image": "/visuels/q/o-fanion-pt.webp"
+ },
+ {
+  "q": "Comment s'appelle le petit du cerf ?",
+  "bonne": "Le faon",
+  "fausses": [
+   "Le chevreau",
+   "Le marcassin",
+   "L'agneau",
+   "Le poulain"
+  ],
+  "info": "Ça s'écrit avec un O, mais on ne l'entend pas.",
+  "niveau": 3,
+  "image": "/visuels/q/e-1f98c.webp",
+  "photo": "cerf"
+ },
+ {
+  "q": "Comment s'appelle la femelle du lièvre ?",
+  "bonne": "La hase",
+  "fausses": [
+   "La lapine",
+   "La laie",
+   "La hure",
+   "La daine"
+  ],
+  "info": "Elle court aussi vite que lui.",
+  "niveau": 3,
+  "image": "/visuels/q/e-1f407.webp",
+  "photo": "lapin"
+ },
+ {
+  "q": "Quel scientifique est représenté en tirant la langue ?",
+  "bonne": "Albert Einstein",
+  "fausses": [
+   "Isaac Newton",
+   "Louis Pasteur",
+   "Stephen Hawking",
+   "Charles Darwin"
+  ],
+  "info": "La photo date de son 72e anniversaire.",
+  "niveau": 3,
+  "image": "/visuels/q/e-1f61b.webp"
+ },
+ {
+  "q": "Qui a écrit « De l'origine des espèces » ?",
+  "bonne": "Charles Darwin",
+  "fausses": [
+   "Jean-Baptiste Lamarck",
+   "Louis Pasteur",
+   "Galilée",
+   "Buffon"
+  ],
+  "info": "En 1859.",
+  "niveau": 3,
+  "image": "/visuels/q/e-1f422.webp"
+ },
+ {
+  "q": "Quel fut le premier pays à donner le droit de vote aux femmes ?",
+  "bonne": "La Nouvelle-Zélande",
+  "fausses": [
+   "La Finlande",
+   "Le Royaume-Uni",
+   "Les États-Unis",
+   "La Suède"
+  ],
+  "info": "En 1893.",
+  "niveau": 3,
+  "image": "/visuels/q/e-1f5f3.webp"
+ },
+ {
+  "q": "Quel instrument mesure la pression de l'air ?",
+  "bonne": "Le baromètre",
+  "fausses": [
+   "Le thermomètre",
+   "L'anémomètre",
+   "Le voltmètre",
+   "Le sextant"
+  ],
+  "info": "L'anémomètre, lui, mesure le vent.",
+  "niveau": 3,
+  "image": "/visuels/q/e-1f32c.webp"
+ }
+]

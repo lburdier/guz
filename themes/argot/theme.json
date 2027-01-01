@@ -1,39 +1,896 @@
 {
-  "nom": "Tu parles le jeune ?",
-  "emoji": "🗣️",
-  "couleur": "#FF7AC6",
-  "ordre": 20,
-  "description": "Wesh, seum, crari… Que veulent dire les mots de la nouvelle génération ?",
-  "questions": [
-    {"q": "Que veut dire « wesh » ?", "variantes": ["On te lance « wesh ! ». Ça veut dire…"], "bonne": "Salut, ou « eh ! » pour interpeller", "fausses": ["Un gâteau au miel", "« Jamais de la vie »", "Une marque de baskets", "« Dépêche-toi »", "« J'ai sommeil »", "« À demain »"], "info": "Ça vient de l'arabe algérien « wesh rak ? » : comment ça va ?", "image": "/visuels/q/argot-01.webp"},
-    {"q": "Quand on lâche « starfoullah », on veut dire…", "variantes": ["« Starfoullah », ça exprime…"], "bonne": "« Que Dieu me pardonne » : je suis choqué", "fausses": ["« Bon appétit »", "« Trop stylé »", "« À tes souhaits »", "« On se capte plus tard »", "« J'ai gagné »", "« Merci chef »"], "info": "De l'arabe « astaghfirullah ».", "image": "/visuels/q/argot-02.webp"},
-    {"q": "« Avoir le seum », c'est…", "variantes": ["Il a le seum. Il est donc…"], "bonne": "Être dégoûté, avoir la rage", "fausses": ["Avoir très faim", "Être amoureux", "Avoir de la chance", "Être en avance", "Avoir un rhume", "Être super riche"], "info": "« Sèmm » veut dire venin en arabe.", "image": "/visuels/q/argot-03.webp"},
-    {"q": "« Miskine », ça se dit de quelqu'un…", "variantes": ["« Oh le miskine… » On parle de quelqu'un…"], "bonne": "Qui fait de la peine, le pauvre", "fausses": ["Qui est radin", "Qui ment tout le temps", "Qui a trop de chance", "Qui parle trop fort", "Qui danse bien", "Qui arrive en retard"], "image": "/visuels/q/argot-04.webp"},
-    {"q": "« Faire crari », c'est…", "variantes": ["Il fait crari il a bossé. Ça veut dire qu'il…"], "bonne": "Faire genre, faire semblant", "fausses": ["Courir très vite", "Faire la tête", "Faire la fête", "Dormir en cours", "Payer pour tout le monde", "Rouler en trottinette"], "image": "/visuels/q/argot-05.webp"},
-    {"q": "« C'est carré » veut dire…", "variantes": ["Ton pote répond « carré ». Traduction ?"], "bonne": "C'est réglé, c'est parfait", "fausses": ["C'est compliqué", "C'est ennuyeux", "C'est interdit", "C'est trop cher", "C'est annulé", "C'est trop petit"], "image": "/visuels/q/argot-06.webp"},
-    {"q": "« Askip », c'est l'abréviation de…", "variantes": ["Que veut dire « askip » ?"], "bonne": "À ce qu'il paraît", "fausses": ["À ce soir, kiffe", "Avec ses potes", "Aussi vite que possible", "Assez kiffé pour aujourd'hui", "Attends, je skippe", "Au cas où il pleut"], "image": "/visuels/q/argot-07.webp"},
-    {"q": "On te dit « cheh ! ». Traduction ?", "variantes": ["Tu tombes et ton pote crie « cheh ! ». Il veut dire…"], "bonne": "Bien fait pour toi !", "fausses": ["Santé !", "Dépêche-toi !", "Merci beaucoup !", "Fais attention !", "Bravo !", "Je t'aide !"], "image": "/visuels/q/argot-08.webp"},
-    {"q": "« Téma » veut dire…", "variantes": ["« Téma la taille du sandwich ! » Téma, c'est…"], "bonne": "Regarde !", "fausses": ["Tais-toi !", "Attends-moi !", "T'es malade !", "Touche pas !", "Tourne à gauche !", "Tiens-moi ça !"], "info": "C'est le verlan de « mate ».", "image": "/visuels/q/argot-09.webp"},
-    {"q": "« Être en PLS », c'est…", "variantes": ["Lundi matin, tu es en PLS. Autrement dit, c'est…"], "bonne": "Être au bout du rouleau", "fausses": ["Être en pleine forme", "Être en retard", "Être en vacances", "Être premier de la classe", "Être en colère", "Être bien habillé"], "info": "PLS : position latérale de sécurité.", "image": "/visuels/q/argot-10.webp"},
-    {"q": "Le « daron », c'est…", "variantes": ["« Mon daron va me tuer. » De qui parle-t-on ?"], "bonne": "Le père", "fausses": ["Le patron", "Le voisin", "Le prof principal", "Le grand frère", "Le facteur", "Le chien"], "image": "/visuels/q/argot-11.webp"},
-    {"q": "« Wallah » sert à dire…", "variantes": ["Il ajoute « wallah » à la fin de sa phrase pour dire…"], "bonne": "Je te le jure", "fausses": ["Au revoir", "On y va", "Quel dommage", "C'est mon tour", "J'ai oublié", "Tant pis"], "info": "De l'arabe : « par Dieu ».", "image": "/visuels/q/argot-12.webp"},
-    {"q": "« C'est la hess », c'est…", "variantes": ["Fin du mois : « c'est la hess ». Traduction ?"], "bonne": "C'est la galère", "fausses": ["C'est la fête", "C'est la honte", "C'est l'heure de la sieste", "C'est la classe", "C'est les soldes", "C'est la récré"], "image": "/visuels/q/argot-13.webp"},
-    {"q": "Un moment « cringe » est un moment…", "variantes": ["Ton oncle danse sur TikTok. C'est « cringe », donc c'est…"], "bonne": "Gênant, qui met mal à l'aise", "fausses": ["Délicieux", "Très rapide", "Reposant", "Émouvant", "Historique", "Bien rangé"], "image": "/visuels/q/argot-14.webp"},
-    {"q": "« Ghoster » quelqu'un, c'est…", "variantes": ["Elle m'a ghosté. Elle a donc décidé de…"], "bonne": "Ne plus lui répondre du jour au lendemain", "fausses": ["Lui faire peur la nuit", "Le suivre partout", "Lui piquer son goûter", "Lui prêter de l'argent", "Lui faire une surprise", "Le prendre en photo"], "image": "/visuels/q/argot-15.webp"},
-    {"q": "Un « banger », c'est…", "variantes": ["Ce morceau est un banger. Autrement dit, c'est…"], "bonne": "Un morceau qui déchire", "fausses": ["Un gros mensonge", "Une chute de trottinette", "Un prof sévère", "Une saucisse ratée", "Un bruit de moteur", "Un slow pour dormir"], "image": "/visuels/q/argot-16.webp"},
-    {"q": "« Avoir la réf », c'est…", "variantes": ["« T'as pas la réf ? » On te demande si tu as…"], "bonne": "Comprendre l'allusion", "fausses": ["Avoir une réduction", "Avoir le permis", "Avoir de la fièvre", "Avoir le numéro de la prof", "Avoir la télécommande", "Avoir la clé du local"], "image": "/visuels/q/argot-17.webp"},
-    {"q": "« JPP » veut dire…", "variantes": ["Ton pote écrit « jpp ». Ça veut dire…"], "bonne": "J'en peux plus", "fausses": ["Je pars promener", "Jamais pas prêt", "Je paye pas", "Joli petit pull", "Jeudi piscine peut-être", "Je prends des pâtes"], "image": "/visuels/q/argot-18.webp"},
-    {"q": "« Avoir le rizz », c'est…", "variantes": ["On dit qu'il a « le rizz ». Il a donc…"], "bonne": "Avoir du charme pour séduire", "fausses": ["Avoir faim de riz", "Avoir les cheveux frisés", "Avoir le fou rire", "Avoir peur du noir", "Avoir une bonne note", "Avoir un permis moto"], "info": "« Rizz » a été élu mot de l'année 2023 par le dictionnaire d'Oxford.", "image": "/visuels/q/argot-19.webp"},
-    {"q": "Le « GOAT », c'est…", "variantes": ["On appelle un sportif « le GOAT ». C'est…"], "bonne": "Le meilleur de tous les temps", "fausses": ["Un gros mangeur", "Quelqu'un de têtu", "Un gardien de but", "Un remplaçant", "Un débutant", "Un arbitre"], "info": "Greatest Of All Time. Et oui, « goat » veut aussi dire chèvre.", "image": "/visuels/q/argot-20.webp"},
-    {"q": "À Marseille, « tarpin » veut dire…", "variantes": ["« C'est tarpin bon ! » À Marseille, tarpin signifie…"], "bonne": "Très, beaucoup", "fausses": ["Un petit peu", "Trop salé", "Jamais", "Peut-être", "Demain", "Un peu froid"], "image": "/visuels/q/argot-21.webp"},
-    {"q": "Toujours à Marseille : « y'a dégun », ça veut dire…", "variantes": ["« Dégun » en marseillais, c'est…"], "bonne": "Il n'y a personne", "fausses": ["Il fait trop chaud", "C'est la police", "Il y a du monde", "La pizza est prête", "Le bus arrive", "C'est gratuit"], "image": "/visuels/q/argot-22.webp"},
-    {"q": "« En scred », ça veut dire…", "variantes": ["Il est parti en scred. Il est parti…"], "bonne": "Discrètement, en cachette", "fausses": ["En courant", "En voiture", "En pleurant", "En groupe", "En chantant", "En pyjama"], "info": "C'est le verlan de « discret », raccourci.", "image": "/visuels/q/argot-23.webp"},
-    {"q": "Un « boloss », c'est…", "variantes": ["Traiter quelqu'un de « boloss », c'est dire qu'il est…"], "bonne": "Quelqu'un de ringard, qui se fait avoir", "fausses": ["Un champion de boxe", "Un chef d'entreprise", "Un bon cuisinier", "Un musicien", "Un garde du corps", "Un touriste perdu"], "image": "/visuels/q/argot-24.webp"},
-    {"q": "La « moula », c'est…", "variantes": ["Il a la moula. Il a donc…"], "bonne": "De l'argent", "fausses": ["Un gros rhume", "Un vélo", "Un tatouage", "Des moules-frites", "Une bonne excuse", "Un plan B"], "image": "/visuels/q/argot-25.webp"},
-    {"q": "Ton « crush », c'est…", "variantes": ["« J'ai un crush. » Qu'est-ce que ça veut dire ?"], "bonne": "La personne qui te plaît", "fausses": ["Ton pire ennemi", "Un accident de vélo", "Ton jeu préféré", "Un soda à l'orange", "Ton mot de passe", "Ton petit frère"], "image": "/visuels/q/argot-26.webp"},
-    {"q": "« Flex », c'est…", "variantes": ["Il flexe avec sa montre. Autrement dit, il…"], "bonne": "Frimer", "fausses": ["S'étirer", "Dormir", "Réviser", "S'excuser", "Se cacher", "Prendre la fuite"], "image": "/visuels/q/argot-27.webp"},
-    {"q": "« Ça passe crème » veut dire…", "variantes": ["Ton plan « passe crème ». Donc…"], "bonne": "Ça se passe sans problème", "fausses": ["C'est trop sucré", "C'est trop cher", "Ça bouchonne", "C'est refusé", "Ça colle aux dents", "C'est réchauffé"], "image": "/visuels/q/argot-28.webp"},
-    {"q": "« Avoir le démon », c'est…", "variantes": ["Il a perdu à la dernière seconde. Il a « le démon », il est…"], "bonne": "Être très énervé, frustré", "fausses": ["Être déguisé", "Avoir de la fièvre", "Être invisible", "Avoir envie de danser", "Avoir froid", "Être très poli"], "image": "/visuels/q/argot-29.webp"},
-    {"q": "Quelqu'un de « zehef » est…", "variantes": ["« Me rends pas zehef ! » Zehef, ça veut dire…"], "bonne": "Énervé", "fausses": ["Fatigué", "Amoureux", "Affamé", "Millionnaire", "Ponctuel", "Bronzé"], "image": "/visuels/q/argot-30.webp"}
-  ]
+ "nom": "Tu parles le jeune ?",
+ "emoji": "🗣️",
+ "couleur": "#FF7AC6",
+ "ordre": 20,
+ "description": "Wesh, seum, crari… Que veulent dire les mots de la nouvelle génération ?",
+ "questions": [
+  {
+   "q": "Que veut dire « wesh » ?",
+   "variantes": [
+    "On te lance « wesh ! ». Ça veut dire…"
+   ],
+   "bonne": "Salut, ou « eh ! » pour interpeller",
+   "fausses": [
+    "Un gâteau au miel",
+    "« Jamais de la vie »",
+    "Une marque de baskets",
+    "« Dépêche-toi »",
+    "« J'ai sommeil »",
+    "« À demain »"
+   ],
+   "info": "Ça vient de l'arabe algérien « wesh rak ? » : comment ça va ?",
+   "image": "/visuels/q/argot-01.webp"
+  },
+  {
+   "q": "Quand on lâche « starfoullah », on veut dire…",
+   "variantes": [
+    "« Starfoullah », ça exprime…"
+   ],
+   "bonne": "« Que Dieu me pardonne » : je suis choqué",
+   "fausses": [
+    "« Bon appétit »",
+    "« Trop stylé »",
+    "« À tes souhaits »",
+    "« On se capte plus tard »",
+    "« J'ai gagné »",
+    "« Merci chef »"
+   ],
+   "info": "De l'arabe « astaghfirullah ».",
+   "image": "/visuels/q/argot-02.webp"
+  },
+  {
+   "q": "« Avoir le seum », c'est…",
+   "variantes": [
+    "Il a le seum. Il est donc…"
+   ],
+   "bonne": "Être dégoûté, avoir la rage",
+   "fausses": [
+    "Avoir très faim",
+    "Être amoureux",
+    "Avoir de la chance",
+    "Être en avance",
+    "Avoir un rhume",
+    "Être super riche"
+   ],
+   "info": "« Sèmm » veut dire venin en arabe.",
+   "image": "/visuels/q/argot-03.webp"
+  },
+  {
+   "q": "« Miskine », ça se dit de quelqu'un…",
+   "variantes": [
+    "« Oh le miskine… » On parle de quelqu'un…"
+   ],
+   "bonne": "Qui fait de la peine, le pauvre",
+   "fausses": [
+    "Qui est radin",
+    "Qui ment tout le temps",
+    "Qui a trop de chance",
+    "Qui parle trop fort",
+    "Qui danse bien",
+    "Qui arrive en retard"
+   ],
+   "image": "/visuels/q/argot-04.webp"
+  },
+  {
+   "q": "« Faire crari », c'est…",
+   "variantes": [
+    "Il fait crari il a bossé. Ça veut dire qu'il…"
+   ],
+   "bonne": "Faire genre, faire semblant",
+   "fausses": [
+    "Courir très vite",
+    "Faire la tête",
+    "Faire la fête",
+    "Dormir en cours",
+    "Payer pour tout le monde",
+    "Rouler en trottinette"
+   ],
+   "image": "/visuels/q/argot-05.webp"
+  },
+  {
+   "q": "« C'est carré » veut dire…",
+   "variantes": [
+    "Ton pote répond « carré ». Traduction ?"
+   ],
+   "bonne": "C'est réglé, c'est parfait",
+   "fausses": [
+    "C'est compliqué",
+    "C'est ennuyeux",
+    "C'est interdit",
+    "C'est trop cher",
+    "C'est annulé",
+    "C'est trop petit"
+   ],
+   "image": "/visuels/q/argot-06.webp"
+  },
+  {
+   "q": "« Askip », c'est l'abréviation de…",
+   "variantes": [
+    "Que veut dire « askip » ?"
+   ],
+   "bonne": "À ce qu'il paraît",
+   "fausses": [
+    "À ce soir, kiffe",
+    "Avec ses potes",
+    "Aussi vite que possible",
+    "Assez kiffé pour aujourd'hui",
+    "Attends, je skippe",
+    "Au cas où il pleut"
+   ],
+   "image": "/visuels/q/argot-07.webp"
+  },
+  {
+   "q": "On te dit « cheh ! ». Traduction ?",
+   "variantes": [
+    "Tu tombes et ton pote crie « cheh ! ». Il veut dire…"
+   ],
+   "bonne": "Bien fait pour toi !",
+   "fausses": [
+    "Santé !",
+    "Dépêche-toi !",
+    "Merci beaucoup !",
+    "Fais attention !",
+    "Bravo !",
+    "Je t'aide !"
+   ],
+   "image": "/visuels/q/argot-08.webp"
+  },
+  {
+   "q": "« Téma » veut dire…",
+   "variantes": [
+    "« Téma la taille du sandwich ! » Téma, c'est…"
+   ],
+   "bonne": "Regarde !",
+   "fausses": [
+    "Tais-toi !",
+    "Attends-moi !",
+    "T'es malade !",
+    "Touche pas !",
+    "Tourne à gauche !",
+    "Tiens-moi ça !"
+   ],
+   "info": "C'est le verlan de « mate ».",
+   "image": "/visuels/q/argot-09.webp"
+  },
+  {
+   "q": "« Être en PLS », c'est…",
+   "variantes": [
+    "Lundi matin, tu es en PLS. Autrement dit, c'est…"
+   ],
+   "bonne": "Être au bout du rouleau",
+   "fausses": [
+    "Être en pleine forme",
+    "Être en retard",
+    "Être en vacances",
+    "Être premier de la classe",
+    "Être en colère",
+    "Être bien habillé"
+   ],
+   "info": "PLS : position latérale de sécurité.",
+   "image": "/visuels/q/argot-10.webp"
+  },
+  {
+   "q": "Le « daron », c'est…",
+   "variantes": [
+    "« Mon daron va me tuer. » De qui parle-t-on ?"
+   ],
+   "bonne": "Le père",
+   "fausses": [
+    "Le patron",
+    "Le voisin",
+    "Le prof principal",
+    "Le grand frère",
+    "Le facteur",
+    "Le chien"
+   ],
+   "image": "/visuels/q/argot-11.webp"
+  },
+  {
+   "q": "« Wallah » sert à dire…",
+   "variantes": [
+    "Il ajoute « wallah » à la fin de sa phrase pour dire…"
+   ],
+   "bonne": "Je te le jure",
+   "fausses": [
+    "Au revoir",
+    "On y va",
+    "Quel dommage",
+    "C'est mon tour",
+    "J'ai oublié",
+    "Tant pis"
+   ],
+   "info": "De l'arabe : « par Dieu ».",
+   "image": "/visuels/q/argot-12.webp"
+  },
+  {
+   "q": "« C'est la hess », c'est…",
+   "variantes": [
+    "Fin du mois : « c'est la hess ». Traduction ?"
+   ],
+   "bonne": "C'est la galère",
+   "fausses": [
+    "C'est la fête",
+    "C'est la honte",
+    "C'est l'heure de la sieste",
+    "C'est la classe",
+    "C'est les soldes",
+    "C'est la récré"
+   ],
+   "image": "/visuels/q/argot-13.webp"
+  },
+  {
+   "q": "Un moment « cringe » est un moment…",
+   "variantes": [
+    "Ton oncle danse sur TikTok. C'est « cringe », donc c'est…"
+   ],
+   "bonne": "Gênant, qui met mal à l'aise",
+   "fausses": [
+    "Délicieux",
+    "Très rapide",
+    "Reposant",
+    "Émouvant",
+    "Historique",
+    "Bien rangé"
+   ],
+   "image": "/visuels/q/argot-14.webp"
+  },
+  {
+   "q": "« Ghoster » quelqu'un, c'est…",
+   "variantes": [
+    "Elle m'a ghosté. Elle a donc décidé de…"
+   ],
+   "bonne": "Ne plus lui répondre du jour au lendemain",
+   "fausses": [
+    "Lui faire peur la nuit",
+    "Le suivre partout",
+    "Lui piquer son goûter",
+    "Lui prêter de l'argent",
+    "Lui faire une surprise",
+    "Le prendre en photo"
+   ],
+   "image": "/visuels/q/argot-15.webp"
+  },
+  {
+   "q": "Un « banger », c'est…",
+   "variantes": [
+    "Ce morceau est un banger. Autrement dit, c'est…"
+   ],
+   "bonne": "Un morceau qui déchire",
+   "fausses": [
+    "Un gros mensonge",
+    "Une chute de trottinette",
+    "Un prof sévère",
+    "Une saucisse ratée",
+    "Un bruit de moteur",
+    "Un slow pour dormir"
+   ],
+   "image": "/visuels/q/argot-16.webp"
+  },
+  {
+   "q": "« Avoir la réf », c'est…",
+   "variantes": [
+    "« T'as pas la réf ? » On te demande si tu as…"
+   ],
+   "bonne": "Comprendre l'allusion",
+   "fausses": [
+    "Avoir une réduction",
+    "Avoir le permis",
+    "Avoir de la fièvre",
+    "Avoir le numéro de la prof",
+    "Avoir la télécommande",
+    "Avoir la clé du local"
+   ],
+   "image": "/visuels/q/argot-17.webp"
+  },
+  {
+   "q": "« JPP » veut dire…",
+   "variantes": [
+    "Ton pote écrit « jpp ». Ça veut dire…"
+   ],
+   "bonne": "J'en peux plus",
+   "fausses": [
+    "Je pars promener",
+    "Jamais pas prêt",
+    "Je paye pas",
+    "Joli petit pull",
+    "Jeudi piscine peut-être",
+    "Je prends des pâtes"
+   ],
+   "image": "/visuels/q/argot-18.webp"
+  },
+  {
+   "q": "« Avoir le rizz », c'est…",
+   "variantes": [
+    "On dit qu'il a « le rizz ». Il a donc…"
+   ],
+   "bonne": "Avoir du charme pour séduire",
+   "fausses": [
+    "Avoir faim de riz",
+    "Avoir les cheveux frisés",
+    "Avoir le fou rire",
+    "Avoir peur du noir",
+    "Avoir une bonne note",
+    "Avoir un permis moto"
+   ],
+   "info": "« Rizz » a été élu mot de l'année 2023 par le dictionnaire d'Oxford.",
+   "image": "/visuels/q/argot-19.webp"
+  },
+  {
+   "q": "Le « GOAT », c'est…",
+   "variantes": [
+    "On appelle un sportif « le GOAT ». C'est…"
+   ],
+   "bonne": "Le meilleur de tous les temps",
+   "fausses": [
+    "Un gros mangeur",
+    "Quelqu'un de têtu",
+    "Un gardien de but",
+    "Un remplaçant",
+    "Un débutant",
+    "Un arbitre"
+   ],
+   "info": "Greatest Of All Time. Et oui, « goat » veut aussi dire chèvre.",
+   "image": "/visuels/q/argot-20.webp"
+  },
+  {
+   "q": "À Marseille, « tarpin » veut dire…",
+   "variantes": [
+    "« C'est tarpin bon ! » À Marseille, tarpin signifie…"
+   ],
+   "bonne": "Très, beaucoup",
+   "fausses": [
+    "Un petit peu",
+    "Trop salé",
+    "Jamais",
+    "Peut-être",
+    "Demain",
+    "Un peu froid"
+   ],
+   "image": "/visuels/q/argot-21.webp"
+  },
+  {
+   "q": "Toujours à Marseille : « y'a dégun », ça veut dire…",
+   "variantes": [
+    "« Dégun » en marseillais, c'est…"
+   ],
+   "bonne": "Il n'y a personne",
+   "fausses": [
+    "Il fait trop chaud",
+    "C'est la police",
+    "Il y a du monde",
+    "La pizza est prête",
+    "Le bus arrive",
+    "C'est gratuit"
+   ],
+   "image": "/visuels/q/argot-22.webp"
+  },
+  {
+   "q": "« En scred », ça veut dire…",
+   "variantes": [
+    "Il est parti en scred. Il est parti…"
+   ],
+   "bonne": "Discrètement, en cachette",
+   "fausses": [
+    "En courant",
+    "En voiture",
+    "En pleurant",
+    "En groupe",
+    "En chantant",
+    "En pyjama"
+   ],
+   "info": "C'est le verlan de « discret », raccourci.",
+   "image": "/visuels/q/argot-23.webp"
+  },
+  {
+   "q": "Un « boloss », c'est…",
+   "variantes": [
+    "Traiter quelqu'un de « boloss », c'est dire qu'il est…"
+   ],
+   "bonne": "Quelqu'un de ringard, qui se fait avoir",
+   "fausses": [
+    "Un champion de boxe",
+    "Un chef d'entreprise",
+    "Un bon cuisinier",
+    "Un musicien",
+    "Un garde du corps",
+    "Un touriste perdu"
+   ],
+   "image": "/visuels/q/argot-24.webp"
+  },
+  {
+   "q": "La « moula », c'est…",
+   "variantes": [
+    "Il a la moula. Il a donc…"
+   ],
+   "bonne": "De l'argent",
+   "fausses": [
+    "Un gros rhume",
+    "Un vélo",
+    "Un tatouage",
+    "Des moules-frites",
+    "Une bonne excuse",
+    "Un plan B"
+   ],
+   "image": "/visuels/q/argot-25.webp"
+  },
+  {
+   "q": "Ton « crush », c'est…",
+   "variantes": [
+    "« J'ai un crush. » Qu'est-ce que ça veut dire ?"
+   ],
+   "bonne": "La personne qui te plaît",
+   "fausses": [
+    "Ton pire ennemi",
+    "Un accident de vélo",
+    "Ton jeu préféré",
+    "Un soda à l'orange",
+    "Ton mot de passe",
+    "Ton petit frère"
+   ],
+   "image": "/visuels/q/argot-26.webp"
+  },
+  {
+   "q": "« Flex », c'est…",
+   "variantes": [
+    "Il flexe avec sa montre. Autrement dit, il…"
+   ],
+   "bonne": "Frimer",
+   "fausses": [
+    "S'étirer",
+    "Dormir",
+    "Réviser",
+    "S'excuser",
+    "Se cacher",
+    "Prendre la fuite"
+   ],
+   "image": "/visuels/q/argot-27.webp"
+  },
+  {
+   "q": "« Ça passe crème » veut dire…",
+   "variantes": [
+    "Ton plan « passe crème ». Donc…"
+   ],
+   "bonne": "Ça se passe sans problème",
+   "fausses": [
+    "C'est trop sucré",
+    "C'est trop cher",
+    "Ça bouchonne",
+    "C'est refusé",
+    "Ça colle aux dents",
+    "C'est réchauffé"
+   ],
+   "image": "/visuels/q/argot-28.webp"
+  },
+  {
+   "q": "« Avoir le démon », c'est…",
+   "variantes": [
+    "Il a perdu à la dernière seconde. Il a « le démon », il est…"
+   ],
+   "bonne": "Être très énervé, frustré",
+   "fausses": [
+    "Être déguisé",
+    "Avoir de la fièvre",
+    "Être invisible",
+    "Avoir envie de danser",
+    "Avoir froid",
+    "Être très poli"
+   ],
+   "image": "/visuels/q/argot-29.webp"
+  },
+  {
+   "q": "Quelqu'un de « zehef » est…",
+   "variantes": [
+    "« Me rends pas zehef ! » Zehef, ça veut dire…"
+   ],
+   "bonne": "Énervé",
+   "fausses": [
+    "Fatigué",
+    "Amoureux",
+    "Affamé",
+    "Millionnaire",
+    "Ponctuel",
+    "Bronzé"
+   ],
+   "image": "/visuels/q/argot-30.webp"
+  },
+  {
+   "q": "« Chelou », c'est…",
+   "bonne": "Bizarre",
+   "fausses": [
+    "Beau",
+    "Cher",
+    "Chaud",
+    "Chouette"
+   ],
+   "info": "« Louche » à l'envers.",
+   "image": "/visuels/q/e-1f928.webp"
+  },
+  {
+   "q": "« Relou », ça veut dire…",
+   "bonne": "Pénible",
+   "fausses": [
+    "Rapide",
+    "Rigolo",
+    "Rouge",
+    "Roublard"
+   ],
+   "info": "« Lourd » à l'envers.",
+   "image": "/visuels/q/e-1f644.webp"
+  },
+  {
+   "q": "« C'est ouf ! » veut dire…",
+   "bonne": "C'est fou !",
+   "fausses": [
+    "C'est fini",
+    "C'est faux",
+    "C'est facile",
+    "C'est frais"
+   ],
+   "info": "Encore du verlan.",
+   "image": "/visuels/q/e-1f92f.webp"
+  },
+  {
+   "q": "« Kiffer », c'est…",
+   "bonne": "Adorer",
+   "fausses": [
+    "Détester",
+    "Oublier",
+    "Dormir",
+    "Payer"
+   ],
+   "info": "D'un mot arabe qui parle de bien-être.",
+   "image": "/visuels/q/e-1f60d.webp"
+  },
+  {
+   "q": "« C'est quoi ton blase ? » On te demande…",
+   "bonne": "Ton nom",
+   "fausses": [
+    "Ton âge",
+    "Ton adresse",
+    "Ton métier",
+    "Ton numéro"
+   ],
+   "info": "Ça se disait déjà dans les vieux films.",
+   "image": "/visuels/q/e-1f3f7.webp"
+  },
+  {
+   "q": "« Je vais taffer », c'est…",
+   "bonne": "Je vais travailler",
+   "fausses": [
+    "Je vais dormir",
+    "Je vais danser",
+    "Je vais manger",
+    "Je vais courir"
+   ],
+   "info": "Le taf, c'est le boulot.",
+   "image": "/visuels/q/e-1f4bc.webp"
+  },
+  {
+   "q": "« J'ai la dalle » veut dire…",
+   "bonne": "J'ai faim",
+   "fausses": [
+    "J'ai froid",
+    "J'ai peur",
+    "J'ai soif",
+    "J'ai la flemme"
+   ],
+   "info": "La réplique officielle de minuit.",
+   "image": "/visuels/q/e-1f9f1.webp"
+  },
+  {
+   "q": "« Être dans la dèche », c'est…",
+   "bonne": "Ne plus avoir d'argent",
+   "fausses": [
+    "Être amoureux",
+    "Être en retard",
+    "Être dans la boue",
+    "Être malade"
+   ],
+   "info": "En général, vers le 25 du mois.",
+   "image": "/visuels/q/e-1f573.webp"
+  },
+  {
+   "q": "« Se prendre une carotte », c'est…",
+   "bonne": "Se faire arnaquer",
+   "fausses": [
+    "Manger sainement",
+    "Tomber",
+    "Gagner",
+    "Se faire gronder"
+   ],
+   "info": "Et ça ne rend même pas aimable.",
+   "image": "/visuels/q/e-1f955.webp"
+  },
+  {
+   "q": "« No cap » veut dire…",
+   "bonne": "Sans mentir",
+   "fausses": [
+    "Sans chapeau",
+    "Sans limite",
+    "Sans capitaine",
+    "Sans raison"
+   ],
+   "info": "Cap, en anglais, c'est un bobard.",
+   "image": "/visuels/q/e-1f9e2.webp"
+  },
+  {
+   "q": "Quelqu'un de « sus », il est…",
+   "bonne": "Suspect",
+   "fausses": [
+    "Super",
+    "Sucré",
+    "Supérieur",
+    "Surpris"
+   ],
+   "info": "Merci, Among Us.",
+   "image": "/visuels/q/e-1f440.webp"
+  },
+  {
+   "q": "« Slay ! », c'est pour dire à quelqu'un qu'il…",
+   "bonne": "Assure, qu'il est magnifique",
+   "fausses": [
+    "Est en retard",
+    "Doit partir",
+    "S'est trompé",
+    "Chante faux"
+   ],
+   "info": "Ça vient des podiums et des bals new-yorkais.",
+   "image": "/visuels/q/e-1f485.webp"
+  },
+  {
+   "q": "Un « boomer », c'est…",
+   "bonne": "Quelqu'un de la vieille école",
+   "fausses": [
+    "Un fan de basse",
+    "Un pétard",
+    "Un sportif",
+    "Un gros mangeur"
+   ],
+   "info": "À la base : né pendant le baby-boom.",
+   "image": "/visuels/q/e-1f4a3.webp"
+  },
+  {
+   "q": "« C'est lunaire » veut dire que c'est…",
+   "bonne": "Complètement absurde",
+   "fausses": [
+    "Très beau",
+    "Très loin",
+    "Romantique",
+    "Lent"
+   ],
+   "info": "On croit rêver.",
+   "image": "/visuels/q/e-1f315.webp",
+   "photo": "lune"
+  },
+  {
+   "q": "« Se mettre dans la sauce », c'est…",
+   "bonne": "S'attirer des ennuis",
+   "fausses": [
+    "Cuisiner",
+    "Se baigner",
+    "Se faire beau",
+    "Tomber amoureux"
+   ],
+   "info": "À éviter devant ses parents.",
+   "image": "/visuels/q/e-1f96b.webp"
+  },
+  {
+   "q": "Un « toubib », c'est…",
+   "bonne": "Un médecin",
+   "fausses": [
+    "Un policier",
+    "Un professeur",
+    "Un cuisinier",
+    "Un bébé"
+   ],
+   "info": "Ça vient de l'arabe, par les soldats.",
+   "image": "/visuels/q/e-1f42b.webp"
+  },
+  {
+   "q": "Un « pébroc », c'est…",
+   "bonne": "Un parapluie",
+   "fausses": [
+    "Un sac",
+    "Un pantalon",
+    "Un couteau",
+    "Un vélo"
+   ],
+   "info": "Ou un pépin.",
+   "image": "/visuels/q/e-1f326.webp"
+  },
+  {
+   "q": "Un « clebs », c'est…",
+   "bonne": "Un chien",
+   "fausses": [
+    "Un club",
+    "Un client",
+    "Un vélo",
+    "Un enfant"
+   ],
+   "info": "De l'arabe « kelb ».",
+   "image": "/visuels/q/e-1f4ac.webp"
+  },
+  {
+   "q": "Des « tifs », ce sont…",
+   "bonne": "Des cheveux",
+   "fausses": [
+    "Des chaussures",
+    "Des chaussettes",
+    "Des dents",
+    "Des lunettes"
+   ],
+   "info": "D'où le « tif-tif » chez le coiffeur.",
+   "image": "/visuels/q/e-1f5e8.webp"
+  },
+  {
+   "q": "Les « esgourdes », ce sont…",
+   "bonne": "Les oreilles",
+   "fausses": [
+    "Les yeux",
+    "Les pieds",
+    "Les gourdes",
+    "Les sourcils"
+   ],
+   "info": "Ouvre grand tes esgourdes.",
+   "image": "/visuels/q/e-1f4e3.webp"
+  },
+  {
+   "q": "Le « grisbi », dans les vieux films, c'est…",
+   "bonne": "L'argent",
+   "fausses": [
+    "Un biscuit",
+    "Un pistolet",
+    "Un chat gris",
+    "Le patron"
+   ],
+   "info": "Touche pas au grisbi !",
+   "image": "/visuels/q/e-1f39e.webp"
+  },
+  {
+   "q": "« Se faire la malle », c'est…",
+   "bonne": "S'enfuir",
+   "fausses": [
+    "Faire ses valises",
+    "Se disputer",
+    "Se maquiller",
+    "Partir en vacances"
+   ],
+   "info": "Sans dire au revoir.",
+   "image": "/visuels/q/e-1f9f3.webp"
+  },
+  {
+   "q": "Une « mornifle », c'est…",
+   "bonne": "Une gifle",
+   "fausses": [
+    "Une morue",
+    "Une moustache",
+    "Un gros rhume",
+    "Un pourboire"
+   ],
+   "info": "Le mot fait presque le bruit.",
+   "image": "/visuels/q/e-1f4a5.webp"
+  },
+  {
+   "q": "Au Québec, « avoir une blonde », c'est…",
+   "bonne": "Avoir une petite amie",
+   "fausses": [
+    "Boire une bière",
+    "Fumer",
+    "Avoir une fille",
+    "S'être teint les cheveux"
+   ],
+   "info": "Même si elle est brune.",
+   "image": "/visuels/q/e-1f341.webp"
+  },
+  {
+   "q": "Au Québec, un « char », c'est…",
+   "bonne": "Une voiture",
+   "fausses": [
+    "Un tank",
+    "Un cheval",
+    "Une blague",
+    "Un traîneau"
+   ],
+   "info": "On ne fait pas la guerre, on va au travail.",
+   "image": "/visuels/q/e-1f3d2.webp"
+  },
+  {
+   "q": "Au Québec, « magasiner », c'est…",
+   "bonne": "Faire les boutiques",
+   "fausses": [
+    "Ranger",
+    "Lire un magazine",
+    "Travailler",
+    "Livrer"
+   ],
+   "info": "Il fait frette, on va magasiner.",
+   "image": "/visuels/q/e-2744.webp"
+  },
+  {
+   "q": "En Belgique, une « drache », c'est…",
+   "bonne": "Une grosse averse",
+   "fausses": [
+    "Une grosse frite",
+    "Une dispute",
+    "Une bière",
+    "Une sieste"
+   ],
+   "info": "La drache nationale tombe le 21 juillet.",
+   "image": "/visuels/q/o-fanion-be.webp"
+  },
+  {
+   "q": "À Lyon, un « gone », c'est…",
+   "bonne": "Un enfant",
+   "fausses": [
+    "Un saucisson",
+    "Un pont",
+    "Un gâteau",
+    "Un fantôme"
+   ],
+   "info": "Les Bad Gones, ce sont des supporters.",
+   "image": "/visuels/q/e-1f981.webp"
+  },
+  {
+   "q": "Dans la Drôme et à Lyon, une « vogue », c'est…",
+   "bonne": "Une fête foraine",
+   "fausses": [
+    "Un magazine",
+    "Une vague",
+    "Un bateau",
+    "Une mode"
+   ],
+   "info": "Avec les autos tamponneuses.",
+   "image": "/visuels/q/e-1f9ed.webp"
+  },
+  {
+   "q": "Dans le Sud, « ça pègue », ça veut dire…",
+   "bonne": "Ça colle",
+   "fausses": [
+    "Ça pique",
+    "Ça sent mauvais",
+    "Ça brûle",
+    "Ça glisse"
+   ],
+   "info": "Les doigts après une pastèque.",
+   "image": "/visuels/q/e-2600.webp"
+  },
+  {
+   "q": "Dans le Sud, un « fada », c'est…",
+   "bonne": "Un fou",
+   "fausses": [
+    "Un fainéant",
+    "Un pêcheur",
+    "Un gros chien",
+    "Un copain"
+   ],
+   "info": "Gentil, en général.",
+   "image": "/visuels/q/e-1f31e.webp"
+  },
+  {
+   "q": "« Peuchère ! », ça se dit de quelqu'un…",
+   "bonne": "Qu'on plaint",
+   "fausses": [
+    "Qu'on admire",
+    "Qui est cher",
+    "Qui a peur",
+    "Qui est riche"
+   ],
+   "info": "Le pauvre, peuchère.",
+   "image": "/visuels/q/e-26f5.webp",
+   "photo": "vieux-port"
+  },
+  {
+   "q": "À Toulouse, une « chocolatine », c'est…",
+   "bonne": "Un pain au chocolat",
+   "fausses": [
+    "Un chocolat chaud",
+    "Une crème",
+    "Un éclair",
+    "Une brioche"
+   ],
+   "info": "Ne lancez pas ce débat à table.",
+   "image": "/visuels/q/e-1f950.webp"
+  }
+ ]
 }

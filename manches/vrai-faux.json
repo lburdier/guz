@@ -571,5 +571,510 @@
   "info": "Le Nouvel An met 26 heures à faire le tour de la Terre.",
   "image": "/visuels/q/vf-86.webp",
   "photo": "horloge-gare"
+ },
+ {
+  "q": "Les escargots ont des dents.",
+  "vrai": true,
+  "info": "Des milliers, toutes petites, posées sur la langue.",
+  "image": "/visuels/q/e-1f40c.webp"
+ },
+ {
+  "q": "Le caméléon change de couleur surtout pour se cacher.",
+  "vrai": false,
+  "info": "Surtout pour montrer son humeur, et pour régler sa température.",
+  "image": "/visuels/q/e-1f98e.webp"
+ },
+ {
+  "q": "La baleine est un poisson.",
+  "vrai": false,
+  "info": "Un mammifère : elle respire à la surface et allaite son petit.",
+  "image": "/visuels/q/e-1f40b.webp",
+  "photo": "baleine"
+ },
+ {
+  "q": "Chez les hippocampes, c'est le papa qui porte les bébés.",
+  "vrai": true,
+  "info": "Dans une poche, sur le ventre.",
+  "image": "/visuels/q/e-1f30a.webp",
+  "photo": "hippocampe"
+ },
+ {
+  "q": "L'araignée est un insecte.",
+  "vrai": false,
+  "info": "Un insecte a six pattes. Elle, elle en a huit.",
+  "image": "/visuels/q/e-1f577.webp"
+ },
+ {
+  "q": "Les dauphins s'appellent entre eux par une sorte de prénom.",
+  "vrai": true,
+  "info": "Chacun a son propre sifflement.",
+  "image": "/visuels/q/e-1f42c.webp",
+  "photo": "dauphin"
+ },
+ {
+  "q": "À poids égal, le kiwi a plus de vitamine C que l'orange.",
+  "vrai": true,
+  "info": "Et le poivron rouge encore plus.",
+  "image": "/visuels/q/e-1f95d.webp",
+  "photo": "kiwi"
+ },
+ {
+  "q": "La cacahuète est une noix.",
+  "vrai": false,
+  "info": "Une cousine du haricot, qui pousse sous la terre.",
+  "image": "/visuels/q/e-1f95c.webp"
+ },
+ {
+  "q": "Pour les botanistes, la banane est une baie.",
+  "vrai": true,
+  "info": "Et la fraise, non. Allez comprendre.",
+  "image": "/visuels/q/e-1f34c.webp",
+  "photo": "banane"
+ },
+ {
+  "q": "Le chocolat blanc contient du beurre de cacao.",
+  "vrai": true,
+  "info": "Mais pas de pâte de cacao, d'où sa couleur.",
+  "image": "/visuels/q/e-1f36b.webp"
+ },
+ {
+  "q": "On a la preuve que les frites sont nées en France.",
+  "vrai": false,
+  "info": "Français et Belges se disputent encore, et personne n'a de preuve.",
+  "image": "/visuels/q/e-1f35f.webp",
+  "photo": "frites"
+ },
+ {
+  "q": "Faire craquer ses doigts donne de l'arthrose.",
+  "vrai": false,
+  "info": "Un médecin l'a fait d'une seule main pendant soixante ans, pour voir.",
+  "image": "/visuels/q/e-270a.webp"
+ },
+ {
+  "q": "Lire dans le noir abîme les yeux pour toujours.",
+  "vrai": false,
+  "info": "Ça les fatigue, c'est tout.",
+  "image": "/visuels/q/e-1f4d6.webp"
+ },
+ {
+  "q": "Un bébé a plus d'os qu'un adulte.",
+  "vrai": true,
+  "info": "Environ 300 à la naissance, 206 plus tard : ils se soudent.",
+  "image": "/visuels/q/e-1f476.webp"
+ },
+ {
+  "q": "On est un peu plus grand le matin que le soir.",
+  "vrai": true,
+  "info": "D'un centimètre à peu près : le dos se tasse dans la journée.",
+  "image": "/visuels/q/e-1f4cf.webp"
+ },
+ {
+  "q": "Les cheveux poussent plus vite quand on les coupe.",
+  "vrai": false,
+  "info": "La racine ne sait pas ce qui se passe au bout.",
+  "image": "/visuels/q/e-1f487.webp"
+ },
+ {
+  "q": "Le sucre rend les enfants surexcités, c'est prouvé.",
+  "vrai": false,
+  "info": "Les études n'ont rien trouvé. C'est la fête qui les excite.",
+  "image": "/visuels/q/e-1f36d.webp"
+ },
+ {
+  "q": "La Lune fabrique sa propre lumière.",
+  "vrai": false,
+  "info": "Elle renvoie celle du Soleil, comme un grand caillou.",
+  "image": "/visuels/q/e-1f315.webp",
+  "photo": "lune"
+ },
+ {
+  "q": "Mars est rouge parce qu'elle est rouillée.",
+  "vrai": true,
+  "info": "Sa poussière est pleine d'oxyde de fer.",
+  "image": "/visuels/q/e-1fa90.webp",
+  "photo": "mars"
+ },
+ {
+  "q": "Saturne flotterait sur l'eau, avec une baignoire assez grande.",
+  "vrai": true,
+  "info": "Elle est moins dense que l'eau.",
+  "image": "/visuels/q/e-1fa90.webp",
+  "photo": "saturne"
+ },
+ {
+  "q": "Un robot a enregistré des sons sur Mars.",
+  "vrai": true,
+  "info": "Du vent, et le bruit de ses propres roues.",
+  "image": "/visuels/q/e-1f916.webp",
+  "photo": "mars"
+ },
+ {
+  "q": "La tour Eiffel devait être démontée au bout de vingt ans.",
+  "vrai": true,
+  "info": "Les antennes de radio l'ont sauvée.",
+  "image": "/visuels/q/o-toureiffel.webp",
+  "photo": "eiffel"
+ },
+ {
+  "q": "La statue de la Liberté a été fabriquée à Paris.",
+  "vrai": true,
+  "info": "Puis envoyée à New York en pièces détachées.",
+  "image": "/visuels/q/e-1f5fd.webp",
+  "photo": "statue-liberte"
+ },
+ {
+  "q": "Jules César était empereur.",
+  "vrai": false,
+  "info": "Dictateur. Le premier empereur, c'est Auguste.",
+  "image": "/visuels/q/e-1f3db.webp",
+  "photo": "forum"
+ },
+ {
+  "q": "Marie-Antoinette a vraiment dit « Qu'ils mangent de la brioche ».",
+  "vrai": false,
+  "info": "Rien ne le prouve, et l'histoire circulait déjà quand elle était enfant.",
+  "image": "/visuels/q/e-1f478.webp",
+  "photo": "marie-antoinette"
+ },
+ {
+  "q": "Jeanne d'Arc est morte à Orléans.",
+  "vrai": false,
+  "info": "À Rouen, en 1431. Orléans, c'est sa victoire.",
+  "image": "/visuels/q/e-1f6e1.webp",
+  "photo": "jeanne"
+ },
+ {
+  "q": "Cléopâtre a vécu plus près de nous que de la construction des pyramides.",
+  "vrai": true,
+  "info": "Les pyramides avaient déjà 2 500 ans.",
+  "image": "/visuels/q/e-1f42a.webp",
+  "photo": "gizeh"
+ },
+ {
+  "q": "La plus longue frontière terrestre de la France est avec le Brésil.",
+  "vrai": true,
+  "info": "En Guyane : plus de 700 kilomètres.",
+  "image": "/visuels/q/o-fanion-br.webp"
+ },
+ {
+  "q": "Aux Pays-Bas, il y a plus de vélos que d'habitants.",
+  "vrai": true,
+  "info": "Environ vingt-trois millions de vélos.",
+  "image": "/visuels/q/e-1f6b2.webp"
+ },
+ {
+  "q": "L'Australie est plus large que la Lune.",
+  "vrai": true,
+  "info": "4 000 kilomètres d'un bord à l'autre, contre 3 474.",
+  "image": "/visuels/q/e-1f998.webp"
+ },
+ {
+  "q": "Sydney est la capitale de l'Australie.",
+  "vrai": false,
+  "info": "C'est Canberra.",
+  "image": "/visuels/q/e-1f3ad.webp",
+  "photo": "opera-sydney"
+ },
+ {
+  "q": "Istanbul est posée sur deux continents.",
+  "vrai": true,
+  "info": "Un pied en Europe, un pied en Asie.",
+  "image": "/visuels/q/e-1f54c.webp"
+ },
+ {
+  "q": "Monaco tiendrait tout entier dans Central Park.",
+  "vrai": true,
+  "info": "Deux kilomètres carrés, contre plus de trois.",
+  "image": "/visuels/q/e-1f333.webp"
+ },
+ {
+  "q": "Par beau temps, on voit l'Afrique depuis l'Espagne.",
+  "vrai": true,
+  "info": "Quatorze kilomètres de mer seulement.",
+  "image": "/visuels/q/e-1f52d.webp"
+ },
+ {
+  "q": "Au Tour de France, le maillot à pois est pour le meilleur sprinteur.",
+  "vrai": false,
+  "info": "Pour le meilleur grimpeur. Le sprinteur est en vert.",
+  "image": "/visuels/q/e-1f6b4.webp",
+  "photo": "peloton"
+ },
+ {
+  "q": "Les balles de tennis ont toujours été jaunes.",
+  "vrai": false,
+  "info": "Elles étaient blanches. Le jaune se voit mieux à la télé.",
+  "image": "/visuels/q/e-1f3be.webp",
+  "photo": "tennis"
+ },
+ {
+  "q": "Un but marqué directement sur un corner compte.",
+  "vrai": true,
+  "info": "On appelle ça un but olympique.",
+  "image": "/visuels/q/e-26bd.webp"
+ },
+ {
+  "q": "Tetris a été inventé par un Japonais.",
+  "vrai": false,
+  "info": "Par un Russe, Alekseï Pajitnov.",
+  "image": "/visuels/q/o-blocs.webp"
+ },
+ {
+  "q": "Le Creeper de Minecraft vient d'un cochon raté.",
+  "vrai": true,
+  "info": "Son créateur avait inversé la hauteur et la longueur.",
+  "image": "/visuels/q/e-1f437.webp"
+ },
+ {
+  "q": "Les plantes respirent, elles aussi.",
+  "vrai": true,
+  "info": "Jour et nuit, comme nous.",
+  "image": "/visuels/q/e-1f33f.webp"
+ },
+ {
+  "q": "Un tournesol adulte suit le soleil toute la journée.",
+  "vrai": false,
+  "info": "Seulement quand il est jeune. Après, il reste tourné vers l'est.",
+  "image": "/visuels/q/o-tournesol.webp"
+ },
+ {
+  "q": "Un bambou peut pousser de plus de cinquante centimètres en un jour.",
+  "vrai": true,
+  "info": "On pourrait presque le voir grandir.",
+  "image": "/visuels/q/e-1f38b.webp"
+ },
+ {
+  "q": "Les champignons sont des plantes.",
+  "vrai": false,
+  "info": "Ni plantes ni animaux : un monde à part.",
+  "image": "/visuels/q/e-1f344.webp",
+  "photo": "amanite"
+ },
+ {
+  "q": "Une goutte de pluie a la forme d'une larme.",
+  "vrai": false,
+  "info": "Plutôt celle d'un petit pain à hamburger.",
+  "image": "/visuels/q/e-1f4a7.webp",
+  "photo": "goutte"
+ },
+ {
+  "q": "L'éclair et le tonnerre partent en même temps.",
+  "vrai": true,
+  "info": "La lumière va plus vite que le bruit, c'est tout.",
+  "image": "/visuels/q/e-26a1.webp",
+  "photo": "eclair"
+ },
+ {
+  "q": "L'or ne rouille pas.",
+  "vrai": true,
+  "info": "C'est pour ça que les trésors brillent encore.",
+  "image": "/visuels/q/e-1f947.webp",
+  "photo": "or"
+ },
+ {
+  "q": "On fait du champagne avec du raisin noir.",
+  "vrai": true,
+  "info": "Seule la peau est noire. Le jus est clair.",
+  "image": "/visuels/q/e-1f942.webp",
+  "photo": "champagne"
+ },
+ {
+  "q": "Le Nutella est né en France.",
+  "vrai": false,
+  "info": "En Italie, dans le Piémont.",
+  "image": "/visuels/q/e-1f330.webp"
+ },
+ {
+  "q": "La pizza hawaïenne vient d'Hawaï.",
+  "vrai": false,
+  "info": "Du Canada, et elle a été inventée par un Grec.",
+  "image": "/visuels/q/e-1f355.webp",
+  "photo": "pizza"
+ },
+ {
+  "q": "Le wasabi du supermarché est souvent du raifort coloré en vert.",
+  "vrai": true,
+  "info": "Le vrai coûte très cher.",
+  "image": "/visuels/q/e-1f363.webp",
+  "photo": "sushi"
+ },
+ {
+  "q": "Une loi interdit de conduire en tongs, en France.",
+  "vrai": false,
+  "info": "Aucune ne le dit. Mais il faut pouvoir freiner correctement.",
+  "image": "/visuels/q/e-1fa74.webp"
+ },
+ {
+  "q": "À vélo, la limite d'alcool est la même qu'en voiture.",
+  "vrai": true,
+  "info": "Et l'amende aussi.",
+  "image": "/visuels/q/e-1f37a.webp"
+ },
+ {
+  "q": "On a le droit de doubler par la droite si l'autre traîne à gauche.",
+  "vrai": false,
+  "info": "Non, même s'il est vraiment, vraiment lent.",
+  "image": "/visuels/q/e-1f6e3.webp",
+  "photo": "autoroute"
+ },
+ {
+  "q": "Le premier grand ordinateur remplissait une pièce entière.",
+  "vrai": true,
+  "info": "Il pesait près de trente tonnes.",
+  "image": "/visuels/q/e-1f5a5.webp"
+ },
+ {
+  "q": "Le mode privé du navigateur rend invisible sur Internet.",
+  "vrai": false,
+  "info": "Il oublie juste ton historique sur ton appareil.",
+  "image": "/visuels/q/e-1f575.webp"
+ },
+ {
+  "q": "Les antibiotiques soignent la grippe.",
+  "vrai": false,
+  "info": "Ils tuent les bactéries. La grippe est un virus.",
+  "image": "/visuels/q/e-1f48a.webp"
+ },
+ {
+  "q": "Une puff sans nicotine est sans aucun danger.",
+  "vrai": false,
+  "info": "On respire quand même des produits chauffés.",
+  "image": "/visuels/q/e-1f4a8.webp"
+ },
+ {
+  "q": "Pendant longtemps, il fallait payer pour chanter « Joyeux anniversaire » dans un film.",
+  "vrai": true,
+  "info": "Jusqu'à un procès américain, en 2015.",
+  "image": "/visuels/q/e-1f382.webp"
+ },
+ {
+  "q": "Elvis Presley était blond.",
+  "vrai": true,
+  "info": "Il se teignait en noir.",
+  "image": "/visuels/q/e-1f57a.webp"
+ },
+ {
+  "q": "Mickey a failli s'appeler Mortimer.",
+  "vrai": true,
+  "info": "La femme de Walt Disney n'aimait pas du tout.",
+  "image": "/visuels/q/e-1f42d.webp",
+  "photo": "souris"
+ },
+ {
+  "q": "Dans le vrai conte, la Petite Sirène épouse le prince.",
+  "vrai": false,
+  "info": "Andersen la change en écume de mer.",
+  "image": "/visuels/q/e-1f9dc.webp"
+ },
+ {
+  "q": "Walt Disney s'est fait congeler.",
+  "vrai": false,
+  "info": "Il a été incinéré, en 1966.",
+  "image": "/visuels/q/e-1f9ca.webp"
+ },
+ {
+  "q": "Les pompiers allument parfois un feu pour en arrêter un autre.",
+  "vrai": true,
+  "info": "Ça s'appelle un contre-feu.",
+  "image": "/visuels/q/e-1f525.webp"
+ },
+ {
+  "q": "Les billets en euros sont en papier.",
+  "vrai": false,
+  "info": "En fibres de coton.",
+  "image": "/visuels/q/e-1f4b6.webp"
+ },
+ {
+  "q": "Une pièce lâchée du haut de la tour Eiffel peut tuer un passant.",
+  "vrai": false,
+  "info": "L'air la freine. Ça pique, c'est tout. Et c'est interdit.",
+  "image": "/visuels/q/e-1fa99.webp"
+ },
+ {
+  "q": "Gustave Eiffel avait un petit appartement en haut de sa tour.",
+  "vrai": true,
+  "info": "Il y recevait ses invités, dont Thomas Edison.",
+  "image": "/visuels/q/o-toureiffel.webp",
+  "photo": "eiffel"
+ },
+ {
+  "q": "Il existe un arbre vivant de plus de quatre mille ans.",
+  "vrai": true,
+  "info": "Un pin, en Californie. Et on garde son adresse secrète.",
+  "image": "/visuels/q/e-1f332.webp",
+  "photo": "foret"
+ },
+ {
+  "q": "Les Français mangent plus de pizzas que de baguettes.",
+  "vrai": false,
+  "info": "Mais ils sont quand même parmi les plus gros mangeurs de pizzas du monde.",
+  "image": "/visuels/q/e-1f355.webp",
+  "photo": "pizza"
+ },
+ {
+  "q": "Le rouge est la couleur du mariage en Chine.",
+  "vrai": true,
+  "info": "Elle porte bonheur. Le blanc, c'était plutôt pour le deuil.",
+  "image": "/visuels/q/o-fanion-cn.webp"
+ },
+ {
+  "q": "Un verre plein à ras bord déborde quand le glaçon fond.",
+  "vrai": false,
+  "info": "Le niveau ne bouge pas. Essayez, mais pas sur la nappe.",
+  "image": "/visuels/q/e-1f9ca.webp",
+  "photo": "glace"
+ },
+ {
+  "q": "Un kilo de plumes pèse moins qu'un kilo de plomb.",
+  "vrai": false,
+  "info": "Un kilo, c'est un kilo. On vous a vu hésiter.",
+  "image": "/visuels/q/e-2696.webp"
+ },
+ {
+  "q": "Le numéro 15, en France, c'est pour une urgence médicale.",
+  "vrai": true,
+  "info": "Le 18 pour les pompiers, et le 112 partout en Europe.",
+  "image": "/visuels/q/e-1f691.webp",
+  "photo": "ambulance"
+ },
+ {
+  "q": "L'eau conduit mieux l'électricité quand elle est salée.",
+  "vrai": true,
+  "info": "L'eau vraiment pure, elle, conduit très mal.",
+  "image": "/visuels/q/e-1f9c2.webp"
+ },
+ {
+  "q": "Les moustiques piquent tous, mâles et femelles.",
+  "vrai": false,
+  "info": "Seules les femelles. Elles en ont besoin pour leurs œufs.",
+  "image": "/visuels/q/e-1f99f.webp"
+ },
+ {
+  "q": "Le rire est contagieux, même chez les chimpanzés.",
+  "vrai": true,
+  "info": "Ils rient quand les autres rient. Comme nous.",
+  "image": "/visuels/q/e-1f435.webp",
+  "photo": "gorille"
+ },
+ {
+  "q": "Un marathon fait exactement 42 kilomètres.",
+  "vrai": false,
+  "info": "42 kilomètres et 195 mètres. Et ce sont les 195 derniers les pires.",
+  "image": "/visuels/q/e-1f3c3.webp",
+  "photo": "marathon"
+ },
+ {
+  "q": "En France, le Père Noël a un secrétariat qui répond aux enfants.",
+  "vrai": true,
+  "info": "À Libourne, depuis 1962.",
+  "image": "/visuels/q/e-1f385.webp",
+  "photo": "village-pere-noel"
+ },
+ {
+  "q": "Le TGV est le premier train à grande vitesse du monde.",
+  "vrai": false,
+  "info": "Le Japon a lancé le Shinkansen en 1964, dix-sept ans avant.",
+  "image": "/visuels/q/e-1f684.webp",
+  "photo": "tgv"
  }
 ]

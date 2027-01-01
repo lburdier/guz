@@ -504,6 +504,395 @@
     "Le Koweït et l'Irak"
    ],
    "image": "/visuels/q/monde-et-actu-29.webp"
+  },
+  {
+   "q": "Combien de pays sont membres de l'ONU ?",
+   "bonne": "193",
+   "fausses": [
+    "50",
+    "100",
+    "150",
+    "250"
+   ],
+   "info": "Les derniers arrivés, c'est le Soudan du Sud, en 2011.",
+   "image": "/visuels/q/e-1f310.webp",
+   "photo": "salle-onu"
+  },
+  {
+   "q": "En quelle année la Russie envahit-elle l'Ukraine à grande échelle ?",
+   "bonne": "2022",
+   "fausses": [
+    "2014",
+    "2018",
+    "2020",
+    "2024"
+   ],
+   "info": "Le 24 février.",
+   "image": "/visuels/q/o-fanion-ua.webp"
+  },
+  {
+   "q": "Qui est élu président des États-Unis en novembre 2024 ?",
+   "bonne": "Donald Trump",
+   "fausses": [
+    "Joe Biden",
+    "Kamala Harris",
+    "Barack Obama",
+    "Mike Pence"
+   ],
+   "info": "Il l'avait déjà été en 2016.",
+   "image": "/visuels/q/o-fanion-us.webp"
+  },
+  {
+   "q": "Qui devient la première vice-présidente des États-Unis, en 2021 ?",
+   "bonne": "Kamala Harris",
+   "fausses": [
+    "Hillary Clinton",
+    "Michelle Obama",
+    "Nancy Pelosi",
+    "Condoleezza Rice"
+   ],
+   "info": "Avec Joe Biden.",
+   "image": "/visuels/q/o-fanion-us.webp"
+  },
+  {
+   "q": "Quelle est la monnaie de la Chine ?",
+   "bonne": "Le yuan",
+   "fausses": [
+    "Le yen",
+    "Le won",
+    "Le dong",
+    "Le baht"
+   ],
+   "info": "Le yen, c'est au Japon.",
+   "image": "/visuels/q/o-fanion-cn.webp"
+  },
+  {
+   "q": "Quelle est la monnaie de la Russie ?",
+   "bonne": "Le rouble",
+   "fausses": [
+    "Le zloty",
+    "La hryvnia",
+    "Le kopeck d'or",
+    "Le mark"
+   ],
+   "info": "Un rouble, c'est cent kopecks.",
+   "image": "/visuels/q/o-fanion-ru.webp"
+  },
+  {
+   "q": "Quel pays produit le plus de café au monde ?",
+   "bonne": "Le Brésil",
+   "fausses": [
+    "La Colombie",
+    "L'Italie",
+    "L'Éthiopie",
+    "Le Vietnam"
+   ],
+   "info": "Environ un tiers du total.",
+   "image": "/visuels/q/e-2615.webp",
+   "photo": "cafe"
+  },
+  {
+   "q": "Dans quel pays se trouve la centrale de Fukushima ?",
+   "bonne": "Le Japon",
+   "fausses": [
+    "La Chine",
+    "La Corée du Sud",
+    "L'Ukraine",
+    "La Russie"
+   ],
+   "info": "Accidentée après un tsunami, en 2011.",
+   "image": "/visuels/q/e-1f30a.webp"
+  },
+  {
+   "q": "Dans quelle ville siège la Commission européenne ?",
+   "bonne": "Bruxelles",
+   "fausses": [
+    "Strasbourg",
+    "Luxembourg",
+    "Genève",
+    "Francfort"
+   ],
+   "info": "Le Parlement, lui, fait l'aller-retour avec Strasbourg.",
+   "image": "/visuels/q/o-fanion-eu.webp"
+  },
+  {
+   "q": "Dans quelle ville juge-t-on les crimes de guerre, à la Cour pénale internationale ?",
+   "bonne": "La Haye",
+   "fausses": [
+    "Genève",
+    "New York",
+    "Vienne",
+    "Nuremberg"
+   ],
+   "info": "Aux Pays-Bas.",
+   "image": "/visuels/q/e-2696.webp"
+  },
+  {
+   "q": "Quel traité a créé l'Union européenne en 1992 ?",
+   "bonne": "Maastricht",
+   "fausses": [
+    "Versailles",
+    "Lisbonne",
+    "Rome",
+    "Schengen"
+   ],
+   "info": "Schengen, c'est pour les frontières.",
+   "image": "/visuels/q/e-270d.webp"
+  },
+  {
+   "q": "Combien y a-t-il de députés à l'Assemblée nationale ?",
+   "bonne": "577",
+   "fausses": [
+    "100",
+    "348",
+    "650",
+    "925"
+   ],
+   "info": "Les 348, ce sont les sénateurs.",
+   "image": "/visuels/q/e-1f3db.webp"
+  },
+  {
+   "q": "Où travaille le Premier ministre ?",
+   "bonne": "À Matignon",
+   "fausses": [
+    "À l'Élysée",
+    "Au Louvre",
+    "À Bercy",
+    "À Versailles"
+   ],
+   "info": "Bercy, c'est l'argent.",
+   "image": "/visuels/q/e-1f4bc.webp"
+  },
+  {
+   "q": "Un « référendum », c'est quand…",
+   "bonne": "Tous les électeurs répondent à une question",
+   "fausses": [
+    "Le président démissionne",
+    "On élit un maire",
+    "Les députés votent",
+    "On fait un sondage"
+   ],
+   "info": "En général, par oui ou par non.",
+   "image": "/visuels/q/e-1f5f3.webp"
+  },
+  {
+   "q": "Qui vote les lois, en France ?",
+   "bonne": "Le Parlement",
+   "fausses": [
+    "Le président",
+    "Les juges",
+    "Les préfets",
+    "La police"
+   ],
+   "info": "L'Assemblée nationale et le Sénat.",
+   "image": "/visuels/q/e-1f4dc.webp"
+  },
+  {
+   "q": "Quel gaz réchauffe le plus le climat, à cause de nous ?",
+   "bonne": "Le dioxyde de carbone",
+   "fausses": [
+    "L'hélium",
+    "L'oxygène",
+    "L'azote",
+    "Le néon"
+   ],
+   "info": "Le fameux CO2.",
+   "image": "/visuels/q/e-1f3ed.webp"
+  },
+  {
+   "q": "Que fallait-il avoir sur soi pour sortir pendant le confinement ?",
+   "bonne": "Une attestation",
+   "fausses": [
+    "Un passeport",
+    "Un thermomètre",
+    "Un badge",
+    "Un bon de sortie de la mairie"
+   ],
+   "info": "Recopiée à la main, pour ceux sans imprimante.",
+   "image": "/visuels/q/e-1f3e0.webp"
+  },
+  {
+   "q": "Pendant le confinement, à quelle heure applaudissait-on les soignants ?",
+   "bonne": "20 heures",
+   "fausses": [
+    "Midi",
+    "18 heures",
+    "21 heures",
+    "Minuit"
+   ],
+   "info": "Et le voisin sortait sa casserole.",
+   "image": "/visuels/q/e-1f44f.webp"
+  },
+  {
+   "q": "Quel produit a vidé les rayons en mars 2020 ?",
+   "bonne": "Le papier toilette",
+   "fausses": [
+    "Le chocolat",
+    "Le savon de Marseille",
+    "Le café",
+    "Les bougies"
+   ],
+   "info": "Il y a encore des stocks dans certaines caves.",
+   "image": "/visuels/q/e-1f6d2.webp"
+  },
+  {
+   "q": "Quelle technique nouvelle utilisaient plusieurs vaccins contre le Covid ?",
+   "bonne": "L'ARN messager",
+   "fausses": [
+    "Les ultrasons",
+    "Le laser",
+    "Les plantes",
+    "Le froid"
+   ],
+   "info": "Elle a valu un prix Nobel en 2023.",
+   "image": "/visuels/q/e-1f489.webp",
+   "photo": "covid"
+  },
+  {
+   "q": "Quel pays a accueilli les Jeux d'hiver 2026 ?",
+   "bonne": "L'Italie",
+   "fausses": [
+    "La France",
+    "La Suisse",
+    "La Norvège",
+    "Le Canada"
+   ],
+   "info": "À Milan et à Cortina d'Ampezzo.",
+   "image": "/visuels/q/e-26f7.webp",
+   "photo": "saut-ski"
+  },
+  {
+   "q": "Où se dérouleront les Jeux d'été 2028 ?",
+   "bonne": "À Los Angeles",
+   "fausses": [
+    "À Tokyo",
+    "À Brisbane",
+    "À Londres",
+    "À Rome"
+   ],
+   "info": "Pour la troisième fois.",
+   "image": "/visuels/q/e-1f3c5.webp",
+   "photo": "flamme"
+  },
+  {
+   "q": "Où auront lieu les Jeux d'hiver 2030 ?",
+   "bonne": "Dans les Alpes françaises",
+   "fausses": [
+    "En Suède",
+    "Au Japon",
+    "À Salt Lake City",
+    "En Autriche"
+   ],
+   "info": "Le ski, on le connaît bien.",
+   "image": "/visuels/q/e-26f7.webp"
+  },
+  {
+   "q": "Quel monument parisien a rouvert en décembre 2024, après un incendie ?",
+   "bonne": "Notre-Dame",
+   "fausses": [
+    "Le Sacré-Cœur",
+    "Le Panthéon",
+    "Le Louvre",
+    "L'Opéra"
+   ],
+   "info": "Plus de cinq ans de travaux.",
+   "image": "/visuels/q/e-1f3d7.webp"
+  },
+  {
+   "q": "Quel pape est élu en mai 2025 ?",
+   "bonne": "Léon XIV",
+   "fausses": [
+    "François",
+    "Benoît XVI",
+    "Jean-Paul III",
+    "Pie XIII"
+   ],
+   "info": "Le premier pape né aux États-Unis.",
+   "image": "/visuels/q/e-26ea.webp"
+  },
+  {
+   "q": "Qui devient roi du Royaume-Uni en 2022 ?",
+   "bonne": "Charles III",
+   "fausses": [
+    "William",
+    "Harry",
+    "George VII",
+    "Édouard"
+   ],
+   "info": "Il avait 73 ans, et il attendait depuis toujours.",
+   "image": "/visuels/q/e-1f451.webp"
+  },
+  {
+   "q": "En quelle année est créé l'État d'Israël ?",
+   "bonne": "1948",
+   "fausses": [
+    "1918",
+    "1939",
+    "1967",
+    "1973"
+   ],
+   "info": "La première guerre israélo-arabe commence dès le lendemain.",
+   "image": "/visuels/q/e-1f5d3.webp"
+  },
+  {
+   "q": "En quelle année a lieu la guerre des Six Jours ?",
+   "bonne": "1967",
+   "fausses": [
+    "1948",
+    "1956",
+    "1973",
+    "1982"
+   ],
+   "info": "Entre Israël et ses voisins égyptien, jordanien et syrien.",
+   "image": "/visuels/q/e-1f5d3.webp"
+  },
+  {
+   "q": "Dans quelle ville du Nord négocie-t-on en secret les accords israélo-palestiniens de 1993 ?",
+   "bonne": "Oslo",
+   "fausses": [
+    "Stockholm",
+    "Copenhague",
+    "Helsinki",
+    "Reykjavik"
+   ],
+   "info": "Ils sont signés ensuite à Washington.",
+   "image": "/visuels/q/e-1f91d.webp"
+  },
+  {
+   "q": "Quelle ville est sainte pour les juifs, les chrétiens et les musulmans ?",
+   "bonne": "Jérusalem",
+   "fausses": [
+    "La Mecque",
+    "Rome",
+    "Bagdad",
+    "Istanbul"
+   ],
+   "info": "Dans la vieille ville, tout est à quelques minutes à pied.",
+   "image": "/visuels/q/e-1f54a.webp"
+  },
+  {
+   "q": "Quel pays se trouve entre l'Irak et l'Afghanistan ?",
+   "bonne": "L'Iran",
+   "fausses": [
+    "La Syrie",
+    "Le Pakistan",
+    "La Turquie",
+    "L'Arabie saoudite"
+   ],
+   "info": "Autrefois, on disait la Perse.",
+   "image": "/visuels/q/e-1f5fa.webp"
+  },
+  {
+   "q": "Comment appelle-t-on l'accord qui arrête les combats, sans forcément faire la paix ?",
+   "bonne": "Un cessez-le-feu",
+   "fausses": [
+    "Un traité",
+    "Un référendum",
+    "Un veto",
+    "Un embargo"
+   ],
+   "info": "L'embargo, c'est interdire le commerce.",
+   "image": "/visuels/q/e-1f54a.webp"
   }
  ]
 }

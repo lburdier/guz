@@ -997,5 +997,725 @@
    "Un soleil",
    "Une dinde"
   ]
+ },
+ {
+  "mot": "Un requin",
+  "proches": [
+   "Un dauphin",
+   "Un sous-marin",
+   "Une fusée",
+   "Un couteau"
+  ]
+ },
+ {
+  "mot": "Un chat",
+  "proches": [
+   "Un lion",
+   "Un renard",
+   "Un lapin",
+   "Un hibou"
+  ]
+ },
+ {
+  "mot": "Une étoile de mer",
+  "proches": [
+   "Une étoile",
+   "Une fleur",
+   "Une main",
+   "Un flocon"
+  ]
+ },
+ {
+  "mot": "Un arc-en-ciel",
+  "proches": [
+   "Un pont",
+   "Une cascade",
+   "Un éventail",
+   "Un arrosoir"
+  ]
+ },
+ {
+  "mot": "Un pont",
+  "proches": [
+   "Une table",
+   "Un arc-en-ciel",
+   "Un viaduc romain",
+   "Un banc"
+  ]
+ },
+ {
+  "mot": "Une maison",
+  "proches": [
+   "Une niche",
+   "Une église",
+   "Une flèche",
+   "Un cadeau"
+  ]
+ },
+ {
+  "mot": "Une voiture",
+  "proches": [
+   "Un bus",
+   "Une chaussure",
+   "Un tracteur",
+   "Un fer à repasser"
+  ]
+ },
+ {
+  "mot": "Un tracteur",
+  "proches": [
+   "Une voiture",
+   "Un camion",
+   "Une locomotive",
+   "Une moto"
+  ]
+ },
+ {
+  "mot": "Un avion",
+  "proches": [
+   "Un oiseau",
+   "Une fusée",
+   "Un requin",
+   "Un dauphin"
+  ]
+ },
+ {
+  "mot": "Un hélicoptère",
+  "proches": [
+   "Un avion",
+   "Une libellule",
+   "Un drone",
+   "Un ventilateur"
+  ]
+ },
+ {
+  "mot": "Un bateau pirate",
+  "proches": [
+   "Un vaisseau spatial",
+   "Un château",
+   "Un chapeau",
+   "Une baignoire"
+  ]
+ },
+ {
+  "mot": "Un train",
+  "proches": [
+   "Un bus",
+   "Une chenille",
+   "Un camion",
+   "Un tunnel"
+  ]
+ },
+ {
+  "mot": "Une montre",
+  "proches": [
+   "Une boussole",
+   "Un réveil",
+   "Un bracelet",
+   "Une médaille"
+  ]
+ },
+ {
+  "mot": "Un réveil",
+  "proches": [
+   "Une horloge",
+   "Une montre",
+   "Un hibou",
+   "Une casserole"
+  ]
+ },
+ {
+  "mot": "Une bougie",
+  "proches": [
+   "Une allumette",
+   "Un rouge à lèvres",
+   "Un phare",
+   "Un feutre"
+  ]
+ },
+ {
+  "mot": "Un stylo",
+  "proches": [
+   "Un couteau",
+   "Une seringue",
+   "Une fusée",
+   "Un crayon de maquillage"
+  ]
+ },
+ {
+  "mot": "Une brosse à cheveux",
+  "proches": [
+   "Un hérisson",
+   "Un râteau",
+   "Une fourchette",
+   "Un peigne"
+  ]
+ },
+ {
+  "mot": "Une chaise",
+  "proches": [
+   "Un tabouret",
+   "Un trône",
+   "Une échelle",
+   "Un lit"
+  ]
+ },
+ {
+  "mot": "Un lit",
+  "proches": [
+   "Une table",
+   "Un canapé",
+   "Une baignoire",
+   "Un radeau"
+  ]
+ },
+ {
+  "mot": "Une table",
+  "proches": [
+   "Un banc",
+   "Un lit",
+   "Un pont",
+   "Un tabouret"
+  ]
+ },
+ {
+  "mot": "Une lampe torche",
+  "proches": [
+   "Un micro",
+   "Un phare",
+   "Un pistolet à eau",
+   "Une longue-vue"
+  ]
+ },
+ {
+  "mot": "Un téléphone",
+  "proches": [
+   "Une télécommande",
+   "Une calculatrice",
+   "Une tablette de chocolat",
+   "Un grille-pain"
+  ]
+ },
+ {
+  "mot": "Un casque audio",
+  "proches": [
+   "Un fer à cheval",
+   "Un serre-tête",
+   "Un stéthoscope",
+   "Un aimant"
+  ]
+ },
+ {
+  "mot": "Un aimant",
+  "proches": [
+   "Un fer à cheval",
+   "Un casque audio",
+   "Un arc-en-ciel",
+   "Un cadenas"
+  ]
+ },
+ {
+  "mot": "Une ancre",
+  "proches": [
+   "Une flèche",
+   "Un hameçon",
+   "Un trident",
+   "Une croix"
+  ]
+ },
+ {
+  "mot": "Un trident",
+  "proches": [
+   "Une fourchette",
+   "Un râteau",
+   "Un cactus",
+   "Une ancre"
+  ]
+ },
+ {
+  "mot": "Une épée",
+  "proches": [
+   "Un couteau",
+   "Une croix",
+   "Une flèche",
+   "Un parapluie fermé"
+  ]
+ },
+ {
+  "mot": "Un arc et une flèche",
+  "proches": [
+   "Une harpe",
+   "Une canne à pêche",
+   "Un cerf-volant",
+   "Un arc-en-ciel"
+  ]
+ },
+ {
+  "mot": "Une canne à pêche",
+  "proches": [
+   "Un arc",
+   "Une antenne",
+   "Un fouet",
+   "Un lampadaire"
+  ]
+ },
+ {
+  "mot": "Un lampadaire",
+  "proches": [
+   "Une fleur",
+   "Une douche",
+   "Un feu tricolore",
+   "Une canne"
+  ]
+ },
+ {
+  "mot": "Un feu tricolore",
+  "proches": [
+   "Un domino",
+   "Une télécommande",
+   "Un lampadaire",
+   "Un robot"
+  ]
+ },
+ {
+  "mot": "Un bus",
+  "proches": [
+   "Un train",
+   "Un camion",
+   "Une péniche",
+   "Un frigo couché"
+  ]
+ },
+ {
+  "mot": "Un frigo",
+  "proches": [
+   "Une porte",
+   "Une armoire",
+   "Un distributeur",
+   "Un ascenseur"
+  ]
+ },
+ {
+  "mot": "Une machine à laver",
+  "proches": [
+   "Un four",
+   "Un hublot",
+   "Un appareil photo",
+   "Un coffre-fort"
+  ]
+ },
+ {
+  "mot": "Un appareil photo",
+  "proches": [
+   "Une machine à laver",
+   "Un robot",
+   "Une radio",
+   "Un œil"
+  ]
+ },
+ {
+  "mot": "Une fleur",
+  "proches": [
+   "Un soleil",
+   "Un ventilateur",
+   "Une sucette",
+   "Une étoile"
+  ]
+ },
+ {
+  "mot": "Un arbre",
+  "proches": [
+   "Un brocoli",
+   "Un champignon",
+   "Un nuage",
+   "Une barbe à papa"
+  ]
+ },
+ {
+  "mot": "Un brocoli",
+  "proches": [
+   "Un arbre",
+   "Un nuage",
+   "Un mouton",
+   "Un bouquet"
+  ]
+ },
+ {
+  "mot": "Une carotte",
+  "proches": [
+   "Une fusée",
+   "Un cône de glace",
+   "Un piment",
+   "Un crayon"
+  ]
+ },
+ {
+  "mot": "Un piment",
+  "proches": [
+   "Une banane",
+   "Une moustache",
+   "Un sourire",
+   "Une corne"
+  ]
+ },
+ {
+  "mot": "Une pomme",
+  "proches": [
+   "Une cerise",
+   "Une tomate",
+   "Un ballon",
+   "Une citrouille"
+  ]
+ },
+ {
+  "mot": "Des cerises",
+  "proches": [
+   "Des lunettes",
+   "Des notes de musique",
+   "Des boucles d'oreilles",
+   "Des yaourts"
+  ]
+ },
+ {
+  "mot": "Une fraise",
+  "proches": [
+   "Un cœur",
+   "Un ananas",
+   "Une glace",
+   "Une coccinelle"
+  ]
+ },
+ {
+  "mot": "Une part de tarte",
+  "proches": [
+   "Une pizza",
+   "Un fromage",
+   "Une équerre",
+   "Un éventail"
+  ]
+ },
+ {
+  "mot": "Un œuf au plat",
+  "proches": [
+   "Un nuage",
+   "Un œil",
+   "Une flaque",
+   "Un fantôme"
+  ]
+ },
+ {
+  "mot": "Une tasse de café",
+  "proches": [
+   "Une théière",
+   "Une casserole",
+   "Un seau",
+   "Une poubelle"
+  ]
+ },
+ {
+  "mot": "Une bouteille",
+  "proches": [
+   "Une quille",
+   "Un vase",
+   "Une fusée",
+   "Un extincteur"
+  ]
+ },
+ {
+  "mot": "Un verre",
+  "proches": [
+   "Un vase",
+   "Un seau",
+   "Un gobelet de pop-corn",
+   "Un pot de fleurs"
+  ]
+ },
+ {
+  "mot": "Une fourchette",
+  "proches": [
+   "Un trident",
+   "Un râteau",
+   "Une main",
+   "Un cactus"
+  ]
+ },
+ {
+  "mot": "Un couteau",
+  "proches": [
+   "Une épée",
+   "Une plume",
+   "Un stylo",
+   "Un surf"
+  ]
+ },
+ {
+  "mot": "Un casque de chevalier",
+  "proches": [
+   "Un seau",
+   "Une cloche",
+   "Un fantôme",
+   "Une boîte aux lettres"
+  ]
+ },
+ {
+  "mot": "Un bouclier",
+  "proches": [
+   "Une cravate",
+   "Un écusson",
+   "Une pizza",
+   "Un cœur"
+  ]
+ },
+ {
+  "mot": "Un cowboy",
+  "proches": [
+   "Un pirate",
+   "Un mousquetaire",
+   "Un shérif",
+   "Un épouvantail"
+  ]
+ },
+ {
+  "mot": "Un épouvantail",
+  "proches": [
+   "Un cowboy",
+   "Une croix",
+   "Un clown",
+   "Un bonhomme de neige"
+  ]
+ },
+ {
+  "mot": "Un clown",
+  "proches": [
+   "Un pirate",
+   "Un épouvantail",
+   "Un roi",
+   "Un lutin"
+  ]
+ },
+ {
+  "mot": "Une sorcière",
+  "proches": [
+   "Un lutin",
+   "Une reine",
+   "Un fantôme",
+   "Un balai"
+  ]
+ },
+ {
+  "mot": "Un balai",
+  "proches": [
+   "Un pinceau",
+   "Une brosse à dents",
+   "Une sucette",
+   "Une torche"
+  ]
+ },
+ {
+  "mot": "Un vampire",
+  "proches": [
+   "Une chauve-souris",
+   "Un roi",
+   "Un magicien",
+   "Un serveur"
+  ]
+ },
+ {
+  "mot": "Une sirène",
+  "proches": [
+   "Un poisson",
+   "Un hippocampe",
+   "Une ballerine",
+   "Un triton"
+  ]
+ },
+ {
+  "mot": "Un pingouin",
+  "proches": [
+   "Un corbeau",
+   "Un serveur",
+   "Une quille",
+   "Un canard"
+  ]
+ },
+ {
+  "mot": "Un canard",
+  "proches": [
+   "Un cygne",
+   "Un pingouin",
+   "Une poule",
+   "Un avion"
+  ]
+ },
+ {
+  "mot": "Une vache",
+  "proches": [
+   "Un chien",
+   "Un cheval",
+   "Un dalmatien",
+   "Une chèvre"
+  ]
+ },
+ {
+  "mot": "Un mouton",
+  "proches": [
+   "Un nuage",
+   "Un caniche",
+   "Un brocoli",
+   "Une barbe à papa"
+  ]
+ },
+ {
+  "mot": "Un singe",
+  "proches": [
+   "Un ours",
+   "Un lion",
+   "Un koala",
+   "Un extraterrestre"
+  ]
+ },
+ {
+  "mot": "Un ours",
+  "proches": [
+   "Un chien",
+   "Un koala",
+   "Une souris",
+   "Un singe"
+  ]
+ },
+ {
+  "mot": "Une souris",
+  "proches": [
+   "Un lapin",
+   "Une souris d'ordinateur",
+   "Un hérisson",
+   "Un ours"
+  ]
+ },
+ {
+  "mot": "Une abeille",
+  "proches": [
+   "Une mouche",
+   "Une coccinelle",
+   "Un hélicoptère",
+   "Un papillon"
+  ]
+ },
+ {
+  "mot": "Un papillon",
+  "proches": [
+   "Un nœud papillon",
+   "Une fleur",
+   "Une abeille",
+   "Une chauve-souris"
+  ]
+ },
+ {
+  "mot": "Une coccinelle",
+  "proches": [
+   "Une tortue",
+   "Une fraise",
+   "Une araignée",
+   "Un volant"
+  ]
+ },
+ {
+  "mot": "Un scorpion",
+  "proches": [
+   "Une crevette",
+   "Un crabe",
+   "Un homard",
+   "Une araignée"
+  ]
+ },
+ {
+  "mot": "Un cygne",
+  "proches": [
+   "Un canard",
+   "Le chiffre deux",
+   "Un flamant rose",
+   "Une théière"
+  ]
+ },
+ {
+  "mot": "Un coq",
+  "proches": [
+   "Une poule",
+   "Un paon",
+   "Une couronne",
+   "Un dindon"
+  ]
+ },
+ {
+  "mot": "Un karatéka",
+  "proches": [
+   "Un danseur",
+   "Un judoka",
+   "Un plongeur",
+   "Un footballeur"
+  ]
+ },
+ {
+  "mot": "Un slip",
+  "proches": [
+   "Un short",
+   "Un maillot",
+   "Un masque",
+   "Un entonnoir"
+  ]
+ },
+ {
+  "mot": "Une chaussette",
+  "proches": [
+   "Une botte",
+   "Un cintre",
+   "Un boomerang",
+   "L'Italie"
+  ]
+ },
+ {
+  "mot": "L'Italie",
+  "proches": [
+   "Une botte",
+   "Une jambe",
+   "Une chaussette",
+   "Un pistolet"
+  ]
+ },
+ {
+  "mot": "Une montagne",
+  "proches": [
+   "Une tente",
+   "Une pyramide",
+   "Une vague",
+   "Un chapeau de sorcière"
+  ]
+ },
+ {
+  "mot": "Une vague",
+  "proches": [
+   "Une montagne",
+   "Une mèche de cheveux",
+   "Un escargot",
+   "Une crêpe"
+  ]
+ },
+ {
+  "mot": "Un nuage",
+  "proches": [
+   "Un mouton",
+   "Un brocoli",
+   "Une flaque",
+   "Une barbe à papa"
+  ]
+ },
+ {
+  "mot": "Un parachute",
+  "proches": [
+   "Un parapluie",
+   "Une montgolfière",
+   "Une méduse",
+   "Un champignon"
+  ]
  }
 ]
