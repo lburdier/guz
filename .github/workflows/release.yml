@@ -34,6 +34,11 @@ jobs:
         run: npm test
       - name: Fabrique les fichiers
         run: node outils/fabriquer-release.js "$V" sortie
+      - name: Reprend l'appli de la télé de la version précédente (elle est trop lourde pour le dépôt)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f sortie/GUZ-TV.apk ] || gh release download --repo "$GITHUB_REPOSITORY" --pattern GUZ-TV.apk --dir sortie || echo "Pas d'appli de la télé à reprendre"
       - name: Publie
         env:
           GH_TOKEN: ${{ github.token }}
@@ -41,11 +46,12 @@ jobs:
         run: |
           N="docs/notes-$V.md"; [ -f "$N" ] || N=docs/notes-de-version.md     # une page de nouveautés écrite pour cette version, sinon la page habituelle
           { [ -z "$NOUVEAUTES" ] || printf '%s\n\n' "$NOUVEAUTES"; cat "$N"; } > notes.md
+          TV=""; [ ! -f sortie/GUZ-TV.apk ] || TV=sortie/GUZ-TV.apk
           if gh release view "v$V" >/dev/null 2>&1; then      # une publication interrompue avait laissé un brouillon : on le termine
-            gh release upload "v$V" sortie/GUZ-Windows.zip sortie/GUZ.apk --clobber
+            gh release upload "v$V" sortie/GUZ-Windows.zip sortie/GUZ.apk $TV --clobber
             gh release edit "v$V" --target "$GITHUB_SHA" --title "GUZ $V" --notes-file notes.md --draft=false --latest
           else
-            gh release create "v$V" sortie/GUZ-Windows.zip sortie/GUZ.apk --target "$GITHUB_SHA" --title "GUZ $V" --notes-file notes.md --latest
+            gh release create "v$V" sortie/GUZ-Windows.zip sortie/GUZ.apk $TV --target "$GITHUB_SHA" --title "GUZ $V" --notes-file notes.md --latest
           fi
       - name: Met à jour le site de la collection
         env:

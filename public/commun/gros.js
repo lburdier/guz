@@ -13,6 +13,7 @@ const hasard = (g) => () => { g = (g * 16807 + 11) % 2147483647; return g / 2147
 
 const objets = new Map();
 /** le modèle d'un gros lot (dans une boîte de côté 1, l'avant vers +z) ; `leger` : la version des téléphones */
+export function oublierGros(garder = []) { for (const k of [...objets.keys()]) if (!garder.some((x) => k.endsWith('/' + x + '.glb'))) objets.delete(k); }
 export function chargerGros(id, leger) { const u = `/tresors/${leger ? '' : 'grand/'}${id}.glb`; if (!objets.has(u)) { const p = chargerModele.loader.loadAsync(u); p.catch(() => objets.delete(u)); objets.set(u, p); } return objets.get(u); }
 
 const douce = (() => { let t = null; return () => { if (t) return t; const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.35, 'rgba(255,255,255,.55)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); return (t = new THREE.CanvasTexture(c)); }; })();

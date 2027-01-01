@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GUZ</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0d0920; overflow: hidden; }
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #0d0920; }
+  #mot { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 2vh; color: #fff; font: 600 3.4vh system-ui, sans-serif; text-align: center; padding: 0 12vw; }
+  #mot small { font-weight: 400; font-size: 2.4vh; opacity: .75; line-height: 1.5; }
+  [hidden] { display: none !important; }
+</style>
+<div id="mot" hidden></div>
+<iframe id="jeu" allow="autoplay; fullscreen" hidden></iframe>
+<script>
+// La page de l'appli : elle garde le moteur du jeu (un fil à part) et montre dedans l'écran de la télé, le même que sur le PC.
+// Si l'écran se recharge, la partie continue : elle ne vit pas là.
+const P = new URLSearchParams(location.search), cle = P.get('cle') || '', cadre = document.querySelector('#jeu'), mot = document.querySelector('#mot');
+const dire = (t, s) => { mot.textContent = t; if (s) { const x = document.createElement('small'); x.textContent = s; mot.append(x); } mot.hidden = false; };
+const assezRecent = (() => { try { return !!(window.Worker && window.WebSocket && window.ReadableStream && Array.prototype.at && Object.hasOwn && CSS.supports('inset', '0')); } catch (e) { return false; } })();
+if (!assezRecent) dire('Cette télé a besoin d\'une petite mise à jour.', 'Ouvre le Play Store de la télé, cherche « Android System WebView », appuie sur Mettre à jour, puis relance GUZ.');
+else if (!(() => { try { const g = document.createElement('canvas').getContext('webgl2'); if (g) { const x = g.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } return !!g; } catch (e) { return false; } })()) dire('La puce de cette télé est trop ancienne pour le plateau en 3D.', 'GUZ marche quand même sur elle depuis un PC branché en HDMI, ou depuis un boîtier Android TV ou Google TV plus récent.');
+else {
+  const m = new Worker('/_moteur/moteur.js?cle=' + encodeURIComponent(cle) + (P.get('essai') ? '&essai=' + encodeURIComponent(P.get('essai')) : ''));
+  m.onmessage = (e) => { if (e.data.pret) { cadre.src = '/?tele=1' + (P.get('plus') || ''); cadre.hidden = false; cadre.onload = () => cadre.contentWindow.focus(); } else if (e.data.rate) dire('GUZ n\'a pas réussi à démarrer.', e.data.rate); };
+  m.onerror = (e) => dire('GUZ n\'a pas réussi à démarrer.', e.message || '');
+}
+/** les touches de la télécommande arrivent de l'appli Android */
+function touche(nom) { const f = cadre.contentWindow; if (!f) return false; if (f.surTouche) return !!f.surTouche(nom); return false; }
+</script>
+</html>

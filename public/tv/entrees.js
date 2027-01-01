@@ -1,7 +1,7 @@
 // GUZ — l'entrée de chaque candidat. Chacun arrive à sa façon : la soucoupe pour le fou d'ovnis, le scooter pour mamie, la limousine pour la star…
 // Tout est écrit en fonction du temps écoulé depuis le début de l'entrée (en secondes). Repère : x = droite de la télé, y = haut, z = vers le public ; l'avant des objets regarde vers +z.
-import { THREE, G, pose, mat, chargerModele } from '/commun/persos3d.js';
-import { chargerGros } from '/commun/gros.js';
+import { THREE, G, pose, mat, chargerModele, reglages } from '/commun/persos3d.js';
+import { chargerGros, oublierGros } from '/commun/gros.js';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), PI = Math.PI, TAU = PI * 2, SOL = 0.2, borne = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), doux = (x) => { x = borne(x); return x * x * (3 - 2 * x); }, sortie = (x, n = 2) => 1 - (1 - borne(x)) ** n, mix = (a, b, k) => a + (b - a) * k;
 const M = (geo, m, ...p) => { const o = pose(new THREE.Mesh(geo, m), ...p); o.castShadow = true; return o; }, vif = (c, k = 1) => new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k), toneMapped: false });
@@ -198,5 +198,5 @@ export function creerEntrees({ avant, halo, fumer, eclater, soucoupe, eclairer, 
       fermer() { if (objet) { objet.removeFromParent(); if (extra.feu) extra.feu.removeFromParent(); } g.traverse((o) => { if (o.isMesh || o.isSprite) jetables.push(o); }); g.removeFromParent(); for (const o of jetables) { if (o.geometry && !o.isSprite) o.geometry.dispose(); for (const m of [].concat(o.material)) m.dispose(); } if (F.genre === 'ovni') soucoupe.cacher(); },
     };
   }
-  return { charger, lancer, entreeDe, /** l'intro est finie : on rend la mémoire */ vider() { for (const p of prets.values()) p.then((g) => { if (!g) return; g.removeFromParent(); g.traverse((o) => { if (!o.isMesh) return; o.geometry.dispose(); for (const m of [].concat(o.material)) { for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap', 'aoMap']) if (m[k]) m[k].dispose(); m.dispose(); } }); }); prets.clear(); } };
+  return { charger, lancer, entreeDe, /** l'intro est finie : on rend la mémoire */ vider() { for (const p of prets.values()) p.then((g) => { if (!g) return; g.removeFromParent(); g.traverse((o) => { if (!o.isMesh) return; o.geometry.dispose(); for (const x of [].concat(o.material)) { const m = x.source || x; for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap', 'aoMap']) if (m[k]) m[k].dispose(); m.dispose(); if (m !== x) x.dispose(); } }); }); prets.clear(); if (reglages.tele) oublierGros(['gros_ovni']); } };
 }

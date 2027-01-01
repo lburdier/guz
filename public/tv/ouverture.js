@@ -2,7 +2,7 @@
 // La page montre d'abord le buzzer dans le noir : ses ampoules s'allument à mesure que le plateau arrive, et la troupe sort de l'ombre.
 // Quand tout est prêt, un appui : le buzzer s'enfonce, trois coups pour G, U et Z, six personnages présentés en musique, et le rideau s'ouvre sur le plateau.
 const O = document.getElementById('ouverture'), $ = (s) => O.querySelector(s), prm = new URLSearchParams(location.search);
-const TEMPS = 60000 / 126, calme = matchMedia('(prefers-reduced-motion: reduce)').matches, SANS = !!prm.get('auto') || !!prm.get('superpose');      // 126 à la minute, comme la musique « ouverture »
+const TEMPS = 60000 / 126, calme = matchMedia('(prefers-reduced-motion: reduce)').matches, SANS = !!prm.get('auto') || !!prm.get('superpose'), TELE = !!prm.get('tele');      // 126 à la minute, comme la musique « ouverture »
 const pause = (ms) => new Promise((ok) => setTimeout(ok, ms)), melanger = (L) => { const t = L.slice(); for (let i = t.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [t[i], t[j]] = [t[j], t[i]]; } return t; };
 const image = (id, quoi = 'carte') => `/visuels/persos/${id}_${quoi}.webp`;
 const TOUS = ['regis', 'kevin', 'steeve', 'jeanmi', 'bacon', 'gloria', 'mangalie', 'pauline', 'luna', 'theo', 'patrick', 'mamie', 'albert', 'cathy', 'ella', 'alain', 'anna', 'bernard', 'lara', 'harry'];
@@ -22,17 +22,17 @@ function avancer() {
   const n = Math.round(vu * N); bulbes.forEach((b, i) => { if (b.classList.contains('oui') !== i < n) { b.classList.toggle('oui', i < n); b.previousSibling.classList.toggle('oui', i < n); } });
   troupe.forEach((im, i) => { if (!im.classList.contains('la') && vu > 0.12 + 0.80 * (i + 0.5) / troupe.length) im.classList.add('la'); });
   $('.nuit').style.opacity = (1 - 0.72 * vu).toFixed(2); $('progress').value = Math.round(vu * 100);
-  const reste = etapes.filter((e) => !e.fini), e = reste[0]; if (e && t - affiche > 900) dire(e.texte, t - e.t0 > 14000 ? e.aide || 'C\'est plus long que d\'habitude. S\'il y a d\'autres onglets GUZ ouverts, ferme-les.' : '');
+  const reste = etapes.filter((e) => !e.fini), e = reste[0]; if (e && t - affiche > 900) dire(e.texte, t - e.t0 > 14000 ? e.aide || (TELE ? 'La télé prépare le plateau. La première fois est la plus longue.' : 'C\'est plus long que d\'habitude. S\'il y a d\'autres onglets GUZ ouverts, ferme-les.') : '');
   if (total && !reste.length && vu > 0.995) { pret(); return; }
-  if (!total && t > 16000) dire('Le jeu n\'arrive pas à se charger', 'Recharge la page avec la touche F5. Si ça recommence, relance Lancer-GUZ.bat.');
+  if (!total && t > 16000) dire('Le jeu n\'arrive pas à se charger', TELE ? 'Quitte GUZ avec la touche Retour, puis rouvre-le.' : 'Recharge la page avec la touche F5. Si ça recommence, relance Lancer-GUZ.bat.');
 }
 /** une part du chargement : ce qu'on affiche, son poids, et la promesse qui la termine. Une part en panne n'empêche pas d'entrer. */
-export function etape(texte, p, promesse, { max = 25000, aide = '' } = {}) {
+export function etape(texte, p, promesse, { max = TELE ? 90000 : 25000, aide = '' } = {}) {
   const e = { texte, p, fini: false, t0: performance.now(), aide }; etapes.push(e); if (SANS) return;
   Promise.race([Promise.resolve(promesse).then(() => true, () => false), max ? pause(max).then(() => false) : new Promise(() => {})]).then((ok) => { e.fini = true; if (!ok) console.warn('GUZ, chargement incomplet :', texte); });
 }
 function pret() {
-  if (pretA) return; pretA = performance.now(); clearInterval(fil); O.classList.add('pret'); $('.etape').hidden = true; $('.invite-o').hidden = false; $('.invite-o button').focus({ preventScroll: true });
+  if (pretA) return; pretA = performance.now(); clearInterval(fil); O.classList.add('pret'); $('.etape').hidden = true; if (TELE) $('.invite-o kbd').textContent = 'OK'; $('.invite-o').hidden = false; $('.invite-o button').focus({ preventScroll: true });
   // la guirlande défile, comme à la fête foraine
   let k = 0; fil = setInterval(() => { k++; bulbes.forEach((b, i) => { const o = (i + k) % 3 !== 0; b.classList.toggle('oui', o); b.previousSibling.classList.toggle('oui', o); }); }, 210); if (demande && lancer) lancer();
 }
@@ -43,7 +43,7 @@ const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 let vedettes = [];
 /** prépare les six présentations pendant le chargement : les images doivent être décodées avant la musique */
 export async function preparer(D) {
-  if (SANS) return; vedettes = melanger(D.persos).slice(0, 6); const F = $('.defile'), d = document.documentElement.clientWidth;
+  if (SANS || TELE) return; vedettes = melanger(D.persos).slice(0, 6); const F = $('.defile'), d = document.documentElement.clientWidth;
   F.innerHTML = vedettes.map((p, i) => { const mots = p.nom.split(' '), lettres = Math.max(...mots.map((m) => m.length)), t = Math.min(13.5, 60 / Math.max(5, lettres)); return `<div class="panneau ${i % 2 ? 'b' : 'a'}" style="--c:${D.couleurs[p.couleur]};--d:${(i % 2 ? -1 : 1) * 101}%;--cote:${i % 2 ? 'left' : 'right'}"><div class="rais"></div><div class="points"></div><div class="cadre-p"><img src="${image(p.id)}" alt=""><p class="nom" style="--t:calc(${t.toFixed(2)} * var(--u))">${mots.map(esc).join('<br>')}<small>${esc(p.trait.split(/(?<=\.) /)[0])}</small></p></div></div>`; }).join('');
   const autres = melanger(D.persos).slice(0, 7).map((p) => p.id), rang = [[autres[0], 5], [autres[1], 95], [autres[2], 17], [autres[3], 83], [autres[4], 29], [autres[5], 71], ['guz', 41], ['eve', 59]];
   $('.bouquet').innerHTML = `<div class="soleil"><i></i></div><div class="foule-o">${rang.map(([id, x]) => `<img src="${image(id)}" alt="" style="left:${x}%">`).join('')}</div><div class="grand-logo">${['G', 'U', 'Z'].map((l) => `<b data-l="${l}">${l}</b>`).join('')}</div><p class="devise-o"><span>Le quiz qui fait du boucan</span></p>`;

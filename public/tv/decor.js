@@ -82,7 +82,7 @@ void main(){
 
 export function creerDecor(rendu, { saison, qualite, cameras }) {
   const V = (x, y, z) => new THREE.Vector3(x, y, z), S = (p) => V(-p[1], p[2], -p[0]), plein = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), carre = new THREE.PlaneGeometry(2, 2);
-  const LARGE = { haute: 0, moyenne: 1440, basse: 960 }[qualite], GARDE = { haute: 15, moyenne: 16, basse: 20 }[qualite] || 16, dossiers = saison === 'noel' ? ['/plateau2/noel/', '/plateau2/'] : ['/plateau2/', '/plateau2/noel/'];
+  const LARGE = { haute: 0, moyenne: 1440, basse: 960, tele: 1280 }[qualite], GARDE = { haute: 15, moyenne: 16, basse: 20, tele: 4 }[qualite] || 16, dossiers = saison === 'noel' ? ['/plateau2/noel/', '/plateau2/'] : ['/plateau2/', '/plateau2/noel/'];
   const noire = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1); noire.needsUpdate = true;
   const sommet = 'out vec2 u; void main(){ u = uv; gl_Position = vec4(position.xy, 0., 1.); }', passe = (frag, uniforms, o = {}) => new THREE.ShaderMaterial(Object.assign({ glslVersion: THREE.GLSL3, vertexShader: sommet, fragmentShader: frag, uniforms, depthTest: false, depthWrite: false, toneMapped: false }, o));
   const ecran = new THREE.Mesh(carre), scene = new THREE.Scene(); ecran.frustumCulled = false; scene.add(ecran);
@@ -101,12 +101,17 @@ export function creerDecor(rendu, { saison, qualite, cameras }) {
   }
   const texture = (im, o = {}) => { const t = new THREE.Texture(im); Object.assign(t, { flipY: false, generateMipmaps: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, colorSpace: THREE.NoColorSpace }, o); t.needsUpdate = true; return t; };
   const vues = new Map(); let horloge = 0;
+  // l'appli de la télé range les trois lumières et les couleurs de chaque vue (a, b, c, k) en blocs que la carte graphique lit tels quels : huit fois moins de mémoire, et rien à décompresser
+  const BLOCS = qualite === 'tele' && !!rendu.getContext().getExtension('WEBGL_compressed_texture_etc'); let garde = GARDE;
+  async function lireBlocs(u) { for (let i = 0; i < 3; i++) { try { const r = await fetch(u); if (r.status === 404) return null; if (!r.ok) throw new Error(u); return new Uint8Array(await r.arrayBuffer()); } catch { await new Promise((ok) => setTimeout(ok, 250 + 450 * i)); } } return null; }
+  const bloc = (data, l, h) => { const t = new THREE.CompressedTexture([{ data, width: l, height: h }], l, h, THREE.RGB_ETC2_Format); Object.assign(t, { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, generateMipmaps: false, colorSpace: THREE.NoColorSpace }); t.needsUpdate = true; return t; };
   async function charger(nom, d) {
-    const l = await Promise.all(['a', 'b', 'c', 'm', 'e', 'n', 'k', 'd'].map((x) => lireImage(`${d}${nom}_${x}.webp`, 'abcm'.includes(x) ? LARGE : 0))); if (l.some((x) => !x)) return null;
-    const T = {}; ['a', 'b', 'c', 'm', 'e', 'n', 'k'].forEach((x, i) => { T[x] = texture(l[i]); }); const p = texture(l[7], { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
-    const cible = () => new THREE.WebGLRenderTarget(l[7].width, l[7].height, { type: THREE.HalfFloatType, format: THREE.RGFormat, depthBuffer: false, generateMipmaps: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter }), lisse = cible(); T.z = cible();
+    const o = BLOCS ? await lireBlocs(`${d}${nom}.etc`) : null, noms = o ? ['m', 'e', 'n', 'd'] : ['a', 'b', 'c', 'm', 'e', 'n', 'k', 'd'], l = await Promise.all(noms.map((x) => lireImage(`${d}${nom}_${x}.webp`, 'abcm'.includes(x) ? LARGE : qualite === 'tele' && x !== 'd' ? 640 : 0))); if (l.some((x) => !x)) return null; const prof = l[l.length - 1];
+    const T = {}; noms.slice(0, -1).forEach((x, i) => { T[x] = texture(l[i], o && x === 'm' ? { format: THREE.RGBFormat, internalFormat: 'RGB565' } : {}); }); const p = texture(prof, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
+    if (o) { let k = 0; for (const [x, w, h] of [['a', 1280, 720], ['b', 1280, 720], ['c', 1280, 720], ['k', 640, 360]]) { T[x] = bloc(o.subarray(k, k + w * h / 2), w, h); k += w * h / 2; } garde = 12; }
+    const cible = () => new THREE.WebGLRenderTarget(prof.width, prof.height, { type: THREE.HalfFloatType, format: THREE.RGFormat, depthBuffer: false, generateMipmaps: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter }), lisse = cible(); T.z = cible();
     mLisse.uniforms.t.value = p; dessiner(mLisse, lisse); mProf.uniforms.t.value = lisse.texture; dessiner(mProf, T.z); p.dispose(); lisse.dispose();
-    for (const x of ['a', 'b', 'c', 'm', 'e', 'n', 'k']) { rendu.initTexture(T[x]); await new Promise((r) => setTimeout(r, 8)); } l.forEach((x) => x.close && x.close()); return T;            // une texture à la fois, pour ne jamais bloquer une image
+    for (const x of ['a', 'b', 'c', 'm', 'e', 'n', 'k']) { rendu.initTexture(T[x]); if (T[x].isCompressedTexture) T[x].mipmaps = []; await new Promise((r) => setTimeout(r, 8)); } l.forEach((x) => x.close && x.close()); return T;            // une texture à la fois, pour ne jamais bloquer une image
   }
   function vue(nom) {
     let v = vues.get(nom); if (!v) { v = { nom, T: null, pret: null, vu: 0 }; vues.set(nom, v); }
@@ -114,7 +119,7 @@ export function creerDecor(rendu, { saison, qualite, cameras }) {
     if (!v.T && !v.pret) v.pret = (async () => { for (const d of dossiers) { const T = await charger(nom, d); if (T) { v.T = T; break; } } if (v.T) v.echecs = 0; else { v.vide = true; v.echecs = (v.echecs || 0) + 1; if (v.echecs < 6) setTimeout(() => { v.pret = null; }, 900 * v.echecs); } menage(); return v; })();      // ratée : on retente un peu plus tard, au lieu de rester dans le noir
     return v;
   }
-  function menage() { const L = [...vues.values()].filter((v) => v.T).sort((a, b) => b.vu - a.vu); for (const v of L.slice(GARDE)) { for (const x of Object.values(v.T)) x.dispose(); v.T = null; v.pret = null; } }
+  function menage() { const L = [...vues.values()].filter((v) => v.T).sort((a, b) => b.vu - a.vu); for (const v of L.slice(garde)) { for (const x of Object.values(v.T)) x.dispose(); v.T = null; v.pret = null; } }
 
   // ------------------------------------------------------------------ le mélange
   const tab = (n, f) => Array.from({ length: n }, f), U = { f: { value: new THREE.Vector4(0, 0, 1, 1) }, pc: { value: V(0, 0, 0) }, pr: { value: V(1, 0, 0) }, pu: { value: V(0, 1, 0) }, pf: { value: V(0, 0, -1) }, de: { value: V(0, 0, 0) }, ta: { value: new THREE.Vector2(1, 1) }, taille: { value: new THREE.Vector2(1, 1) }, vp: { value: new THREE.Matrix4() }, couche: { value: 0 }, temps: { value: 0 }, kRef: { value: 0 },
@@ -122,13 +127,16 @@ export function creerDecor(rendu, { saison, qualite, cameras }) {
     vP: { value: tab(5, () => new THREE.Vector4()) }, vD: { value: tab(5, () => new THREE.Vector4(0, -1, 0, -1)) }, vC: { value: tab(5, () => V(0, 0, 0)) }, fais: { value: tab(24, () => new THREE.Vector2(99, 99)) }, faisC: { value: tab(24, () => V(0, 0, 0)) }, kFais: { value: 0 }, tMur: { value: noire }, tDal: { value: noire }, tBan: { value: noire }, tRef: { value: noire }, tA: { value: noire }, tB: { value: noire }, tC: { value: noire }, tE: { value: noire }, tM: { value: noire }, tN: { value: noire }, tK: { value: noire }, tZ: { value: noire }, tA_: { value: null }, tB_: { value: null }, tK_: { value: null } };
   const teinte = { tA: { value: V(1, 1, 1) }, tB: { value: V(1, 1, 1) }, tK: { value: 0 } };
   // les noms tA, tB et tK servent déjà aux couleurs de l'ambiance : les textures prennent d'autres noms dans le programme
-  const frag = (qualite === 'basse' ? '#define SIMPLE\n' : '') + FOND.replace('uniform sampler2D tA, tB, tC, tE, tM, tN, tK, tZ,', 'uniform sampler2D xA, xB, tC, tE, tM, tN, xK, tZ,').replace('lire(tA, q)', 'lire(xA, q)').replace('lire(tB, q)', 'lire(xB, q)').replace('texture(tK, q)', 'texture(xK, q)');
+  const frag = (qualite === 'basse' || qualite === 'tele' ? '#define SIMPLE\n' : '') + FOND.replace('uniform sampler2D tA, tB, tC, tE, tM, tN, tK, tZ,', 'uniform sampler2D xA, xB, tC, tE, tM, tN, xK, tZ,').replace('lire(tA, q)', 'lire(xA, q)').replace('lire(tB, q)', 'lire(xB, q)').replace('texture(tK, q)', 'texture(xK, q)');
   const X = { xA: { value: noire }, xB: { value: noire }, xK: { value: noire } }; for (const k of ['tA', 'tB', 'tK', 'tA_', 'tB_', 'tK_']) delete U[k];
   const tous = { ...U, ...X, ...teinte }, mFond = passe(frag, { ...tous, couche: { value: 0 } }, { depthTest: true, depthWrite: true, depthFunc: THREE.AlwaysDepth }), mDevant = passe(frag, { ...tous, couche: { value: 1 } }, { transparent: true, blending: THREE.CustomBlending, blendSrc: THREE.SrcAlphaFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor });
   let courante = null, cam = null;
   const quad = (m, ordre) => { const q = new THREE.Mesh(carre, m); q.frustumCulled = false; q.renderOrder = ordre; q.castShadow = q.receiveShadow = false; return q; };
+  const attente = []; let enAvance = false;
   const api = {
-    U, teinte, vue, vues, dessiner, plein, noire, sommet, passe, menage,
+    /** la télé charge les vues suivantes pendant les temps calmes, une par une, tant qu'il reste de la place : les changements de plan n'attendent plus */
+    async avance(noms) { if (!BLOCS) return; for (const n of noms) if (!attente.includes(n)) attente.push(n); if (enAvance) return; enAvance = true; while (attente.length) { const n = attente.shift(), v = vues.get(n); if (v && (v.T || v.pret)) continue; if ([...vues.values()].filter((x) => x.T).length >= garde) break; const w = vue(n); w.vu = 0.5; await w.pret; await new Promise((r) => setTimeout(r, 350)); } attente.length = 0; enAvance = false; },
+    U, X, teinte, vue, vues, dessiner, plein, noire, sommet, passe, menage,
     /** la carte graphique a tout perdu (veille, pilote relancé) : on recharge les vues */
     oublier() { for (const v of vues.values()) { v.T = null; v.pret = null; } courante = null; },
     /** prépare une vue : ses textures et sa caméra. Rend faux si elle n'est pas chargée. */

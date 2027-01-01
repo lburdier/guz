@@ -76,9 +76,9 @@ void main(){
   if (minut.y > 0.) { float y = .925, w = .46 * minut.x, d = max(abs(u.x - .5) - w, (abs(u.y - y) - .014) * .8); vec3 co = mix(vec3(1., .25, .18), mix(A, vec3(1.), .35), smoothstep(.12, .32, minut.x)); o = mix(o, vec3(.04, .04, .10), minut.y * step(max(abs(u.x - .5) - .46, (abs(u.y - y) - .016)), 0.) * .7); o = mix(o, co * (1. + .4 * pouls), minut.y * smoothstep(.0015, 0., d)); }
   c_ = vec4(min(o * (1. + .30 * pouls), vec3(1.)), 1.); }`;
 /** Le grand mur animé, les écrans du fond, les bandeaux, la neige et les paillettes. `rendu` : WebGLRenderer. */
-export function creerAmbiance(rendu, { saison, qualite, avant, sol }) {
+export function creerAmbiance(rendu, { saison, qualite, tele = false, avant, sol }) {
   const V = (x, y, z) => new THREE.Vector3(x, y, z), blanche = new THREE.DataTexture(new Uint8Array([0, 0, 0, 0]), 1, 1); blanche.needsUpdate = true;
-  const plein = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), W = { haute: 2048, moyenne: 1536, basse: 1024 }[qualite] || 1536, Wm = qualite === 'haute' ? 1536 : 768, aniso = Math.min(8, rendu.capabilities.getMaxAnisotropy());
+  const plein = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), W = tele ? 768 : { haute: 2048, moyenne: 1536, basse: 1024 }[qualite] || 1536, Wm = tele ? 384 : qualite === 'haute' ? 1536 : 768, aniso = Math.min(8, rendu.capabilities.getMaxAnisotropy());
   const cMotif = new THREE.WebGLRenderTarget(Wm, Math.round(Wm / 2.48), { depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
   const cible = new THREE.WebGLRenderTarget(W, Math.round(W / 2.48), { depthBuffer: false, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, anisotropy: aniso });
   const peintre = new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, toneMapped: false, uniforms: { t: { value: 0 }, sp: { value: [0, 0, 0, 0, 0, 0, 0, 0] }, melange: { value: 1 }, coup: { value: 0 }, A: { value: V(0.64, 0.36, 1) }, B: { value: V(0.31, 0.61, 1) }, A0: { value: V(0.64, 0.36, 1) }, B0: { value: V(0.31, 0.61, 1) }, m0: { value: 0 }, m1: { value: 0 } },

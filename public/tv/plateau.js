@@ -1,6 +1,6 @@
 // GUZ — le plateau télé. Le décor est calculé d'avance, vue par vue, en couches de lumière que la page rallume comme elle veut (decor.js) ;
 // les personnages, l'animateur, le public, les objets et les faisceaux sont en 3D temps réel, posés dedans avec les mêmes caméras et les mêmes projecteurs.
-import { THREE, reglages, creerPerso, animerPerso, eclairerPerso, majTenue, jouer, reposer, sait, noircir, mainDe, toon, piece, pose, tailleYeux, G } from '/commun/persos3d.js';
+import { THREE, reglages, creerPerso, animerPerso, finesseDe, eclairerPerso, majTenue, jouer, reposer, sait, noircir, mainDe, toon, piece, pose, tailleYeux, G } from '/commun/persos3d.js';
 import { creerObjet } from '/commun/tresor.js';
 import { creerArrivee, chargerGros, CENTRE as CENTRE_GROS } from '/commun/gros.js';
 
@@ -22,6 +22,8 @@ import { creerEcrans } from '/tv/ecrans.js';
 import { nu } from '/commun/icones.js';
 import { momentAtout } from '/commun/moment.js';
 import { creerContact } from '/tv/contact.js';
+import { creerFondLeger, creerSondesLegeres } from '/tv/fondleger.js';
+import { adopter, lumiereVide, toileLegere } from '/commun/leger.js';
 import { creerPouvoirs } from '/tv/pouvoirs.js';
 import { creerTomates } from '/tv/tomate.js';
 import { creerBallons } from '/tv/ballons.js';
@@ -29,25 +31,26 @@ import { creerSoucoupe } from '/tv/soucoupe.js';
 import { creerEntrees } from '/tv/entrees.js';
 export function creerPlateau(canvas, D, saison, options = {}) {
   reglages.eclat = 0.92; reglages.instance = true;
-  const Q = options.qualite || 'haute', rendu = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', depth: false, stencil: false });
-  rendu.setPixelRatio(Math.min(Q === 'haute' ? 1.5 : 1, window.devicePixelRatio || 1)); rendu.autoClear = false; rendu.toneMapping = THREE.NoToneMapping;
-  if (Q !== 'basse') { rendu.shadowMap.enabled = true; rendu.shadowMap.type = THREE.PCFShadowMap; }
+  const Q = options.qualite || 'haute', TELE = Q === 'tele', BAS = Q === 'basse' || TELE, QM = TELE ? 'basse' : Q;      // « tele » : la petite puce d'une télé, voir fondleger.js
+  const rendu = new THREE.WebGLRenderer({ canvas, antialias: TELE, powerPreference: 'high-performance', depth: TELE, stencil: false }); reglages.tele = TELE ? {} : null;
+  rendu.setPixelRatio(Math.min(Q === 'haute' ? 1.5 : 1, window.devicePixelRatio || 1)); rendu.autoClear = false; rendu.toneMapping = TELE ? THREE.CustomToneMapping : THREE.NoToneMapping;
+  if (!BAS) { rendu.shadowMap.enabled = true; rendu.shadowMap.type = THREE.PCFShadowMap; }
   // deux scènes : derrière les pupitres, et devant
   const arriere = new THREE.Scene(), avant = new THREE.Scene(), scenes = [arriere, avant];
   const cam = new THREE.PerspectiveCamera(40, 16 / 9, 0.1, 80), basic = (c, o = {}) => new THREE.MeshBasicMaterial(Object.assign({ color: c, toneMapped: false }, o));
   const ADD = { transparent: true, depthWrite: false, toneMapped: false, blending: THREE.CustomBlending, blendSrc: THREE.SrcAlphaFactor, blendDst: THREE.OneFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor };
-  const decor = creerDecor(rendu, { saison, qualite: Q, cameras: CAMERAS }), amb = creerAmbiance(rendu, { saison, qualite: Q, avant, sol: SCENE }), effets = creerEffets(rendu, { qualite: Q }), sondes = creerSondes(rendu, decor, { saison, qualite: Q });
+  const decor = creerDecor(rendu, { saison, qualite: Q, cameras: CAMERAS }), amb = creerAmbiance(rendu, { saison, qualite: QM, tele: TELE, avant, sol: SCENE }), effets = creerEffets(rendu, { qualite: QM, tele: TELE }), sondes = TELE ? { sondes: [], pres: () => null, avancer() {} } : creerSondes(rendu, decor, { saison, qualite: Q });
   const temoin = { dire: null }, dire = (...x) => { if (temoin.dire) temoin.dire(...x); };      // les téléphones qui regardent le plateau (voir temoin.js)
-  const spots = [creerProjecteurs(arriere, Q), creerProjecteurs(avant, Q)], foule = creerFoule({ qualite: Q, decor, D }), faisceaux = creerFaisceaux(decor, Q);
-  const ecrans = creerEcrans({ D, persoDe: options.persoDe || (() => null), NOMS: options.NOMS || {}, ICONES: options.ICONES || {}, amb, qualite: Q });
+  const spots = [creerProjecteurs(arriere, QM), creerProjecteurs(avant, QM)], foule = creerFoule({ qualite: QM, tele: TELE, decor, D }), faisceaux = creerFaisceaux(decor, QM);
+  const ecrans = creerEcrans({ D, persoDe: options.persoDe || (() => null), NOMS: options.NOMS || {}, ICONES: options.ICONES || {}, amb, qualite: QM, tele: TELE });
   decor.U.tMur.value = amb.mur; decor.U.tDal.value = ecrans.dalles; decor.U.tBan.value = ecrans.bandeau; decor.U.murMoy.value = amb.moyenne; decor.U.dalMoy.value = ecrans.moyDalles;
-  const quadFoule = decor.quad(null, -900); arriere.add(decor.quadFond, quadFoule, faisceaux.mesh, decor.quadDevant); const vue = decor.vue, tampon = new THREE.Vector2();
+  const quadFoule = decor.quad(null, -900); if (!TELE) arriere.add(decor.quadFond, quadFoule, faisceaux.mesh, decor.quadDevant); const vue = decor.vue, tampon = new THREE.Vector2();
   // l'image se compose en pleine lumière (HDR), puis passe par la courbe de couleurs
-  const MS = { haute: 4, moyenne: 4, basse: 0 }[Q], toileP = new THREE.WebGLRenderTarget(16, 9, { type: THREE.HalfFloatType, samples: MS, depthBuffer: true, generateMipmaps: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter }), cFoule = [0, 1].map(() => new THREE.WebGLRenderTarget(16, 9, { type: THREE.HalfFloatType, generateMipmaps: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter }));
+  const MS = BAS ? 0 : 4, toileP = new THREE.WebGLRenderTarget(16, 9, { type: THREE.HalfFloatType, samples: MS, depthBuffer: true, generateMipmaps: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter }), cFoule = [0, 1].map(() => new THREE.WebGLRenderTarget(16, 9, { type: THREE.HalfFloatType, generateMipmaps: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter }));
   const mFoule = decor.passe('precision highp float; uniform sampler2D x; uniform vec2 d; in vec2 u; out vec4 c; void main(){ c = texture(x, u) * .28; c += (texture(x, u + d) + texture(x, u - d)) * .22; c += (texture(x, u + d * 2.) + texture(x, u - d * 2.)) * .14; }', { x: { value: null }, d: { value: new THREE.Vector2() } }), mPose = decor.passe('precision highp float; uniform sampler2D x; in vec2 u; out vec4 c; void main(){ c = texture(x, u); }', { x: { value: null } }, { blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor }); quadFoule.material = mPose; quadFoule.visible = false;
   const reflet = new THREE.WebGLRenderTarget(16, 9, { type: THREE.HalfFloatType, generateMipmaps: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
   // l'ombre douce là où deux choses se touchent (menton et cou, bras et torse, bonnet et front), calculée sur les personnages
-  const contact = creerContact(rendu, decor, Q); reglages.contact = contact.U; reglages.souder = Q !== 'basse'; const pouvoirs = creerPouvoirs({ avant, G });
+  const contact = creerContact(rendu, decor, QM); reglages.contact = TELE ? null : contact.U; reglages.souder = !BAS; const leger = TELE ? creerFondLeger({ rendu, decor, amb, ecrans, foule, faisceaux, effets, arriere, avant, spots }) : null, sondesL = TELE ? creerSondesLegeres(decor, { saison }) : null; if (TELE) for (const s of scenes) s.traverse((l) => { if (l.isLight) l.visible = false; }); const pouvoirs = creerPouvoirs({ avant, G });
 
   // ------------------------------------------------------------ l'animateur et son assistante
   const hotes = {};
@@ -67,7 +70,7 @@ export function creerPlateau(canvas, D, saison, options = {}) {
   const COEUR2D = new Path2D('M12 20.8C5 16 2.5 12.4 2.5 8.6 2.5 5.7 4.7 3.7 7.3 3.7c2 0 3.7 1.1 4.7 2.9 1-1.800 2.700-2.900 4.700-2.900 2.600 0 4.800 2 4.800 4.900 0 3.800-2.500 7.400-9.500 12.200z'), dessinsAtout = new Map();
   function dessinAtout(id) { let e = dessinsAtout.get(id); if (!e) { const i = new Image(); e = { i, ok: false }; i.onload = () => { e.ok = true; }; i.src = 'data:image/svg+xml,' + encodeURIComponent(nu(id).replace('<svg class="trait"', '<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" fill="none" stroke="#14162b" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"').replace(/class="p"/g, 'fill="#14162b" fill-opacity=".2" stroke="none"').replace(/class="f"/g, 'fill="#14162b" stroke="none"')); dessinsAtout.set(id, e); } return e; }
   function creerEcran() {
-    const c = document.createElement('canvas'); c.width = LE; c.height = HE; const x = c.getContext('2d'), tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8; tex.generateMipmaps = true; tex.minFilter = THREE.LinearMipmapLinearFilter;
+    const c = document.createElement('canvas'); c.width = LE; c.height = HE; const x = c.getContext('2d'); if (TELE) toileLegere(c, x, 0.4); const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = TELE ? 2 : 8; tex.generateMipmaps = true; tex.minFilter = THREE.LinearMipmapLinearFilter;
     const geo = new THREE.PlaneGeometry(1, 1), m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, toneMapped: false, color: new THREE.Color().setScalar(1.7) })); m.visible = false; m.frustumCulled = false; avant.add(m);
     const e = { m, score: 0, affiche: null, couleur: '#fff', nom: '', mode: 'score', eclat: 0, sens: 0, poste: null, dessin: '', marque: '', valeur: null, ton: '', vies: null, atout: '', chaud: false,
       regler(d) {
@@ -347,13 +350,13 @@ export function creerPlateau(canvas, D, saison, options = {}) {
   /** coupe quelqu'un au ras du sol, lui et ce qu'il porte. Le reste du plateau n'est pas touché : la carte graphique n'a que ses matières à refaire */
   function couperAuSol(x, oui) {
     if (!!x.coupe === oui) return; x.coupe = oui; const vus = new Set();
-    x.g.traverse((m) => { if (m.material) for (const y of [].concat(m.material)) if (!vus.has(y)) { vus.add(y); const n = Math.max(0, (y.userData.coupe || 0) + (oui ? 1 : -1)); y.userData.coupe = n; y.clippingPlanes = n ? COUPE : null; } });
+    x.g.traverse((m) => { if (m.material) for (const y of [].concat(m.material)) if (!vus.has(y)) { vus.add(y); const n = Math.max(0, (y.userData.coupe || 0) + (oui ? 1 : -1)); y.userData.coupe = n; if (y.leger) { if (y.uniforms.uSol) y.uniforms.uSol.value = n ? SCENE + 0.002 : -99; } else y.clippingPlanes = n ? COUPE : null; } });
   }
   // La carte graphique fabrique un programme par matière la première fois qu'elle la dessine, et l'image se fige pendant ce temps. On le fait d'avance, dans les conditions de l'image finale.
   /** g : ce qui va apparaître. auSol : sa version coupée au ras du sol. Rend une promesse, sans bloquer l'image */
   function chauffer(g, { scene = avant, auSol = false } = {}) {
     const cible = rendu.getRenderTarget(), plans = rendu.clippingPlanes; let p;
-    try { rendu.clippingPlanes = auSol ? COUPE : []; rendu.setRenderTarget(toileP); p = rendu.compileAsync(g, cam, scene); } catch (e) { p = Promise.resolve(); console.warn('GUZ, préparation :', e); }
+    try { if (TELE) adopter(g, leger.LUM[scene === avant ? 1 : 0]); rendu.clippingPlanes = auSol ? COUPE : []; rendu.setRenderTarget(TELE ? null : toileP); p = rendu.compileAsync(g, cam, scene); } catch (e) { p = Promise.resolve(); console.warn('GUZ, préparation :', e); }
     rendu.setRenderTarget(cible); rendu.clippingPlanes = plans; return Promise.race([p.catch(() => {}), new Promise((ok) => setTimeout(ok, 9000))]);
   }
   /** un nuage qui monte et s'étale ; `noir` : 0 blanc, 1 dans l'ombre */
@@ -599,7 +602,7 @@ export function creerPlateau(canvas, D, saison, options = {}) {
     },
     ecran(id, dy = 0.3) { const h = hotes[id], j = joueurs.get(id); if (!j && !h) return null; const p = (h ? tetePos({ perso: h.p }, dy) : tetePos(j, Math.min(dy, 0.42))).project(cam), r = canvas.getBoundingClientRect(); if (Math.abs(p.x) > 1.02 || p.z > 1) return null; return { x: (p.x + 1) / 2 * r.width, y: (1 - p.y) / 2 * r.height }; },
     bouche(qui, v) { const p = hotes[qui] ? hotes[qui].p : joueurs.has(qui) ? joueurs.get(qui).perso : null; if (p) p.userData.bouche = v; },
-    danser, regarder, majJoueurs, grosLot, get gros() { return gros; }, plan, general, planJoueur, realiser, coupeGroupe, sequence, /** charge une vue avant d'en avoir besoin, et la garde en mémoire */ prevoir: (...L) => L.forEach((n) => vue(n)), prevoirJoueurs: () => { for (const j of joueurs.values()) vue('joueur' + j.poste); }, preparerCadeau, remettreCadeau, rangerCadeau, redessinerPlaques() { peindreVeille(); for (const j of joueurs.values()) j.ecran.dessin = ''; }, qualite: Q, compterImages() { const n = images; images = 0; return n; }, spectre: null, ambiance: 0.25, _: { cam, avant, arriere, hotes, joueurs, cadre, etape: () => remise, dessiner: decor.dessiner, temoin },
+    danser, regarder, majJoueurs, grosLot, get gros() { return gros; }, plan, general, planJoueur, realiser, coupeGroupe, sequence, /** charge une vue avant d'en avoir besoin, et la garde en mémoire */ prevoir: (...L) => L.forEach((n) => vue(n)), prevoirJoueurs: () => { if (TELE) return api.preparerVues(); for (const j of joueurs.values()) vue('joueur' + j.poste); }, preparerVues: () => decor.avance(['trio', ...[...joueurs.values()].filter((j) => j.poste != null).map((j) => 'joueur' + j.poste), 'salle', 'cadeau', 'public1', 'public2']), preparerCadeau, remettreCadeau, rangerCadeau, redessinerPlaques() { peindreVeille(); for (const j of joueurs.values()) j.ecran.dessin = ''; }, qualite: Q, compterImages() { const n = images; images = 0; return n; }, spectre: null, ambiance: 0.25, _: { cam, avant, arriere, hotes, joueurs, cadre, etape: () => remise, dessiner: decor.dessiner, temoin },
   };
 
   // ------------------------------------------------------------ la conduite lumière : une ambiance par moment du jeu, et on glisse de l'une à l'autre
@@ -633,7 +636,9 @@ export function creerPlateau(canvas, D, saison, options = {}) {
     const j = suivi.id && suivable(suivi.id); { const auto = !suivi.but && seul ? Math.max(0, 0.95 - lum.v[0]) * 0.8 : 0; if (auto && suivi.id !== joueurVise) { suivi.id = joueurVise; suivi.p.copy(seul.pos).setY(SCENE + 1.12); } suivi.vise = suivi.but || auto; } suivi.k += (suivi.vise - suivi.k) * (1 - Math.exp(-dt * (suivi.vise ? 6 : 3))); if (j) { centre.copy(j.pos || j.g.position); centre.y = SCENE + 1.12; if (j.large) centre.y = j.pos.y + 0.6; suivi.p.lerp(centre, 1 - Math.exp(-dt * (j.large ? 14 : 6))); suivi.de.x = suivi.p.x * 0.6; }
     const d = suivi.de.distanceTo(suivi.p), I = suivi.k * 560, an = Math.atan((j && j.large || 1.05) / d); for (const s of spots) { const q = s.poursuite; q.position.copy(suivi.de); q.target.position.copy(suivi.p); q.target.updateMatrixWorld(); q.angle = an; q.penumbra = 0.30; q.intensity = I; q.color.copy(suivi.c); }
     const poser = (i, p, D_, cos, col, f) => { U.vP.value[i].set(p.x, p.y, p.z, 1); if (D_) U.vD.value[i].set(D_.x, D_.y, D_.z, cos); else U.vD.value[i].w = -1; U.vC.value[i].set(col.r * f, col.g * f, col.b * f); };
-    centre.copy(suivi.p).sub(suivi.de).normalize(); poser(0, suivi.de, centre, Math.cos(an), suivi.c, I);
+    // le fond de la télé se redessine en plusieurs fois : un rond de lumière qui court aurait toujours un temps de retard. Il s'efface pendant la course et revient à l'arrêt
+    if (TELE) { if (!suivi.av) { suivi.av = suivi.p.clone(); suivi.calme = 1; } const lent = suivi.p.distanceTo(suivi.av) < 0.35 * Math.max(dt, 0.001); suivi.av.copy(suivi.p); suivi.calme += ((lent ? 1 : 0) - suivi.calme) * (1 - Math.exp(-dt * (lent ? 3 : 16))); }
+    centre.copy(suivi.p).sub(suivi.de).normalize(); poser(0, suivi.de, centre, Math.cos(an), suivi.c, TELE ? I * suivi.calme : I);
     // les buzzers allumés, la flamme de la roquette et les explosions éclairent vraiment autour d'eux
     let dome = null; for (const q of joueurs.values()) if (q.dome.visible && !q.devant && (!dome || q.allume > dome.allume)) dome = q; dernierDome.k += ((dome ? 1 : 0) - dernierDome.k) * Math.min(1, dt * 9); if (dome) { dernierDome.c.copy(dome.dome.material.color); dernierDome.p.copy(dome.dome.position); dernierDome.p.y += 0.10; } poser(1, dernierDome.p, null, 0, dernierDome.c, dernierDome.k * 0.5);
     feu.k *= Math.exp(-dt * 3.2); const fl = roquette.visible ? 0.9 + 0.5 * Math.random() : 0; if (fl) feu.p.copy(roquette.position); poser(2, feu.p, null, 0, feu.c, feu.k * 60 + fl); if (faisceau.visible) { centre.copy(boite.position); centre.y += 0.55; tmpC.set(remise && remise.legende || '#FFE7A0'); poser(3, centre, null, 0, tmpC, 3.2 * faisceau.material.uniforms.k.value); } else U.vC.value[3].set(0, 0, 0);
@@ -659,7 +664,7 @@ export function creerPlateau(canvas, D, saison, options = {}) {
   let largeur = 0, hauteur = 0, images = 0, L_ = 16, H_ = 9;
   // La finesse de l'image : la plus haute que la carte graphique tient sans forcer. Un chargement ou un à-coup ne compte pas : il faut que ça dure,
   // et si réduire l'image n'accélère rien (c'est alors le processeur ou un autre programme qui freine), elle redevient fine et n'est plus réduite.
-  const finesse = (() => {
+  const finesse = TELE ? finesseTele() : (() => {
     const [BAS, HAUT] = { haute: [0.8, 1.4], moyenne: [0.75, 1], basse: [0.65, 1] }[Q] || [0.75, 1], gl = rendu.getContext(), attente = [], images_ = [], carte = [];
     let chrono = gl.getExtension('EXT_disjoint_timer_query_webgl2'), k = 1, voulu = 1, enCours = null, bilan = 8, peine = 0, aise = 0, avant = 0, repos = 0, tour = 0, patience = 3, montee = -99; const milieu = (L) => { L.sort((a, b) => a - b); return L.length ? L[L.length >> 1] : 0; }, moyenne = (L) => { L.sort((a, b) => a - b); const n = Math.ceil(L.length * 0.88); let s = 0; for (let i = 0; i < n; i++) s += L[i]; return n ? s / n : 0; };      // sans le dixième le plus lent : les à-coups
     return {
@@ -678,6 +683,17 @@ export function creerPlateau(canvas, D, saison, options = {}) {
       },
     };
   })();
+  // à la télé : la taille de l'image et le rythme du fond suivent ce que la puce tient vraiment, mesuré sur des images normales
+  function finesseTele() {
+    const PAS = [1080, 900, 720, 630, 540, 450, 396], L = []; let i = PAS.indexOf(Number(options.hauteur) || 540), bilan = 5, peine = 0, aise = 0, dernier = 0, plafond = 0, mini = 2, maxi = PAS.length - 1; if (i < 0) i = 4;
+    const choisir = (n) => { [mini, maxi, i] = n === 'fluide' ? [5, 6, 5] : n === 'fine' ? [1, 3, 2] : [2, 6, options.hauteur ? i : 4]; plafond = 0; largeur = 0; }; if (options.finesse && options.finesse !== 'auto') choisir(options.finesse);
+    return { k: 1, choisir, get hauteur() { return Math.min(PAS[i], Math.round(canvas.clientHeight * (window.devicePixelRatio || 1))); }, get etat() { return { k: PAS[i] / 540, voulu: PAS[i] / 540, peine, aise, chrono: false, ms: api._.ms }; }, debut() {}, fin() {}, oublier() {}, coupe() { if (dernier) { dernier = 0; largeur = 0; } },
+      image(d) {
+        if (d > 0.4 || document.hidden) return; L.push(d * 1000); if (temps < bilan) return; bilan = temps + 2.5; const n = L.length; if (n < 8) { L.length = 0; return; } L.sort((a, b) => a - b); const m = L[n >> 1], q = L[Math.floor(n * 0.9)]; L.length = 0; api._.ms = { image: m, carte: null };
+        effortFond = m < 20 ? 3 : m < 30 ? 2 : 1; peine = m > 44 ? peine + 1 : 0; aise = m < 18.5 && q < 26 ? aise + 1 : 0;
+        if (peine >= 2 && i < maxi) { plafond = Math.max(plafond, i + 1); i++; peine = 0; dernier = 1; } else if (aise >= 5 && i > Math.max(plafond, mini)) { i--; aise = 0; dernier = 1; }
+      } };
+  }
   const de = decor.U.de.value, bougeCam = { x: 0, y: 0, z: 0, bx: 0, by: 0, bz: 0 };
   function reglerCamera(w, h) {
     const c = CAMERAS[nomAffiche] || CAMERAS.question, a = w / h, R = 16 / 9; cam.position.copy(S(c.p)); cam.up.set(0, 1, 0); cam.lookAt(S(c.v)); cam.fov = 2 * Math.atan(20.25 / 2 / c.f) * 180 / Math.PI; cam.aspect = R; cam.updateMatrixWorld();
@@ -686,7 +702,7 @@ export function creerPlateau(canvas, D, saison, options = {}) {
     const x = Math.max(fw / 2, Math.min(1 - fw / 2, cadre.x + Math.sin(temps * 0.23) * 0.004 + (Math.random() - 0.5) * s)), y = Math.max(fh / 2, Math.min(1 - fh / 2, cadre.y + Math.sin(temps * 0.31) * 0.003 + (Math.random() - 0.5) * s));
     cam.setViewOffset(1600, 900, (x - fw / 2) * 1600, (y - fh / 2) * 900, fw * 1600, fh * 900); decor.U.f.value.set(x - fw / 2, 1 - (y + fh / 2), fw, fh);
     // la caméra flotte : un petit travelling, avec la vraie perspective (le décor connaît sa profondeur)
-    const G_ = glisse(nomAffiche), age = temps - debutPlan, am = G_.a; de.set((Math.sin(temps * 0.21) * 0.6 + Math.sin(temps * 0.47 + 1) * 0.4) * am + G_.x * doux(age / 9) * sensGlisse, (Math.sin(temps * 0.27 + 2) * 0.6 + Math.sin(temps * 0.61) * 0.25) * am * 0.6, G_.z * doux(age / 9)); if (Q === 'basse') de.set(0, 0, 0);
+    const G_ = glisse(nomAffiche), age = temps - debutPlan, am = G_.a; de.set((Math.sin(temps * 0.21) * 0.6 + Math.sin(temps * 0.47 + 1) * 0.4) * am + G_.x * doux(age / 9) * sensGlisse, (Math.sin(temps * 0.27 + 2) * 0.6 + Math.sin(temps * 0.61) * 0.25) * am * 0.6, G_.z * doux(age / 9)); if (BAS) de.set(0, 0, 0);
     cam.position.addScaledVector(decor.U.pr.value, de.x).addScaledVector(decor.U.pu.value, de.y).addScaledVector(decor.U.pf.value, de.z); cam.updateMatrixWorld(); decor.U.vp.value.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
   }
   const GLISSE = { large: { a: 0.10, x: 0.30, z: 0.9 }, accueil: { a: 0.06, x: 0.10, z: 0.5 }, question: { a: 0.05, x: 0.08, z: 0.5 }, mur: { a: 0.05, x: 0.08, z: 0.5 }, public1: { a: 0.02, x: 0.18, z: 0.3 }, public2: { a: 0.02, x: 0.18, z: 0.3 }, salle: { a: 0.04, x: 0.22, z: 0.4 }, hote: { a: 0.02, x: 0.04, z: 0.16 }, cadeau: { a: 0.018, x: 0.03, z: 0.12 }, gros: { a: 0.012, x: 0.02, z: 0.08 } }, glisse = (n) => GLISSE[n] || (n.startsWith('trio') ? { a: 0.018, x: 0.035, z: 0.16 } : { a: 0.010, x: 0.018, z: 0.08 }); let sensGlisse = 1;
@@ -696,6 +712,22 @@ export function creerPlateau(canvas, D, saison, options = {}) {
     requestAnimationFrame(boucle); if (api.pause) return; const d = horloge.getDelta(), a = performance.now(); finesse.image(d); image_(Math.min(PAS_MAX, d)); const b = performance.now();
     if (quand && montre.js.length < 3000) { montre.js.push(b - a); montre.retard.push(a - quand); if (montre.avant) montre.ecart.push(quand - montre.avant); montre.avant = quand; if (++montre.n % 300 === 0) { rendu.getContext().getError(); montre.attente = performance.now() - b; } }
   }
+  // ------------------------------------------------------------ à la télé : peu de puissance, alors chacun ne bouge que si on le voit, et sa lumière se calcule à part
+  let dernierMur = -1, tourL = 0; const projete = V(0, 0, 0), chemin = new Map();
+  function animer(p, t, dt, pos) {
+    if (!TELE) return animerPerso(p, t, dt); const u = p.userData; projete.copy(pos); projete.y += 1.1; projete.project(cam); const vu = projete.z < 1 && Math.abs(projete.x) < 1.35 && Math.abs(projete.y) < 2.1; u.attente = (u.attente || 0) + dt; u.tourA = (u.tourA || 0) + 1;
+    if (u.modele && u.modele.visible !== vu) u.modele.visible = vu; if (vu && u.leger) { const d = cam.position.distanceTo(pos) || 1, h = H_ * 1.95 / (2 * d * Math.tan(cam.fov * Math.PI / 360)) / decor.U.f.value.w; finesseDe(p, h < (u.loin ? 200 : 175)); } const pas = !vu ? 0.25 : large_() && (u.tourA & 1) ? 1 : 0; if (pas === 1 || u.attente < pas) return; animerPerso(p, t, Math.min(0.12, u.attente)); u.attente = 0;
+  }
+  const large_ = () => cadre.w > 0.55 && !/^(joueur|hote|cadeau)/.test(nomAffiche);
+  function dessinerLeger(dt, t) {
+    decor.U.taille.value.set(L_, H_); if (!leger.avancer(nomAffiche, cam, [but.x - but.w / 2, 1 - but.y - but.w / 2, but.w, but.w], t, effortFond)) { rendu.setRenderTarget(null); rendu.setClearColor(0x0d0920, 1); rendu.clear(); return; } tourL++;
+    const un = (p, pos, monde, i) => { const u = p.userData, L = u.lumiere || (u.estLeger || !u.creation ? u.lumiere = lumiereVide() : leger.LUM[monde]); if ((tourL + i) % 3 === 0 || u.monde !== monde) { u.monde = monde; projete.set(pos.x, SCENE + 1.25, pos.z); leger.eclairer(monde, projete, L, sondesL); } const M = u.leger; if (M) { const sale = (u.cendre && u.cendre.value > 0) || (u.tomate && u.tomate.value.x > 0), m = sale ? M.sale : M.propre; if (u.sale !== sale) { u.sale = sale; u.modele.traverse((o) => { if (o.isSkinnedMesh) { o.material = m; if (sale && o.userData.repos0) M.U.uRep.value.copy(o.userData.repos0); } }); } } };
+    let i = 0; const gens = []; for (const h of Object.values(hotes)) if (h.vu) { un(h.p, h.g.position, 1, i++); gens.push({ x: h.g.position.x, y: SCENE, z: h.g.position.z, r: 1.15 }); } for (const j of joueurs.values()) if (j.pos) { const m = j.devant || (j.entree && j.entree.devant) ? 1 : 0; un(j.perso, j.g.position, m, i++); if (m && j.g.position.y < SCENE + 0.3) gens.push({ x: j.g.position.x, y: SCENE, z: j.g.position.z, r: 1 }); }
+    if (tourL % 3 === 1) { projete.set(0, SCENE + 1.2, -3.4); leger.eclairer(0, projete, leger.LUM[0], sondesL); if (gros) projete.copy(CENTRE_GROS); else projete.set(boite.position.x, SCENE + 0.9, boite.position.z); leger.eclairer(1, projete, leger.LUM[1], sondesL); }
+    const F_ = effets.U.flash.value; F_.multiplyScalar(Math.exp(-dt * 7)); effets.U.eclat.value = Math.max(0, effets.U.eclat.value - dt * 1.6);
+    leger.dessiner(cam, { cache: !!entreeA || !!(gros && gros.A) || soucoupe.visible === true || [...joueurs.values()].some((j) => j.entree || j.rapt), gens });
+  }
+  let effortFond = 1;
   let vueFoule = '', vueOmbres = '', tourOmbres = 0; rendu.shadowMap.autoUpdate = false;
   const BRUME = { mur: 0.55, hote: 0.55, question: 0.75, gros: 0.30 };
   // au-delà, une image très lente ralentit les gestes au lieu de les faire sauter ; 15 images par seconde suffisent pour rester à l'heure
@@ -703,7 +735,7 @@ export function creerPlateau(canvas, D, saison, options = {}) {
   const miroir = new THREE.Matrix4().makeTranslation(0, 2 * SCENE, 0).multiply(new THREE.Matrix4().makeScale(1, -1, 1)), mSauve = [];
   function image_(dt) {
     temps += dt; const t = temps, w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
-    if (w !== largeur || h !== hauteur) { largeur = w; hauteur = h; const dpr = Math.min(Q === 'haute' ? 1.5 : 1, window.devicePixelRatio || 1); if (rendu.getPixelRatio() !== dpr || canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) { rendu.setPixelRatio(dpr); rendu.setSize(w, h, false); } rendu.getDrawingBufferSize(tampon); L_ = Math.max(2, Math.round(tampon.x * finesse.k)); H_ = Math.max(2, Math.round(tampon.y * finesse.k)); toileP.setSize(L_, H_); reflet.setSize(Math.ceil(L_ / 2.5), Math.ceil(H_ / 2.5)); contact.taille(L_, H_); decor.U.taille.value.set(L_, H_); faisceaux.U.taille.value.set(L_, H_); amb.taille(H_); if (['question', 'accueil', 'mur'].includes(planCourant)) viser(planCourant); }
+    if (w !== largeur || h !== hauteur) { largeur = w; hauteur = h; const dpr = TELE ? finesse.hauteur / h : Math.min(Q === 'haute' ? 1.5 : 1, window.devicePixelRatio || 1); if (rendu.getPixelRatio() !== dpr || canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) { rendu.setPixelRatio(dpr); rendu.setSize(w, h, false); } rendu.getDrawingBufferSize(tampon); L_ = Math.max(2, Math.round(tampon.x * finesse.k)); H_ = Math.max(2, Math.round(tampon.y * finesse.k)); if (TELE) leger.taille(L_, H_); else { toileP.setSize(L_, H_); reflet.setSize(Math.ceil(L_ / 2.5), Math.ceil(H_ / 2.5)); } contact.taille(L_, H_); decor.U.taille.value.set(L_, H_); faisceaux.U.taille.value.set(L_, H_); amb.taille(H_); if (['question', 'accueil', 'mur'].includes(planCourant)) viser(planCourant); }
     const k = 1 - Math.exp(-dt * vitesseCadre); cadre.x += (but.x - cadre.x) * k; cadre.y += (but.y - cadre.y) * k; cadre.w += (but.w - cadre.w) * k; secousseCam = Math.max(0, secousseCam - dt * 1.6); coup = Math.max(0, coup - dt * 1.8);
     const sp = api.spectre ? api.spectre() : null, niveau = sp ? (sp[1] + sp[2] + sp[3] + sp[4]) / 4 : api.ambiance * (0.25 + 0.25 * Math.sin(t * 2.4)); pouls += (niveau - pouls) * Math.min(1, dt * 12);
     // la vue : tant que la nouvelle n'est pas arrivée, on reste sur la précédente
@@ -711,9 +743,9 @@ export function creerPlateau(canvas, D, saison, options = {}) {
     if (foule.pret && vueFoule !== nomAffiche) { vueFoule = nomAffiche; foule.cadrer(CAMERAS[nomAffiche] || CAMERAS.question, FLOU_FOULE[nomAffiche] || nomAffiche.startsWith('joueur')); }
     // personnages
     const E = options.etat ? options.etat() : null, lumP = 0.35 + 0.65 * decor.U.G.value.x;
-    for (const H of Object.values(hotes)) { H.g.visible = H.vu; if (!H.vu) continue; H.g.position.lerp(H.but, 1 - Math.exp(-dt * 3.5)); H.angle += (H.butAngle - H.angle) * (1 - Math.exp(-dt * 4)); H.g.rotation.y = H.angle; animerPerso(H.p, t, dt); }
+    for (const H of Object.values(hotes)) { H.g.visible = H.vu; if (!H.vu) continue; H.g.position.lerp(H.but, 1 - Math.exp(-dt * 3.5)); H.angle += (H.butAngle - H.angle) * (1 - Math.exp(-dt * 4)); H.g.rotation.y = H.angle; animer(H.p, t, dt, H.g.position); }
     for (const j of joueurs.values()) {
-      j.pos.lerp(j.but, 1 - Math.exp(-dt * 4)); j.angle += (j.butAngle - j.angle) * (1 - Math.exp(-dt * 4)); j.g.position.copy(j.pos); if (!j.devant) j.g.position.y += Math.max(0, Math.min(0.36, (1.58 - tailleYeux(j.perso)) * HUMAIN)); j.g.rotation.y = j.angle; if (j.entree) { const R_ = j.entree, monde = R_.devant ? avant : arriere; j.g.position.copy(R_.p); j.g.rotation.y = R_.a; if (j.g.parent !== monde) monde.add(j.g); } const fige = j.donnees.gel > 0 && (!E || E.now < j.donnees.gel) && !j.devant; if (!fige) j.tGel = t; animerPerso(j.perso, fige ? j.tGel : t, fige && t > j.tGel + 0.25 ? 0 : dt);   // une marche derrière le pupitre pour les petits
+      j.pos.lerp(j.but, 1 - Math.exp(-dt * 4)); j.angle += (j.butAngle - j.angle) * (1 - Math.exp(-dt * 4)); j.g.position.copy(j.pos); if (!j.devant) j.g.position.y += Math.max(0, Math.min(0.36, (1.58 - tailleYeux(j.perso)) * HUMAIN)); j.g.rotation.y = j.angle; if (j.entree) { const R_ = j.entree, monde = R_.devant ? avant : arriere; j.g.position.copy(R_.p); j.g.rotation.y = R_.a; if (j.g.parent !== monde) monde.add(j.g); } const fige = j.donnees.gel > 0 && (!E || E.now < j.donnees.gel) && !j.devant; if (!fige) j.tGel = t; animer(j.perso, fige ? j.tGel : t, fige && t > j.tGel + 0.25 ? 0 : dt, j.g.position);   // une marche derrière le pupitre pour les petits
       j.saut = Math.max(0, j.saut - dt * 2.4); j.secousse = Math.max(0, j.secousse - dt * 2.2); j.envol = Math.max(0, j.envol - dt * 0.75);
       elan(j.id, oElan); j.perso.position.set(Math.sin(t * 46) * 0.03 * j.secousse + oElan.x, Math.sin(j.saut * Math.PI) * 0.08 + Math.sin(j.envol * Math.PI) * 3.2 + oElan.y - (j.sous || 0) * 1.25, 0); j.perso.rotation.set(j.envol * Math.PI * 4, oElan.r, Math.sin(t * 46) * 0.03 * j.secousse + oElan.z); { const a = j.rapt; if (a) { j.perso.position.x += a.x; j.perso.position.y += a.y; j.perso.position.z += a.z; j.perso.rotation.y += a.a; j.perso.scale.setScalar(j.taille0 * a.e); j.perso.visible = a.vu && j.donnees.connecte; j.pris = true; } else if (j.entree) { const R_ = j.entree, h = 0.92; j.perso.rotation.x += R_.rx; j.perso.rotation.z += R_.rz; j.perso.position.y += h - h * Math.cos(R_.rx); j.perso.position.z -= h * Math.sin(R_.rx); j.perso.scale.setScalar(HUMAIN * R_.e); j.perso.visible = R_.vu; j.pris = true; } else if (j.pris) { j.pris = false; j.perso.scale.setScalar(j.taille0); j.perso.visible = j.donnees.connecte; } else j.taille0 = j.perso.scale.x; }
       if (t < (j.fume || 0) && j.envol <= 0 && Math.random() < dt * 9 * Math.min(1, (j.fume - t) / 3)) pouvoirs.bouffee(tetePos(j, 0.20).add(tmpV.set((Math.random() - 0.5) * 0.16, 0, (Math.random() - 0.5) * 0.10)), { vy: 0.22, vie: 1.5 + Math.random() * 0.6, de: 0.04, a: 0.30, chaud: 0.12, op: 0.34, monte: 0.32 });
@@ -735,8 +767,8 @@ export function creerPlateau(canvas, D, saison, options = {}) {
     if (regie && t > regie.fin) planSuivant();
     majDessous(dt); majEntree(dt); majCouronne(dt, t); majEpreuve(E, dt, t); pouvoirs.avancer(dt, lumP); majAttitudes(E); majParole(); jouerRemise(dt, t); majPistes(temps, dt); majRegards(t);
     // les écrans du plateau, puis la lumière
-    finesse.debut(); amb.A3.set(amb.A.r, amb.A.g, amb.A.b); amb.B3.set(amb.B.r, amb.B.g, amb.B.b); amb.serre = !/^(accueil|large|salle|public)/.test(nomAffiche); amb.avancer(dt, t, sp, pouls, coup); ecrans.lot = (E && E.lot) || null; if (E && E.e) ecrans.avancer(E.e, E.ouvert, E.regle, E.now, t, () => temps); amb.peindre(t);
-    majLumiere(dt, t); majMatieres();
+    if (!TELE) finesse.debut(); amb.A3.set(amb.A.r, amb.A.g, amb.A.b); amb.B3.set(amb.B.r, amb.B.g, amb.B.b); amb.serre = !/^(accueil|large|salle|public)/.test(nomAffiche); amb.avancer(dt, t, sp, pouls, coup); ecrans.lot = (E && E.lot) || null; if (E && E.e) ecrans.avancer(E.e, E.ouvert, E.regle, E.now, t, () => temps); if (!TELE || t - dernierMur > 0.085) { dernierMur = t; amb.peindre(t); }
+    majLumiere(dt, t); if (TELE) { dessinerLeger(dt, t); images++; return; } majMatieres();
     // le public : net au loin, flou quand l'objectif est réglé sur quelqu'un
     const fl = FLOU_FOULE[nomAffiche] || (nomAffiche.startsWith('joueur') ? 5 : 0), F = foule.pret ? foule.scene : null; quadFoule.visible = false;
     if (F && fl) { F.visible = true; if (F.parent) F.removeFromParent(); const l = Math.ceil(L_ / fl), g = Math.ceil(H_ / fl); for (const c of cFoule) if (c.width !== l || c.height !== g) c.setSize(l, g); foule.P.taille.value.set(l, g); rendu.setRenderTarget(cFoule[0]); rendu.setClearColor(0, 0); rendu.clear(); rendu.render(F, cam); mFoule.uniforms.x.value = cFoule[0].texture; mFoule.uniforms.d.value.set(1 / l, 0); decor.dessiner(mFoule, cFoule[1]); mFoule.uniforms.x.value = cFoule[1].texture; mFoule.uniforms.d.value.set(0, 1 / g); decor.dessiner(mFoule, cFoule[0]); mPose.uniforms.x.value = cFoule[0].texture; quadFoule.visible = true; }
@@ -758,16 +790,18 @@ export function creerPlateau(canvas, D, saison, options = {}) {
     images++;
   }
   // si la carte graphique se relance (veille du PC, Unreal qui prend tout), le plateau se reconstruit au lieu de rester noir
-  canvas.addEventListener('webglcontextrestored', () => { finesse.oublier(); decor.oublier(); for (const s of sondes.sondes) { s.env = null; s.sale = true; } vueFoule = ''; largeur = 0; ['accueil', 'hote', 'large', 'mur', 'question', 'trio'].forEach(vue); vue(nomAffiche); });
+  canvas.addEventListener('webglcontextrestored', () => { if (TELE) { location.reload(); return; } finesse.oublier(); decor.oublier(); for (const s of sondes.sondes) { s.env = null; s.sale = true; } vueFoule = ''; largeur = 0; ['accueil', 'hote', 'large', 'mur', 'question', 'trio'].forEach(vue); vue(nomAffiche); });
   const attendre_ = (ms) => new Promise((ok) => setTimeout(ok, ms));
   /** une vue est là, prête à s'afficher ; faux si elle n'a pas pu se charger */
   api.arrive = async (nom) => { for (let i = 0; i < 400; i++) { const v = decor.vue(nom); if (v.T) return true; if (v.echecs > 4) return false; if (v.pret) await v.pret; if (!v.T) await attendre_(200); } return false; };
   api.publicPret = async () => { while (!foule.pret) await attendre_(120); };
   api.hotesPrets = () => Promise.all(Object.values(hotes).map((h) => h.p.userData.pret)).then(async () => { const g = new THREE.Group(), f = new THREE.Sprite(new THREE.SpriteMaterial({ map: halo, transparent: true, depthWrite: false, toneMapped: false, opacity: 0 })), b = new THREE.Mesh(gBord, basic('#FFD98A', { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); g.add(f, new THREE.Mesh(gTrou, mTrou), b); await chauffer(g); for (const h of Object.values(hotes)) { await chauffer(h.g); await chauffer(h.g, { auSol: true }); } });
   Object.assign(api, { essaiEntree: (t) => { if (!entreeA) return false; entreeA.v = 0; entreeA.t = t; Object.assign(cadre, but); return true; }, entrer, finirEntree, preparerEntree: (id) => { const j = joueurs.get(id); if (j) { const F = entrees.entreeDe(j.donnees); if (F.genre === 'ovni') soucoupe.charger(); return entrees.charger(F); } }, viderEntrees: () => entrees.vider(), rapt: (id) => { const j = joueurs.get(id); return j && { r: j.rapt, v: j.perso.visible, s: j.perso.scale.x, p: j.pris, sous: j.sous, t0: j.taille0 }; }, secousse: (k) => { secousseCam = Math.max(secousseCam, k); }, soucoupe, enfouir, monter, deterrer, tomber, couronner, tomateHote, get couronne() { return couronne.id; }, fumer: (id, n, c, f) => { const x = quiEst(id); if (x) fumer(V(x.g.position.x, SCENE, x.g.position.z), n, c, f); }, tourner(id, a, direct) { const h = hotes[id]; if (h) { h.butAngle = a; if (direct) h.angle = a; } }, poserHotes: (l, direct) => placerHotes(l, direct), image: image_, ambiancer: (a, direct) => amb.regler(a, direct), eclairage, poursuivre, public(nom, force, duree) { foule.humeur(nom, force, duree); }, ola() { foule.ola(); }, photos(k) { foule.photographier(k); }, reflet() { amb.reflet(); } });
-  Object.assign(api._, { eR, toileP, reflet, cFoule, decor, amb, foule, faisceaux, ecrans, spots, sondes, lum, contact, effets, rendu, suivi, finesse, montre, vue: () => nomAffiche, carte: (() => { const g = rendu.getContext(), x = g.getExtension('WEBGL_debug_renderer_info'); return x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : ''; })() });
+  if (TELE) api.finesseTele = (n) => finesse.choisir(n);
+  api.mesure = () => { const m = api._.ms; return { puce: String(api._.carte || '').replace(/^ANGLE \(|, OpenGL.*$|\)$/g, ''), taille: L_ + ' × ' + H_, ips: m && m.image ? Math.round(1000 / m.image) + ' images par seconde' : '-' }; };
+  Object.assign(api._, { leger, TELE, arriere, avant, cam, eR, toileP, reflet, cFoule, decor, amb, foule, faisceaux, ecrans, spots, sondes, lum, contact, effets, rendu, suivi, finesse, montre, vue: () => nomAffiche, carte: (() => { const g = rendu.getContext(), x = g.getExtension('WEBGL_debug_renderer_info'); return x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : ''; })() });
   // les vues se chargent l'une après l'autre, dans l'ordre où la partie en a besoin (celle qu'on demande tout de suite passe devant)
-  (async () => { for (const n of ['accueil', 'question', 'hote', 'mur', 'large', 'trio', 'joueur3', 'joueur4', 'salle', 'public1', 'joueur2', 'joueur5', 'trioD', 'trioG', 'cadeau', 'public2'].slice(0, Q === 'basse' ? 10 : 16)) await vue(n).pret; })();
+  (async () => { for (const n of ['accueil', 'question', 'hote', 'mur', 'large', 'trio', 'joueur3', 'joueur4', 'salle', 'public1', 'joueur2', 'joueur5', 'trioD', 'trioG', 'cadeau', 'public2'].slice(0, TELE ? 3 : Q === 'basse' ? 10 : 16)) await vue(n).pret; })();
   plan('accueil', { direct: true }); requestAnimationFrame(boucle);
   return api;
 }

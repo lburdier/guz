@@ -19,6 +19,7 @@ import { creerSix, estSix, NOMS6, ICONES6, SANS_CHRONO } from '/tv/epreuves2.js'
 import * as ouverture from '/tv/ouverture.js';
 import { aJour } from '/commun/version.js';
 import { creerDiffusion } from '/tv/diffusion.js';
+import { creerTelecommande, lireReglage } from '/tv/telecommande.js';
 import { creerTemoin } from '/tv/temoin.js';
 import { creerTuto } from '/tv/tuto.js';
 import { TUTOS } from '/commun/essai.js';
@@ -48,10 +49,11 @@ const { regles: REGLES, repliques: REPLIQUES, aide: AIDE, aPlusieurs: A_PLUSIEUR
 
 const TAILLES = { petite: 0.62, normale: 0.74, grande: 0.96 };
 let taille = prm.get('taille'); if (!taille) { try { taille = localStorage.getItem('guz-taille'); } catch { taille = null; } } if (!TAILLES[taille]) taille = 'normale';
+const TELE = !!prm.get('tele'), ICI = TELE ? 'cette télé' : 'ce PC';      // dans l'appli de la télé, le jeu tourne sans PC
 const reglerTaille = () => document.documentElement.style.setProperty('--ui', TAILLES[taille]); reglerTaille();
-let qualite = prm.get('qualite');
+let qualite = prm.get('qualite') || (TELE ? 'tele' : null);
 if (!qualite) { try { qualite = localStorage.getItem('guz-image'); } catch { qualite = null; } }
-if (!['haute', 'moyenne', 'basse'].includes(qualite)) qualite = 'haute';
+if (!['haute', 'moyenne', 'basse', 'tele'].includes(qualite)) qualite = 'haute';
 // superposé à Unreal : pas de plateau 3D ici, seulement l'interface et le son
 const superpose = !!prm.get('superpose');
 if (superpose) { document.documentElement.classList.add('superpose'); $('#plateau').remove(); }
@@ -61,7 +63,7 @@ const lien = { lire: null };                            // le plateau lit l'éta
 const plateau = superpose
   ? new Proxy({}, { get: (o, k) => (k in o ? o[k] : k === 'ecran' ? () => null : k === 'compterImages' ? () => 999
     : k === 'sequence' ? (l) => l.forEach(([d, f]) => setTimeout(f, d)) : () => {}) })
-  : creerPlateau($('#plateau'), D, saison, { qualite, persoDe: (id) => persoDe(id), NOMS, ICONES, etat: () => (lien.lire ? lien.lire() : null) });
+  : creerPlateau($('#plateau'), D, saison, { qualite, hauteur: prm.get('hauteur'), finesse: TELE ? lireReglage('guz-image-tele', 'auto') : 'auto', persoDe: (id) => persoDe(id), NOMS, ICONES, etat: () => (lien.lire ? lien.lire() : null) });
 const son = creerSon(saison);
 const jalon = () => { let ok; const p = new Promise((r) => { ok = r; }); return { p, ok }; }, voixLa = jalon(), regieLa = jalon();
 if (!superpose) {
@@ -73,7 +75,7 @@ if (!superpose) {
   ouverture.etape('Guz s\'éclaircit la voix', 1, voixLa.p);
   ouverture.etape('On astique les buzzers', 1, Promise.all([ouverture.preparer(D), document.fonts ? document.fonts.ready : 0]));
   ouverture.etape('Les caméras se mettent en place', 3, accueilLa.then(() => Promise.all(['question', 'hote', 'mur', 'large'].map((v) => plateau.arrive(v)))), { max: 30000 });
-  ouverture.etape('On attend le feu vert de la régie', 1, regieLa.p, { max: 0, aide: 'Le jeu est fermé sur ce PC ? Relance Lancer-GUZ.bat : cette page repartira toute seule.' });
+  ouverture.etape('On attend le feu vert de la régie', 1, regieLa.p, { max: 0, aide: TELE ? 'Encore quelques secondes : la télé prépare les questions.' : 'Le jeu est fermé sur ce PC ? Relance Lancer-GUZ.bat : cette page repartira toute seule.' });
 }
 const cartes = creerCartes({ D, persoDe: (id) => persoDe(id), son });
 const voix = await creerVoix({ son, bouche: (qui, v) => plateau.bouche(qui, v) }); voixLa.ok();
@@ -330,11 +332,11 @@ function vueAccueil(e) {
   const n = e.joueurs.length;
   const meneur = e.joueurs.find((j) => j.id === e.meneurId);
   const nb = e.reglages.nb || 5, touche = (t, quoi) => `<span>${[].concat(t).map((k) => `<kbd>${k}</kbd>`).join('')}${quoi}</span>`;
-  const touches = [[['+', '−'], `${nb} manche${nb > 1 ? 's' : ''}`], ['Entrée', 'lancer'], ['F', 'plein écran'], ['M', 'son'], ['N', 'musique suivante'], ['V', 'voix'], ['T', 'taille des textes'], ['G', `graphismes : ${qualite}`], ['C', 'image sur une autre télé'], ...(D.recompenses.some((x) => x.gros) ? [['D', 'voir un gros lot']] : [])];
+  const touches = TELE ? [[['▲', '▼'], `${nb} manche${nb > 1 ? 's' : ''}`], ['OK', 'lancer'], ['►', 'musique suivante'], ['Retour', 'menu']] : [[['+', '−'], `${nb} manche${nb > 1 ? 's' : ''}`], ['Entrée', 'lancer'], ['F', 'plein écran'], ['M', 'son'], ['N', 'musique suivante'], ['V', 'voix'], ['T', 'taille des textes'], ['G', `graphismes : ${qualite}`], ['C', 'image sur une autre télé'], ...(D.recompenses.some((x) => x.gros) ? [['D', 'voir un gros lot']] : [])];
   return `<div class="pancarte rejoindre">
       <h2>Scanne pour jouer</h2>
-      ${url ? `<div class="qr">${qrSvg(url)}</div>${adresseVue ? `<p class="url">${esc(url.replace('http://', ''))}</p>` : ''}<p class="aide">Téléphone sur le même wifi que ce PC.</p>${antenne.sansPhoto()}${info.adresses.length > 1 ? '<p class="aide">Le code ne s\'ouvre pas ? Touche A.</p>' : ''}`
-    : '<p class="url">Aucun réseau détecté</p><p class="aide">Connecte ce PC au wifi, puis recharge la page.</p>'}
+      ${url ? `<div class="qr">${qrSvg(url)}</div>${adresseVue ? `<p class="url">${esc(url.replace('http://', ''))}</p>` : ''}<p class="aide">Téléphone sur le même wifi que ${ICI}.</p>${antenne.sansPhoto()}${info.adresses.length > 1 && !TELE ? '<p class="aide">Le code ne s\'ouvre pas ? Touche A.</p>' : ''}`
+    : '<p class="url">Aucun réseau détecté</p><p class="aide">' + (TELE ? 'Connecte la télé au wifi : le code apparaîtra tout seul.' : 'Connecte ce PC au wifi, puis recharge la page.') + '</p>'}
     </div>
     <div class="bas-accueil"><div class="pied-accueil">
       <p>${n ? `<b>${n} joueur${n > 1 ? 's' : ''}</b> sur le plateau. ${attendus(e).length ? `On attend ${enumerer(attendus(e).map((j) => esc(j.nom)))} : touchez « Je suis prêt ».` : meneur ? `${n > 1 ? 'Tout le monde est prêt. ' : ''}${esc(meneur.nom)} lance la partie depuis son téléphone.` : ''}` : 'Le plateau attend ses premiers joueurs.'}</p>
@@ -505,7 +507,7 @@ function vue(e) {
         <div class="pancarte gagnant"><div class="affiche heros">${c[0] ? `<img src="${(persoDe(c[0].id) || { carte: `/visuels/persos/${c[0].perso}_carte.webp` }).carte}" alt="">` : img(MANCHES.battle)}</div><p>${e.final.battle ? 'Dernier debout de la Battle finale' : 'Meilleur score'}</p><h1>${c[0] ? esc(c[0].nom) + ' remporte la partie' : 'Partie terminée'}</h1>${c[0] ? `<p class="mot">«&nbsp;${esc(((persoDe(c[0].id) || D.persos.find((p) => p.id === c[0].perso) || D.persos[0]).lignes.gagne)[0])}&nbsp;»</p>` : ''}${e.final.record ? `<p class="record">Record battu${c[0] && e.final.record.id !== c[0].id ? ' par ' + esc(e.final.record.nom) : ''} : ${e.final.record.score.toLocaleString('fr-FR')} points</p>` : ''}${e.cadeau && e.cadeau.objet ? carteTresor(e.cadeau.objet) : ''}</div>
         <div class="pancarte classement"><h2>Classement de la partie</h2>${e.final.battle ? '<p class="note">Dans l\'ordre de la Battle finale. À droite, les points marqués avant.</p>' : ''}${listeClassement(c, null, e.final.prix)}</div></div>
         ${blocHistorique(e.historique, 'historique', 4)}
-        <p class="suite-final">Entrée, ou le téléphone du meneur, pour revenir à l'accueil</p></div>`;
+        <p class="suite-final">${TELE ? 'OK' : 'Entrée'}, ou le téléphone du meneur, pour revenir à l'accueil</p></div>`;
     }
     default: return '';
   }
@@ -608,6 +610,7 @@ function entrerPhase(e, nouvelleQ, avant = null) {
   if (!['aide', 'annonceManche'].includes(e.phase)) plateau.reposHote && plateau.reposHote('eve', 'idle');
   if (e.phase === 'accueil') { plateau.couronner(null); scenes.oublier(); repondusA.clear(); } else if (!avant && e.manche && e.manche.type !== 'battle' && !['intro', 'aide', 'scores', 'final'].includes(e.phase)) plateau.couronner(scenes.couronne(e));      // page rechargée en pleine partie : la couronne est déjà à sa place
   if (e.phase === 'intro') entreesPretes.clear();                                // l'intro rend la mémoire de ses décors : on les rechargera pour la partie d'après
+  if (TELE && ['accueil', 'intro', 'aide'].includes(e.phase)) setTimeout(() => plateau.preparerVues(), 2500);
   if (e.phase === 'accueil') for (const x of e.joueurs) if (!entreesPretes.has(x.id + x.perso)) { entreesPretes.add(x.id + x.perso); setTimeout(() => plateau.preparerEntree(x.id), 2500 * entreesPretes.size % 9000); }
   const m = e.manche, q = e.question, V_ = e.vitesse || 1; if (e.phase !== 'intro') intro.arreter(); if (e.phase === 'accueil' && e.joueurs.length) intro.preparer();
   switch (e.phase) {
@@ -756,7 +759,7 @@ function surEtat(p, e) {
   const nouvelleQ = !!q && (!qp || qp.uid !== q.uid);
   if (p && q && qp && qp.uid === q.uid && p.phase === 'question' && (e.phase === 'question' || e.phase === 'resultat') && e.manche.type !== 'ballon') { const N = Object.keys(e.repondu).filter((id) => !p.repondu[id] && !(q.epreuve && q.epreuve.type === 'feu' && (q.epreuve.coups[id] || {}).cale)); N.forEach((id, i) => (i ? setTimeout(() => appui(id, q.type === 'audio'), i * 110) : appui(id, q.type === 'audio'))); }
   if (p && qp && p.phase === 'question' && p.porteurId && e.manche && e.manche.type === 'roquette' && (e.phase === 'transfert' || (e.phase === 'resultat' && ((e.resultat.resultats || {})[p.porteurId] || {}).choix >= 0))) appui(p.porteurId);
-  if (!p || p.phase !== e.phase || nouvelleQ || (e.aide && (!p.aide || p.aide.n !== e.aide.n))) entrerPhase(e, nouvelleQ, p);
+  if (!p || p.phase !== e.phase || nouvelleQ || (e.aide && (!p.aide || p.aide.n !== e.aide.n))) entrerPhase(e, nouvelleQ, p); else if (TELE && p.joueurs.length !== e.joueurs.length) setTimeout(() => plateau.preparerVues(), 1500);
   if (nouvelleQ) repondusA.clear(); if (e.phase === 'question' || e.phase === 'resultat') for (const id of Object.keys(e.repondu)) if (!repondusA.has(id)) repondusA.set(id, maintenant());
   if (e.phase === 'question') for (const id of Object.keys(e.repondu)) { plateau.allumer(id, '#ffffff'); if (!(p && p.phase === 'question' && p.repondu[id])) plateau.geste(id, 'tape'); }
 }
@@ -889,7 +892,7 @@ document.addEventListener('keydown', (ev) => {
   if (k === 'a' && etat.phase === 'accueil') { if (adresseVue) iAdresse++; adresseVue = true; clearTimeout(minuterieAdresse); minuterieAdresse = setTimeout(() => { adresseVue = false; rendre(); }, 15000); rendre(); }
   if (k === 'enter' || k === ' ') {
     ev.preventDefault();
-    if (etat.phase === 'accueil') { if (etat.depart) return; const force = Date.now() - lanceForce < 6000; lanceForce = 0; liaison.agir('lancer', { force }).then((r) => { if (r.ok) return; if (r.attend) { lanceForce = Date.now(); annoncer(`${r.e} Encore Entrée pour lancer quand même.`, 5600); } else if (r.e) annoncer(r.e); }); }
+    if (etat.phase === 'accueil') { if (etat.depart) return; const force = Date.now() - lanceForce < 6000; lanceForce = 0; liaison.agir('lancer', { force }).then((r) => { if (r.ok) return; if (r.attend) { lanceForce = Date.now(); annoncer(`${r.e} Encore ${TELE ? 'OK' : 'Entrée'} pour lancer quand même.`, 5600); } else if (r.e) annoncer(r.e); }); }
     else if (etat.phase === 'final') act('rejouer');
     else if (['intro', 'aide', 'annonceManche', 'resultat', 'scores', 'boom', 'transfert'].includes(etat.phase)) act('passer');
   }
@@ -907,7 +910,7 @@ const veille = setInterval(() => {
   lentes = ips < 24 ? lentes + 1 : 0;
   if (mesures >= 10) {
     clearInterval(veille);
-    if (lentes >= 4 && qualite !== 'basse') annoncer('Image saccadée ? Appuie sur G pour alléger les graphismes', 7000);
+    if (lentes >= 4 && qualite !== 'basse' && !TELE) annoncer('Image saccadée ? Appuie sur G pour alléger les graphismes', 7000);
   }
 }, 3000);
 const navigateur = ((navigator.userAgentData && navigator.userAgentData.brands) || []).map((b) => b.brand).filter((b) => !/Not|Chromium/.test(b)).join('+').slice(0, 16) || 'autre';
@@ -915,10 +918,13 @@ const navigateur = ((navigator.userAgentData && navigator.userAgentData.brands) 
 setInterval(() => { const f = plateau._ && plateau._.finesse, m = f && f.etat; if (ouvert && !document.hidden && m && m.ms) liaison.agir('mesure', { carte: `${plateau._.montre.detail()} voix${voix.elevenlabs}-${voix.perdues} ${navigateur} ${screen.width}x${screen.height} ${plateau._.carte.replace(/^ANGLE \(|\(0x.*$/g, '')}`, qualite, fenetre: innerWidth + 'x' + innerHeight + (devicePixelRatio === 1 ? '' : ' @' + devicePixelRatio), finesse: m.k, ms: m.ms.image, gpu: m.ms.carte }, { patient: false }); }, 20000);
 if (prm.get('cadeau')) { const f = setInterval(() => { if (ouvert && etat && etat.phase === 'accueil' && !document.hidden) { clearInterval(f); setTimeout(() => demoLot(prm.get('cadeau')), 1200); } }, 300); }      // ?cadeau=gros_avion dans l’adresse : pour voir arriver un gros lot précis
 if (prm.get('auto')) ouvrir();
-else if (!superpose) ouverture.surAppui(() => { son.debloquer(); ouverture.jouer({ court: !etat || etat.phase !== 'accueil', musique: () => son.ouvertureTv(), calmer: (oui) => { plateau.pause = oui; }, ouvrir }); });      // au milieu d'une partie, pas de générique : on revient tout de suite
-const diffusion = superpose ? null : creerDiffusion({ annoncer, touche: (t) => { const k = { ok: 'Enter', pause: 'p', menu: 'q', haut: '+', bas: '-' }[t]; if (k) document.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true })); } });      // l'image du jeu sur une autre télé
+else if (!superpose) ouverture.surAppui(() => { son.debloquer(); ouverture.jouer({ court: TELE || !etat || etat.phase !== 'accueil', musique: () => son.ouvertureTv(), calmer: (oui) => { plateau.pause = oui; }, ouvrir }); });      // au milieu d'une partie, pas de générique : on revient tout de suite
+if (TELE && etat && etat.phase !== 'accueil') ouverture.appuyer();      // l'écran s'est rechargé au milieu d'une partie : on y retourne sans rien demander
+const diffusion = superpose || TELE ? null : creerDiffusion({ annoncer, touche: (t) => { const k = { ok: 'Enter', pause: 'p', menu: 'q', haut: '+', bas: '-' }[t]; if (k) document.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true })); } });      // l'image du jeu sur une autre télé
 const temoin = superpose ? null : creerTemoin({ plateau, heure: liaison.heure });      // les téléphones qui regardent le plateau voient la même chose que la télé
-window.guz = { tuto, diffusion, demoLot, finDemo, temoin, plateau, son, voix, ouvrir, etat: () => etat, liaison, antenne, poser: (e) => { const p = etat; liaison.essai(e); etat = e; surEtat(p, e); rendre(); } };
+const telecommande = TELE ? creerTelecommande({ etat: () => etat, agir: (a, x) => act(a, x), touche: (k) => document.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true })), ouverture, son, voix, antenne, plateau, annoncer: (t, d) => annoncer(t, d), version: info.version,
+  taille: { lire: () => taille, poser(t) { taille = t; try { localStorage.setItem('guz-taille', t); } catch { /* stockage indisponible */ } reglerTaille(); } }, mesure: () => plateau.mesure() }) : null;
+window.guz = { telecommande, tuto, diffusion, demoLot, finDemo, temoin, plateau, son, voix, ouvrir, etat: () => etat, liaison, antenne, poser: (e) => { const p = etat; liaison.essai(e); etat = e; surEtat(p, e); rendre(); } };
 window.guzPret = true;
 
 // ---------------------------------------------------------------- vitres : Unreal floute la 3D sous chaque panneau.

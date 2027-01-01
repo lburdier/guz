@@ -30,7 +30,7 @@ function noeud() {
   const trouver = (r) => fs.readdirSync(r, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? trouver(path.join(r, e.name)) : [path.join(r, e.name)])), L = trouver(path.join(d, 'package'));
   return { exe: fs.readFileSync(L.find((f) => f.endsWith('node.exe'))), licence: L.filter((f) => /LICENSE$/i.test(f)).map((f) => fs.readFileSync(f))[0] };
 }
-const SANS = [/^\./, /^donnees\//, /^docs\//, /^tests\//, /^sortie\//, /^appli-android\//, /^node_modules\//, /^public\/dev\//, /^README\.md$/, /^BILAN-DES-TESTS\.txt$/, /^Voix-ElevenLabs\.bat$/, /^Telecharger-les-voix\.bat$/, /^outils\//, /^lib\/voix-elevenlabs\.json$/];
+const SANS = [/^\./, /^donnees\//, /^docs\//, /^tests\//, /^sortie\//, /^appli-android\//, /^appli-tele\//, /^public\/tv\.apk$/, /^node_modules\//, /^public\/dev\//, /^README\.md$/, /^BILAN-DES-TESTS\.txt$/, /^Voix-ElevenLabs\.bat$/, /^Telecharger-les-voix\.bat$/, /^outils\//, /^lib\/voix-elevenlabs\.json$/];
 const lister = (r = '') => fs.readdirSync(path.join(RACINE, r), { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name)).flatMap((e) => { const n = r + e.name + (e.isDirectory() ? '/' : ''); return SANS.some((x) => x.test(n)) ? [] : e.isDirectory() ? lister(n) : [n]; });
 
 // ce que le jeu doit contenir : mieux vaut s'arrêter ici que publier une version muette

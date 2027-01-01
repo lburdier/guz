@@ -2,14 +2,15 @@
 // Tout est dessiné ici à partir de l'état de la partie ; le décor le projette dans la salle, avec ses reflets.
 import * as THREE from '/vendor/three.min.js';
 import { nu } from '/commun/icones.js';
+import { toileLegere } from '/commun/leger.js';
 import { MANCHES, nombreFr } from '/commun/visuels.js';
 import { tableaux, creerFeuille } from '/tv/tableaux.js';
 import { tableaux2 } from '/tv/tableaux2.js';
 
 const W = 2048, H = 826, LD = 768, HD = 440, BAGEL = '"Bagel Fat One", system-ui, sans-serif', INTER = 'Inter, system-ui, sans-serif', pi = Math.PI;
 const doux = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }, borne = (x, a, b) => Math.max(a, Math.min(b, x)), rebond = (x) => { x = borne(x, 0, 1); return 1 + 2.7 * (x - 1) ** 3 + 1.7 * (x - 1) ** 2; };
-export function creerEcrans({ D, persoDe, NOMS, ICONES, amb, qualite }) {
-  const toile = (l, h, o = {}) => { const c = document.createElement('canvas'); c.width = l; c.height = h; const t = new THREE.CanvasTexture(c); Object.assign(t, { colorSpace: THREE.NoColorSpace, premultiplyAlpha: true, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, anisotropy: 8 }, o); return { c, t, x: c.getContext('2d') }; };
+export function creerEcrans({ D, persoDe, NOMS, ICONES, amb, qualite, tele = false }) {
+  const toile = (l, h, o = {}) => { const c = document.createElement('canvas'); c.width = l; c.height = h; const t = new THREE.CanvasTexture(c); Object.assign(t, { colorSpace: THREE.NoColorSpace, premultiplyAlpha: true, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, anisotropy: tele ? 1 : 8 }, o); const x = c.getContext('2d'); if (tele) toileLegere(c, x, 0.45); return { c, t, x }; };
   const murs = [toile(W, H), toile(W, H)], dalles = toile(LD, HD * 2, { premultiplyAlpha: false }), bandeau = toile(2048, 128, { premultiplyAlpha: false, wrapS: THREE.RepeatWrapping }); let devant = 0;
   // ------------------------------------------------------------------ images et pictos
   const images = new Map();
@@ -156,7 +157,7 @@ export function creerEcrans({ D, persoDe, NOMS, ICONES, amb, qualite }) {
     } else {
       const L = ouvert ? e.joueurs.slice().sort((a, b) => b.score - a.score) : [], g = ['scores', 'final', 'cadeau'].includes(e.phase) ? L[0] : null; for (const k of [0, 1]) { const y = k * HD; const j = g || (['accueil', 'aide'].includes(e.phase) && L.length ? L[(k + Math.floor(s2 / 4)) % L.length] : null); if (j) { tete(x, j, 220, y + centre, 160, { trait: g ? '#FFD23F' : '#fff' }); texte(x, j.nom, 420, y + centre - 24, 110, { al: 'left', max: 320 }); texte(x, g ? `${j.score} points` : 'est sur le plateau', 422, y + centre + 62, 46, { f: INTER, g: 650, al: 'left', max: 320 }); } else { texte(x, 'GUZ', LD / 2, y + centre, 250, { lueur: 'rgba(255,255,255,.5)' }); } }
     }
-    dalles.t.needsUpdate = true; const p = dalles.moy || (dalles.moy = document.createElement('canvas').getContext('2d', { willReadFrequently: true })); p.canvas.width = p.canvas.height = 1; p.drawImage(dalles.c, 0, 0, 1, 1); const d = p.getImageData(0, 0, 1, 1).data; api.moyDalles.set(...[0, 1, 2].map((i) => (d[i] / 255) ** 2.2 * 1.9));
+    dalles.t.needsUpdate = true; if (tele) { api.moyDalles.set((amb.A.r + amb.B.r) * 0.4, (amb.A.g + amb.B.g) * 0.4, (amb.A.b + amb.B.b) * 0.4); return; } const p = dalles.moy || (dalles.moy = document.createElement('canvas').getContext('2d', { willReadFrequently: true })); p.canvas.width = p.canvas.height = 1; p.drawImage(dalles.c, 0, 0, 1, 1); const d = p.getImageData(0, 0, 1, 1).data; api.moyDalles.set(...[0, 1, 2].map((i) => (d[i] / 255) ** 2.2 * 1.9));
   }
   let s2 = 0;
   // les bandeaux : ils défilent en boucle autour de la salle
@@ -171,7 +172,7 @@ export function creerEcrans({ D, persoDe, NOMS, ICONES, amb, qualite }) {
     /** à chaque image : e = état du jeu, ouvert = le plateau est allumé, regle = Ève montre la règle, now = heure du serveur, temps() = horloge de la scène */
     avancer(e, ouvert, regle, now, t, temps) {
       if (!e) return; etat = e; s2 = t; nowJeu = now; const [nom, cle, sombre] = choisir(e, ouvert, regle), M = amb.montage; if (cle !== courant.cle) montrer(nom, cle, sombre, e, temps);
-      const ips = qualite === 'basse' ? 12 : 24; if (!courant.attente && courant.t0 != null && ANIMES.has(courant.nom) && t - dernier > 1 / ips) { dernier = t; peindre(murs[devant], courant.nom, e, t - courant.t0); }
+      const ips = tele ? 8 : qualite === 'basse' ? 12 : 24; if (!courant.attente && courant.t0 != null && ANIMES.has(courant.nom) && t - dernier > 1 / ips) { dernier = t; peindre(murs[devant], courant.nom, e, t - courant.t0); }
       const q = e.question, enQ = e.phase === 'question' && q, reste = enQ ? (q.finA - now) / q.duree : 0, cache = enQ && q.epreuve && ['feu', 'pile', 'soucoupe'].includes(q.epreuve.type), vis = enQ && now >= q.ouvreA && !cache ? 1 : 0; M.minut.value.set(borne(reste, 0, 1), M.minut.value.y + (vis - M.minut.value.y) * 0.15);
       let f = 0; if (e.manche && e.manche.type === 'image' && enQ && courant.nom === 'mystere') { const v = borne((now - q.ouvreA) / (q.duree * 0.9), 0, 1); f = (1 - v) ** 1.5; } M.flou.value = f; if (!ANIMES.has(courant.nom)) M.zoom.value = Math.min(0.05, M.zoom.value + 0.00006);
       const s = enQ && now >= q.ouvreA && !cache ? Math.max(0, Math.ceil((q.finA - now) * (e.vitesse || 1) / 1000)) : -1, sig = [ouvert, e.phase, e.mancheIndex, q && q.uid, s, e.porteurId, e.buzzeurId, amb.A.getHexString(), e.joueurs.map((j) => j.nom + (j.energie ?? '') + (['scores', 'final'].includes(e.phase) ? j.score : '')).join(), ['accueil', 'aide'].includes(e.phase) ? Math.floor(t / 4) : 0].join('|');

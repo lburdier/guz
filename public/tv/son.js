@@ -1,6 +1,7 @@
 import { BRUITS } from '/commun/buzzers.js';
 import { programme, TITRES } from '/tv/musiques.js';
 // GUZ — le son : extraits musicaux des thèmes, bruitages et ambiance, tous fabriqués au synthé (rien d'enregistré).
+const ECO = /[?&]tele=1/.test(location.search);      // dans l'appli de la télé, la mémoire est comptée : son à 32 kHz, et seulement les musiques du moment
 export function creerSon(saison = 'aucune') {
   let fond = null, etouffe = null, jingles = null, sortieFinale = null, salle = null, parole = null;
   let ctx = null, maitre = null, analyseur = null, gainMusique = null, donnees = null, bandes = null;
@@ -14,10 +15,10 @@ export function creerSon(saison = 'aucune') {
     if (ctx) return;
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
-    ctx = new AC();
+    try { ctx = ECO ? new AC({ sampleRate: 32000 }) : new AC(); } catch { ctx = new AC(); }
     maitre = ctx.createGain(); maitre.gain.value = 0.9; const limite = ctx.createDynamicsCompressor(); limite.threshold.value = -9; limite.knee.value = 6; limite.ratio.value = 12; limite.attack.value = 0.002; limite.release.value = 0.16; maitre.connect(limite); limite.connect(ctx.destination); sortieFinale = limite;
     fond = ctx.createGain(); fond.connect(maitre); etouffe = ctx.createGain(); etouffe.connect(maitre); jingles = ctx.createGain(); jingles.connect(maitre);      // la musique baisse quand quelqu'un parle
-    salle = ctx.createConvolver(); { const n = Math.floor(ctx.sampleRate * 1.1), b = ctx.createBuffer(2, n, ctx.sampleRate); for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); let v = 0; for (let i = 0; i < n; i++) { const t = i / ctx.sampleRate; v += ((Math.random() * 2 - 1) - v) * 0.42; d[i] = t < 0.011 ? 0 : v * Math.exp(-t * 6.4); } } salle.buffer = b; }
+    salle = ctx.createConvolver(); { const n = Math.floor(ctx.sampleRate * (ECO ? 0.5 : 1.1)), b = ctx.createBuffer(2, n, ctx.sampleRate); for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); let v = 0; for (let i = 0; i < n; i++) { const t = i / ctx.sampleRate; v += ((Math.random() * 2 - 1) - v) * 0.42; d[i] = t < 0.011 ? 0 : v * Math.exp(-t * 6.4); } } salle.buffer = b; }
     const humide = ctx.createGain(); humide.gain.value = 0.20; salle.connect(humide); humide.connect(maitre);          // les voix sonnent dans la salle, pas dans un placard
     parole = ctx.createGain(); parole.connect(maitre); parole.connect(salle);
     analyseur = ctx.createAnalyser(); analyseur.fftSize = 128; analyseur.smoothingTimeConstant = 0.72;
@@ -154,7 +155,9 @@ export function creerSon(saison = 'aucune') {
     for (let i = 0; i + n <= d.length; i += n) { let s = 0; for (let k = i; k < i + n; k += 2) { s += d[k] * d[k]; pic = Math.max(pic, Math.abs(d[k])); } H.push(Math.sqrt(s * 2 / n)); }
     H.sort((x, y) => x - y); return Math.max(0.3, Math.min(9, 10 ** (cible / 20) / Math.max(1e-4, H[Math.floor(H.length * 0.9)] || 0), 1.1 / pic));
   }
-  const morceau = (nom) => { if (!morceaux.has(nom)) morceaux.set(nom, catalogue.then((C) => (C[nom] ? fetch(C[nom].url).then((r) => r.arrayBuffer()).then((b) => ctx.decodeAudioData(b)).then((b) => ({ b: C[nom].boucle && C[nom].fondu ? raccord(b, C[nom].fondu) : b, i: C[nom], k: justesse(nom, b) })) : null)).catch(() => null)); return morceaux.get(nom); };
+  /** les boucles pèsent dix mégas chacune une fois ouvertes : on garde celles qui jouent, et les deux dernières */
+  function menage(C) { const L = [...morceaux.keys()].filter((n) => C[n] && C[n].boucle && !(boucles.get(n) || {}).veut); for (const n of L.slice(0, -2)) morceaux.delete(n); }
+  const morceau = (nom) => { if (ECO && morceaux.has(nom)) { const p = morceaux.get(nom); morceaux.delete(nom); morceaux.set(nom, p); } if (ECO) catalogue.then(menage); if (!morceaux.has(nom)) morceaux.set(nom, catalogue.then((C) => (C[nom] ? fetch(C[nom].url).then((r) => r.arrayBuffer()).then((b) => ctx.decodeAudioData(b)).then((b) => ({ b: C[nom].boucle && C[nom].fondu ? raccord(b, C[nom].fondu) : b, i: C[nom], k: justesse(nom, b) })) : null)).catch(() => null)); return morceaux.get(nom); };
   function prechargerMusiques() { [accueil(), 'brouhaha', 'generique', 'annonce', 'bon', 'faux', 'applaudir', 'bravo', 'deception', 'choix', 'danse', 'cadeau', 'victoire', 'surprise', 'rire', 'boum', 'splash', 'sifflement', 'pompe1', 'pompe2', 'pompe3', 'ballon-couine', 'ballon-paf', 'ballon-pfrout', 'echo1', 'echo2', 'echo3', 'echo4', 'miroir', 'vote'].reduce((p, n) => p.then(() => morceau(n)), Promise.resolve()); }
   // la salle d'attente : la première musique ouvre la soirée, les autres suivent dans le désordre, sans se répéter
   const liste = programme(saison); let piste = liste[0], file = [], depuis = 0; const accueil = () => piste;

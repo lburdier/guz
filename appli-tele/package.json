@@ -1,0 +1,19 @@
+{
+  "name": "guz-tele",
+  "version": "1.0.0",
+  "description": "GUZ TV : le jeu entier dans une appli Android TV",
+  "private": true,
+  "dependencies": {
+    "buffer": "^6.0.3",
+    "esbuild": "^0.28.2"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "meshoptimizer": "^1.2.0",
+    "sharp": "^0.35.6",
+    "three": "^0.188.0",
+    "three-mesh-bvh": "^0.10.1"
+  }
+}

@@ -12,6 +12,7 @@ Un quiz de salon pour 1 à 8 joueurs. La télé affiche un plateau de jeu télé
 |---|---|
 | **[Le jeu pour Windows](https://github.com/lburdier/guz/releases/latest/download/GUZ-Windows.zip)** (500 Mo) | Décompresse le fichier, ouvre le dossier `GUZ` et double-clique sur `Lancer-GUZ.bat`. Rien d'autre à installer. |
 | **[L'appli Android](https://github.com/lburdier/guz/releases/latest/download/GUZ.apk)** (31 Mo) | Ouvre le fichier sur ton téléphone. C'est la manette, et la collection en 3D à montrer partout. Facultative : on peut jouer avec le navigateur du téléphone. |
+| **[L'appli Android TV](https://github.com/lburdier/guz/releases/latest/download/GUZ-TV.apk)** (200 Mo) | Le jeu entier dans la télé, sans PC. Voir [Sur une Android TV](#sur-une-android-tv). |
 
 Toutes les versions, avec leurs nouveautés : [versions publiées](https://github.com/lburdier/guz/releases).
 
@@ -88,7 +89,15 @@ L'œil, en haut du téléphone, installe le joueur derrière son pupitre : la sa
 
 ## Sur une Android TV
 
-Le plus simple reste un câble HDMI entre le PC et la télé. Par le wifi : installe `GUZ.apk` sur la télé, ou ouvre dans son navigateur l'adresse du PC suivie de `/tele`, puis appuie sur `C` sur le PC. L'image passe directement du PC à la télé, et la télécommande lance, passe et met en pause.
+**Sans PC.** `GUZ-TV.apk` contient le jeu entier : il tourne dans la télé, et les téléphones se connectent directement à elle. Il faut Android 7 ou plus, et 450 Mo de place pour l'installer.
+
+1. Sur la télé, installe **Downloader** depuis le Play Store.
+2. Tape `github.com/lburdier/guz/releases/latest/download/GUZ-TV.apk`. Avec GUZ ouvert sur un PC de la maison, son adresse suivie de `/tv.apk` suffit (la touche `A` l'affiche).
+3. Accepte l'installation, puis ouvre **GUZ TV** et scanne le QR code.
+
+`OK` lance et fait avancer, `▲` `▼` changent le nombre de manches, `Retour` ouvre le menu. Le plateau est une version allégée de celui du PC, et sa finesse s'adapte à la puce de la télé. Si l'image saccade : `Retour`, `Image`, « plus fluide ».
+
+**Avec le PC**, pour la plus belle image, le plus simple reste un câble HDMI. Par le wifi : installe `GUZ.apk` sur la télé, ou ouvre dans son navigateur l'adresse du PC suivie de `/tele`, puis appuie sur `C` sur le PC. L'image passe directement du PC à la télé, et la télécommande lance, passe et met en pause.
 
 ## Dans la boîte
 
@@ -151,14 +160,15 @@ public/tv/        l'écran de la télé (three.js)
 public/m/         le téléphone
 public/commun/    personnages, voix, réglages partagés
 manches/, themes/ les questions
-appli-android/    l'appli : la page de la collection et le code Android
+appli-android/    l'appli du téléphone : la page de la collection et le code Android
+appli-tele/       l'appli Android TV : le même jeu, avec un petit serveur web à la place du PC
 outils/           la fabrication d'une version
 tests/            des robots qui jouent des parties entières
 ```
 
 `npm test` fait jouer neuf parties complètes à des robots et signale la moindre anomalie. Les profils et les parties jouées sont enregistrés dans `donnees/`, qui n'est jamais envoyé sur GitHub.
 
-L'appli se reconstruit avec `appli-android/construire.sh` (outils Android d'Ubuntu). Sa clé de signature n'est pas dans le dépôt : une appli signée avec une autre clé ne peut pas remplacer celle qui est déjà installée.
+L'appli du téléphone se reconstruit avec `appli-android/construire.sh`, celle de la télé avec `appli-tele/construire.sh` (outils Android d'Ubuntu). La seconde dépasse la taille qu'accepte le dépôt : on la dépose à la main dans une version publiée, et les versions suivantes la reprennent toutes seules. Sa clé de signature n'est pas dans le dépôt : une appli signée avec une autre clé ne peut pas remplacer celle qui est déjà installée.
 
 ## Crédits
 

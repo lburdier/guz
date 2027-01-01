@@ -1232,7 +1232,7 @@ function agir(m) {
   const tv = m.pid === 'tv';
   if (m.a === 'rejoindre') return rejoindre(m);
   if (m.a === 'profilJoueur') {                         // collection consultée depuis le téléphone ou l'appli
-    if (m.restaurer && !profils.lire(m.code)) return non('Aucun profil avec ce code sur ce PC.');
+    if (m.restaurer && !profils.lire(m.code)) return non('Aucun profil avec ce code ici.');
     return oui({ profil: m.restaurer ? profils.lire(m.code) : profils.accorder(m.code, m.nom, m.tresors) });
   }
   const j = tv ? null : joueur(m.pid);
@@ -1580,6 +1580,7 @@ const serveur = http.createServer((req, res) => {
   else if (chemin === '/m' || chemin === '/m/') chemin = '/m/index.html';
   else if (chemin === '/tele' || chemin === '/tele/') chemin = '/tele/index.html';
   else if (chemin === '/apk') { res.writeHead(302, { Location: '/appli/GUZ.apk' }); return res.end(); }
+  else if (chemin === '/tv.apk' && !fs.existsSync(path.join(DOSSIER_PUBLIC, 'tv.apk'))) { res.writeHead(302, { Location: 'https://github.com/' + DEPOT + '/releases/latest/download/GUZ-TV.apk' }); return res.end(); }      // l'appli Android TV, trop lourde pour voyager avec le jeu
   else if (chemin === '/appli' || chemin === '/appli/') chemin = '/appli/index.html';
   else if (chemin === '/favicon.ico') { res.writeHead(204); return res.end(); }
   const longCache = chemin.startsWith('/vendor/') || chemin.startsWith('/fonts/');

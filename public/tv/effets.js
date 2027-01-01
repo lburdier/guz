@@ -2,7 +2,7 @@
 // halo des lampes, traînées d'objectif, coins un peu plus sombres ; puis la même courbe de couleurs que le rendu du décor (AgX de Blender), et la netteté.
 import * as THREE from '/vendor/three.min.js';
 
-export function creerEffets(rendu, { qualite }) {
+export function creerEffets(rendu, { qualite, tele = false }) {
   const plein = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), scene = new THREE.Scene(), carre = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); carre.frustumCulled = false; scene.add(carre);
   const V2 = () => new THREE.Vector2(), sommet = 'out vec2 u; void main(){ u = uv; gl_Position = vec4(position.xy, 0., 1.); }', tete = 'precision highp float; precision highp sampler2D; precision highp sampler3D; in vec2 u; out vec4 c_; float sa(float v){ return isnan(v) || isinf(v) ? 0. : clamp(v, 0., 64.); } vec3 sain(vec3 v){ return vec3(sa(v.r), sa(v.g), sa(v.b)); }';
   const passe = (uniforms, frag, o = {}) => new THREE.ShaderMaterial(Object.assign({ glslVersion: THREE.GLSL3, uniforms, vertexShader: sommet, fragmentShader: tete + frag, depthTest: false, depthWrite: false, toneMapped: false }, o));
@@ -10,7 +10,7 @@ export function creerEffets(rendu, { qualite }) {
   const NIV = qualite === 'basse' ? 3 : 5, bas = Array.from({ length: NIV }, cible), haut = Array.from({ length: NIV }, cible), trainee = [cible(), cible()]; let L = 0, H = 0;
   // la courbe de couleurs de Blender, en cube de 40
   const N = 40, cube = new THREE.Data3DTexture(new Uint16Array(N * N * N * 4), N, N, N); Object.assign(cube, { format: THREE.RGBAFormat, type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, unpackAlignment: 1 }); let pret = 0;
-  fetch('/plateau2/agx.bin').then((r) => r.arrayBuffer()).then((b) => { cube.image.data = new Uint16Array(b); cube.needsUpdate = true; pret = 1; }).catch(() => {});
+  if (!tele) fetch('/plateau2/agx.bin').then((r) => r.arrayBuffer()).then((b) => { cube.image.data = new Uint16Array(b); cube.needsUpdate = true; pret = 1; }).catch(() => {});
   // 1. réduire en gardant la douceur (et sans que trois pixels très vifs fassent clignoter le halo)
   const mBas = passe({ t: { value: null }, p: { value: V2() }, premier: { value: 0 } }, `uniform sampler2D t; uniform vec2 p; uniform int premier; vec3 l(float x, float y){ vec3 v = texture(t, u + vec2(x, y) * p).rgb; return premier == 1 ? sain(v) : v; } float k(vec3 c){ return premier == 1 ? 1. / (1. + max(c.r, max(c.g, c.b))) : 1.; }
     void main(){ vec3 a = l(-2., 2.), b = l(0., 2.), c = l(2., 2.), d = l(-2., 0.), e = l(0., 0.), f = l(2., 0.), g = l(-2., -2.), h = l(0., -2.), i = l(2., -2.), j = l(-1., 1.), m = l(1., 1.), n = l(-1., -1.), o = l(1., -1.);
@@ -48,7 +48,7 @@ export function creerEffets(rendu, { qualite }) {
   const rendre = (m, r) => { carre.material = m; rendu.setRenderTarget(r); rendu.render(scene, plein); };
   let force = 0; const flash = new THREE.Vector3(), ecran = V2();
   return {
-    U: mFin.uniforms, net: mNet.uniforms, _: { bas, haut, trainee, image }, coup(v) { force = Math.max(force, v); }, flash(r, v, b) { flash.set(r, v, b); },
+    U: mFin.uniforms, net: mNet.uniforms, _: { bas, haut, trainee, image }, coup(v) { force = Math.max(force, v); if (tele) mFin.uniforms.eclat.value = Math.max(mFin.uniforms.eclat.value, v); }, flash(r, v, b) { flash.set(r, v, b); if (tele) mFin.uniforms.flash.value.set(r, v, b); },
     appliquer(source, w, h, t, dt, teinte) {
       if (w !== L || h !== H) { L = w; H = h; for (let i = 0; i < NIV; i++) { const d = 2 << i, x = Math.max(2, Math.ceil(w / d)), y = Math.max(2, Math.ceil(h / d)); bas[i].setSize(x, y); haut[i].setSize(x, y); } trainee.forEach((x) => x.setSize(Math.max(2, Math.ceil(w / 8)), Math.max(2, Math.ceil(h / 8)))); image.setSize(w, h); mNet.uniforms.p.value.set(1 / w, 1 / h); }
       let s = source; for (let i = 0; i < NIV; i++) { mBas.uniforms.t.value = s; mBas.uniforms.p.value.set(1 / (i ? bas[i - 1].width : w), 1 / (i ? bas[i - 1].height : h)); mBas.uniforms.premier.value = i ? 0 : 1; rendre(mBas, bas[i]); s = bas[i].texture; }

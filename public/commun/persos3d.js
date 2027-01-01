@@ -1,6 +1,7 @@
 // Personnages 3D de GUZ : douze humains réalistes, riggés, avec leurs animations et leurs expressions.
 // Un fichier par perso dans /persos/<id>.glb : 8 clips (idle, gag, buzz, bon, faux, touche, victoire, defaite).
 import * as THREE from '/vendor/three.min.js';
+import { matierePerso, lumiereVide, fondre as enUnePiece, adopter, lacher } from '/commun/leger.js';
 export { THREE };
 let atelier = null;                                       // le créateur ne se charge que si on s'en sert
 const ouvrirAtelier = () => atelier || (atelier = import('/commun/createur.js'));
@@ -67,20 +68,24 @@ function paupiere(o, peau) {
 }
 // ---------------------------------------------------------------- chapeaux de saison
 const hasardFixe = (n) => { const x = Math.sin(n * 127.1 + 3.7) * 43758.5453; return x - Math.floor(x); };
-function manchon(points, tours = 26, pli = 0) {                                          // un tube souple dont le rayon varie : [x, y, z, rayon]
-  const C = new THREE.CatmullRomCurve3(points.map((p) => new THREE.Vector3(p[0], p[1], p[2]))), N = 22, P = [], I = [], a = new THREE.Vector3(), b = new THREE.Vector3(), t = new THREE.Vector3(), n = new THREE.Vector3(), z = new THREE.Vector3(0, 0, 1);
+function manchon(points, tours = 26, pli = 0, N = 22) {                                          // un tube souple dont le rayon varie : [x, y, z, rayon]
+  const C = new THREE.CatmullRomCurve3(points.map((p) => new THREE.Vector3(p[0], p[1], p[2]))), P = [], I = [], a = new THREE.Vector3(), b = new THREE.Vector3(), t = new THREE.Vector3(), n = new THREE.Vector3(), z = new THREE.Vector3(0, 0, 1);
   for (let i = 0; i <= N; i++) { const u = i / N, k = u * (points.length - 1), q = Math.min(points.length - 2, Math.floor(k)), f = k - q, r = points[q][3] + (points[q + 1][3] - points[q][3]) * f; C.getPoint(u, a); C.getTangent(u, t); n.crossVectors(t, z).normalize(); b.crossVectors(n, t); for (let j = 0; j <= tours; j++) { const w = j / tours * Math.PI * 2, e = r * (1 + pli * Math.sin(w * 3 + u * 9) * 0.05); P.push(a.x + (n.x * Math.cos(w) + b.x * Math.sin(w)) * e, a.y + (n.y * Math.cos(w) + b.y * Math.sin(w)) * e, a.z + (n.z * Math.cos(w) + b.z * Math.sin(w)) * e); if (i < N && j < tours) { const o = i * (tours + 1) + j; I.push(o, o + 1, o + tours + 1, o + 1, o + tours + 2, o + tours + 1); } } }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); g.computeVertexNormals(); return g;
 }
 function fourrer(g, force) { const p = g.attributes.position, n = g.attributes.normal; for (let i = 0; i < p.count; i++) { const k = (hasardFixe(Math.round(p.getX(i) * 900) + Math.round(p.getY(i) * 700) * 7 + Math.round(p.getZ(i) * 800) * 13) - 0.4) * force; p.setXYZ(i, p.getX(i) + n.getX(i) * k, p.getY(i) + n.getY(i) * k, p.getZ(i) + n.getZ(i) * k); } g.computeVertexNormals(); return g; }
-function bonnetNoel() {
+function bonnetNoel(leger = 0) {
   const g = new THREE.Group(), rouge = mat('#B8121D', { roughness: 0.92, side: THREE.DoubleSide }), fourrure = mat('#F4F1EC', { roughness: 1 });
-  g.add(pose(piece(fourrer(new THREE.TorusGeometry(0.335, 0.062, 14, 64), 0.022), fourrure), 0, 0.03, 0, Math.PI / 2, 0, 0, [1, 1, 1.35]));
-  g.add(piece(manchon([[0, 0.02, 0, 0.335], [0, 0.17, 0, 0.318], [0.01, 0.31, -0.01, 0.262], [0.05, 0.43, -0.02, 0.192], [0.11, 0.50, -0.02, 0.150]], 30, 1), rouge));
+  g.add(pose(piece(fourrer(leger ? new THREE.TorusGeometry(0.335, 0.066, leger > 1 ? 5 : 7, leger > 1 ? 13 : 26) : new THREE.TorusGeometry(0.335, 0.062, 14, 64), leger ? 0.012 : 0.022), fourrure), 0, 0.03, 0, Math.PI / 2, 0, 0, [1, 1, 1.35]));
+  g.add(piece(manchon([[0, 0.02, 0, 0.335], [0, 0.17, 0, 0.318], [0.01, 0.31, -0.01, 0.262], [0.05, 0.43, -0.02, 0.192], [0.11, 0.50, -0.02, 0.150]], leger > 1 ? 9 : leger ? 16 : 30, 1, leger > 1 ? 5 : leger ? 9 : 22), rouge));
   const bout = new THREE.Group(); bout.position.set(0.09, 0.49, -0.02);                 // la pointe et le pompon suivent la tête avec un temps de retard
-  bout.add(piece(manchon([[-0.015, -0.03, 0, 0.158], [0.07, 0.05, 0, 0.126], [0.18, 0.055, 0.01, 0.092], [0.27, -0.01, 0.015, 0.064], [0.32, -0.10, 0.02, 0.040]], 22, 0), rouge), pose(piece(fourrer(new THREE.SphereGeometry(0.088, 26, 20), 0.026), fourrure), 0.335, -0.165, 0.02));
+  bout.add(piece(manchon([[-0.015, -0.03, 0, 0.158], [0.07, 0.05, 0, 0.126], [0.18, 0.055, 0.01, 0.092], [0.27, -0.01, 0.015, 0.064], [0.32, -0.10, 0.02, 0.040]], leger > 1 ? 6 : leger ? 11 : 22, 0, leger > 1 ? 4 : leger ? 8 : 22), rouge), pose(piece(fourrer(leger ? new THREE.SphereGeometry(0.088, leger > 1 ? 6 : 12, leger > 1 ? 5 : 9) : new THREE.SphereGeometry(0.088, 26, 20), leger ? 0.012 : 0.026), fourrure), 0.335, -0.165, 0.02));
   g.add(bout); g.userData.bout = bout;
   return g;
+}
+/** le même bonnet en deux pièces : le corps, et la pointe qui balance */
+function bonnetLeger() {
+  const e = bonnetNoel(1), b = e.userData.bout, p = b.position.clone(); b.removeFromParent(); const g = new THREE.Group(), corps = enUnePiece(e), bout = new THREE.Group(); b.position.set(0, 0, 0); bout.add(enUnePiece(b)); bout.position.copy(p); g.add(corps, bout); g.userData.bout = bout; const loin = enUnePiece(bonnetNoel(2)); loin.visible = false; g.add(loin); g.userData.lod = [[corps, bout], loin]; return g;
 }
 function chapeauSorciere() {
   const g = new THREE.Group();
@@ -95,15 +100,17 @@ function chapeauSorciere() {
 // ---------------------------------------------------------------- les personnages (modèles GLB)
 const chargeur = new THREE.GLTFLoader();
 chargeur.setMeshoptDecoder(THREE.MeshoptDecoder);
+{ const lire = chargeur.loadAsync.bind(chargeur); chargeur.loadAsync = (u, f) => lire(u, f).then((g) => { g.parser = null; return g; }); }      // le fichier d'origine ne sert plus une fois ouvert : on rend sa place
 const FICHES = await (await fetch('/persos/fiches.json')).json();
 export const LISTE_PERSOS = Object.keys(FICHES);
 export const reglages = { eclat: 1, temoin: null };      // temoin : prévenu de chaque geste (voir tv/temoin.js)
 const modeles = new Map();
 /** `leger` : la version pour les voir à plusieurs sur un téléphone, trois fois moins de triangles */
 export function chargerModele(id, leger = false) {
-  const fichier = leger === true ? 'l/' + id : id; if (fichier !== id) id = fichier;
+  const fichier = leger === true ? 'l/' + id : reglages.tele ? 't/' + id : id; if (fichier !== id) id = fichier;
   if (!modeles.has(id)) {
     const p = chargeur.loadAsync(`/persos/${id}.glb`).then((g) => {
+      if (id.startsWith('t/')) { g.scene.traverse((o) => { if (o.isMesh && o.material.map && !o.material.map.userData.taille) { o.material.map.anisotropy = 2; lacher(o.material.map); } }); return g; }
       const vues = new Set();
       g.scene.traverse((o) => { if (o.isMesh && !vues.has(o.material)) { vues.add(o.material); o.material.color.multiplyScalar(reglages.eclat); for (const k of ['map', 'normalMap', 'roughnessMap', 'emissiveMap']) if (o.material[k]) o.material[k].anisotropy = reglages.contact ? 8 : 2; if (!o.material.name.startsWith('tenue') && !reglages.contact) matiereVivante(o.material); } });
       return g;
@@ -194,7 +201,8 @@ function souder(m) {
 }
 function installer(racine, g) {
   const u = racine.userData, m = THREE.clonerSquelette(g.scene); partagerOs(g.scene, m);
-  m.traverse((o) => {
+  if (reglages.tele) { let M = null; m.traverse((o) => { if (!o.isMesh) return; if (!M) M = matierePerso(o.material.map, u, u.lumiere || (u.lumiere = lumiereVide())); o.material = M.propre; o.frustumCulled = false; o.castShadow = o.receiveShadow = false; }); u.leger = M; u.teinte = M.U.uTeinte; racine.userData.estLeger = true; }
+  else m.traverse((o) => {
     if (!o.isMesh) return;
     o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false;
     const n = o.material.name;
@@ -322,6 +330,11 @@ export function majTenue(perso, couleur) {
   if (u.teinte) u.teinte.value.set(couleur);
 }
 
+/** à la télé : de loin, une version quatre fois plus simple, sans expressions ; de près, la belle */
+export function finesseDe(perso, loin) {
+  const u = perso.userData; if (!u.modele || !u.leger || (u.loin === loin && u.lodDe === u.modele && u.lodB === u.bonnetLod)) return; u.loin = loin; u.lodDe = u.modele; u.lodB = u.bonnetLod;
+  u.modele.traverse((o) => { if (o.isSkinnedMesh) o.visible = (o.name === 'loin') === loin; }); if (u.bonnetLod) { for (const o of u.bonnetLod[0]) o.visible = !loin; u.bonnetLod[1].visible = loin; }
+}
 /** hauteur des yeux du modèle, en mètres */
 export const tailleYeux = (perso) => { const u = perso.userData, f = u.creation ? u.fiche : FICHES[u.perso]; return (f && f.oeil) || 1.65; };
 
@@ -332,11 +345,11 @@ export function poserChapeau(perso, saison) {
   const c = u.chapeau;
   while (c.children.length) c.remove(c.children[0]);
   if ((saison !== 'noel' && saison !== 'halloween') || f.sansBonnet) return;
-  const h = saison === 'noel' ? bonnetNoel() : chapeauSorciere(); u.bout = h.userData.bout || null;
+  const h = saison === 'noel' ? (reglages.tele ? bonnetLeger() : bonnetNoel()) : reglages.tele ? new THREE.Group().add(enUnePiece(chapeauSorciere())) : chapeauSorciere(); u.bout = h.userData.bout || null;
   const y = (f.haut - f.oeil) / TETE;                   // sommet de la tête (ou de son couvre-chef)
   if (f.chapeau) { h.scale.setScalar(0.6); h.position.set(0.1, y - 0.03, 0); h.rotation.z = -0.22; }
   else { const s = f.largeur / TETE / 0.345; h.scale.set(s, s, s * 1.18); h.position.set(0, y - 0.20, -0.05); h.rotation.set(-0.24, 0, -0.07); }
-  c.add(h);
+  c.add(h); u.bonnetLod = h.userData.lod || null; if (u.bonnetLod) { const l = !!u.loin; for (const o of u.bonnetLod[0]) o.visible = true; u.bonnetLod[1].visible = true; } if (reglages.tele) adopter(h, u.lumiere || (u.lumiere = lumiereVide()));
 }
 
 // ce qui fait qu'on y croit : il respire, change d'appui, cligne des yeux sans régularité, regarde quelqu'un, hausse les sourcils en parlant

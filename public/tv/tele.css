@@ -1,0 +1,39 @@
+/* GUZ — l'appli de la télé. Flouter la 3D derrière chaque panneau coûte plus cher que tout le reste : ici les vitres sont des aplats, et rien d'immense ne tourne. */
+.tele *, .tele *::before, .tele *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.tele .pancarte, .tele .replique, .tele #bulle, .tele .energie > div, .tele .puce, .tele .statut, .tele .pied-accueil, .tele .suite-final, .tele #annonce, .tele .rep:not(.bonne), .tele .lot-titre, .tele .pas-a-pas { background: rgba(20, 17, 58, .84); border-color: rgba(190, 180, 255, .22); box-shadow: none; }
+.tele .tiers .question, .tele .tiers .rep:not(.bonne) { background: rgba(18, 18, 56, .88); }
+.tele .sous-titre { background: rgba(14, 14, 44, .88); box-shadow: none; }
+.tele .carte-theme .legende { background: rgba(20, 17, 58, .82); }
+.tele .tiers .question, .tele .sous-titre, .tele .titre, .tele * { text-shadow: none; }
+.tele #feux { mix-blend-mode: normal; }
+.tele .q-entre, .tele .tiers .question { animation-duration: .28s; }
+@keyframes q-entre-tele { from { opacity: 0; transform: translateY(1.4rem); } }
+.tele .tiers .question { animation-name: q-entre-tele; }
+
+/* l'écran de chargement : les rayons ne tournent plus, et tiennent dans l'écran */
+.tele .soleil i { width: 100vw; height: 100vh; left: 0; top: 0; margin: 0; border-radius: 0; animation: none; will-change: auto; background: repeating-conic-gradient(from 0deg at 50% 64%, #7A35FF 0 7.5deg, #5A1FD6 7.5deg 15deg); }
+.tele .trame { display: none; } .tele .faisceau { animation: none; } .tele .faisceau.g { transform: rotate(-12deg); } .tele .faisceau.d { transform: rotate(12deg); }
+.tele .gros-buzzer [filter] { filter: none; } .tele .invite-o p { display: none; }
+.tele #ouverture.rideau { -webkit-mask: none; mask: none; }
+
+/* le menu de la télécommande */
+#menu-tv { position: fixed; inset: 0; z-index: 30; display: flex; align-items: stretch; background: rgba(8, 4, 26, .62); }
+#menu-tv > div { display: flex; flex-direction: column; justify-content: center; width: 40rem; padding: 3rem 3.4rem 3rem 5rem; background: #1b1548; animation: menu-vient .18s ease-out; }
+@keyframes menu-vient { from { transform: translateX(-3rem); opacity: 0; } }
+#menu-tv h1 { margin: 0 0 1.4rem; font: 400 3.6rem/1 var(--marque); letter-spacing: 0; }
+#menu-tv ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem; }
+#menu-tv li { display: flex; align-items: center; justify-content: space-between; gap: 1.4rem; min-height: 3.5rem; padding: .45rem 1.3rem; margin-left: -1.3rem; border-radius: 1.1rem; font-size: 1.55rem; font-weight: 560; color: #d9d2ff; }
+#menu-tv li small { display: block; margin-top: .1rem; font-size: 1.05rem; font-weight: 450; opacity: .8; }
+#menu-tv li b { font-weight: 640; color: #fff; white-space: nowrap; } #menu-tv li i { font-style: normal; padding: 0 .5rem; opacity: .6; }
+#menu-tv li.ici { background: #fff; color: #1b1548; } #menu-tv li.ici b { color: #5A1FD6; } #menu-tv li.grave.ici { background: #FFD9D2; color: #7a1008; }
+#menu-tv .pied-menu { display: flex; align-items: center; gap: .55rem; margin: 1.8rem 0 0; font-size: 1.1rem; color: #b9b0ea; } #menu-tv kbd, .tele .touches-accueil kbd { font: 620 1em var(--texte); color: #fff; background: rgba(255, 255, 255, .16); border: 0; border-radius: .5em; padding: .12em .55em; } #menu-tv .pied-menu kbd:not(:first-child) { margin-left: .5rem; } #menu-tv .pied-menu kbd + kbd { margin-left: 0; }
+#menu-tv dl { display: grid; grid-template-columns: max-content 1fr; gap: .7rem 1.8rem; margin: 0; font-size: 1.3rem; } #menu-tv dt { color: #b9b0ea; } #menu-tv dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+#menu-tv .aide-menu { margin: 1.6rem 0 0; font-size: 1.15rem; color: #d9d2ff; max-width: 30rem; }
+#menu-tv .qr { width: 15rem; padding: .9rem; background: #fff; border-radius: 1.3rem; } #menu-tv .qr svg { display: block; width: 100%; height: auto; } #menu-tv .sans-photo { font-size: 1.2rem; max-width: 28rem; }
+.menu-ouvert #pause-tv { visibility: hidden; }
+
+/* on regarde une télé de loin : les plus petits textes grandissent */
+.tele .bas-accueil { width: 27rem; } .tele .bas-accueil .touches-accueil { font-size: 1.22rem; gap: .6rem 1.3rem; } .tele .touches-accueil p { font-size: .95rem; }
+.tele .rejoindre .aide, .tele .sans-photo { font-size: 1.16rem; line-height: 1.3; } .tele .programme figcaption { font-size: 1rem; } .tele .carte-joueur .nom { font-size: 1.12rem; }
+.tele .options-partie { width: 33rem; } .tele .options-partie li { font-size: 1.02rem; } .tele .options-partie li em { font-size: .9rem; } .tele .opt-tete small, .tele .options-partie h3 small { font-size: 1rem; }
+.tele #bulle b, .tele .replique b, .tele .energie > div, .tele #absent .code, .tele #absent .aide-p { font-size: 1.05rem; }

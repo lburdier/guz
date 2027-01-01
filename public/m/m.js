@@ -124,7 +124,7 @@ async function act(a, extra, silencieux, options) {
   if (DEMO) { const T = window.parent.guzTuto; return T ? T.agir(a, extra || {}) : { ok: false }; }
   if (essai.actif && POUR_DE_FAUX.has(a)) { const r = essai.agir(a, extra || {}); poserEssai(); return r; }
   const j = await liaison.agir(a, extra, options);
-  if (!j.ok && !silencieux) { if (j.perdu) toast('Le PC du jeu ne répond pas.'); else if (j.e) toast(j.e); }
+  if (!j.ok && !silencieux) { if (j.perdu) toast('Le jeu ne répond pas.'); else if (j.e) toast(j.e); }
   return j;
 }
 
@@ -641,7 +641,7 @@ function reagir(f) {
   const nomAtout = (id) => (D.atouts[id] ? D.atouts[id].nom : 'un atout');
   switch (f.type) {
     case 'tele': sons.signal(f.quoi + (f.id ? ':' + f.id : '')); break;                                                          // la télé dit : maintenant
-    case 'cede': $('#hors-ligne').hidden = true; toast('Le jeu redémarre sur le PC.'); break;
+    case 'cede': $('#hors-ligne').hidden = true; toast('Le jeu redémarre.'); break;
     case 'depart': if (!moi(f.id)) toast(`${nomDe(f.id)} a perdu la connexion.`); break;
     case 'retour': if (!moi(f.id)) toast(`${nomDe(f.id)} est de retour.`); break;
     case 'presente': if (moi(f.id)) { presente = true; S.entre(); vibrer([60, 50, 160]); confettis(18); rendre(); plus(2600, () => { presente = false; rendre(); }); } break;
@@ -701,11 +701,11 @@ function rythme() {
 // ---------------------------------------------------------------- le menu de la partie, et comment faire venir quelqu'un
 function menu() {
   const e = etat, chef = e && e.meneurId === pid, enJeu = e && !['accueil', 'final'].includes(e.phase), f = $('#feuille'); f.className = ''; delete f.dataset.places;
-  f.innerHTML = `<div class="carte"><h2>La partie</h2>${enJeu && !e.pause ? (chef ? '<button class="bouton" data-a="pause">Mettre le jeu en pause</button>' : '<p>Besoin d\'une pause ? Le meneur peut l\'arrêter depuis son téléphone, ou la touche P sur le PC.</p>') : ''}<button class="bouton discret" data-a="inviter">Faire venir quelqu'un</button><button class="bascule" data-a="sons" role="switch" aria-checked="${!sons.coupe}"><span><b>Sons sur ce téléphone</b><small>Ils suivent la partie. Monte le volume.</small></span><i></i></button><button class="bouton discret" data-a="fermer">Fermer</button></div>`; f.hidden = false;
+  f.innerHTML = `<div class="carte"><h2>La partie</h2>${enJeu && !e.pause ? (chef ? '<button class="bouton" data-a="pause">Mettre le jeu en pause</button>' : '<p>Besoin d\'une pause ? Le meneur peut l\'arrêter depuis son téléphone, ou quelqu\'un depuis la télé.</p>') : ''}<button class="bouton discret" data-a="inviter">Faire venir quelqu'un</button><button class="bascule" data-a="sons" role="switch" aria-checked="${!sons.coupe}"><span><b>Sons sur ce téléphone</b><small>Ils suivent la partie. Monte le volume.</small></span><i></i></button><button class="bouton discret" data-a="fermer">Fermer</button></div>`; f.hidden = false;
 }
 function inviter() {
   const code = codeDe(location.origin), site = nomDuSite(info.site), lien = code && site ? info.site + '#' + code.replace(/\D/g, '') : location.origin + '/m', f = $('#feuille'); f.className = ''; delete f.dataset.places; let app = false; try { app = !!(window.GuzAppli && window.GuzAppli.envoyer); } catch { app = false; }
-  f.innerHTML = `<div class="carte"><h2>Faire venir quelqu'un</h2><p>Sur le même wifi que le PC du jeu. Il ouvre cette adresse${code && site ? ', puis tape le code' : ''} :</p>${code && site ? `<p class="adresse-site">${esc(site)}</p><p class="code-partie">${code}</p>` : `<p class="adresse-site">${esc(location.host)}/m</p>`}<p class="fin">${code && !site ? `Dans l'appli GUZ, le code ${code} marche aussi.` : "Dans l'appli GUZ, le même code marche aussi."}</p>${app ? `<button class="bouton" data-a="envoyer" data-v="${esc('Rejoins ma partie de GUZ : ' + lien)}">Envoyer le lien</button>` : `<button class="bouton" data-a="copier" data-v="${esc(lien)}">Copier le lien</button>`}<button class="bouton discret" data-a="fermer">Fermer</button></div>`; f.hidden = false;
+  f.innerHTML = `<div class="carte"><h2>Faire venir quelqu'un</h2><p>Sur le même wifi que le jeu. Il ouvre cette adresse${code && site ? ', puis tape le code' : ''} :</p>${code && site ? `<p class="adresse-site">${esc(site)}</p><p class="code-partie">${code}</p>` : `<p class="adresse-site">${esc(location.host)}/m</p>`}<p class="fin">${code && !site ? `Dans l'appli GUZ, le code ${code} marche aussi.` : "Dans l'appli GUZ, le même code marche aussi."}</p>${app ? `<button class="bouton" data-a="envoyer" data-v="${esc('Rejoins ma partie de GUZ : ' + lien)}">Envoyer le lien</button>` : `<button class="bouton" data-a="copier" data-v="${esc(lien)}">Copier le lien</button>`}<button class="bouton discret" data-a="fermer">Fermer</button></div>`; f.hidden = false;
 }
 
 // ---------------------------------------------------------------- gestes

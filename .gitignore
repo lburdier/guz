@@ -11,6 +11,15 @@ appli-android/*.idsig
 appli-android/guz.keystore
 appli-android/signature.txt
 
+# l'appli Android TV : tout ce que construire.sh fabrique
+appli-tele/leger/
+appli-tele/persos-t/
+appli-tele/gen/
+appli-tele/obj*/
+appli-tele/*.dex
+appli-tele/*.apk
+appli-tele/*.idsig
+
 # les fichiers d'une version, et les liens privés des voix
 sortie/
 notes.md

@@ -12,7 +12,7 @@ export async function creerVoix({ son, bouche = () => {} }) {
   async function recharger() { const t = await lireIndex('voix-elevenlabs', 4); if (Object.keys(t).length || !Object.keys(eleven).length) eleven = t; F = { ...libre, ...eleven }; }
   await recharger();
   let coupees = false, file = Promise.resolve(); try { coupees = localStorage.getItem('guz-voix') === 'non'; } catch { /* sans mémoire */ }
-  const charger = (u) => { if (!tampons.has(u)) { tampons.set(u, fetch(u).then((r) => r.arrayBuffer()).then((b) => son.ctx().decodeAudioData(b)).then(regler).then((r) => { durees.set(u, r.duree); return r; })); if (tampons.size > 90) tampons.delete(tampons.keys().next().value); } return tampons.get(u); };
+  const charger = (u) => { if (!tampons.has(u)) { tampons.set(u, fetch(u).then((r) => r.arrayBuffer()).then((b) => son.ctx().decodeAudioData(b)).then(regler).then((r) => { durees.set(u, r.duree); return r; })); if (tampons.size > (/[?&]tele=1/.test(location.search) ? 24 : 90)) tampons.delete(tampons.keys().next().value); } return tampons.get(u); };
   const taire = (canal) => { const p = parlent.get(canal); if (p) { parlent.delete(canal); try { p.g.gain.setTargetAtTime(0, son.ctx().currentTime, 0.03); p.src.stop(son.ctx().currentTime + 0.15); } catch { /* déjà fini */ } bouche(p.qui, 0); son.baisser(parlent.size > 0); } };
   // une phrase inventée par un joueur (son cri de guerre) n'a pas de fichier : la voix française du PC la dit, s'il en a une
   let perdues = 0;
