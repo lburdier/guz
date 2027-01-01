@@ -1,0 +1,13 @@
+/* GUZ sur une Android TV : l'écran d'attente, lisible du canapé et utilisable à la télécommande */
+@font-face { font-family: Bagel; src: url(polices/bagel.woff2) format('woff2'); }
+@font-face { font-family: Inter; src: url(polices/inter.woff2) format('woff2'); font-weight: 100 900; }
+* { box-sizing: border-box; } html, body { margin: 0; height: 100%; overflow: hidden; background: #0D0920; color: #fff; font: 450 2.1vw/1.35 Inter, sans-serif; -webkit-user-select: none; user-select: none; }
+#fond { position: fixed; inset: 0; z-index: -1; overflow: hidden; } #fond canvas { position: absolute; left: 0; top: 0; display: block; }
+main { height: 100%; padding: 5vh 6vw; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+h1 { margin: 0 0 3vh; font: 400 13vw/.9 Bagel, sans-serif; text-shadow: 0 .7vw 0 rgba(28,16,74,.8); } p { margin: 0; } #etat { font-weight: 640; font-size: 3.2vw; letter-spacing: -.025em; } #detail { margin-top: 1vh; max-width: 56vw; color: rgba(255,255,255,.8); }
+.cherche #etat::after { content: ''; display: inline-block; width: 1em; text-align: left; animation: points 1.5s steps(4) infinite; } @keyframes points { 0% { content: ''; } 25% { content: '.'; } 50% { content: '..'; } 75% { content: '...'; } }
+#choix { margin-top: 5vh; display: flex; flex-wrap: wrap; justify-content: center; gap: 1.4vw; } #choix:empty { display: none; }
+#choix button { border: 0; border-radius: 99px; padding: 1.1vw 2.6vw; font: inherit; font-weight: 620; color: #fff; background: rgba(255,255,255,.16); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); transition: transform .16s, background .16s; }
+#choix button.la { color: #1C2127; background: #A6D5FC; transform: scale(1.08); box-shadow: 0 0 0 .35vw #fff; }
+#choix.clavier { display: grid; grid-template-columns: repeat(5, 7vw); gap: 1vw; } #choix.clavier button { padding: 1vw 0; } #code { grid-column: 1 / -1; min-height: 1.3em; margin-bottom: 1vh; font-size: 4.4vw; font-weight: 640; letter-spacing: .14em; }
+@media (prefers-reduced-motion: reduce) { .cherche #etat::after { animation: none; } #choix button { transition: none; } }
